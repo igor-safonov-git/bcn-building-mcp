@@ -200,14 +200,18 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
   };
 }
 
+/** Years and floor counts are each wrong often enough; a parcel is dropped before any check only when both rule it out. */
+export const DROP_NEEDS_TWO_CLASHES = true;
+
 /** Cheap pre-filter on the bulk WFS data. Returns points for ordering, or `drop` with the reason. Pure. */
 export function roughParcel(f: ListingFacts, p: ParcelFeature): { drop?: string; pts: number } {
   let pts = 0;
+  const clashes: string[] = [];
   // A new-build / fully rehabilitated listing keeps every year: the Cadastre still shows the demolished or pre-works building.
   if (f.yearBuilt && p.year && !f.newBuild) {
     const d = Math.abs(p.year - f.yearBuilt);
-    if (d > 5) return { drop: `year ${p.year} vs ${f.yearBuilt}`, pts: -99 };
-    pts += d === 0 ? 8 : 7 - d; // exact year is only a modest head start over 1–5 years off
+    if (d > 5) clashes.push(`year ${p.year} vs ${f.yearBuilt}`);
+    else pts += d === 0 ? 8 : 7 - d; // exact year is only a modest head start over 1–5 years off
   }
   const nums = [f.floor, f.altFloor].map((x) => floorCode(x) ?? "").filter((c) => /^\d+$/.test(c)).map(Number);
   const n = nums.length ? Math.min(...nums) : undefined;
@@ -215,13 +219,14 @@ export function roughParcel(f: ListingFacts, p: ParcelFeature): { drop?: string;
   if (n !== undefined && n >= 2 && !f.newBuild) {
     if (p.floorsAboveGround !== undefined) {
       // Pre-indexed BuildingPart floors (levels incl. the ground floor): floor n needs n + 1 levels; one level of slack for attics.
-      if (p.floorsAboveGround < n) return { drop: `${p.floorsAboveGround} floors above ground for floor ${n}`, pts: -99 };
+      if (p.floorsAboveGround < n) clashes.push(`${p.floorsAboveGround} floors above ground for floor ${n}`);
     } else if (p.dwellings !== undefined && p.dwellings < n - 1) {
       // Few dwellings usually means a low building — unless it is one undivided block (1 unit of 1,357 m²): that one stays.
       const undivided = p.dwellings <= 2 && !!p.grossAreaM2 && p.grossAreaM2 / Math.max(1, p.dwellings) >= (hint ? hint * UNDIVIDED_RATIO : UNDIVIDED_MIN_M2);
-      if (!undivided) return { drop: `only ${p.dwellings} dwellings for floor ${n}`, pts: -99 };
+      if (!undivided) clashes.push(`only ${p.dwellings} dwellings for floor ${n}`);
     }
   }
+  if (clashes.length >= (DROP_NEEDS_TWO_CLASHES ? 2 : 1)) return { drop: clashes.join(" and "), pts: -99 };
   if (hint && p.grossAreaM2 && p.dwellings) {
     const avg = p.grossAreaM2 / p.dwellings; // includes shops/garages/common areas, so only a loose hint
     if (avg >= hint * 0.6 && avg <= hint * 1.9) pts += 3;

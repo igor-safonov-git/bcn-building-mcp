@@ -42,3 +42,12 @@ missed by 0.07–0.3. The guard therefore compares at the listing's precision (w
 | pisos | 26→26 | 35→37 | 38→38 | 0.4368→0.4445 | 0 | 0 |
 Hab: 7 cases better, 8 worse. The gain on Habitaclia is noise-level (+0.0006) and top-1 loses one; kept because the rule says
 "improves MRR" and pisos does not regress. The refused-URL set differs by 3 Overpass bbox variants of the same queries.
+
+## R5-3 H17 two-clash pre-filter (port of c7a972c) — REVERTED
+Fairly measured this time (fill pass fetched 484 Habitaclia + 99 pisos Cadastre lists; only Overpass refused).
+| split | top-1 | top-3 | top-5 | MRR | wrong high | refused |
+|---|---|---|---|---|---|---|
+| hab | 67→66 | 97→98 | 107→108 | 0.6143→0.6134 | 0 | 10 (Overpass) |
+| pisos | 26→26 | 37→37 | 38→38 | 0.4445→0.4445 | 0 | 0 |
+1 case better (miss→2), 2 worse (1→2, 8→miss). MRR and top-1 drop on Habitaclia, so the keep rule fails. 5 unit tests also
+assert the old behaviour (not updated, change reverted).

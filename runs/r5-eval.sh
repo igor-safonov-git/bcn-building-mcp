@@ -9,7 +9,7 @@ run() { # <out-suffix> <hab shards> <pisos shards>
   wait
 }
 label=$1; base=$2
-echo "-- fill"; HTTP_CACHE_MIXED_HOSTS=cadastre,geoserveis.icgc.cat,opendata-ajuntament.barcelona.cat,analisi.transparenciacatalunya.cat run -fill 4 2
+echo "-- fill"; HTTP_CACHE_MIXED_HOSTS=cadastre,geoserveis.icgc.cat,opendata-ajuntament.barcelona.cat,analisi.transparenciacatalunya.cat,nominatim.openstreetmap.org run -fill 4 2
 echo "-- clean"; run "" 12 6
 rm runs/r5-$label-hab-fill.json runs/r5-$label-pisos-fill.json
 for s in hab pisos; do echo "== $s"; node runs/r5-cmp.mjs runs/r5-$base-$s.json runs/r5-$label-$s.json; done
