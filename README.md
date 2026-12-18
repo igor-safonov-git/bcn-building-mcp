@@ -166,7 +166,9 @@ npm run fit:lr -- bench.dump.json --out lr.fitted.json
 LR_TABLE_FILE=lr.fitted.json node dist/scripts/benchmark.js fixtures/benchmark.real.json --rank logodds
 ```
 
-`fixtures/listings.real.json` holds the five listings of the blind test; add your own in the same shape (`pin` = the portal's own pin when you recorded it). The fitter refuses to trust fewer than 30 cases with the true building among the candidates. In the Worker, set `LR_TABLE_JSON` (the `lr` object of the fitted file) and `RANK_BY=logodds`.
+To make runs repeatable, set `HTTP_CACHE_DIR=http-cache` (every response is recorded and replayed; `HTTP_CACHE_OFFLINE=1` never goes live), `PREINDEX_DIR=index-out` and `PREINDEX_FILL_UNITS=1` (unit lists missing from the index are fetched once and written to it). `node dist/scripts/split.js fixtures/benchmark.real.json` makes the train / holdout split. Results of the 2026-12 hill climb are in `runs/REPORT.md`: the fitted ratios did not generalise to the holdout set, so do not deploy `runs/lr.fitted.json`.
+
+`fixtures/listings.real.json` holds the five listings of the blind test and the collected ones; add your own in the same shape (`pin` = the portal's own pin when you recorded it). The fitter refuses to trust fewer than 30 cases with the true building among the candidates. In the Worker, set `LR_TABLE_JSON` (the `lr` object of the fitted file) and `RANK_BY=logodds`.
 
 ### Unit-list index
 
