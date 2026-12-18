@@ -1,0 +1,10 @@
+node_modules/
+dist/
+worker-build/
+.wrangler/
+.claude-*.txt
+.claude-*.log
+.env
+.env.*
+*.env
+.DS_Store

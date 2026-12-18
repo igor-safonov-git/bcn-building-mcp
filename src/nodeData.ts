@@ -1,0 +1,38 @@
+// Node-only data initialisation (Express server + CLI). NOT imported by the Worker, which loads the same data from its bindings.
+//  - transit.json[.gz] (metro/rail exits for walking-time clues) from DATA_DIR or ./public-data
+//  - PREINDEX_DIR: a directory holding the same shard layout as the R2 bucket (icaen/<postcode>.json.gz, bu/<tile>.json.gz)
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
+import { setTransitData, transitLoaded } from "./poi.js";
+import { setPreIndex, shardIndex, ShardReader } from "./preindex.js";
+
+function readJson(path: string): unknown | undefined {
+  if (!existsSync(path)) return undefined;
+  try {
+    const raw = readFileSync(path);
+    return JSON.parse((path.endsWith(".gz") ? gunzipSync(raw) : raw).toString("utf8"));
+  } catch {
+    return undefined;
+  }
+}
+
+export const dirReader = (dir: string): ShardReader => async (key) => readJson(join(dir, key)) ?? readJson(join(dir, key.replace(/\.gz$/, "")));
+
+let done = false;
+export function initNodeData(env: Record<string, string | undefined> = process.env) {
+  if (done) return;
+  done = true;
+  if (!transitLoaded()) {
+    for (const dir of [env.DATA_DIR ?? join(process.cwd(), "data"), join(process.cwd(), "public-data")])
+      for (const name of ["transit.json", "transit.json.gz"]) {
+        const d = readJson(join(dir, name));
+        if (d) { setTransitData(d); return afterTransit(env); }
+      }
+  }
+  afterTransit(env);
+}
+
+function afterTransit(env: Record<string, string | undefined>) {
+  if (env.PREINDEX_DIR) setPreIndex(shardIndex(dirReader(env.PREINDEX_DIR), { municipality: env.PREINDEX_MUNICIPALITY, bu: true }));
+}

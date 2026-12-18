@@ -1,0 +1,40 @@
+{
+  "name": "bcn-building-mcp",
+  "version": "0.2.0",
+  "description": "MCP server: screen Catalan/Barcelona buildings by address — Cadastre build year, ICAEN energy certificates, build-era risk flags, asbestos-map link",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc && node dist/server.js",
+    "find": "node dist/cli.js",
+    "test": "tsc && node --test dist/test/*.test.js",
+    "prepare-data": "node dist/scripts/prepare-data.js",
+    "build:worker": "node scripts/build-worker.mjs",
+    "build:transit": "tsc && node dist/scripts/build-transit.js",
+    "index:icaen": "tsc && node dist/scripts/index-icaen.js",
+    "index:cadastre": "tsc && node dist/scripts/index-cadastre.js",
+    "benchmark": "tsc && node dist/scripts/benchmark.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "adm-zip": "^0.6.1",
+    "express": "^5.3.0",
+    "fast-xml-parser": "^5.12.1",
+    "jpeg-js": "^0.4.4",
+    "shapefile": "^0.6.6",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/shapefile": "^0.6.4",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.6.0"
+  }
+}

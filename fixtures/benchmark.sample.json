@@ -1,0 +1,381 @@
+{
+  "description": "Sampled from the ICAEN register (num_cas order, offset 60000): house number hidden, truth = the certificate's parcel/number. Not an independent ground truth.",
+  "cases": [
+    {
+      "id": "Carrer Gran Via Carles III 55 8-1 [values]",
+      "facts": {
+        "street": "Carrer Gran Via Carles III",
+        "postalCode": "08028",
+        "municipality": "Barcelona",
+        "usableM2": 103,
+        "floor": "8",
+        "yearBuilt": 1971,
+        "energyLetter": "E",
+        "energyKwhM2": 122.05,
+        "co2KgM2": 25.78
+      },
+      "truth": {
+        "parcelRef": "7018608DF2871G",
+        "number": "55"
+      }
+    },
+    {
+      "id": "Carrer Gran Via Carles III 55 8-1 [no-energy]",
+      "facts": {
+        "street": "Carrer Gran Via Carles III",
+        "postalCode": "08028",
+        "municipality": "Barcelona",
+        "areaM2": 115,
+        "floor": "8",
+        "yearBuilt": 1971,
+        "energyLetter": "E"
+      },
+      "truth": {
+        "parcelRef": "7018608DF2871G",
+        "number": "55"
+      }
+    },
+    {
+      "id": "Carrer Gran Via Carles III 55 8-1 [value-only]",
+      "facts": {
+        "postalCode": "08028",
+        "municipality": "Barcelona",
+        "energyKwhM2": 122.05,
+        "co2KgM2": 25.78
+      },
+      "truth": {
+        "parcelRef": "7018608DF2871G",
+        "number": "55"
+      }
+    },
+    {
+      "id": "Carrer Camp Arriassa 53 2-3 [values]",
+      "facts": {
+        "street": "Carrer Camp Arriassa",
+        "postalCode": "08020",
+        "municipality": "Barcelona",
+        "usableM2": 59.4,
+        "floor": "2",
+        "yearBuilt": 1966,
+        "energyLetter": "E",
+        "energyKwhM2": 121.76,
+        "co2KgM2": 25.6
+      },
+      "truth": {
+        "parcelRef": "3562620DF3836D",
+        "number": "53"
+      }
+    },
+    {
+      "id": "Carrer Camp Arriassa 53 2-3 [no-energy]",
+      "facts": {
+        "street": "Carrer Camp Arriassa",
+        "postalCode": "08020",
+        "municipality": "Barcelona",
+        "areaM2": 67,
+        "floor": "2",
+        "yearBuilt": 1966,
+        "energyLetter": "E"
+      },
+      "truth": {
+        "parcelRef": "3562620DF3836D",
+        "number": "53"
+      }
+    },
+    {
+      "id": "Carrer Camp Arriassa 53 2-3 [value-only]",
+      "facts": {
+        "postalCode": "08020",
+        "municipality": "Barcelona",
+        "energyKwhM2": 121.76,
+        "co2KgM2": 25.6
+      },
+      "truth": {
+        "parcelRef": "3562620DF3836D",
+        "number": "53"
+      }
+    },
+    {
+      "id": "Carrer SANT ANTONI MARIA CLARET 342 SAT-2 [values]",
+      "facts": {
+        "street": "Carrer SANT ANTONI MARIA CLARET",
+        "postalCode": "08041",
+        "municipality": "Barcelona",
+        "usableM2": 74,
+        "floor": "SAT",
+        "yearBuilt": 1952,
+        "energyLetter": "G",
+        "energyKwhM2": 241.05,
+        "co2KgM2": 50.76
+      },
+      "truth": {
+        "parcelRef": "1553807DF3815D",
+        "number": "342"
+      }
+    },
+    {
+      "id": "Carrer SANT ANTONI MARIA CLARET 342 SAT-2 [no-energy]",
+      "facts": {
+        "street": "Carrer SANT ANTONI MARIA CLARET",
+        "postalCode": "08041",
+        "municipality": "Barcelona",
+        "areaM2": 83,
+        "floor": "SAT",
+        "yearBuilt": 1952,
+        "energyLetter": "G"
+      },
+      "truth": {
+        "parcelRef": "1553807DF3815D",
+        "number": "342"
+      }
+    },
+    {
+      "id": "Carrer SANT ANTONI MARIA CLARET 342 SAT-2 [value-only]",
+      "facts": {
+        "postalCode": "08041",
+        "municipality": "Barcelona",
+        "energyKwhM2": 241.05,
+        "co2KgM2": 50.76
+      },
+      "truth": {
+        "parcelRef": "1553807DF3815D",
+        "number": "342"
+      }
+    },
+    {
+      "id": "Carrer mARQUÉS DE bARBERÁ 19 5-3 [values]",
+      "facts": {
+        "street": "Carrer mARQUÉS DE bARBERÁ",
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "usableM2": 46,
+        "floor": "5",
+        "yearBuilt": 1910,
+        "energyLetter": "G",
+        "energyKwhM2": 295.64,
+        "co2KgM2": 50.08
+      },
+      "truth": {
+        "parcelRef": "0913906DF3801D",
+        "number": "19"
+      }
+    },
+    {
+      "id": "Carrer mARQUÉS DE bARBERÁ 19 5-3 [no-energy]",
+      "facts": {
+        "street": "Carrer mARQUÉS DE bARBERÁ",
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "areaM2": 52,
+        "floor": "5",
+        "yearBuilt": 1910,
+        "energyLetter": "G"
+      },
+      "truth": {
+        "parcelRef": "0913906DF3801D",
+        "number": "19"
+      }
+    },
+    {
+      "id": "Carrer mARQUÉS DE bARBERÁ 19 5-3 [value-only]",
+      "facts": {
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "energyKwhM2": 295.64,
+        "co2KgM2": 50.08
+      },
+      "truth": {
+        "parcelRef": "0913906DF3801D",
+        "number": "19"
+      }
+    },
+    {
+      "id": "Carrer Riera Alta 60 pr-2ª [values]",
+      "facts": {
+        "street": "Carrer Riera Alta",
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "usableM2": 60,
+        "floor": "pr",
+        "yearBuilt": 1896,
+        "energyLetter": "E",
+        "energyKwhM2": 124.12,
+        "co2KgM2": 23.88
+      },
+      "truth": {
+        "parcelRef": "0115604DF3801E",
+        "number": "60"
+      }
+    },
+    {
+      "id": "Carrer Riera Alta 60 pr-2ª [no-energy]",
+      "facts": {
+        "street": "Carrer Riera Alta",
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "areaM2": 67,
+        "floor": "pr",
+        "yearBuilt": 1896,
+        "energyLetter": "E"
+      },
+      "truth": {
+        "parcelRef": "0115604DF3801E",
+        "number": "60"
+      }
+    },
+    {
+      "id": "Carrer Riera Alta 60 pr-2ª [value-only]",
+      "facts": {
+        "postalCode": "08001",
+        "municipality": "Barcelona",
+        "energyKwhM2": 124.12,
+        "co2KgM2": 23.88
+      },
+      "truth": {
+        "parcelRef": "0115604DF3801E",
+        "number": "60"
+      }
+    },
+    {
+      "id": "Avinguda MERIDIANA 232 4-3 [values]",
+      "facts": {
+        "street": "Avinguda MERIDIANA",
+        "postalCode": "08027",
+        "municipality": "Barcelona",
+        "usableM2": 58,
+        "floor": "4",
+        "yearBuilt": 1961,
+        "energyLetter": "G",
+        "energyKwhM2": 274.53,
+        "co2KgM2": 57.86
+      },
+      "truth": {
+        "parcelRef": "2154506DF3825C",
+        "number": "232"
+      }
+    },
+    {
+      "id": "Avinguda MERIDIANA 232 4-3 [no-energy]",
+      "facts": {
+        "street": "Avinguda MERIDIANA",
+        "postalCode": "08027",
+        "municipality": "Barcelona",
+        "areaM2": 65,
+        "floor": "4",
+        "yearBuilt": 1961,
+        "energyLetter": "G"
+      },
+      "truth": {
+        "parcelRef": "2154506DF3825C",
+        "number": "232"
+      }
+    },
+    {
+      "id": "Avinguda MERIDIANA 232 4-3 [value-only]",
+      "facts": {
+        "postalCode": "08027",
+        "municipality": "Barcelona",
+        "energyKwhM2": 274.53,
+        "co2KgM2": 57.86
+      },
+      "truth": {
+        "parcelRef": "2154506DF3825C",
+        "number": "232"
+      }
+    },
+    {
+      "id": "Carrer Balmes 305 4-3 [values]",
+      "facts": {
+        "street": "Carrer Balmes",
+        "postalCode": "08006",
+        "municipality": "Barcelona",
+        "usableM2": 73,
+        "floor": "4",
+        "yearBuilt": 1966,
+        "energyLetter": "G",
+        "energyKwhM2": 342.13,
+        "co2KgM2": 66.02
+      },
+      "truth": {
+        "parcelRef": "8639207DF2883H",
+        "number": "305"
+      }
+    },
+    {
+      "id": "Carrer Balmes 305 4-3 [no-energy]",
+      "facts": {
+        "street": "Carrer Balmes",
+        "postalCode": "08006",
+        "municipality": "Barcelona",
+        "areaM2": 82,
+        "floor": "4",
+        "yearBuilt": 1966,
+        "energyLetter": "G"
+      },
+      "truth": {
+        "parcelRef": "8639207DF2883H",
+        "number": "305"
+      }
+    },
+    {
+      "id": "Carrer Balmes 305 4-3 [value-only]",
+      "facts": {
+        "postalCode": "08006",
+        "municipality": "Barcelona",
+        "energyKwhM2": 342.13,
+        "co2KgM2": 66.02
+      },
+      "truth": {
+        "parcelRef": "8639207DF2883H",
+        "number": "305"
+      }
+    },
+    {
+      "id": "Carrer Ramon i Cajal 68 Bjs-3 [values]",
+      "facts": {
+        "street": "Carrer Ramon i Cajal",
+        "postalCode": "08012",
+        "municipality": "Barcelona",
+        "usableM2": 55,
+        "floor": "Bjs",
+        "yearBuilt": 1880,
+        "energyLetter": "E",
+        "energyKwhM2": 205.87,
+        "co2KgM2": 40.82
+      },
+      "truth": {
+        "parcelRef": "9840802DF2894B",
+        "number": "68"
+      }
+    },
+    {
+      "id": "Carrer Ramon i Cajal 68 Bjs-3 [no-energy]",
+      "facts": {
+        "street": "Carrer Ramon i Cajal",
+        "postalCode": "08012",
+        "municipality": "Barcelona",
+        "areaM2": 62,
+        "floor": "Bjs",
+        "yearBuilt": 1880,
+        "energyLetter": "E"
+      },
+      "truth": {
+        "parcelRef": "9840802DF2894B",
+        "number": "68"
+      }
+    },
+    {
+      "id": "Carrer Ramon i Cajal 68 Bjs-3 [value-only]",
+      "facts": {
+        "postalCode": "08012",
+        "municipality": "Barcelona",
+        "energyKwhM2": 205.87,
+        "co2KgM2": 40.82
+      },
+      "truth": {
+        "parcelRef": "9840802DF2894B",
+        "number": "68"
+      }
+    }
+  ]
+}
