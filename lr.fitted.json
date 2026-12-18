@@ -1,0 +1,60 @@
+{
+  "fittedOn": {
+    "cases": 71,
+    "found": 47
+  },
+  "before": {
+    "cases": 71,
+    "found": 47,
+    "top1": 15,
+    "top3": 25,
+    "mrr": 0.3016059446325828,
+    "meanLogShare": -2.8876596992821946
+  },
+  "after": {
+    "cases": 71,
+    "found": 47,
+    "top1": 22,
+    "top3": 28,
+    "mrr": 0.3686158338134287,
+    "meanLogShare": -2.308073208426452
+  },
+  "heldOut": {
+    "cases": 71,
+    "found": 47,
+    "top1": 18,
+    "top3": 25,
+    "mrr": 0.32209916576299086,
+    "meanLogShare": -2.5907301637762927
+  },
+  "lr": {
+    "kwhExact": 51.91,
+    "kwhClose": 4.99,
+    "kwhMiss": 0.55,
+    "co2Exact": 12.27,
+    "co2Close": 3.65,
+    "co2Miss": 0.83,
+    "letterMatch": 1.14,
+    "letterMiss": 0.12,
+    "areaFits": 2.44,
+    "areaClose": 1.87,
+    "areaMiss": 0.82,
+    "floorMatch": 3.81,
+    "floorNear": 1.9,
+    "floorMiss": 0.18,
+    "yearExact": 5.2,
+    "yearClose": 1.64,
+    "yearMiss": 0.27,
+    "cadFloorYes": 1.25,
+    "cadFloorNo": 0.06,
+    "cadM2Fits": 4.74,
+    "cadM2Close": 1.29,
+    "recencyFresh": 2,
+    "recencyRecent": 0.91,
+    "reasonMatch": 0.45,
+    "unitM2Fits": 1.84,
+    "unitM2Close": 1.97,
+    "unitM2Miss": 0.23,
+    "priorOutOfScope": 0.342
+  }
+}
