@@ -24,6 +24,8 @@ import type { PortalMetadata, PinQuality } from "./portalMetadata.js";
 
 const DATASET = "https://analisi.transparenciacatalunya.cat/resource/j6ii-t3w2.json";
 
+export type PinKind = "exact" | "jittered";
+
 export interface ListingFacts {
   certNumber?: string; // ICAEN registration number (num_cas): direct lookup, beats every other input
   street?: string; // "Carrer de Pallars" — optional when lat/lon, cert_number or a kWh/CO₂ value are given
@@ -68,6 +70,11 @@ export interface ListingFacts {
   orientation?: string; // "south", "SE", "sur"… (also parsed from description)
   communityFeeEur?: number; // monthly gastos de comunidad
   portalMetadata?: PortalMetadata;
+  /**
+   * How the portal placed the map pin, when known: "exact" = at the address itself (Idealista with the address shown, Habitaclia
+   * new developments), "jittered" = moved by a random offset (Habitaclia hides the address that way). Unknown: neither is assumed.
+   */
+  pinKind?: PinKind;
   widenSnappedPin?: boolean; // radius mode: enlarge the default radius when the pin looks snapped (MCP / CLI: on)
   /** New-build / full-rehabilitation listing ("obra nueva"): plots with no building and non-residential parcels are surfaced, the year pre-filter is off. */
   newBuild?: boolean;

@@ -44,6 +44,19 @@ export function inspectMetadata(m?: PortalMetadata): { listing: PortalListing; c
 }
 
 // ---------- pin quality ----------
+/** Habitaclia writes a moved pin with the full float (11+ decimals); a pin it leaves at the address has 6–7. */
+export const JITTER_DECIMALS = 11;
+/**
+ * How a portal placed its pin, from what the page shows. Habitaclia: a long coordinate is a moved pin, a short one sits at the
+ * address. Idealista: at the address when it shows the address. Anything else is unknown. Pure.
+ */
+export function pinKindFor(portal: string | undefined, lat: number, lon: number, showAddress?: boolean): "exact" | "jittered" | undefined {
+  const p = portal?.toLowerCase() ?? "";
+  if (p.includes("habitaclia")) return Math.max(decimals(lat), decimals(lon)) >= JITTER_DECIMALS ? "jittered" : "exact";
+  if (p.includes("idealista") && showAddress === true) return "exact";
+  return undefined;
+}
+
 export type PinQualityKind = "exact" | "approximate" | "street_centroid" | "low_precision";
 export interface PinQuality { quality: PinQualityKind; snappedLikely: boolean; effectiveRadiusM: number; reasons: string[] }
 

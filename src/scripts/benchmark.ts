@@ -20,6 +20,7 @@ import { findListing, ListingFacts, CandidateBuilding, normNumber, streetTokens,
 import { brier, logLoss, lrKeysOf, type LrKey, type RankBy } from "../bayes.js";
 import { initNodeData } from "../nodeData.js";
 import { findBarri } from "../barris.js";
+import { pinKindFor } from "../portalMetadata.js";
 import { geocode } from "../geocode.js";
 import { RealListing, normaliseListing, addListing } from "../groundTruth.js";
 import { existsSync } from "node:fs";
@@ -93,7 +94,13 @@ export function isHit(c: CandidateBuilding, truth: BenchCase["truth"]): boolean 
  */
 export function factsOf(c: BenchCase): ListingFacts {
   const barri = c.note?.split("; ")[1];
-  return !c.facts.neighbourhood && findBarri(barri) ? { ...c.facts, neighbourhood: barri } : c.facts;
+  const f = !c.facts.neighbourhood && findBarri(barri) ? { ...c.facts, neighbourhood: barri } : c.facts;
+  // The portal is known from the case id; cases with a made-up pin (the pisos.com set) carry no portal page and get no pin kind.
+  const portal = c.id.split("-")[0];
+  const shown = (c as { idealistaMeta?: { addressVisibility?: string } }).idealistaMeta?.addressVisibility === "EXACT";
+  const madeUp = /pin = truth moved/.test(c.note ?? "");
+  const kind = f.pinKind ?? (madeUp || f.lat === undefined || f.lon === undefined ? undefined : pinKindFor(portal, f.lat, f.lon, shown));
+  return kind ? { ...f, pinKind: kind } : f;
 }
 
 /** 1-based rank of the truth among the candidates, or undefined. Pure. */

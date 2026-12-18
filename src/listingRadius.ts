@@ -104,6 +104,11 @@ export const PIN_COARSE_FREE_M = 115;
 export const PIN_COARSE_FAR_M = 195;
 export const PIN_FAR_POINTS = 25;
 
+/** Exact pin: added to the building at the pin, fading with distance (such pins are mostly within 15 m of the footprint centre). */
+export const EXACT_PIN_POINTS = 120;
+export const EXACT_PIN_SIGMA_M = 15;
+export const exactPinPoints = (m: number) => Math.round(EXACT_PIN_POINTS * Math.exp(-(m * m) / (2 * EXACT_PIN_SIGMA_M ** 2)) * 10) / 10;
+
 /** Added when a building's entrance on the listed street is at the pin, fading with distance. */
 export const FRONTAGE_POINTS = 8;
 export const FRONTAGE_SIGMA_M = 60;
@@ -625,6 +630,11 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     score += far;
     reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
   }
+  if (f.pinKind === "exact" && d !== undefined) {
+    const pts = exactPinPoints(d);
+    score += pts;
+    if (pts >= 1) reasons.push(`${d} m from a map pin the portal places at the address`);
+  }
   const entrance = c.parcelRef ? ctx.frontage?.get(c.parcelRef) : undefined;
   if (entrance !== undefined) {
     const pts = frontagePoints(entrance);
@@ -796,6 +806,8 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     await loadParcels();
   }
   pin = { ...pin, effectiveRadiusM: radius };
+  // A pin the portal places at the address often stands in the street before the door: that is not a snapped pin.
+  if (f.pinKind === "exact") pin = { ...pin, snappedLikely: false };
   if (pin.snappedLikely) warnings.push(`The map pin looks ${pin.quality.replace("_", " ")} (${pin.reasons.join("; ")}).${mayWiden ? ` Searched ${radius} m.` : " Consider radius_m=300."}`);
 
   // Energy figures no certificate in town has would only penalise every certificate here: drop them before scoring.
