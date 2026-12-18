@@ -50,3 +50,9 @@ Cache mode: `HTTP_CACHE_DIR=/workspace/r5-http-cache HTTP_CACHE_MODE=mixed`.
 - **Habitaclia train (136):** examined 128, Top-1 77, Top-3 104, Top-5 111, Top-10 117, MRR 0.6719 → 0.6719 (0 better, 0 worse), wrong high 0.
 - **pisos.com train (71):** identical (no street).
 - **Decision:** **REVERTED** — strict no-op on both train splits.
+
+## R6-6: Units-per-floor & building scale from Cadastre
+- **Change:** Parsed units-per-floor, few-neighbours, building floor count, and total flats cues from descriptions and scored ±3..5 pts against Cadastre unit-list / `floorsAboveGround`.
+- **Habitaclia train (136):** examined 128, Top-1 77, Top-3 104, Top-5 111, Top-10 117, MRR 0.6719 → 0.6719 (0 better, 0 worse), wrong high 0.
+- **pisos.com train (71):** examined 50, Top-1 29, Top-3 37, Top-5 40, Top-10 41, MRR 0.4670 → 0.4670 (0 better, 0 worse), wrong high 0.
+- **Decision:** **REVERTED** — strict no-op on both train splits.
