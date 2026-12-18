@@ -31,6 +31,10 @@ export const LR_DEFAULTS = {
   hutHeavy: 0.4, hutSome: 0.8,
   elevatorUnlikely: 0.4, elevatorLikely: 1.2,
   recencyFresh: 2.2, recencyRecent: 1.4,
+  reasonMatch: 1.3,
+  unitM2Fits: 4, unitM2Close: 1.5, unitM2Miss: 0.3,
+  // Distance from the pin: neutral until fitted on real listings (how far portal pins sit from the true address is not known yet).
+  distNear: 1, distMid: 1, distFar: 1,
   structureExact: 4, structureNear: 3, structureLoose: 2,
   certNumber: 1e6,
 } as const;
@@ -64,7 +68,7 @@ export function evidenceFromSignals(s: Signals | undefined): Evidence[] {
   const out: Evidence[] = [];
   const pick = <K extends string>(v: K | undefined, name: string, map: Partial<Record<K, number>>) => {
     const lr = v !== undefined ? map[v] : undefined;
-    if (lr !== undefined) out.push(ev(`${name} ${v}`, lr));
+    if (lr !== undefined && lr !== 1) out.push(ev(`${name} ${v}`, lr)); // a ratio of exactly 1 says nothing: not listed
   };
   pick(s.kwh, "kWh/m²", { exact: T.kwhExact, close: T.kwhClose, miss: T.kwhMiss });
   pick(s.co2, "CO₂", { exact: T.co2Exact, close: T.co2Close, miss: T.co2Miss });
@@ -74,6 +78,9 @@ export function evidenceFromSignals(s: Signals | undefined): Evidence[] {
   pick(s.year, "year", { exact: T.yearExact, close: T.yearClose, miss: T.yearMiss });
   pick(s.heating, "heating fuel", { match: T.heatingMatch, miss: T.heatingMiss });
   pick(s.recency, "certificate date", { fresh: T.recencyFresh, recent: T.recencyRecent });
+  pick(s.reason, "certificate reason", { match: T.reasonMatch });
+  pick(s.unitM2, "certified unit's built m²", { fits: T.unitM2Fits, close: T.unitM2Close, miss: T.unitM2Miss });
+  pick(s.distance, "distance from the pin", { near: T.distNear, mid: T.distMid, far: T.distFar });
   pick(s.floorExists, "Cadastre floor exists", { yes: T.cadFloorYes, no: T.cadFloorNo });
   pick(s.m2OnFloor, "Cadastre m² on floor", { fits: T.cadM2Fits, close: T.cadM2Close, miss: T.cadM2Miss });
   return out;
@@ -89,6 +96,9 @@ export const SIGNAL_KEYS: { [K in keyof Signals]?: Record<string, LrKey> } = {
   year: { exact: "yearExact", close: "yearClose", miss: "yearMiss" },
   heating: { match: "heatingMatch", miss: "heatingMiss" },
   recency: { fresh: "recencyFresh", recent: "recencyRecent" },
+  reason: { match: "reasonMatch" },
+  unitM2: { fits: "unitM2Fits", close: "unitM2Close", miss: "unitM2Miss" },
+  distance: { near: "distNear", mid: "distMid", far: "distFar" },
   floorExists: { yes: "cadFloorYes", no: "cadFloorNo" },
   m2OnFloor: { fits: "cadM2Fits", close: "cadM2Close", miss: "cadM2Miss" },
 };

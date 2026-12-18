@@ -68,6 +68,8 @@ export interface ListingFacts {
   widenSnappedPin?: boolean; // radius mode: enlarge the default radius when the pin looks snapped (MCP / CLI: on)
   /** New-build / full-rehabilitation listing ("obra nueva"): plots with no building and non-residential parcels are surfaced, the year pre-filter is off. */
   newBuild?: boolean;
+  /** What the listing offers. A certificate issued for the same purpose (motiu_de_la_certificacio) is weak support. */
+  operation?: "sale" | "rent";
   /** ISO date the listing was published (yyyy-mm-dd). A certificate registered shortly before it is weak support. Default: today. */
   listedDate?: string;
 }
@@ -83,6 +85,12 @@ export interface Signals {
   heating?: "match" | "miss";
   /** Certificate registered ≤ 180 days ("fresh") or ≤ 365 days ("recent") before the listing date. */
   recency?: "fresh" | "recent";
+  /** The certificate was issued for the listing's operation (sale / rental). Only ever positive: a rental certificate stays valid for a later sale. */
+  reason?: "match";
+  /** Built m² of the exact Cadastre unit the certificate belongs to (joined by the 20-character reference) vs the listing's built m². */
+  unitM2?: "fits" | "close" | "miss";
+  /** Radius mode: where the building sits inside the search circle (thirds of the radius). Neutral until fitted. */
+  distance?: "near" | "mid" | "far";
   // Cadastre-derived (parcel level)
   floorExists?: "yes" | "no" | "unknown";
   m2OnFloor?: "fits" | "close" | "miss" | "unknown";
@@ -92,6 +100,8 @@ export type Confidence = "high" | "medium" | "low";
 
 export interface CandidateCert {
   cert: EnergyCert;
+  /** Built m² of the Cadastre unit this certificate belongs to (radius mode, when the unit list was read). */
+  unitBuiltM2?: number;
   number: string;
   score: number;
   reasons: string[];
@@ -266,6 +276,26 @@ export function energyDeviation(c: EnergyCert, f: ListingFacts): number {
   return Math.round((part(c.energyKwhM2, f.energyKwhM2) + part(c.co2KgM2, f.co2KgM2)) * 1000) / 1000;
 }
 
+/** Does the certificate's stated reason (ca / es: "Lloguer", "Compra-venda", "Alquiler", "Venta") agree with the listing's operation? Pure. */
+export function reasonMatches(reason: string | undefined, operation: ListingFacts["operation"]): boolean {
+  if (!reason || !operation) return false;
+  const r = deaccent(reason).toLowerCase();
+  return operation === "rent" ? /lloguer|alquiler|arrendament|rent/.test(r) : /venda|venta|compra|sale/.test(r);
+}
+
+/** Points for the certified unit's own built m² (from the Cadastre unit list) against the listing's built m². */
+export const UNIT_M2_POINTS = { fits: 8, close: 3, miss: -6 } as const;
+/**
+ * The certificate's 20-character reference names one Cadastre unit; that unit's built m² is compared with the listing's built m²
+ * (same bands as the per-floor check: ±12 % fits, −22 % … +25 % close). Undefined without a built area or a matching unit. Pure.
+ */
+export function unitM2Signal(f: ListingFacts, unitBuiltM2: number | undefined): Signals["unitM2"] {
+  const built = builtArea(f);
+  if (!built || !unitBuiltM2) return undefined;
+  const r = unitBuiltM2 / built;
+  return r >= 0.88 && r <= 1.12 ? "fits" : r >= 0.78 && r <= 1.25 ? "close" : "miss";
+}
+
 export const RECENCY_FRESH_DAYS = 180;
 export const RECENCY_RECENT_DAYS = 365;
 /** Clock used when the listing date is unknown (replaceable in tests). */
@@ -331,6 +361,9 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
   if (hp.pts) { score += hp.pts; signals.heating = hp.pts > 0 ? "match" : "miss"; if (hp.why) reasons.push(hp.why); }
   const rp = recencyPoints(c, f, signals);
   if (rp.pts) { score += rp.pts; signals.recency = rp.sig; reasons.push(rp.why!); }
+  if (reasonMatches(c.reason, f.operation) && signals.floor !== "miss" && signals.area !== "miss") {
+    score += 2; signals.reason = "match"; reasons.push(`certificate issued for ${f.operation === "rent" ? "rental" : "sale"} (${c.reason})`);
+  }
   return { score, reasons, signals };
 }
 

@@ -142,7 +142,7 @@ export function summarise(certs: EnergyCert[]) {
 export const letterScore = (l?: string) => (l && ORDER.includes(l) ? ORDER.indexOf(l) : undefined);
 
 // Columns needed for scoring (keeps the response small for radius searches).
-const SCORING_COLUMNS = [
+export const SCORING_COLUMNS = [
   "num_cas", "adre_a", "numero", "pis", "porta", "codi_postal", "poblacio", "referencia_cadastral", "any_construccio",
   "metres_cadastre", "us_edifici", "qualificaci_de_consum_d", "energia_prim_ria_no_renovable", "qualificacio_d_emissions",
   "emissions_de_co2", "latitud", "longitud",

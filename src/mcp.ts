@@ -1,4 +1,6 @@
 // MCP tool definitions (shared by the Node/Express server and the Cloudflare Worker entry).
+import { renderResult } from "./compact.js";
+import { normaliseListing } from "./groundTruth.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { screen } from "./screen.js";
@@ -314,9 +316,11 @@ export function buildServer(opts: { preSpentSubrequests?: number } = {}) {
           communityFeeEur: z.number().min(0).max(2000).optional(),
         }).optional(),
         new_build: z.boolean().optional().describe("New-build or fully rehabilitated building (obra nueva / rehabilitación integral; also read from description). The Cadastre usually still shows the old state of such a site, so the year pre-filter is switched off and empty plots, other-use parcels and undivided buildings inside the circle are returned under `anomalies`"),
+        operation: z.enum(["sale", "rent"]).optional().describe("What the listing offers. A certificate issued for the same purpose is weak support"),
         listed_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Date the listing was published (yyyy-mm-dd). A certificate registered within the year before it is weak support. Default: today"),
         widen_snapped_pin: z.boolean().optional().describe("Widen the default radius when the pin looks snapped / rounded (default true; an explicit radius_m is never changed)"),
         top: z.number().int().min(1).max(30).default(10),
+        verbosity: z.enum(["full", "compact"]).default("full").describe("compact = the same result without the explanatory notes and per-candidate diagnostics (evidence, logOdds, all but the best certificate), as one-line JSON: about a fifth of the size. Use it for routine screening; ask for full when a result needs explaining"),
       },
     },
     async (a) => {
@@ -369,14 +373,43 @@ export function buildServer(opts: { preSpentSubrequests?: number } = {}) {
             widenSnappedPin: a.widen_snapped_pin ?? true,
             newBuild: a.new_build,
             listedDate: a.listed_date,
+            operation: a.operation,
           },
           a.top,
           5,
           newBudget(),
         );
-        return { content: [{ type: "text", text: JSON.stringify(r, null, 2) }] };
+        return { content: [{ type: "text", text: renderResult(r, a.verbosity) }] };
       } catch (e) {
         return { content: [{ type: "text", text: `find_listing_building failed: ${(e as Error).message}` }], isError: true };
+      }
+    },
+  );
+
+  server.registerTool(
+    "record_ground_truth",
+    {
+      title: "Turn a listing with a known address into a benchmark case",
+      description:
+        "When a listing shows its full address (street + number), or the address was confirmed by a call or a viewing, pass the listing's facts and the true address here. " +
+        "Returns one normalised entry for fixtures/listings.real.json (the benchmark's input): the certificate number and house-number filters are removed, so the case stays blind. " +
+        "Nothing is stored by the server and no request is made — append the returned `entry` to your listings file. 50 or more entries are needed before the scoring weights can be fitted.",
+      inputSchema: {
+        id: z.string().min(2).max(120).describe("Stable id, e.g. 'idealista-113329343'"),
+        address: z.string().min(5).max(200).optional().describe("The true address with house number, e.g. 'Carrer de Nicaragua 106, Barcelona'"),
+        parcel_ref: z.string().min(14).max(20).optional().describe("The true 14-character cadastral parcel reference, when known (preferred over address)"),
+        category: z.string().max(40).optional().describe("Listing type for the per-category results: 'second-hand', 'new-build', 'undivided', 'no-energy'…"),
+        note: z.string().max(300).optional(),
+        pin: z.object({ lat: z.number(), lon: z.number(), radius_m: z.number().positive().max(500).optional() }).optional().describe("The portal's own approximate pin and circle, when the address was hidden"),
+        facts: z.record(z.string(), z.unknown()).describe("The listing's facts with the camelCase names of ListingFacts: areaM2, usableM2, floor, yearBuilt, energyLetter, energyKwhM2, co2KgM2, orientation, description, operation, listedDate, newBuild…"),
+      },
+    },
+    async (a) => {
+      try {
+        const entry = normaliseListing({ id: a.id, address: a.address, parcelRef: a.parcel_ref, category: a.category, note: a.note, pin: a.pin ? { lat: a.pin.lat, lon: a.pin.lon, radiusM: a.pin.radius_m } : undefined, facts: a.facts });
+        return { content: [{ type: "text", text: JSON.stringify({ entry, appendTo: "fixtures/listings.real.json → listings[]", next: "node dist/scripts/benchmark.js --from-listings fixtures/listings.real.json" }, null, 2) }] };
+      } catch (e) {
+        return { content: [{ type: "text", text: `record_ground_truth failed: ${(e as Error).message}` }], isError: true };
       }
     },
   );

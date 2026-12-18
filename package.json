@@ -17,7 +17,8 @@
     "index:cadastre": "tsc && node dist/scripts/index-cadastre.js",
     "benchmark": "tsc && node dist/scripts/benchmark.js",
     "index:units": "tsc && node dist/scripts/index-units.js",
-    "fit:lr": "tsc && node dist/scripts/fit-lr.js"
+    "fit:lr": "tsc && node dist/scripts/fit-lr.js",
+    "smoke": "tsc && node dist/scripts/smoke.js"
   },
   "engines": {
     "node": ">=20"

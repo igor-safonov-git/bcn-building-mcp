@@ -5,6 +5,8 @@
 //   node dist/scripts/benchmark.js --generate 8 --out fixtures/benchmark.sample.json       sample real ICAEN certificates -> 3 cases each
 //   node dist/scripts/benchmark.js --from-listings fixtures/listings.real.json --out fixtures/benchmark.real.json
 //                                                                                          real listings with a known address -> blind radius cases
+//   node dist/scripts/benchmark.js --add-listing '{"id":"idealista-1","address":"Carrer de Huelva 67, Barcelona","facts":{"areaM2":106,"floor":"3"}}'
+//                                                                                          append / replace one verified listing in fixtures/listings.real.json (--file to change it)
 //   node dist/scripts/benchmark.js fixtures/benchmark.real.json --dump bench.dump.json     also record every candidate's evidence (input of `npm run fit:lr`)
 //   node dist/scripts/benchmark.js fixtures/benchmark.real.json --rank logodds             rank by the evidence log-odds instead of the points score
 //
@@ -18,6 +20,9 @@ import { findListing, ListingFacts, CandidateBuilding, normNumber } from "../fin
 import { brier, logLoss, lrKeysOf, type LrKey, type RankBy } from "../bayes.js";
 import { initNodeData } from "../nodeData.js";
 import { geocode } from "../geocode.js";
+import { RealListing, normaliseListing, addListing } from "../groundTruth.js";
+import { existsSync } from "node:fs";
+export type { RealListing } from "../groundTruth.js";
 import { parcelFromCoords, coordsFromRef } from "../cadastre.js";
 
 export interface BenchCase {
@@ -192,20 +197,6 @@ async function generate(n: number, out: string) {
 }
 
 // ---------- cases from real listings whose address is known ----------
-/** A listing as collected by hand or by the digest: what the portal shows, plus the address it turned out to be. */
-export interface RealListing {
-  id: string;
-  category?: string;
-  note?: string;
-  /** The truth: "Carrer de Nicaragua 106, Barcelona" and / or the 14-char parcel reference. */
-  address?: string;
-  parcelRef?: string;
-  /** The portal's own (approximate) pin, when it was recorded. Otherwise a pin is derived from the true position (see offsetPin). */
-  pin?: { lat: number; lon: number; radiusM?: number };
-  /** Listing facts as find_listing_building takes them, WITHOUT street number, certificate number or exact coordinates. */
-  facts: ListingFacts;
-}
-
 /** Deterministic pseudo-random in [0, 1) from a string (FNV-1a), so the same listing always gets the same blind pin. Pure. */
 export function hash01(s: string, salt = ""): number {
   let h = 0x811c9dc5;
@@ -261,8 +252,18 @@ async function fromListings(file: string, out: string) {
 async function main() {
   const { values: v, positionals } = parseArgs({
     allowPositionals: true,
-    options: { top: { type: "string", default: "10" }, "no-enrich": { type: "boolean", default: false }, json: { type: "boolean", default: false }, generate: { type: "string" }, out: { type: "string" }, "from-listings": { type: "string" }, dump: { type: "string" }, rank: { type: "string" } },
+    options: { top: { type: "string", default: "10" }, "no-enrich": { type: "boolean", default: false }, json: { type: "boolean", default: false }, generate: { type: "string" }, out: { type: "string" }, "from-listings": { type: "string" }, dump: { type: "string" }, rank: { type: "string" }, "add-listing": { type: "string" }, file: { type: "string", default: "fixtures/listings.real.json" } },
   });
+  if (v["add-listing"]) {
+    // the JSON itself, or "-" to read it from stdin (what `record_ground_truth` returns as `entry`)
+    const raw = v["add-listing"] === "-" ? readFileSync(0, "utf8") : v["add-listing"];
+    const parsed = JSON.parse(raw) as { entry?: unknown };
+    const entry = normaliseListing((parsed.entry ?? parsed) as Parameters<typeof normaliseListing>[0]);
+    const current = existsSync(v.file!) ? JSON.parse(readFileSync(v.file!, "utf8")) : undefined;
+    const next = addListing(current, entry);
+    writeFileSync(v.file!, JSON.stringify(next, null, 2) + "\n");
+    return console.log(`${entry.id} saved: ${next.listings.length} listings in ${v.file}`);
+  }
   if (v.generate) return generate(Number(v.generate), v.out ?? "fixtures/benchmark.sample.json");
   if (v["from-listings"]) return fromListings(v["from-listings"], v.out ?? "fixtures/benchmark.real.json");
   initNodeData();

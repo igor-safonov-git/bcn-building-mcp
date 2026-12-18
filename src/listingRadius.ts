@@ -22,7 +22,7 @@ import { bboxAround, tileBBox, distanceM, distToBBox } from "./geo.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, yearPoints, floorCode, usableArea, builtArea,
   numberAllowed, streetTokens, deaccent, buildWhere, houseNumber, DEFAULT_RADIUS_M, MAX_RADIUS_M,
-  computeRarity, rarityScope, applyRarity, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence,
+  computeRarity, rarityScope, applyRarity, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
 import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinSignals } from "./portalMetadata.js";
@@ -245,6 +245,259 @@ const pos = (c: { feat?: ParcelFeature; b?: CandidateBuilding }) =>
 const candYear = (c: { feat?: ParcelFeature; b?: CandidateBuilding & { _all?: CandidateCert[] } }) =>
   c.feat?.year ?? (c.b?._all ?? c.b?.matches)?.[0]?.cert.yearBuilt;
 
+/** Everything the stages of one radius search share. */
+interface RadiusCtx {
+  f: ListingFacts;
+  lat: number;
+  lon: number;
+  radius: number;
+  budget: Budget;
+  warnings: string[];
+  budgetHit: (what: string) => void;
+  feats: Map<string, ParcelFeature>;
+  cands: Map<string, Cand>;
+  dead: Set<string>;
+  excludeSet: Set<string>;
+  anomalies: Map<string, Anomaly>;
+}
+interface OutsideRadius { parcelRef: string; address?: string; distanceM: number; nearestPointM: number }
+
+/** Stage 2b: which parcels of the map are candidates — inside the radius, residential, not ruled out by the cheap pre-filter. Mutates ctx.cands / ctx.anomalies. */
+function filterParcels(ctx: RadiusCtx): { parcelsInRadius: number; roughDropped: number; outsideRadius: OutsideRadius[] } {
+  const { f, lat, lon, radius, feats, cands, dead, excludeSet, anomalies } = ctx;
+  let parcelsInRadius = 0;
+  let roughDropped = 0;
+  // Inside the radius = the reported distanceM (footprint centre; certificate point without a footprint) is <= radius.
+  const outsideRadius: OutsideRadius[] = [];
+  const flag = (p: ParcelFeature, kind: AnomalyKind, why: string) => {
+    if (excludeSet.has(p.parcelRef) || anomalies.has(p.parcelRef)) return;
+    anomalies.set(p.parcelRef, {
+      parcelRef: p.parcelRef, kind, why, distanceM: p.distanceM, year: p.year, dwellings: p.dwellings, areaM2: p.grossAreaM2, use: p.use,
+      facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef),
+    });
+  };
+  for (const p of [...feats.values()].sort((a, b) => a.parcelRef.localeCompare(b.parcelRef))) {
+    if (!p.envelope || p.lat === undefined || p.lon === undefined) continue;
+    p.distanceM = Math.round(distanceM(lat, lon, p.lat, p.lon));
+    if (p.distanceM > radius) {
+      const nearest = Math.round(distToBBox(lat, lon, p.envelope));
+      const have = cands.get(p.parcelRef);
+      if (have || (nearest <= radius && (!p.use || p.use.startsWith("1_"))))
+        outsideRadius.push({ parcelRef: p.parcelRef, ...(have?.b?.address ? { address: have.b.address } : {}), distanceM: p.distanceM, nearestPointM: nearest });
+      cands.delete(p.parcelRef);
+      continue;
+    }
+    if (p.use && !p.use.startsWith("1_")) {
+      // flats only: industrial / office / retail / public-service parcels are not scored — but a conversion or a building under
+      // rehabilitation is filed exactly like this, so they are listed as anomalies instead of vanishing.
+      if (!cands.has(p.parcelRef)) flag(p, "non_residential", `Cadastre use is ${p.use.replace(/^\d+_/, "")}, not residential (conversion or works in progress?)`);
+      continue;
+    }
+    parcelsInRadius++;
+    if (dead.has(p.parcelRef)) continue;
+    const have = cands.get(p.parcelRef);
+    const rp = roughParcel(f, p);
+    if (have) { have.feat = p; have.rough += Math.max(0, rp.pts); continue; }
+    if (rp.drop) { roughDropped++; flag(p, "prefilter", `left out before any check: ${rp.drop}`); continue; }
+    cands.set(p.parcelRef, { key: p.parcelRef, parcelRef: p.parcelRef, feat: p, rough: rp.pts });
+  }
+  return { parcelsInRadius, roughDropped, outsideRadius };
+}
+
+/**
+ * Which not-yet-read parcels get one of the `K` Consulta_DNPRC requests. Pure.
+ */
+export function pickFresh(fresh: Cand[], K: number, f: ListingFacts, order: (a: Cand, b: Cand) => number): Cand[] {
+  const tier = (c: Cand) => yearTier(f, candYear(c), energyHitOf(c));
+  // Strictly tier by tier (within ±5 years, unknown, far). Within a tier, ICAEN-backed and parcel-only candidates share the slots.
+  const picked: Cand[] = [];
+  for (let t = 0; t <= 2 && picked.length < K; t++) {
+    const inTier = fresh.filter((c) => tier(c) === t).sort(order);
+    const icaen = inTier.filter((c) => c.b);
+    const parcel = inTier.filter((c) => !c.b);
+    const half = Math.ceil((K - picked.length) / 2);
+    picked.push(...[...icaen.slice(0, half), ...parcel, ...icaen.slice(half)].slice(0, K - picked.length));
+  }
+  // exact-year parcels are requested first, so they survive if retries eat into the budget
+  const notExact = (c: Cand) => (f.yearBuilt && candYear(c) === f.yearBuilt ? 0 : 1);
+  picked.sort((a, b) => tier(a) - tier(b) || notExact(a) - notExact(b));
+  return picked;
+}
+
+/** Stage 3: read the unit list of every shortlisted parcel (cached ones are free), with one late retry of the failures. */
+async function examineShortlist(shortlist: Cand[], ctx: RadiusCtx): Promise<{ failed: Map<Cand, string>; skipped: string[] }> {
+  const { budget, warnings, budgetHit } = ctx;
+  const failed = new Map<Cand, string>();
+  const skipped: string[] = [];
+  const examine = async (c: Cand) => {
+    try {
+      const base = await queryRef(c.parcelRef!, budget);
+      c.units = base.units.length ? base.units : base.list;
+      c.detailed = true;
+      failed.delete(c);
+    } catch (e) {
+      if (!(e instanceof BudgetExceededError)) failed.set(c, (e as Error).message);
+      else if (!failed.has(c)) skipped.push(c.parcelRef!);
+    }
+  };
+  await mapLimit(shortlist, CADASTRE_CONCURRENCY, examine);
+  // One more pass over the failures, later in time, if budget is left (helps short upstream hiccups, not a sustained outage).
+  if (failed.size && budget.remaining > RESERVE) await mapLimit([...failed.keys()].slice(0, budget.remaining - RESERVE), CADASTRE_CONCURRENCY, examine);
+  for (const [c, msg] of failed) warnings.push(`Cadastre unit list for ${c.parcelRef} failed: ${msg}`);
+  if (skipped.length) budgetHit(`Cadastre unit list for ${skipped.join(", ")} skipped.`);
+  return { failed, skipped };
+}
+
+/** Stage 4: score one candidate (certificates + Cadastre unit list). Undefined = not a candidate after all (other street, excluded numbers). */
+function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined {
+  const { f, radius, dead, excludeSet, anomalies } = ctx;
+  if (c.parcelRef && dead.has(c.parcelRef)) return undefined;
+  const units = c.units ?? [];
+  // house number(s) + street check from the Cadastre list (parcel-only candidates)
+  let number = c.b?.number ?? "?";
+  let address = c.b?.address;
+  if (!c.b && units.length) {
+    const onStreet = units.filter((u) => streetMatches(u.street ?? u.address, f));
+    if (f.street && !onStreet.length) return undefined; // other street: not what the listing says
+    const portals = [...new Set((onStreet.length ? onStreet : units).map((u) => u.portal).filter((p): p is string => !!p))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+    const allowed = portals.filter((p) => numberAllowed(p, f));
+    if (portals.length && !allowed.length) return undefined; // every portal of this parcel is excluded / out of range
+    number = allowed[0] ?? "?";
+    const u0 = (onStreet.length ? onStreet : units)[0];
+    address = u0?.street && number !== "?" ? `${u0.street} ${number}` : u0?.street;
+  }
+  const an = units.length ? analyseParcel(units, f, c.feat?.year) : undefined;
+  const cadYear = an?.year ?? c.feat?.year;
+  const reasons: string[] = [];
+  const parcelSig: Signals = { floorExists: an?.floorExists, m2OnFloor: an?.m2OnFloor };
+  let score: number;
+  let matches: CandidateCert[] = [];
+  let certSignals: Signals | undefined;
+  const yearFlags: string[] = [];
+  if (c.b) {
+    // Join each certificate to its own Cadastre unit (20-character reference): that flat's built m² is direct evidence.
+    const unitM2 = new Map(units.filter((u) => u.areaM2).map((u) => [u.ref.toUpperCase(), u.areaM2!]));
+    const all = (c.b._all ?? c.b.matches).map((m) => {
+      const s = scoreCert(m.cert, f, cadYear);
+      const built = unitM2.get(m.cert.cadastralRef?.replace(/\s/g, "").toUpperCase() ?? "");
+      const sig = s.signals.floor === "miss" ? undefined : unitM2Signal(f, built);
+      if (sig) {
+        s.score += UNIT_M2_POINTS[sig];
+        s.signals.unitM2 = sig;
+        if (sig !== "miss") s.reasons.push(`the certified unit is ${built} m² built in the Cadastre (${sig === "fits" ? "fits" : "close to"} ${builtArea(f)} m² built)`);
+      }
+      return { ...m, ...s, ...(built ? { unitBuiltM2: built } : {}) };
+    });
+    all.sort((p, q) => q.score - p.score || (p.cert.id ?? "").localeCompare(q.cert.id ?? ""));
+    for (const m of all) if (cadYear && m.cert.yearBuilt && Math.abs(m.cert.yearBuilt - cadYear) > 3) yearFlags.push(`ICAEN says ${m.cert.yearBuilt}, Cadastre says ${cadYear}`);
+    matches = all.slice(0, 3);
+    certSignals = all[0]?.signals;
+    score = (all[0]?.score ?? 0) + (an?.points ?? 0);
+    reasons.push(...(all[0]?.reasons ?? []));
+  } else {
+    const yp = yearPoints(f.yearBuilt, cadYear, "Cadastre year");
+    parcelSig.year = yp.sig;
+    score = yp.pts + (an?.points ?? 0);
+    reasons.push(...yp.reasons);
+  }
+  if (an) reasons.push(...an.reasons);
+  const yearDiff = f.yearBuilt && cadYear ? Math.abs(cadYear - f.yearBuilt) : undefined;
+  const bonus = yearDiff !== undefined && an?.floorExists === "yes" && an.m2OnFloor === "fits" ? structureBonus(yearDiff) : 0;
+  let structureEv: ReturnType<typeof ev> | undefined;
+  if (bonus) {
+    // If no certificate here can be the listing's flat (right floor AND not a clearly different size), the building is simply
+    // uncertified for that flat: other flats' floor and letter say nothing against it.
+    const all = c.b ? c.b._all ?? c.b.matches : [];
+    const otherFlatsOnly = all.length > 0 && certSignals?.kwh !== "exact" && certSignals?.co2 !== "exact" &&
+      !all.map((m) => scoreCert(m.cert, f, cadYear).signals).some((s) => (s.floor === "match" || s.floor === "near") && s.area !== "miss");
+    if (otherFlatsOnly) {
+      const unit = { ...f, floor: undefined, energyLetter: undefined };
+      const top = all.map((m) => scoreCert(m.cert, unit, cadYear)).sort((p, q) => q.score - p.score)[0];
+      score = top.score + an!.points;
+      certSignals = top.signals;
+      reasons.length = 0;
+      reasons.push(...top.reasons, ...an!.reasons, "the certificate(s) here are for other flats: their floor / letter differences are not counted");
+    }
+    score += bonus;
+    reasons.push(yearDiff === 0
+      ? `exact year ${cadYear} + floor ${f.floor} + flat size all match in the Cadastre`
+      : `year ${cadYear} (listing says ${f.yearBuilt}, ±${yearDiff}) + floor ${f.floor} + flat size all match in the Cadastre`);
+    structureEv = yearDiff === 0 ? ev("Cadastre year + floor + flat size (exact year)", LR_TABLE.structureExact)
+      : yearDiff! <= 2 ? ev("Cadastre year + floor + flat size (year ±2)", LR_TABLE.structureNear)
+      : ev("Cadastre year + floor + flat size (year ±5)", LR_TABLE.structureLoose);
+  }
+  if (an?.undivided && c.parcelRef && !excludeSet.has(c.parcelRef))
+    anomalies.set(c.parcelRef, {
+      parcelRef: c.parcelRef, kind: "undivided", why: an.reasons[0].replace(/^Cadastre: /, ""), distanceM: c.feat?.distanceM ?? c.b?.distanceM, address,
+      year: cadYear, dwellings: c.feat?.dwellings, areaM2: an.undividedM2, use: c.feat?.use, facadePhoto: facadePhotoUrl(c.parcelRef), cadastreLink: sedeUrl(c.parcelRef),
+    });
+  const conf = confidenceFor(certSignals, parcelSig, f);
+  const d = c.feat?.distanceM ?? c.b?.distanceM;
+  if (d !== undefined) parcelSig.distance = d <= radius / 3 ? "near" : d <= (2 * radius) / 3 ? "mid" : "far";
+  const ref = c.parcelRef;
+  const cand: CandidateBuilding = {
+    number,
+    address,
+    parcelRef: ref,
+    postalCode: c.b?.postalCode,
+    bestScore: score,
+    score,
+    confidence: conf.confidence,
+    confidenceWhy: conf.why,
+    reasons: [...new Set(reasons)],
+    signals: { ...(certSignals ?? {}), ...parcelSig },
+    ...(matches[0] ? { energyDeviation: energyDeviation(matches[0].cert, f) } : {}),
+    ...pos(c),
+    ...(d !== undefined ? { distanceM: d } : {}),
+    source: c.b ? (an || c.feat ? "icaen+cadastre" : "icaen") : "cadastre",
+    facadePhoto: ref ? facadePhotoUrl(ref) : undefined,
+    cadastreLink: ref ? sedeUrl(ref) : undefined,
+    cadastreAddresses: cadastreAddressesOf(units),
+    icaenAddresses: mergeAddresses((c.b?._all ?? c.b?.matches ?? []).map((m) => m.cert.address)),
+    cadastre: ref
+      ? {
+          year: cadYear,
+          dwellings: c.feat?.dwellings,
+          buildingUnits: c.feat?.buildingUnits,
+          residentialFlats: an?.residentialFlats,
+          nonFlatUnitsExcluded: an?.excludedUnits,
+          residentialFloors: an?.floors,
+          claimedFloorExists: an?.floorExists,
+          claimedFloorFlatsM2: an?.claimedFlatsM2,
+          ...(c.feat?.floorsAboveGround !== undefined ? { floorsAboveGround: c.feat.floorsAboveGround } : {}),
+          ...(an?.undivided ? { undivided: true } : {}),
+          examined: !!c.detailed,
+        }
+      : undefined,
+    ...(yearFlags.length ? { yearFlags: [...new Set(yearFlags)].slice(0, 3) } : {}),
+    matches,
+  };
+  if (structureEv) setExtraEvidence(cand, structureEv);
+  return cand;
+}
+
+/** New-build listing: plots with no building at all (the Cadastre still files them as land) are the likeliest site. */
+async function addVacantPlots(ctx: RadiusCtx): Promise<void> {
+  const { f, lat, lon, radius, budget, warnings, budgetHit, feats, excludeSet, anomalies } = ctx;
+  if (!f.newBuild) return;
+  if (budget.remaining > RESERVE) {
+    try {
+      const built = new Set(feats.keys());
+      for (const p of await fetchVacantPlots(bboxAround(lat, lon, radius), built, budget)) {
+        const d = Math.round(distanceM(lat, lon, p.lat, p.lon));
+        if (d > radius || (p.areaM2 !== undefined && p.areaM2 < MIN_PLOT_M2) || excludeSet.has(p.parcelRef)) continue;
+        anomalies.set(p.parcelRef, {
+          parcelRef: p.parcelRef, kind: "no_building", why: `plot${p.areaM2 ? ` of ${p.areaM2} m²` : ""} with no building in the Cadastre (land / under construction)`,
+          distanceM: d, areaM2: p.areaM2, facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef),
+        });
+      }
+    } catch (e) {
+      if (e instanceof BudgetExceededError) budgetHit("empty-plot lookup skipped.");
+      else warnings.push(`Cadastre empty-plot lookup failed: ${(e as Error).message}`);
+    }
+  } else budgetHit("empty-plot lookup skipped.");
+}
+
 export async function findByRadius(f: ListingFacts, topBuildings: number, budget: Budget = new Budget(SUBREQUEST_CAP), reserve = 0) {
   const warnings: string[] = [];
   const lat = f.lat!;
@@ -356,50 +609,16 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   }
 
   // 2b. Filter the parcels
-  let parcelsInRadius = 0;
-  let roughDropped = 0;
-  // Inside the radius = the reported distanceM (footprint centre; certificate point without a footprint) is <= radius.
-  const outsideRadius: { parcelRef: string; address?: string; distanceM: number; nearestPointM: number }[] = [];
-  const anomalies = new Map<string, Anomaly>();
-  const skipRefs = new Set(f.excludeRefs ?? []);
-  const flag = (p: ParcelFeature, kind: AnomalyKind, why: string) => {
-    if (skipRefs.has(p.parcelRef) || anomalies.has(p.parcelRef)) return;
-    anomalies.set(p.parcelRef, {
-      parcelRef: p.parcelRef, kind, why, distanceM: p.distanceM, year: p.year, dwellings: p.dwellings, areaM2: p.grossAreaM2, use: p.use,
-      facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef),
-    });
-  };
-  for (const p of [...feats.values()].sort((a, b) => a.parcelRef.localeCompare(b.parcelRef))) {
-    if (!p.envelope || p.lat === undefined || p.lon === undefined) continue;
-    p.distanceM = Math.round(distanceM(lat, lon, p.lat, p.lon));
-    if (p.distanceM > radius) {
-      const nearest = Math.round(distToBBox(lat, lon, p.envelope));
-      const have = cands.get(p.parcelRef);
-      if (have || (nearest <= radius && (!p.use || p.use.startsWith("1_"))))
-        outsideRadius.push({ parcelRef: p.parcelRef, ...(have?.b?.address ? { address: have.b.address } : {}), distanceM: p.distanceM, nearestPointM: nearest });
-      cands.delete(p.parcelRef);
-      continue;
-    }
-    if (p.use && !p.use.startsWith("1_")) {
-      // flats only: industrial / office / retail / public-service parcels are not scored — but a conversion or a building under
-      // rehabilitation is filed exactly like this, so they are listed as anomalies instead of vanishing.
-      if (!cands.has(p.parcelRef)) flag(p, "non_residential", `Cadastre use is ${p.use.replace(/^\d+_/, "")}, not residential (conversion or works in progress?)`);
-      continue;
-    }
-    parcelsInRadius++;
-    if (dead.has(p.parcelRef)) continue;
-    const have = cands.get(p.parcelRef);
-    const rp = roughParcel(f, p);
-    if (have) { have.feat = p; have.rough += Math.max(0, rp.pts); continue; }
-    if (rp.drop) { roughDropped++; flag(p, "prefilter", `left out before any check: ${rp.drop}`); continue; }
-    cands.set(p.parcelRef, { key: p.parcelRef, parcelRef: p.parcelRef, feat: p, rough: rp.pts });
-  }
+  // Pagination: parcels earlier calls already examined (exclude_refs) are skipped by the request cap and the anomaly list.
+  const excludeRefs = f.excludeRefs ?? [];
+  const excludeSet = new Set(excludeRefs);
+  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map() };
+  const { anomalies } = ctx;
+  const { parcelsInRadius, roughDropped, outsideRadius } = filterParcels(ctx);
 
   // Pagination: parcels earlier calls already examined leave the list before the request cap is applied.
   // Their unit lists are usually still cached (memory, or the edge bundle of this pin): those are re-scored for free below, so
   // every page returns the ranking merged over all pages so far. Only parcels whose list is gone are really left out.
-  const excludeRefs = f.excludeRefs ?? [];
-  const excludeSet = new Set(excludeRefs);
   let excluded = 0;
 
   // 3. Per-parcel detail for the shortlist
@@ -451,38 +670,10 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   }
   // Core examination comes first: only RESERVE (retries / per-unit fallback) and HUT_HOLD (tourist flats) are kept.
   const K = Math.max(0, Math.min(MAX_PARCEL_DETAIL, MAX_EXAMINED - (known.length - earlier.length), budget.remaining - RESERVE));
-  // Strictly tier by tier (within ±5 years, unknown, far). Within a tier, ICAEN-backed and parcel-only candidates share the slots.
-  const picked: Cand[] = [];
-  for (let t = 0; t <= 2 && picked.length < K; t++) {
-    const inTier = fresh.filter((c) => tier(c) === t).sort(order);
-    const icaen = inTier.filter((c) => c.b);
-    const parcel = inTier.filter((c) => !c.b);
-    const half = Math.ceil((K - picked.length) / 2);
-    picked.push(...[...icaen.slice(0, half), ...parcel, ...icaen.slice(half)].slice(0, K - picked.length));
-  }
-  // exact-year parcels are requested first, so they survive if retries eat into the budget
-  const notExact = (c: Cand) => (f.yearBuilt && candYear(c) === f.yearBuilt ? 0 : 1);
-  picked.sort((a, b) => tier(a) - tier(b) || notExact(a) - notExact(b));
+  const picked = pickFresh(fresh, K, f, order);
   const shortlist = [...known, ...picked];
 
-  const failed = new Map<Cand, string>();
-  const skipped: string[] = [];
-  const examine = async (c: Cand) => {
-    try {
-      const base = await queryRef(c.parcelRef!, budget);
-      c.units = base.units.length ? base.units : base.list;
-      c.detailed = true;
-      failed.delete(c);
-    } catch (e) {
-      if (!(e instanceof BudgetExceededError)) failed.set(c, (e as Error).message);
-      else if (!failed.has(c)) skipped.push(c.parcelRef!);
-    }
-  };
-  await mapLimit(shortlist, CADASTRE_CONCURRENCY, examine);
-  // One more pass over the failures, later in time, if budget is left (helps short upstream hiccups, not a sustained outage).
-  if (failed.size && budget.remaining > RESERVE) await mapLimit([...failed.keys()].slice(0, budget.remaining - RESERVE), CADASTRE_CONCURRENCY, examine);
-  for (const [c, msg] of failed) warnings.push(`Cadastre unit list for ${c.parcelRef} failed: ${msg}`);
-  if (skipped.length) budgetHit(`Cadastre unit list for ${skipped.join(", ")} skipped.`);
+  const { failed, skipped } = await examineShortlist(shortlist, ctx);
   if (picked.some((c) => c.detailed)) {
     const lists: Lists = { ...stored };
     for (const c of shortlist) {
@@ -508,137 +699,12 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // 4. Score
   const out: CandidateBuilding[] = [];
   for (const c of cands.values()) {
-    if (c.parcelRef && dead.has(c.parcelRef)) continue;
-    const units = c.units ?? [];
-    // house number(s) + street check from the Cadastre list (parcel-only candidates)
-    let number = c.b?.number ?? "?";
-    let address = c.b?.address;
-    if (!c.b && units.length) {
-      const onStreet = units.filter((u) => streetMatches(u.street ?? u.address, f));
-      if (f.street && !onStreet.length) continue; // other street: not what the listing says
-      const portals = [...new Set((onStreet.length ? onStreet : units).map((u) => u.portal).filter((p): p is string => !!p))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
-      const allowed = portals.filter((p) => numberAllowed(p, f));
-      if (portals.length && !allowed.length) continue; // every portal of this parcel is excluded / out of range
-      number = allowed[0] ?? "?";
-      const u0 = (onStreet.length ? onStreet : units)[0];
-      address = u0?.street && number !== "?" ? `${u0.street} ${number}` : u0?.street;
-    }
-    const an = units.length ? analyseParcel(units, f, c.feat?.year) : undefined;
-    const cadYear = an?.year ?? c.feat?.year;
-    const reasons: string[] = [];
-    const parcelSig: Signals = { floorExists: an?.floorExists, m2OnFloor: an?.m2OnFloor };
-    let score: number;
-    let matches: CandidateCert[] = [];
-    let certSignals: Signals | undefined;
-    const yearFlags: string[] = [];
-    if (c.b) {
-      const all = (c.b._all ?? c.b.matches).map((m) => ({ ...m, ...scoreCert(m.cert, f, cadYear) }));
-      all.sort((p, q) => q.score - p.score || (p.cert.id ?? "").localeCompare(q.cert.id ?? ""));
-      for (const m of all) if (cadYear && m.cert.yearBuilt && Math.abs(m.cert.yearBuilt - cadYear) > 3) yearFlags.push(`ICAEN says ${m.cert.yearBuilt}, Cadastre says ${cadYear}`);
-      matches = all.slice(0, 3);
-      certSignals = all[0]?.signals;
-      score = (all[0]?.score ?? 0) + (an?.points ?? 0);
-      reasons.push(...(all[0]?.reasons ?? []));
-    } else {
-      const yp = yearPoints(f.yearBuilt, cadYear, "Cadastre year");
-      parcelSig.year = yp.sig;
-      score = yp.pts + (an?.points ?? 0);
-      reasons.push(...yp.reasons);
-    }
-    if (an) reasons.push(...an.reasons);
-    const yearDiff = f.yearBuilt && cadYear ? Math.abs(cadYear - f.yearBuilt) : undefined;
-    const bonus = yearDiff !== undefined && an?.floorExists === "yes" && an.m2OnFloor === "fits" ? structureBonus(yearDiff) : 0;
-    let structureEv: ReturnType<typeof ev> | undefined;
-    if (bonus) {
-      // If no certificate here can be the listing's flat (right floor AND not a clearly different size), the building is simply
-      // uncertified for that flat: other flats' floor and letter say nothing against it.
-      const all = c.b ? c.b._all ?? c.b.matches : [];
-      const otherFlatsOnly = all.length > 0 && certSignals?.kwh !== "exact" && certSignals?.co2 !== "exact" &&
-        !all.map((m) => scoreCert(m.cert, f, cadYear).signals).some((s) => (s.floor === "match" || s.floor === "near") && s.area !== "miss");
-      if (otherFlatsOnly) {
-        const unit = { ...f, floor: undefined, energyLetter: undefined };
-        const top = all.map((m) => scoreCert(m.cert, unit, cadYear)).sort((p, q) => q.score - p.score)[0];
-        score = top.score + an!.points;
-        certSignals = top.signals;
-        reasons.length = 0;
-        reasons.push(...top.reasons, ...an!.reasons, "the certificate(s) here are for other flats: their floor / letter differences are not counted");
-      }
-      score += bonus;
-      reasons.push(yearDiff === 0
-        ? `exact year ${cadYear} + floor ${f.floor} + flat size all match in the Cadastre`
-        : `year ${cadYear} (listing says ${f.yearBuilt}, ±${yearDiff}) + floor ${f.floor} + flat size all match in the Cadastre`);
-      structureEv = yearDiff === 0 ? ev("Cadastre year + floor + flat size (exact year)", LR_TABLE.structureExact)
-        : yearDiff! <= 2 ? ev("Cadastre year + floor + flat size (year ±2)", LR_TABLE.structureNear)
-        : ev("Cadastre year + floor + flat size (year ±5)", LR_TABLE.structureLoose);
-    }
-    if (an?.undivided && c.parcelRef && !excludeSet.has(c.parcelRef))
-      anomalies.set(c.parcelRef, {
-        parcelRef: c.parcelRef, kind: "undivided", why: an.reasons[0].replace(/^Cadastre: /, ""), distanceM: c.feat?.distanceM ?? c.b?.distanceM, address,
-        year: cadYear, dwellings: c.feat?.dwellings, areaM2: an.undividedM2, use: c.feat?.use, facadePhoto: facadePhotoUrl(c.parcelRef), cadastreLink: sedeUrl(c.parcelRef),
-      });
-    const conf = confidenceFor(certSignals, parcelSig, f);
-    const d = c.feat?.distanceM ?? c.b?.distanceM;
-    const ref = c.parcelRef;
-    out.push({
-      number,
-      address,
-      parcelRef: ref,
-      postalCode: c.b?.postalCode,
-      bestScore: score,
-      score,
-      confidence: conf.confidence,
-      confidenceWhy: conf.why,
-      reasons: [...new Set(reasons)],
-      signals: { ...(certSignals ?? {}), ...parcelSig },
-      ...(matches[0] ? { energyDeviation: energyDeviation(matches[0].cert, f) } : {}),
-      ...pos(c),
-      ...(d !== undefined ? { distanceM: d } : {}),
-      source: c.b ? (an || c.feat ? "icaen+cadastre" : "icaen") : "cadastre",
-      facadePhoto: ref ? facadePhotoUrl(ref) : undefined,
-      cadastreLink: ref ? sedeUrl(ref) : undefined,
-      cadastreAddresses: cadastreAddressesOf(units),
-      icaenAddresses: mergeAddresses((c.b?._all ?? c.b?.matches ?? []).map((m) => m.cert.address)),
-      cadastre: ref
-        ? {
-            year: cadYear,
-            dwellings: c.feat?.dwellings,
-            buildingUnits: c.feat?.buildingUnits,
-            residentialFlats: an?.residentialFlats,
-            nonFlatUnitsExcluded: an?.excludedUnits,
-            residentialFloors: an?.floors,
-            claimedFloorExists: an?.floorExists,
-            claimedFloorFlatsM2: an?.claimedFlatsM2,
-            ...(c.feat?.floorsAboveGround !== undefined ? { floorsAboveGround: c.feat.floorsAboveGround } : {}),
-            ...(an?.undivided ? { undivided: true } : {}),
-            examined: !!c.detailed,
-          }
-        : undefined,
-      ...(yearFlags.length ? { yearFlags: [...new Set(yearFlags)].slice(0, 3) } : {}),
-      matches,
-    });
-    if (structureEv) setExtraEvidence(out[out.length - 1], structureEv);
+    const cand = scoreCandidate(c, ctx);
+    if (cand) out.push(cand);
   }
   applyRarity(out, computeRarity(certs, { ...f, radiusM: radius }, rarityScope({ ...f, radiusM: radius }, "radius")));
   out.sort((a, b) => b.bestScore - a.bestScore || (a.energyDeviation ?? 0) - (b.energyDeviation ?? 0) || cmpDist(a.distanceM, b.distanceM) || (a.parcelRef ?? a.number).localeCompare(b.parcelRef ?? b.number));
-  // New-build listing: plots with no building at all (the Cadastre still files them as land) are the likeliest site.
-  if (f.newBuild) {
-    if (budget.remaining > RESERVE) {
-      try {
-        const built = new Set(feats.keys());
-        for (const p of await fetchVacantPlots(bboxAround(lat, lon, radius), built, budget)) {
-          const d = Math.round(distanceM(lat, lon, p.lat, p.lon));
-          if (d > radius || (p.areaM2 !== undefined && p.areaM2 < MIN_PLOT_M2) || excludeSet.has(p.parcelRef)) continue;
-          anomalies.set(p.parcelRef, {
-            parcelRef: p.parcelRef, kind: "no_building", why: `plot${p.areaM2 ? ` of ${p.areaM2} m²` : ""} with no building in the Cadastre (land / under construction)`,
-            distanceM: d, areaM2: p.areaM2, facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef),
-          });
-        }
-      } catch (e) {
-        if (e instanceof BudgetExceededError) budgetHit("empty-plot lookup skipped.");
-        else warnings.push(`Cadastre empty-plot lookup failed: ${(e as Error).message}`);
-      }
-    } else budgetHit("empty-plot lookup skipped.");
-  }
+  await addVacantPlots(ctx);
   const anomalyList = sortAnomalies([...anomalies.values()], !!f.newBuild);
   const bestConf = out[0]?.confidence;
   if (anomalyList.length && (f.newBuild || bestConf !== "high"))

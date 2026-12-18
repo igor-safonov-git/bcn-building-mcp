@@ -126,6 +126,18 @@ Nine changes after the blind address-identification test (2 of 5 found). Tests: 
 | 8 | Benchmark from real listings (`--from-listings`), per-category results, top-3, truths found under `anomalies`, evidence dump (`--dump`) | `scripts/benchmark.ts` |
 | 9 | Likelihood ratios can be fitted (`npm run fit:lr`: counts + hill climb, k-fold check) and the list can be ordered by the evidence (`RANK_BY=logodds`) — off by default | `scripts/fit-lr.ts`, `bayes.ts` |
 
+### Follow-ups (v0.4.1)
+
+Tests: `src/test/followups.test.ts`.
+
+- **`verbosity: "compact"`** on `find_listing_building`: the same candidates, order, coverage and pagination without the explanatory notes and per-candidate diagnostics, as one-line JSON (under a third of the size in the tests). `enrichment`, `spatialMap` and `visual` are left out in compact mode; ask for `full` when a result needs explaining.
+- **Certificate → Cadastre unit**: a certificate's 20-character reference names one unit; that unit's built m² is compared with the listing's built m² (`signals.unitM2`, +8 / +3 / −6; `matches[].unitBuiltM2`).
+- **`operation`** (`sale` / `rent`): a certificate issued for the same purpose is weak support (+2, never a penalty).
+- **Distance from the pin** is recorded (`signals.distance`: near / mid / far thirds of the radius) with likelihood ratio 1, so it changes nothing until `fit:lr` fits it.
+- **`record_ground_truth`** (MCP tool) and `benchmark.js --add-listing '<json>'`: turn a listing whose address is known into a blind entry of `fixtures/listings.real.json`. The tool stores nothing; append its `entry` to the file (`--add-listing -` reads it from stdin).
+- **`npm run smoke`**: about 8 live requests checking that ICAEN columns, the Cadastre building / parcel layers, the unit list and the ATOM feeds still have the shape the code parses; exit code 1 on failure. Run it on a schedule. It has not been run yet (no network where it was written).
+- `findByRadius` is split into stages (`filterParcels`, `pickFresh`, `examineShortlist`, `scoreCandidate`, `addVacantPlots`) sharing a `RadiusCtx`; no behaviour change.
+
 ### Benchmark and fitting
 
 ```bash

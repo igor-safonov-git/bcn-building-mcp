@@ -20,7 +20,7 @@ export type LrTable = Record<LrKey, number>;
 export const LR_MIN = 0.02;
 export const LR_MAX = 200;
 /** Keys the fitter may change: the ones candidates' signals trigger (everything else — rarity, POI, shop… — arrives as `extra`). */
-export const TUNABLE = (Object.keys(LR_DEFAULTS) as LrKey[]).filter((k) => /^(kwh|co2|letter|area|floor|year|heating|recency|cadFloor|cadM2)/.test(k));
+export const TUNABLE = (Object.keys(LR_DEFAULTS) as LrKey[]).filter((k) => /^(kwh|co2|letter|area|floor|year|heating|recency|reason|unitM2|dist|cadFloor|cadM2)/.test(k));
 
 const logOddsOf = (keys: LrKey[], extra: number, t: LrTable) => keys.reduce((a, k) => a + Math.log(t[k] ?? 1), extra);
 
