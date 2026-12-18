@@ -88,6 +88,19 @@ export const STREET_POINTS = 40;
 export const HOUSE_NUMBER_POINTS = 40;
 
 // ---------- pure helpers ----------
+/**
+ * Is the listing's certificate missing from this circle? True when the listing gives kWh/m² or CO₂ and not one certificate
+ * agrees with both (±2 %, or under one unit of a whole-number figure: portals drop the decimals). Then another certificate's
+ * difference says nothing about its building, while counting it would push every certified building below the uncertified
+ * ones. Pure.
+ */
+export function unregisteredCertificate(f: ListingFacts, certs: { energyKwhM2?: number; co2KgM2?: number }[]): boolean {
+  if ((f.energyKwhM2 === undefined && f.co2KgM2 === undefined) || !certs.length) return false;
+  const near = (listed: number | undefined, cert: number | undefined) =>
+    listed === undefined || (cert !== undefined && (Math.abs(cert - listed) <= 0.02 * listed || (Number.isInteger(listed) && Math.abs(cert - listed) < 1)));
+  return !certs.some((c) => near(f.energyKwhM2, c.energyKwhM2) && near(f.co2KgM2, c.co2KgM2));
+}
+
 export interface ParcelAnalysis {
   year?: number;
   residentialFlats: number;
@@ -624,6 +637,11 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     byParcel.set(k, { allowed: (byParcel.get(k)?.allowed ?? false) || ok });
   }
   const dead = new Set([...byParcel].filter(([, v]) => !v.allowed).map(([k]) => k));
+
+  if (!icaenPartial && unregisteredCertificate(f, certs)) {
+    f = { ...f, unregisteredEnergy: true };
+    warnings.push("No certificate inside the circle agrees with the listing's energy figures, so the listing's certificate is probably not registered there: a certificate that differs is not counted against its building.");
+  }
 
   const cands = new Map<string, Cand>();
   for (const b of rank(certs, f, 100000) as (CandidateBuilding & { _all?: CandidateCert[] })[]) {

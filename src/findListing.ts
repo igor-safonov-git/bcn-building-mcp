@@ -38,6 +38,7 @@ export interface ListingFacts {
   usableM2?: number; // useful area (útil) when the listing shows both: compared directly with ICAEN, tightly
   floor?: string; // "3", "bajo", "principal", "ático", "entresuelo"
   altFloor?: string; // set internally: the description states another floor than `floor`; both are treated as possible
+  unregisteredEnergy?: boolean; // set internally: no certificate nearby agrees with the listing's figures, so a mismatch costs nothing
   yearBuilt?: number;
   energyLetter?: string; // A–G as shown in listing
   energyKwhM2?: number; // consumption value, if the listing shows it
@@ -319,6 +320,7 @@ export function recencyPoints(c: EnergyCert, f: ListingFacts, s: Signals): { pts
 
 export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number): { score: number; reasons: string[]; signals: Signals } {
   let score = 0;
+  const cost = (points: number) => (f.unregisteredEnergy ? 0 : points);
   const reasons: string[] = [];
   const signals: Signals = {};
 
@@ -326,17 +328,17 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
     const d = Math.abs(c.energyKwhM2 - f.energyKwhM2);
     if (d <= 0.05) { score += 50; reasons.push(`kWh/m² exact (${c.energyKwhM2})`); signals.kwh = "exact"; }
     else if (d / f.energyKwhM2 <= 0.02) { score += 30; reasons.push(`kWh/m² ±2% (${c.energyKwhM2})`); signals.kwh = "close"; }
-    else { score -= 10; signals.kwh = "miss"; }
+    else { score -= cost(10); signals.kwh = "miss"; }
   }
   if (f.co2KgM2 !== undefined && c.co2KgM2 !== undefined) {
     const d = Math.abs(c.co2KgM2 - f.co2KgM2);
     if (d <= 0.05) { score += 25; reasons.push(`CO₂ exact (${c.co2KgM2})`); signals.co2 = "exact"; }
     else if (d / f.co2KgM2 <= 0.02) { score += 15; reasons.push(`CO₂ ±2%`); signals.co2 = "close"; }
-    else { score -= 5; signals.co2 = "miss"; }
+    else { score -= cost(5); signals.co2 = "miss"; }
   }
   if (f.energyLetter && c.energyLetter) {
     if (c.energyLetter.toUpperCase() === f.energyLetter.toUpperCase()) { score += 10; reasons.push(`letter ${c.energyLetter}`); signals.letter = "match"; }
-    else { score -= 10; signals.letter = "miss"; }
+    else { score -= cost(10); signals.letter = "miss"; }
   }
   // A whole-building certificate carries the building's area and no floor: neither can be held against one flat.
   const whole = isWholeBuildingCert(c);
