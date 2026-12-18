@@ -12,3 +12,9 @@ test("ático listing: a building with an attic floor scores above one without", 
   assert.ok(withAttic.points > 0 && without.points < 0);
   assert.equal(analyseParcel(units("01", "02", "AT"), { floor: "2" }).points, analyseParcel(units("01", "02", "03"), { floor: "2" }).points);
 });
+
+test("bajo listing: a building with only a shop on the ground floor scores below one with a ground-floor home", () => {
+  const shop = { ref: "s", floor: "00", use: "Comercial", areaM2: 80 } as CadastreUnit;
+  const f = { floor: "bajo" };
+  assert.ok(analyseParcel([shop, ...units("01", "02")], f).points < analyseParcel(units("00", "01", "02"), f).points);
+});

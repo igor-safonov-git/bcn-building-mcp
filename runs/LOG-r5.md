@@ -92,3 +92,21 @@ On train, the stated barri contains the true building in 105 of 106 cases checke
 | hab | 75 | 102 | 110→111 | 0.6600→0.6606 | 0 | 14 (Overpass) |
 | pisos | 29 | 38 | 39 | 0.4703 | 0 | 0 |
 Screened penalty 15 / 30, margin 0 / 30 m, with and without examining out-of-barri parcels last: all 0.6618 (unfilled).
+
+## R5-7 building-structure cues
+Screened one at a time on top of R5-6 behind a temporary env switch (unfilled; a few new ICGC lookups refused); the two
+candidates were then re-run filled and clean.
+| sub | cue | hab MRR (from 0.6606) | pisos MRR (from 0.4703) | verdict |
+|---|---|---|---|---|
+| 7a-number | "última planta" + numbered floor vs building top floor, ±8 | 0.6606 (no change) | 0.4703 | not kept |
+| 7a-ático | ático/sobreático listing vs attic floor code, +8 / −4 | 0.6643 (1 better, 0 worse) | 0.4703 | **kept** |
+| 7b | parking / trastero in the building vs units of that use, ±6 | 0.6602 (1 worse) | 0.4703 | reverted |
+| 7c | EN/PR: a neighbouring floor's flats fit the size, +6 | 0.6668 (3 better) | 0.4577 (top-1 29→27) | reverted (pisos) |
+| 7d-units | "N vecinos por planta" vs flats per floor, ±6 | 0.6606 (no change; 1–2 cases carry the cue) | 0.4703 | not kept |
+| 7d-ground | bajo listing, no home on the ground floor, −10 | 0.6643→0.6662 (2 better, 1 worse) | 0.4703→0.4684 (1 / 1) | **kept, marginal** |
+7d-ground: top-3 102→103, top-5 111→112 on hab, but one case drops 5→miss; pisos change is one rank 2→3 against one 6→5.
+Meets the rule; it is noise-level.
+
+## R5-8 quietness / arterial cues — SKIPPED (not measured)
+Habitaclia cases already name the street, so candidates mostly share its noise level, and "tranquilo" is routine listing
+language. Little expected signal for another data dependency in scoring.

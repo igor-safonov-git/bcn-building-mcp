@@ -106,6 +106,9 @@ export const BARRI_MARGIN_M = 30;
 /** Added when an ático listing's building has that attic floor; half is taken off when it has none. */
 export const ATTIC_POINTS = 8;
 
+/** Taken off for a bajo listing when the building has no residential unit on the ground floor. */
+export const NO_GROUND_FLAT_POINTS = 10;
+
 // ---------- pure helpers ----------
 /**
  * Penalty for a building far from the listing's map pin: none up to PIN_FREE_M, then linear to PIN_FAR_POINTS at PIN_FAR_M.
@@ -239,6 +242,11 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
   if ((claimed === "AT" || claimed === "SA") && floors.length) {
     if (floors.includes(claimed)) { points += ATTIC_POINTS; reasons.push(`Cadastre: the building has an attic floor for the listed ${f.floor}`); }
     else points -= ATTIC_POINTS / 2;
+  }
+  // A bajo flat needs a home on the ground floor: a building whose ground floor is only shops has none.
+  if (claimed === "0" && usesRead && floors.length && !floors.includes("0")) {
+    points -= NO_GROUND_FLAT_POINTS;
+    reasons.push("Cadastre: no home on the ground floor of this building");
   }
   return {
     year: mode ?? featureYear,
