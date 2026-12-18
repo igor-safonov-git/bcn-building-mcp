@@ -10,4 +10,5 @@ worker-build/
 .DS_Store
 index-out/
 http-cache/
-runs/*.dump.json.tmp
+runs/*.dump.json
+runs/*.err

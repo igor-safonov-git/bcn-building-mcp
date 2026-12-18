@@ -22,3 +22,10 @@ Run with: `HTTP_CACHE_DIR=http-cache PREINDEX_DIR=index-out PREINDEX_FILL_UNITS=
 | 007 | portals print whole numbers: 0 of 39 true buildings match exactly, 14 are within 1 unit | new energy signal `rounded` (whole listing figure, certificate within 1): +40 / +20 points, LR 30 / 8, never `high`. One test expectation changed on purpose (29.5 vs 30 is now `rounded`, was `close`) | 22→24 | 28→28 | 0.3686→0.3855 | 0→1 (from the rarity path, see 008) | **kept** |
 | 008 | guard rail: `high` was granted to a unique ±2 % (now also `rounded`) pair | rarity gives `high` only if a certificate matches both exactly. One test changed on purpose ("a ±2% pair matching only ONE building stays high") | 24→24 | 28→28 | 0.3855→0.3855 | 1→0 (no `high` left on train) | **kept** (guard-rail fix, not an accuracy gain) |
 | 009 | weights were fitted before the `rounded` level existed | refit on the 008 dump, distance fixed; held-out MRR 0.316 vs 0.311 for defaults (a very small margin) | 24→26 | 28→30 | 0.3855→0.4121 | 0→0 | **kept** by the rule, but the gain is in-sample and likely mostly over-fitting |
+| 010 | unit-list cap, third try (after refit) | examine every indexed candidate | 26→26 | 30→30 | 0.4121→0.4113 | 0→0 | reverted |
+| 011 | listings without a floor get no size check | new signal: share of the building's flats with the listed size (+8/+2/−6; LR 3/1.2/0.3) | 26→25 | 30→30 | 0.4121→0.4035 | 0→0 | reverted |
+| 012 | other flats' certificates penalise the truth, retested under evidence ranking | score = max(best certificate, year-only) | 26→26 | 30→30 | 0.4121→0.4047 | 0→0 | reverted |
+| 013 | buildings with many certificates match area/floor by chance | evidence N^-0.3 for best-of-N when no energy figure matches | 26→23 | 30→30 | 0.4121→0.3908 | 0→0 | reverted |
+| 014 | some agencies type the built area twice as 'usable' (8 of 50 train) | ignore usable ≥ built | 26→26 | 30→30 | 0.4121→0.4120 | 0→0 | reverted |
+
+Stopped after 014: five consecutive iterations (010–014) with no kept change. Holdout not looked at before this point.
