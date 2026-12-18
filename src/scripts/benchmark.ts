@@ -23,7 +23,7 @@ import { geocode } from "../geocode.js";
 import { RealListing, normaliseListing, addListing } from "../groundTruth.js";
 import { existsSync } from "node:fs";
 import { clearMemoryCache } from "../cache.js";
-import { replayStats, initReplayCache } from "../replayCache.js";
+import { replayStats, initReplayCache, formatReplayStats } from "../replayCache.js";
 import { fetchAddresses, resolvePortal } from "../cadastreAddress.js";
 import { bboxAround } from "../geo.js";
 export type { RealListing } from "../groundTruth.js";
@@ -316,7 +316,12 @@ async function main() {
   }
   if (v.generate) return generate(Number(v.generate), v.out ?? "fixtures/benchmark.sample.json");
   if (v["from-listings"]) initReplayCache(process.env);
-  if (v["from-listings"]) return fromListings(v["from-listings"], v.out ?? "fixtures/benchmark.real.json");
+  if (v["from-listings"]) {
+    await fromListings(v["from-listings"], v.out ?? "fixtures/benchmark.real.json");
+    const stats = replayStats();
+    if (stats) console.error(formatReplayStats(stats));
+    return;
+  }
   initNodeData();
   const file = positionals[0] ?? "fixtures/benchmark.sample.json";
   const parsed = JSON.parse(readFileSync(file, "utf8")) as { cases: BenchCase[] } | BenchCase[];
@@ -327,8 +332,8 @@ async function main() {
   const report = await runBenchmark(cases, (f, top) => findListing(f, dump ? Math.max(top, 30) : top, 5, undefined, { enrich: !v["no-enrich"], rankBy }), Number(v.top), dump);
   if (dump) { writeFileSync(v.dump!, JSON.stringify({ cases: dump })); console.error(`wrote the evidence of ${dump.length} cases to ${v.dump}`); }
   const rs = replayStats();
-  if (rs) console.error(`replay cache: ${rs.replayed} replayed, ${rs.recorded} recorded live, ${rs.missed} missed (offline)`);
-  console.log(v.json ? JSON.stringify(report, null, 2) : formatReport(report));
+  if (rs) console.error(formatReplayStats(rs));
+  console.log(v.json ? JSON.stringify({ ...report, ...(rs ? { replayCache: rs } : {}) }, null, 2) : formatReport(report));
 }
 
 if (process.argv[1]?.endsWith("benchmark.js")) main().catch((e) => { console.error(e); process.exit(1); });

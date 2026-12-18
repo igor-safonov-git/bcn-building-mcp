@@ -37,7 +37,8 @@ export function initNodeData(env: Record<string, string | undefined> = process.e
 }
 
 function afterTransit(env: Record<string, string | undefined>) {
-  // HTTP_CACHE_DIR: record every outbound response there and replay it next time (HTTP_CACHE_OFFLINE=1: never go live).
+  // HTTP_CACHE_DIR: record outbound responses there and replay them next time (HTTP_CACHE_OFFLINE=1: never go live;
+  // HTTP_CACHE_MODE=mixed: go live for the Cadastre only). See replayCache.ts.
   initReplayCache(env);
   // Fitted likelihood ratios (`npm run fit:lr` writes the file): replace the expert defaults.
   if (env.LR_TABLE_FILE) {

@@ -166,7 +166,14 @@ npm run fit:lr -- bench.dump.json --out lr.fitted.json
 LR_TABLE_FILE=lr.fitted.json node dist/scripts/benchmark.js fixtures/benchmark.real.json --rank logodds
 ```
 
-To make runs repeatable, set `HTTP_CACHE_DIR=http-cache` (every response is recorded and replayed; `HTTP_CACHE_OFFLINE=1` never goes live), `PREINDEX_DIR=index-out` and `PREINDEX_FILL_UNITS=1` (unit lists missing from the index are fetched once and written to it). `node dist/scripts/split.js fixtures/benchmark.real.json` makes the train / holdout split. Results of the 2026-12 hill climb are in `runs/REPORT.md`: ratios fitted on the train cases did not generalise to the holdout set and were removed.
+To make runs repeatable, set `HTTP_CACHE_DIR=http-cache` (every response is recorded and replayed; `HTTP_CACHE_OFFLINE=1` never goes live; `HTTP_CACHE_MODE=mixed` replays what is there, fetches and records missing **Cadastre** answers at most one per 400 ms, and fails on any other unrecorded URL; see below), `PREINDEX_DIR=index-out` and `PREINDEX_FILL_UNITS=1` (unit lists missing from the index are fetched once and written to it). `node dist/scripts/split.js fixtures/benchmark.real.json` makes the train / holdout split. Results of the 2026-12 hill climb are in `runs/REPORT.md`: ratios fitted on the train cases did not generalise to the holdout set and were removed.
+
+```bash
+# mixed mode: everything recorded is replayed; only missing Cadastre answers go to the network, and are kept
+HTTP_CACHE_DIR=http-cache HTTP_CACHE_MODE=mixed node dist/scripts/benchmark.js fixtures/benchmark.real.json
+```
+
+`HTTP_CACHE_OFFLINE=mixed` means the same. `HTTP_CACHE_MIXED_HOSTS` sets which unrecorded URLs may be fetched: `cadastre` (default), `all`, or a comma list of host names (`cadastre` may be one entry). Contradictory or unknown settings stop the run. ICAEN, geocoding and other non-Cadastre answers must already be recorded unless you widen the list. Error reports sent with HTTP 200 (`ExceptionReport`), 429, 5xx, timeouts and network failures are never recorded; 5xx, timeouts and network failures are retried as usual, 429 and other 4xx are not. The unit fill (`PREINDEX_FILL_UNITS=1`) goes through the same cache, so the mode applies to it too; lists already in the index are read from it directly. The stderr line `replay cache: …` (and `replayCache` in `--json` output) counts replays, live requests and refused misses. Façade photos, listing pages and image-provider calls are outside the cache in every mode.
 
 `fixtures/listings.real.json` holds the five listings of the blind test and the collected ones; add your own in the same shape (`pin` = the portal's own pin when you recorded it). The fitter refuses to trust fewer than 30 cases with the true building among the candidates. In the Worker, set `LR_TABLE_JSON` (the `lr` object of the fitted file) and `RANK_BY=logodds`.
 

@@ -67,8 +67,10 @@ export interface ResponseStore {
   /** Recorded body or HTTP error status, undefined = not recorded. May throw ReplayMissError (offline mode). */
   get(url: string): { body: string } | { status: number } | undefined;
   put(url: string, hit: { body: string } | { status: number }): void;
+  /** Called before every live request (retries included): counting and pacing. */
+  beforeLive?(url: string): Promise<void>;
 }
-/** Offline replay was asked for a URL that was never recorded: final, never retried. */
+/** A URL that was never recorded may not be fetched live (offline mode, or a host mixed mode does not allow): final, never retried. */
 export class ReplayMissError extends Error {
   constructor(url: string) {
     super(`not in the replay cache: ${url}`);
@@ -86,6 +88,7 @@ async function getTextStored(url: string, timeoutMs: number): Promise<string> {
     if ("body" in hit) return hit.body;
     throw new Error(`HTTP ${hit.status} from ${new URL(url).host}`);
   }
+  await responseStore?.beforeLive?.(url); // outside the request timeout
   try {
     const body = await getTextOnce(url, timeoutMs);
     responseStore?.put(url, { body });
