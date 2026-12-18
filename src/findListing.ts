@@ -321,6 +321,7 @@ export function recencyPoints(c: EnergyCert, f: ListingFacts, s: Signals): { pts
 export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number): { score: number; reasons: string[]; signals: Signals } {
   let score = 0;
   const cost = (points: number) => (f.unregisteredEnergy ? 0 : points);
+  const truncated = (listed: number, cert: number) => Number.isInteger(listed) && Math.abs(cert - listed) < 1;
   const reasons: string[] = [];
   const signals: Signals = {};
 
@@ -328,13 +329,13 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
     const d = Math.abs(c.energyKwhM2 - f.energyKwhM2);
     if (d <= 0.05) { score += 50; reasons.push(`kWh/m² exact (${c.energyKwhM2})`); signals.kwh = "exact"; }
     else if (d / f.energyKwhM2 <= 0.02) { score += 30; reasons.push(`kWh/m² ±2% (${c.energyKwhM2})`); signals.kwh = "close"; }
-    else { score -= cost(10); signals.kwh = "miss"; }
+    else { score -= truncated(f.energyKwhM2, c.energyKwhM2) ? 0 : cost(10); signals.kwh = "miss"; }
   }
   if (f.co2KgM2 !== undefined && c.co2KgM2 !== undefined) {
     const d = Math.abs(c.co2KgM2 - f.co2KgM2);
     if (d <= 0.05) { score += 25; reasons.push(`CO₂ exact (${c.co2KgM2})`); signals.co2 = "exact"; }
     else if (d / f.co2KgM2 <= 0.02) { score += 15; reasons.push(`CO₂ ±2%`); signals.co2 = "close"; }
-    else { score -= cost(5); signals.co2 = "miss"; }
+    else { score -= truncated(f.co2KgM2, c.co2KgM2) ? 0 : cost(5); signals.co2 = "miss"; }
   }
   if (f.energyLetter && c.energyLetter) {
     if (c.energyLetter.toUpperCase() === f.energyLetter.toUpperCase()) { score += 10; reasons.push(`letter ${c.energyLetter}`); signals.letter = "match"; }
