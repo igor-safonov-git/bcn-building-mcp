@@ -41,3 +41,7 @@ independently of the train cases.
 | # | hypothesis / cause | change | top-1 | top-3 | MRR | wrong high | kept |
 |---|---|---|---|---|---|---|---|
 | R2-000 | baseline (clean base) | none | 16 | 25 | 0.3172 | 0 (no high) | — |
+| R2-001 | certificates of other flats drag the true building down | when no certificate can be the listing's flat (floor or size rules all out, no energy agreement), score at least as an uncertified building | 16→16 | 25→25 | 0.3172→0.3128 | 0 | reverted |
+| R2-002 | …and push it to the back of the unit-list queue (38 cap) | queue order: a negative certificate score counts as 0 | 16→16 | 25→25 | 0.3172→0.3165 | 0 | reverted |
+| R2-003 | agents copy the built m² from the Cadastre | +10 when a flat on the claimed floor has the listed built m² (±1 m²). Value chosen from 3/6/10/15/25: every value raised train MRR (0.331–0.347); choosing by 5-fold CV gives held-out MRR 0.325 vs 0.317, top-3 29 vs 25, top-1 15 vs 16 | 16→18 | 25→29 | 0.3172→0.3429 | 0 | **kept** |
+| R2-004 | mixed-use parcels filed under their main use are dropped | keep a non-residential parcel that has registered dwellings | 16→16 | 25→25 | +0.0001 (one case, rank 15→14) | 0 | reverted (noise; the office-coded miss has 0 dwellings on the map) |
