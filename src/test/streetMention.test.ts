@@ -1,0 +1,23 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { namesStreet } from "../streetMention.js";
+
+const names = (text: string, address: string) => namesStreet(text, [address]);
+
+test("a street of the candidate written in the listing is found, whatever the spelling", () => {
+  assert.ok(names("ubicada en la calle fluvià, en Sant Martí", "Carrer FLUVIA 12"));
+  assert.ok(names("Inmueble situado en Calle Mare De Deu De Lorda", "Calle MARE DE DEU DE LORDA 96"));
+  assert.ok(names("conocida Avenida Mistral", "Avinguda Mistral 28"));
+  assert.ok(names("Vivienda en Calle Urgell", "Carrer COMPTE URGELL 56"));
+  assert.ok(names("orientado a la Ronda del General Mitre", "Ronda General Mitre 191"));
+  assert.ok(names("calle Via Julia", "Carrer Via Júlia 154"));
+});
+
+test("another kind of street with the same name, a neighbour, or the advertiser's office is not the address", () => {
+  assert.ok(!names("a pie de Plaza Catalunya", "Rambla CATALUNYA 10"));
+  assert.ok(!names("junto al Passeig de Sant Joan", "Passeig de Sant Joan 40"));
+  assert.ok(!names("Domicilio profesional: av. Diagonal, 420, Barcelona", "Avinguda Diagonal 450"));
+  assert.ok(!names("piso en el barrio de Sants", "Calle SANTS 323"));
+  assert.ok(!names("calle Santaló", "Calle SANT 3"));
+  assert.ok(!namesStreet(undefined, ["Carrer FLUVIA 12"]));
+});
