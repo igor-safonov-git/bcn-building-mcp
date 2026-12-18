@@ -169,6 +169,11 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
   if (floorExists === "yes") { points += 5; reasons.push(`Cadastre: floor ${fl} exists (residential floors ${floors.join(", ")})`); }
   if (floorExists === "no") { points -= 15; reasons.push(`Cadastre: no floor ${fl} — top residential floor is ${topFloor}`); }
   const lbl = built ? "m² built" : "m² usable";
+  // No floor in the listing: nothing above compares sizes, so the copied built figure is looked for on any floor.
+  if (built && !claimed && flats.some((u) => u.areaM2 !== undefined && Math.abs(u.areaM2 - built) <= EXACT_M2_TOLERANCE)) {
+    points += EXACT_M2_POINTS;
+    reasons.push(`Cadastre: a flat here has the listed ${built} m² built (±${EXACT_M2_TOLERANCE} m², no floor in the listing)`);
+  }
   // Agents often copy the built m² from the Cadastre: a flat on that floor with exactly the listed figure is far more specific than the ±12 % band.
   if (built && claimedFlatsM2.some((m) => Math.abs(m - built) <= EXACT_M2_TOLERANCE)) { points += EXACT_M2_POINTS; reasons.push(`Cadastre: a flat on floor ${fl} has the listed ${built} m² built (±${EXACT_M2_TOLERANCE} m²)`); }
   if (m2OnFloor === "fits") { points += 10; reasons.push(`Cadastre: ${best.fit.n} of ${claimedFlatsM2.length} flats on floor ${fl} fit ${basis} ${lbl} (${claimedFlatsM2.join(", ")} m²)`); }
