@@ -23,7 +23,7 @@ import { bboxAround, tileBBox, distanceM, distToBBox } from "./geo.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, yearPoints, floorCode, usableArea, builtArea,
   numberAllowed, streetTokens, deaccent, buildWhere, houseNumber, DEFAULT_RADIUS_M, MAX_RADIUS_M,
-  computeRarity, rarityScope, applyRarity, capSharedExactPair, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
+  computeRarity, rarityScope, applyRarity, capSharedExactPair, computeTf, tfScale, TF_ADJUST, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
 import { namesStreet } from "./streetMention.js";
@@ -428,7 +428,7 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
   } else {
     const yp = yearPoints(f.yearBuilt, cadYear, "Cadastre year");
     parcelSig.year = yp.sig;
-    score = yp.pts + (an?.points ?? 0);
+    score = tfScale(yp.pts, f.tf, "year", cadYear) + (an?.points ?? 0);
     reasons.push(...yp.reasons);
   }
   if (an) reasons.push(...an.reasons);
@@ -626,7 +626,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
 
   // Energy figures no certificate in town has would only penalise every certificate here: drop them before scoring.
   const checked = await ignoreUnmatchedEnergy(f, certs, budget, warnings);
-  f = checked.facts;
+  f = TF_ADJUST ? { ...checked.facts, tf: computeTf(certs) } : checked.facts;
 
   // Parcels whose every certificate is excluded / outside number_from..number_to are out for good.
   const byParcel = new Map<string, { allowed: boolean }>();

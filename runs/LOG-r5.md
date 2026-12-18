@@ -34,3 +34,11 @@ missed by 0.07–0.3. The guard therefore compares at the listing's precision (w
 |---|---|---|---|---|---|---|---|
 | R5-1 | hab | 68 | 95 | 106 | 0.6137 | 0 | 14 |
 | R5-1 | pisos | 26 | 35 | 38 | 0.4368 | 0 | 0 |
+
+## R5-2 H2 term-frequency weighting (port of bf7063d) — KEPT, marginal
+| split | top-1 | top-3 | top-5 | MRR | wrong high | refused |
+|---|---|---|---|---|---|---|
+| hab | 68→67 | 95→97 | 106→107 | 0.6137→0.6143 | 0 | 14→14 |
+| pisos | 26→26 | 35→37 | 38→38 | 0.4368→0.4445 | 0 | 0 |
+Hab: 7 cases better, 8 worse. The gain on Habitaclia is noise-level (+0.0006) and top-1 loses one; kept because the rule says
+"improves MRR" and pisos does not regress. The refused-URL set differs by 3 Overpass bbox variants of the same queries.
