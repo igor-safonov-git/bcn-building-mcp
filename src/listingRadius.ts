@@ -84,6 +84,8 @@ export const EXACT_M2_TOLERANCE = 1;
 
 /** Added when the listing text names the building's street as the flat's address. */
 export const STREET_POINTS = 40;
+/** Added on top when the text also gives this building's house number. */
+export const HOUSE_NUMBER_POINTS = 40;
 
 // ---------- pure helpers ----------
 export interface ParcelAnalysis {
@@ -437,9 +439,10 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
       : yearDiff! <= 2 ? ev("Cadastre year + floor + flat size (year ±2)", LR_TABLE.structureNear)
       : ev("Cadastre year + floor + flat size (year ±5)", LR_TABLE.structureLoose);
   }
-  if (namesStreet(f.description, [address, ...cadastreAddressesOf(units), ...(c.b?._all ?? c.b?.matches ?? []).map((m) => m.cert.address)])) {
-    score += STREET_POINTS;
-    reasons.push("the listing text names this street");
+  const named = namesStreet(f.description, [address, ...cadastreAddressesOf(units), ...(c.b?._all ?? c.b?.matches ?? []).map((m) => m.cert.address)]);
+  if (named) {
+    score += STREET_POINTS + (named === "number" ? HOUSE_NUMBER_POINTS : 0);
+    reasons.push(named === "number" ? "the listing text gives this street and house number" : "the listing text names this street");
   }
   if (an?.undivided && c.parcelRef && !excludeSet.has(c.parcelRef))
     anomalies.set(c.parcelRef, {

@@ -21,3 +21,11 @@ test("another kind of street with the same name, a neighbour, or the advertiser'
   assert.ok(!names("calle Santaló", "Calle SANT 3"));
   assert.ok(!namesStreet(undefined, ["Carrer FLUVIA 12"]));
 });
+
+test("the house number counts only when it is the candidate's own and is a number of a house", () => {
+  assert.equal(namesStreet("situado en calle estadella 42 en el Bon Pastor", ["Carrer ESTADELLA 42"]), "number");
+  assert.equal(namesStreet("en la calle Estadella, nº 42", ["Carrer ESTADELLA 42"]), "number");
+  assert.equal(namesStreet("situado en calle estadella 44", ["Carrer ESTADELLA 42"]), "street");
+  assert.equal(namesStreet("en la calle Estadella, 42 m² útiles", ["Carrer ESTADELLA 42"]), "street");
+  assert.equal(namesStreet("calle Estadella 3ª planta", ["Carrer ESTADELLA 3"]), "street");
+});

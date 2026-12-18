@@ -43,12 +43,27 @@ function pattern(address: string): RegExp | undefined {
   return new RegExp(String.raw`(?<![a-z])(?:(?:${GENERIC}${own})\s*${FILLER}*){1,2}${body}(?![a-z0-9])`, "g");
 }
 
-/** Is one of these addresses' streets written in the listing text as the flat's address? Pure. */
-export function namesStreet(description: string | undefined, addresses: (string | undefined)[]): boolean {
-  if (!description) return false;
+/** A house number written straight after a street name: ", 42", " n.º 42", " número 42" — not a distance, floor or size. */
+const HOUSE_NUMBER = /^\s*,?\s*(?:(?:n|num|numero)\s*[.ºo°]{0,2}\s*)?(\d{1,4})(?![\d.,]?\d)(?!\s*(?:m\b|m2|m²|metros|metres|min|km|º|ª|°))/;
+
+/**
+ * Is one of these addresses' streets written in the listing text as the flat's address? "number" when the house number written
+ * after it is that address's own. Pure.
+ */
+export function namesStreet(description: string | undefined, addresses: (string | undefined)[]): "street" | "number" | undefined {
+  if (!description) return undefined;
   const text = clean(description);
-  return addresses.some((a) => {
+  let found: "street" | undefined;
+  for (const a of addresses) {
     const re = a ? pattern(a) : undefined;
-    return !!re && [...text.matchAll(re)].some((m) => !NOT_THE_ADDRESS.test(text.slice(Math.max(0, m.index! - 45), m.index!)));
-  });
+    if (!re) continue;
+    const own = a!.match(/(\d+)\s*[A-Za-z]?\s*$/)?.[1];
+    for (const m of text.matchAll(re)) {
+      if (NOT_THE_ADDRESS.test(text.slice(Math.max(0, m.index! - 45), m.index!))) continue;
+      const written = text.slice(m.index! + m[0].length).match(HOUSE_NUMBER)?.[1];
+      if (own && written && Number(written) === Number(own)) return "number";
+      found = "street";
+    }
+  }
+  return found;
 }
