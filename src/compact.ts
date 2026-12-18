@@ -28,6 +28,7 @@ export function compactCandidate(b: CandidateBuilding): Record<string, unknown> 
     confidence: b.confidence,
     confidenceWhy: b.confidenceWhy,
     relativeShare: b.relativeShare,
+    absoluteShare: b.absoluteShare,
     distanceM: b.distanceM,
     reasons: b.reasons,
     yearFlags: b.yearFlags,

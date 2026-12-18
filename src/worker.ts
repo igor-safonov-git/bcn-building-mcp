@@ -6,8 +6,12 @@ import { healthBody, VersionMetadata } from "./buildInfo.js";
 import { fetchLayerJson } from "./assetLoader.js";
 import { setLayerData, layersLoaded } from "./layers.js";
 import { setTransitData, transitLoaded } from "./poi.js";
-import { indexFromEnv, setPreIndex, D1Like, R2Like } from "./preindex.js";
-import { applyLrOverrides } from "./bayes.js";
+import { indexFromEnv, D1Like, R2Like, KvLike } from "./preindex.js";
+import { lrTableWith } from "./bayes.js";
+import { withRequestContext, RequestContext } from "./context.js";
+import { findListing, ListingFacts } from "./findListing.js";
+import { Budget, SUBREQUEST_CAP } from "./http.js";
+import type { PassRunner, PassResult } from "./identify.js";
 
 interface Env {
   /** Optional: Cloudflare version metadata, echoed by /health. */
@@ -30,6 +34,35 @@ interface Env {
   INDEX_BUCKET?: R2Like;
   /** "1" to read index shards from the static assets (index/…) as well. */
   INDEX_ASSETS?: string;
+  /** Optional KV namespace: unit lists read from the live Cadastre are stored and reused (write-through). */
+  UNITS_KV?: KvLike;
+  /** Optional service binding to this same Worker: identify_listing then runs every pass as its own invocation (own subrequests). */
+  SELF?: { fetch(req: Request): Promise<Response> };
+  /** Subrequests one invocation may make (default 50, the free-plan limit). Set it when your plan allows more: identify_listing then sweeps in-process. */
+  SUBREQUEST_LIMIT?: string;
+}
+
+/** Cloudflare's per-invocation subrequest limit on the free plan. */
+export const DEFAULT_PLATFORM_LIMIT = 50;
+
+/** The settings of one request, taken from the bindings (never from module globals: an isolate serves requests concurrently). Pure. */
+export function contextFromEnv(env: Pick<Env, "LR_TABLE_JSON" | "RANK_BY" | "ICAEN_DB" | "INDEX_BUCKET" | "ASSETS" | "INDEX_ASSETS" | "UNITS_KV">, origin: string): RequestContext {
+  let fitted: Record<string, number> | undefined;
+  if (env.LR_TABLE_JSON) { try { fitted = JSON.parse(env.LR_TABLE_JSON); } catch { /* malformed: keep the defaults */ } }
+  return {
+    preIndex: indexFromEnv(env, origin) ?? null,
+    lr: lrTableWith(fitted),
+    ...(env.RANK_BY ? { rankBy: /^log-?odds$/i.test(env.RANK_BY) ? "logodds" as const : "score" as const } : {}),
+  };
+}
+
+/** identify_listing passes through the self-binding: POST the facts to this Worker's internal route, one invocation per pass. */
+export function remotePassRunner(self: { fetch(req: Request): Promise<Response> }, path: string): PassRunner {
+  return async (facts, top) => {
+    const r = await self.fetch(new Request(`https://self.internal${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ facts, top }) }));
+    if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
+    return (await r.json()) as PassResult;
+  };
 }
 
 let assetsTried = false;
@@ -69,6 +102,22 @@ export default {
     const path = secret ? `/mcp/${secret}` : "/mcp";
 
     if (url.pathname === "/health" && request.method === "GET") return json(200, healthBody(env.CF_VERSION_METADATA));
+    // One search pass as its own invocation (identify_listing calls it through the SELF binding). Same secret as /mcp.
+    const internal = secret ? `/internal/find/${secret}` : "/internal/find";
+    if (url.pathname === internal && request.method === "POST") {
+      let body: { facts?: ListingFacts; top?: number };
+      try { body = JSON.parse(await request.text()); } catch { return new Response("invalid json", { status: 400 }); }
+      if (!body?.facts || typeof body.facts !== "object") return new Response("facts required", { status: 400 });
+      const spent = await loadLayerAssets(env, url.origin);
+      return withRequestContext(contextFromEnv(env, url.origin), async () => {
+        try {
+          const top = Math.max(1, Math.min(30, Number(body.top) || 10));
+          return json(200, await findListing(body.facts!, top, 5, new Budget(SUBREQUEST_CAP, spent)));
+        } catch (e) {
+          return json(500, { error: (e as Error).message });
+        }
+      });
+    }
     if (url.pathname !== path) return new Response("Cannot " + request.method + " " + url.pathname, { status: 404 });
 
     if (request.method === "GET" || request.method === "DELETE")
@@ -92,19 +141,21 @@ export default {
     }
 
     const assetRequests = await loadLayerAssets(env, url.origin);
-    // Pre-indexed data: used when D1 / R2 (or index/ assets) are bound; otherwise undefined => live Socrata / WFS as before.
-    setPreIndex(indexFromEnv(env, url.origin));
-    // Optional fitted likelihood ratios / evidence ranking (see README "Benchmark and fitting").
-    if (env.LR_TABLE_JSON) { try { applyLrOverrides(JSON.parse(env.LR_TABLE_JSON)); } catch { /* malformed: keep the defaults */ } }
-    if (env.RANK_BY) process.env.RANK_BY = env.RANK_BY;
-    const server = buildServer({ preSpentSubrequests: assetRequests });
-    const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-    try {
-      await server.connect(transport);
-      const fwd = new Request(request.url, { method: "POST", headers: request.headers });
-      return await transport.handleRequest(fwd, { parsedBody });
-    } catch (e) {
-      return json(500, { jsonrpc: "2.0", error: { code: -32603, message: (e as Error).message }, id: null });
-    }
+    // Pre-index, fitted likelihood ratios and ranking are per request (context.ts), read from the bindings.
+    return withRequestContext(contextFromEnv(env, url.origin), async () => {
+      const server = buildServer({
+        preSpentSubrequests: assetRequests,
+        remotePass: env.SELF ? remotePassRunner(env.SELF, internal) : undefined,
+        platformSubrequestLimit: Number(env.SUBREQUEST_LIMIT) > 0 ? Number(env.SUBREQUEST_LIMIT) : DEFAULT_PLATFORM_LIMIT,
+      });
+      const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+      try {
+        await server.connect(transport);
+        const fwd = new Request(request.url, { method: "POST", headers: request.headers });
+        return await transport.handleRequest(fwd, { parsedBody });
+      } catch (e) {
+        return json(500, { jsonrpc: "2.0", error: { code: -32603, message: (e as Error).message }, id: null });
+      }
+    });
   },
 };

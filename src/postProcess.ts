@@ -2,7 +2,7 @@
 // subrequests to hold back) and what to apply after the open-data enrichment (leaked address, named places, views, fee).
 import { Budget } from "./http.js";
 import { CandidateBuilding, ListingFacts, compareBuildings, setExtraEvidence, streetTokens, houseNumber } from "./findListing.js";
-import { annotateBayes, ev, scoringNote, type RankBy } from "./bayes.js";
+import { annotateBayes, annotateAbsolute, ev, scoringNote, type RankBy, type Scope } from "./bayes.js";
 import { matchCrossPortal, CrossPortalResult, PortalListing, sameStreet, addressOf } from "./crossPortal.js";
 import { inspectMetadata, applyCommunityFee } from "./portalMetadata.js";
 import { extractPlaces, applySpatial, shadowedByAmenity, coreName, NamedPlace, SpatialMap } from "./spatialLikelihood.js";
@@ -111,6 +111,19 @@ export function describeTie(cands: CandidateBuilding[]) {
   };
 }
 
+/**
+ * How many buildings the truth could be among, for annotateAbsolute. Radius mode: the parcels left after the pre-filter, and
+ * those of them never examined that are not in the returned list anyway. Other modes: the buildings the search matched. Pure.
+ */
+export function scopeOf(r: { candidates: CandidateBuilding[]; coverage?: unknown; buildingsMatched?: unknown }, newBuild?: boolean): Scope {
+  const cov = r.coverage as { filtered?: number; unexamined?: number } | undefined;
+  if (cov && typeof cov.filtered === "number") {
+    const returnedUnexamined = r.candidates.filter((b) => (b.cadastre as { examined?: boolean } | undefined)?.examined === false).length;
+    return { inScope: cov.filtered, unexamined: Math.max(0, (cov.unexamined ?? 0) - returnedUnexamined), newBuild };
+  }
+  return { inScope: Math.max(r.candidates.length, typeof r.buildingsMatched === "number" ? r.buildingsMatched : 0), unexamined: 0, newBuild };
+}
+
 export async function finish<R extends { candidates: CandidateBuilding[]; warnings: string[]; subrequestsUsed: number; enrichment?: { poiConstraints: PoiConstraint[] } }>(
   r: R, p: Prepared, budget: Budget, top: number, opts: { certNumber?: boolean; enrich?: boolean; rankBy?: RankBy },
 ) {
@@ -153,11 +166,13 @@ export async function finish<R extends { candidates: CandidateBuilding[]; warnin
     if (p.floorClues?.conflict && b.confidenceWhy && !b.confidenceWhy.includes("floor conflict")) b.confidenceWhy += "; floor conflict between the floor parameter and the description";
   }
   annotateBayes(r.candidates, { certNumber: opts.certNumber, rankBy: opts.rankBy });
+  const calibration = annotateAbsolute(r.candidates, scopeOf(r, f.newBuild));
   r.subrequestsUsed = budget.used;
   const coverage = (r as { coverage?: Parameters<typeof scoringNote>[0] }).coverage;
   return Object.assign(r, extra, {
     ...(p.floorClues ? { floorClues: p.floorClues } : {}),
     ...(tie ? { tie } : {}),
+    calibration,
     scoringNote: tie ? `${scoringNote(coverage)} ${tie.note}` : scoringNote(coverage),
     ...(byEvidence ? { rankedBy: "logodds", rankedByNote: "RANK_BY=logodds: candidates are ordered by logOdds (Σ ln LR of the evidence) and relativeShare is its softmax; `score` is reported but does not decide the order." } : {}),
   });

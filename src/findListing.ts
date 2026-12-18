@@ -136,6 +136,8 @@ export interface CandidateBuilding {
   logOdds?: number; // Σ ln(LR) of the evidence
   probability?: number; // softmax of logOdds over the returned candidates (kept for compatibility; same value as relativeShare)
   relativeShare?: number; // share among the returned candidates only — NOT an absolute certainty
+  /** Probability that this is the listing's building, counting unexamined buildings and "none of these" (see calibration). */
+  absoluteShare?: number;
   addresses?: string[]; // every known form of this building's address (corner buildings have two streets)
   cadastreAddresses?: string[];
   icaenAddresses?: string[];

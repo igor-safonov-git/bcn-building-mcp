@@ -13,7 +13,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { queryRef, CadastreUnit, ParcelFeature } from "../cadastre.js";
-import { unitShardKey } from "../preindex.js";
+import { unitShardKey, slimUnit } from "../preindex.js";
 
 export type UnitShard = Record<string, CadastreUnit[]>;
 
@@ -25,9 +25,7 @@ export function parcelsToCrawl(features: ParcelFeature[], bbox?: { south: number
     .map((p) => p.parcelRef.toUpperCase().slice(0, 14)))].sort();
 }
 
-/** Keep only what the finders read, so shards stay small. Pure. */
-export const slimUnit = (u: CadastreUnit): CadastreUnit =>
-  Object.fromEntries(Object.entries({ ref: u.ref, stair: u.stair, floor: u.floor, door: u.door, street: u.street, portal: u.portal, use: u.use, areaM2: u.areaM2, yearBuilt: u.yearBuilt }).filter(([, v]) => v !== undefined)) as unknown as CadastreUnit;
+export { slimUnit };
 
 const readShard = (file: string): UnitShard => (existsSync(file) ? (JSON.parse(gunzipSync(readFileSync(file)).toString("utf8")) as UnitShard) : {});
 const writeShard = (file: string, shard: UnitShard) => writeFileSync(file, gzipSync(Buffer.from(JSON.stringify(shard)), { level: 9 }));

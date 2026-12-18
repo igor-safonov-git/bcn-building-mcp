@@ -138,6 +138,21 @@ Tests: `src/test/followups.test.ts`.
 - **`npm run smoke`**: about 8 live requests checking that ICAEN columns, the Cadastre building / parcel layers, the unit list and the ATOM feeds still have the shape the code parses; exit code 1 on failure. Run it on a schedule. It has not been run yet (no network where it was written).
 - `findByRadius` is split into stages (`filterParcels`, `pickFresh`, `examineShortlist`, `scoreCandidate`, `addVacantPlots`) sharing a `RadiusCtx`; no behaviour change.
 
+### Platform changes (v0.4.2)
+
+Tests: `src/test/platform.test.ts`.
+
+- **`identify_listing`** (new tool): the whole paginated radius search in one call. It runs passes with `exclude_refs` until the circle is covered, the leading candidate is high-confidence, or `max_passes` is reached, merges the candidates of every pass itself (no cache needed) and returns one ranking plus `sweep` (passes, why it stopped, parcels examined). Compact output by default. How many passes fit into one call depends on the deployment:
+  - **Self-binding** (`[[services]] binding = "SELF"` pointing at this Worker, see `wrangler.toml`): every pass is its own invocation with its own 50 subrequests, through `POST /internal/find` (behind the same `MCP_PATH_SECRET`).
+  - **`SUBREQUEST_LIMIT`**: on a plan that allows more than 50 subrequests, set it and the passes run in-process.
+  - Neither: one pass, with a warning that says so. Under Node (Express server, CLI) passes always run in-process.
+- **Self-filling unit store** (`UNITS_KV`, a KV namespace): every unit list read from the live Cadastre is written to `units:<block>` at the end of the search and reused for 180 days, so an area the digest keeps searching stops costing live requests. One KV read per city block per request; reads and writes are charged to the subrequest budget. Works next to (after) the crawled `units/` shards.
+- **Façade photos as images**: `include_facade_photos: 1–3` on `find_listing_building` / `identify_listing` attaches the Cadastre façade photo of the first candidates as MCP image blocks, each with a caption, so the calling model can compare them with the listing photos in the same turn.
+- **`absoluteShare` and `calibration.noneOfThese`**: each candidate's probability of being the listing's building, counting the buildings never examined or not returned and a prior that the true building cannot be scored at all (`priorOutOfScope` 0.15, 0.5 for new-builds — guesses; `fit:lr` replaces the first with the measured rate once 30 cases have the truth among the candidates). `relativeShare` is unchanged.
+- **Per-request context** (`src/context.ts`, AsyncLocalStorage): the Worker no longer sets the pre-index, likelihood ratios or `RANK_BY` in module globals; each request carries its own. Node, the CLI and the scripts behave as before.
+
+Not exercised on Cloudflare: the self-binding route, KV, and AsyncLocalStorage under `nodejs_compat` were tested with fakes under Node only. The façade-photo endpoint was not called live; a parcel without a photo is expected to be skipped with a warning.
+
 ### Benchmark and fitting
 
 ```bash

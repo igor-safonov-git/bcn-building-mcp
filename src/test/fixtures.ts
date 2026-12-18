@@ -46,13 +46,13 @@ export const adGml = (points: { ref: string; portal: string; street: string; lat
 
 export interface World {
   icaen: Row[]; bu: string; cp: string; dnprc: Record<string, string>; ad: string; hut: Record<string, unknown>[]; locals: Record<string, unknown>[];
-  calls: string[]; icaenUrls: string[]; ckanFails: boolean;
+  calls: string[]; icaenUrls: string[]; ckanFails: boolean; photos: Record<string, Uint8Array>;
 }
 export let world: World;
 const realFetch = globalThis.fetch;
 export function install(w: Partial<World> = {}) {
   clearMemoryCache();
-  world = { icaen: [], bu: gml(), cp: gml(), dnprc: {}, ad: gml(), hut: [], locals: [], calls: [], icaenUrls: [], ckanFails: false, ...w };
+  world = { icaen: [], bu: gml(), cp: gml(), dnprc: {}, ad: gml(), hut: [], locals: [], calls: [], icaenUrls: [], ckanFails: false, photos: {}, ...w };
   globalThis.fetch = (async (input: string | URL | Request) => {
     const url = String(input);
     world.calls.push(url);
@@ -66,6 +66,10 @@ export function install(w: Partial<World> = {}) {
       const sql = new URL(url).searchParams.get("sql") ?? "";
       const records = sql.includes(HUT_RESOURCE) ? world.hut : sql.includes(LOCALS_RESOURCE) ? world.locals : [];
       return ok(JSON.stringify({ success: true, result: { records } }));
+    }
+    if (url.includes("OVCFotoFachada")) {
+      const photo = world.photos[new URL(url).searchParams.get("ReferenciaCatastral") ?? ""];
+      return photo ? new Response(new Blob([photo as BlobPart]), { status: 200, headers: { "content-type": "image/jpeg" } }) : new Response("", { status: 404 });
     }
     if (url.includes("Consulta_DNPRC")) {
       const ref = new URL(url).searchParams.get("RefCat")!;

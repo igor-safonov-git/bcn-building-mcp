@@ -8,6 +8,7 @@
 // ICAEN data); `npm run benchmark` measures top-1 / top-5 accuracy, Brier score and log-loss so they can be re-fitted on real
 // ground truth. Independence between facts is assumed (kWh and CO₂ are strongly correlated, hence the modest CO₂ LRs).
 import type { Signals, CandidateBuilding } from "./findListing.js";
+import { requestContext } from "./context.js";
 
 export interface Evidence {
   signal: string;
@@ -35,12 +36,34 @@ export const LR_DEFAULTS = {
   unitM2Fits: 4, unitM2Close: 1.5, unitM2Miss: 0.3,
   // Distance from the pin: neutral until fitted on real listings (how far portal pins sit from the true address is not known yet).
   distNear: 1, distMid: 1, distFar: 1,
+  // Prior probability (not a ratio) that the true building is not among the buildings a search can score at all: outside the
+  // circle, an empty plot, another use, an undivided block. A guess until `fit:lr` measures it (1 − found / cases).
+  priorOutOfScope: 0.15, priorOutOfScopeNewBuild: 0.5,
   structureExact: 4, structureNear: 3, structureLoose: 2,
   certNumber: 1e6,
 } as const;
 export type LrKey = keyof typeof LR_DEFAULTS;
-/** The likelihood ratios in use: the expert defaults, optionally replaced by fitted values (see applyLrOverrides, `npm run fit:lr`). */
-export const LR_TABLE: Record<LrKey, number> = { ...LR_DEFAULTS };
+const processTable: Record<LrKey, number> = { ...LR_DEFAULTS };
+const tableNow = () => (requestContext()?.lr as Record<LrKey, number> | undefined) ?? processTable;
+/**
+ * The likelihood ratios in use: the expert defaults, optionally replaced by fitted values (see applyLrOverrides, `npm run fit:lr`).
+ * Reads and writes go to the current request's table when one is set (context.ts), else to the process-wide one.
+ */
+export const LR_TABLE: Record<LrKey, number> = new Proxy(processTable, {
+  get: (_t, k) => tableNow()[k as LrKey],
+  set: (_t, k, v) => { tableNow()[k as LrKey] = v as number; return true; },
+  has: (_t, k) => k in tableNow(),
+  ownKeys: () => Reflect.ownKeys(tableNow()),
+  getOwnPropertyDescriptor: (_t, k) => Reflect.getOwnPropertyDescriptor(tableNow(), k),
+});
+
+/** A complete table: the defaults with the valid entries of `over` on top. For RequestContext.lr. Pure. */
+export function lrTableWith(over: Partial<Record<string, number>> | undefined): Record<LrKey, number> {
+  const t: Record<LrKey, number> = { ...LR_DEFAULTS };
+  for (const [k, v] of Object.entries(over ?? {}))
+    if (k in LR_DEFAULTS && k !== "certNumber" && typeof v === "number" && Number.isFinite(v) && v > 0) t[k as LrKey] = v;
+  return t;
+}
 
 /** Replace likelihood ratios with fitted ones (unknown keys and non-positive values are ignored; certNumber is never changed). */
 export function applyLrOverrides(over: Partial<Record<string, number>> | undefined): LrKey[] {
@@ -56,7 +79,7 @@ export const resetLrTable = () => void Object.assign(LR_TABLE, LR_DEFAULTS);
 
 /** What the candidate list is sorted by: the integer points score (default) or the naive-Bayes log-odds of the evidence. */
 export type RankBy = "score" | "logodds";
-export const rankByFromEnv = (): RankBy => (/^log-?odds$/i.test(process.env.RANK_BY ?? "") ? "logodds" : "score");
+export const rankByFromEnv = (): RankBy => requestContext()?.rankBy ?? (/^log-?odds$/i.test(process.env.RANK_BY ?? "") ? "logodds" : "score");
 
 
 export const ev = (signal: string, lr: number): Evidence => ({ signal, lr, logLr: Math.round(Math.log(lr) * 100) / 100 });
@@ -148,6 +171,42 @@ export function annotateBayes(buildings: CandidateBuilding[], opts: { certNumber
   const p = softmax(buildings.map((b) => (b.bestScore ?? 0) / SHARE_TEMPERATURE));
   buildings.forEach((b, i) => { b.relativeShare = b.probability = Math.round(p[i] * 1000) / 1000; });
   return buildings;
+}
+
+// ---------- absolute share: "how likely is it that this building is the one — or that none of these is?" ----------
+/** How many buildings the truth could be among: all in scope, how many of them were never examined, how many are returned. */
+export interface Scope { inScope: number; unexamined: number; newBuild?: boolean }
+
+export interface Calibration {
+  /** Probability that the true building is NOT one of the returned candidates. */
+  noneOfThese: number;
+  basis: { returned: number; inScope: number; unexamined: number; scoredNotReturned: number; priorOutOfScope: number };
+  note: string;
+}
+
+/**
+ * Attach `absoluteShare` to every candidate and return the calibration block. Naive Bayes over one hypothesis per building:
+ * a returned candidate weighs exp(logOdds); a building that was not examined, or scored but not returned, weighs 1 (no evidence
+ * either way — for the not-returned ones that is an upper bound, so the result errs towards "none of these"); and the
+ * out-of-scope hypothesis gets the prior mass q, i.e. the weight q / (1 − q) × buildings in scope. Call after annotateBayes.
+ * The figure is only as good as the likelihood ratios: with the unfitted defaults, read it as rough. Mutates the candidates.
+ */
+export function annotateAbsolute(buildings: CandidateBuilding[], scope: Scope): Calibration {
+  const q = Math.min(0.95, Math.max(0.001, scope.newBuild ? LR_TABLE.priorOutOfScopeNewBuild : LR_TABLE.priorOutOfScope));
+  const inScope = Math.max(scope.inScope, buildings.length, 1);
+  const unexamined = Math.min(Math.max(0, scope.unexamined), inScope);
+  const notReturned = Math.max(0, inScope - unexamined - buildings.length);
+  // work relative to the strongest candidate so exp() cannot overflow (a certificate-number match has ln LR ≈ 14)
+  const top = Math.max(0, ...buildings.map((b) => b.logOdds ?? 0));
+  const w = buildings.map((b) => Math.exp((b.logOdds ?? 0) - top));
+  const rest = (unexamined + notReturned + (q / (1 - q)) * inScope) * Math.exp(-top);
+  const z = w.reduce((a, x) => a + x, 0) + rest;
+  buildings.forEach((b, i) => { b.absoluteShare = Math.round((w[i] / z) * 1000) / 1000; });
+  return {
+    noneOfThese: Math.round((rest / z) * 1000) / 1000,
+    basis: { returned: buildings.length, inScope, unexamined, scoredNotReturned: notReturned, priorOutOfScope: q },
+    note: "absoluteShare = this building's probability of being the listing's, counting the buildings not examined or not returned and the chance that the true building cannot be scored at all (noneOfThese). It rests on the likelihood ratios in bayes.ts: expert defaults until fitted with `npm run fit:lr`, so treat it as rough. relativeShare only compares the returned candidates.",
+  };
 }
 
 export const SCORING_NOTE =

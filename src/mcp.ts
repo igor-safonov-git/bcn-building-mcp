@@ -1,12 +1,14 @@
 // MCP tool definitions (shared by the Node/Express server and the Cloudflare Worker entry).
-import { renderResult } from "./compact.js";
+import { renderResult, type Verbosity } from "./compact.js";
 import { normaliseListing } from "./groundTruth.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { screen } from "./screen.js";
 import { certsByParcel, certsNear } from "./icaen.js";
 import { geocode } from "./geocode.js";
-import { findListing } from "./findListing.js";
+import { findListing, type ListingFacts, type CandidateBuilding } from "./findListing.js";
+import { facadePhotos, photoContent, MAX_FACADE_PHOTOS } from "./facadePhoto.js";
+import { sweepListing, passesAffordable, DEFAULT_MAX_PASSES, MAX_PASSES, type PassRunner, type PassResult } from "./identify.js";
 import { explicitPoi } from "./poi.js";
 import { matchCrossPortal, MAX_CANDIDATES, PortalListing } from "./crossPortal.js";
 import { viewProfile, parseViewCues, directionsFor, scoreView, solarSummary, staticImagery, mapillaryFacing, streetView, ICGC_ATTRIBUTION } from "./visualMatch.js";
@@ -46,8 +48,135 @@ const toListing = (a: z.infer<typeof listingSchema>): PortalListing => {
 const json = (r: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(r, null, 2) }] });
 const fail = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
 
+/** Inputs shared by find_listing_building and identify_listing. */
+const findShape = {
+  cert_number: z.string().min(3).optional().describe("ICAEN energy-certificate registration number (num_cas, e.g. '8PSRVP8T1'): exact, case/whitespace-insensitive lookup. Overrides all other location inputs"),
+  street: z.string().min(2).optional().describe("Street name, e.g. 'Carrer de Pallars'. Required unless lat+lon, cert_number or energy_kwh_m2/co2_kg_m2 are given"),
+  municipality: z.string().optional().describe("Default 'Barcelona' for street-only lookups; with a pin it is only a filter if you pass it"),
+  lat: z.number().min(-90).max(90).optional().describe("Latitude of the portal's approximate map pin (give together with lon)"),
+  lon: z.number().min(-180).max(180).optional().describe("Longitude of the portal's approximate map pin"),
+  radius_m: z.number().min(10).max(300).optional().describe("Search radius around the pin in metres (default 150, max 300)"),
+  postal_code: z.string().optional().describe("5-digit postcode(s), comma-separated — strongly recommended for long streets"),
+  area_m2: z.number().positive().optional().describe("Area shown in the listing; read as built (construida) unless area_type is 'useful'. Compared with the Cadastre's built m²"),
+  usable_m2: z.number().positive().optional().describe("Useful area (superficie útil) when the listing shows both: compared directly (±5%/±10%) with ICAEN certificate areas, which are usable m². Pass it alongside area_m2 (built) whenever known — with only a built area, ICAEN matching falls back to a looser built→usable band"),
+  area_type: z.enum(["built", "useful"]).default("built").describe("How to read area_m2. Listings usually show built (construida)"),
+  floor: z.string().optional().describe("e.g. '3', 'bajo', 'principal', 'ático'"),
+  year_built: z.number().int().optional(),
+  energy_letter: z.string().length(1).optional(),
+  energy_kwh_m2: z.number().optional(),
+  co2_kg_m2: z.number().optional(),
+  exclude_refs: z.array(z.string()).max(1000).optional().describe("Radius searches only: cadastral parcel refs (14 or 20 characters) to skip, normally pagination.nextExcludeRefs from the previous call with the same inputs, so the next batch of unexamined parcels is inspected. Parcels examined by earlier calls are re-scored from the cache, so each call returns the ranking merged over all pages (pagination.rankingScope says so; if it reads this-page-only, keep the earlier results). Repeat while pagination.hasMore is true (stop if a call examines nothing)"),
+  number_from: z.number().int().optional().describe("Lowest house number to consider (street and radius lookups)"),
+  number_to: z.number().int().optional().describe("Highest house number to consider (street and radius lookups)"),
+  exclude_numbers: z.array(z.union([z.string(), z.number()])).max(100).optional().describe("House numbers already ruled out, e.g. ['12', '14B']"),
+  heating_fuel: z.string().optional().describe("Heating/energy system in the listing: 'gas', 'electric', 'gasoil', 'biomass', 'solar', 'geothermal' (also es/ca words such as 'gas natural', 'calefacció elèctrica')"),
+  has_elevator: z.boolean().optional().describe("Listing says the building has (true) / lacks (false) an elevator"),
+  has_terrace: z.boolean().optional().describe("Listing mentions a terrace (recorded; no open dataset lists terraces, so it does not change the ranking)"),
+  is_duplex: z.boolean().optional().describe("Listing is a duplex: a ±1 floor difference to the certificate is accepted"),
+  ground_floor_shop: z.string().optional().describe("Business on the building's ground floor, e.g. 'bakery', 'pharmacy', 'forn', 'farmàcia' (Barcelona premises census)"),
+  description: z.string().max(4000).optional().describe("Listing text. Parsed for walking-time / proximity clues ('2 min from Verdaguer', 'near Sagrada Família'), 'above a pharmacy', elevator / terrace / duplex / floor words"),
+  poi_constraints: z.array(z.object({
+    name: z.string().min(2).describe("Metro/rail station or landmark, e.g. 'Verdaguer'"),
+    max_minutes: z.number().positive().max(30).optional().describe("Walking minutes claimed (≈64 m straight-line per minute)"),
+    max_distance_m: z.number().positive().max(3000).optional().describe("Straight-line distance limit in metres (default 400)"),
+  })).max(5).optional().describe("Explicit proximity constraints (same as parsing them from description)"),
+  avoid_tourist_flats: z.boolean().optional().describe("Down-rank buildings with registered tourist flats (HUT). Default false: they are only reported"),
+  price_eur: z.number().positive().optional().describe("Asking price (used to match cross_portal_listings)"),
+  rooms: z.number().int().min(0).max(30).optional().describe("Bedrooms"),
+  bathrooms: z.number().int().min(0).max(20).optional(),
+  agency_name: z.string().max(200).optional(),
+  photo_hashes: z.array(z.string().regex(/^[0-9a-fA-F]{16}$/)).max(12).optional().describe("dHash of the listing's photos"),
+  cross_portal_listings: z.array(listingSchema).max(MAX_CANDIDATES).optional().describe("Candidate duplicates of this listing from other portals / agencies"),
+  fetch_listing_pages: z.boolean().optional().describe("Read public metadata of URL-only cross_portal_listings (default false)"),
+  fetch_metadata: z.boolean().optional().describe("Alias of fetch_listing_pages (the name match_cross_portal_listings uses); either one set to true enables it"),
+  orientation: z.string().optional().describe("Claimed orientation, e.g. 'south', 'SE', 'sur-este'"),
+  community_fee_eur: z.number().min(0).max(2000).optional().describe("Monthly community fees (gastos de comunidad) in EUR"),
+  portal_metadata: z.object({
+    portal: z.string().optional(),
+    listingUrl: z.string().max(2000).optional(),
+    showAddress: z.boolean().optional().describe("false = the portal hides the address, so the pin is approximate"),
+    neighborhood: z.string().max(100).optional(),
+    jsonLd: z.unknown().optional().describe("The page's JSON-LD (object, array or string)"),
+    rawMeta: z.record(z.string(), z.unknown()).optional(),
+    communityFeeEur: z.number().min(0).max(2000).optional(),
+  }).optional(),
+  new_build: z.boolean().optional().describe("New-build or fully rehabilitated building (obra nueva / rehabilitación integral; also read from description). The Cadastre usually still shows the old state of such a site, so the year pre-filter is switched off and empty plots, other-use parcels and undivided buildings inside the circle are returned under `anomalies`"),
+  operation: z.enum(["sale", "rent"]).optional().describe("What the listing offers. A certificate issued for the same purpose is weak support"),
+  listed_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Date the listing was published (yyyy-mm-dd). A certificate registered within the year before it is weak support. Default: today"),
+  widen_snapped_pin: z.boolean().optional().describe("Widen the default radius when the pin looks snapped / rounded (default true; an explicit radius_m is never changed)"),
+};
+const findObject = z.object(findShape);
+type FindArgs = z.infer<typeof findObject>;
+
+/** Tool arguments -> ListingFacts. Pure. */
+export function toFacts(a: FindArgs): ListingFacts {
+  return {
+      certNumber: a.cert_number?.trim() || undefined,
+      street: a.street?.trim() || undefined,
+      municipality: a.municipality,
+      lat: a.lat,
+      lon: a.lon,
+      radiusM: a.lat !== undefined || a.lon !== undefined ? a.radius_m : undefined, // unset = 150 m, widened for a snapped pin
+      postalCode: a.postal_code,
+      areaM2: a.area_m2,
+      usableM2: a.usable_m2,
+      areaType: a.area_type,
+      floor: a.floor,
+      yearBuilt: a.year_built,
+      energyLetter: a.energy_letter,
+      energyKwhM2: a.energy_kwh_m2,
+      co2KgM2: a.co2_kg_m2,
+      numberFrom: a.number_from,
+      numberTo: a.number_to,
+      excludeNumbers: a.exclude_numbers?.map(String),
+      excludeRefs: a.exclude_refs,
+      heatingFuel: a.heating_fuel,
+      hasElevator: a.has_elevator,
+      hasTerrace: a.has_terrace,
+      isDuplex: a.is_duplex,
+      groundFloorShop: a.ground_floor_shop?.trim() || undefined,
+      description: a.description,
+      poiConstraints: a.poi_constraints?.map((p) => explicitPoi(p.name, p.max_minutes, p.max_distance_m)),
+      avoidTouristFlats: a.avoid_tourist_flats,
+      priceEur: a.price_eur,
+      rooms: a.rooms,
+      bathrooms: a.bathrooms,
+      agencyName: a.agency_name,
+      photoHashes: a.photo_hashes,
+      crossPortalListings: a.cross_portal_listings?.map(toListing),
+      fetchListingPages: a.fetch_listing_pages || a.fetch_metadata,
+      orientation: a.orientation,
+      communityFeeEur: a.community_fee_eur,
+      portalMetadata: a.portal_metadata,
+      widenSnappedPin: a.widen_snapped_pin ?? true,
+      newBuild: a.new_build,
+      listedDate: a.listed_date,
+      operation: a.operation,
+  };
+}
+
+const facadeParam = z.number().int().min(0).max(MAX_FACADE_PHOTOS).default(0).describe(`Attach the Cadastre façade photo of the first N candidates (max ${MAX_FACADE_PHOTOS}) to the answer as images, so you can compare them with the listing's exterior / balcony / entrance photos right away. One request each`);
+
+/** The tool answer: the result as text, then (optionally) the façade photos of the leading candidates as image blocks. */
+async function answer<R extends { candidates: CandidateBuilding[]; warnings: string[] }>(r: R, verbosity: Verbosity | undefined, photos: number | undefined, budget: Budget | undefined) {
+  const shots = photos ? await facadePhotos(r.candidates, photos, budget, r.warnings) : [];
+  const withNote = shots.length ? { ...r, facadePhotosAttached: shots.map((p) => ({ candidate: p.rank, parcelRef: p.parcelRef, address: p.address })) } : r;
+  return { content: [{ type: "text" as const, text: renderResult(withNote, verbosity) }, ...photoContent(shots)] };
+}
+
 /** `preSpentSubrequests`: fetches the host already made in this invocation (Worker static assets), taken off every budget. */
-export function buildServer(opts: { preSpentSubrequests?: number } = {}) {
+export interface ServerOptions {
+  preSpentSubrequests?: number;
+  /**
+   * identify_listing: run one pass somewhere with its own subrequest budget (the Worker passes a service binding to itself).
+   * Absent = passes run in this process, each with a fresh Budget.
+   */
+  remotePass?: PassRunner;
+  /** Subrequests this invocation may make in total (Cloudflare: 50 on the free plan). Limits in-process passes. Absent = no limit (Node). */
+  platformSubrequestLimit?: number;
+}
+
+export function buildServer(opts: ServerOptions = {}) {
   const newBudget = () => new Budget(SUBREQUEST_CAP, opts.preSpentSubrequests);
   const server = new McpServer({ name: "bcn-building", version: "0.2.0" });
 
@@ -265,62 +394,10 @@ export function buildServer(opts: { preSpentSubrequests?: number } = {}) {
         "view claims (checked against ICGC LiDAR heights), community_fee_eur (elevator / services hint), portal_metadata, and pinQuality: a snapped " +
         "or rounded pin widens the default radius up to 300 m.",
       inputSchema: {
-        cert_number: z.string().min(3).optional().describe("ICAEN energy-certificate registration number (num_cas, e.g. '8PSRVP8T1'): exact, case/whitespace-insensitive lookup. Overrides all other location inputs"),
-        street: z.string().min(2).optional().describe("Street name, e.g. 'Carrer de Pallars'. Required unless lat+lon, cert_number or energy_kwh_m2/co2_kg_m2 are given"),
-        municipality: z.string().optional().describe("Default 'Barcelona' for street-only lookups; with a pin it is only a filter if you pass it"),
-        lat: z.number().min(-90).max(90).optional().describe("Latitude of the portal's approximate map pin (give together with lon)"),
-        lon: z.number().min(-180).max(180).optional().describe("Longitude of the portal's approximate map pin"),
-        radius_m: z.number().min(10).max(300).optional().describe("Search radius around the pin in metres (default 150, max 300)"),
-        postal_code: z.string().optional().describe("5-digit postcode(s), comma-separated — strongly recommended for long streets"),
-        area_m2: z.number().positive().optional().describe("Area shown in the listing; read as built (construida) unless area_type is 'useful'. Compared with the Cadastre's built m²"),
-        usable_m2: z.number().positive().optional().describe("Useful area (superficie útil) when the listing shows both: compared directly (±5%/±10%) with ICAEN certificate areas, which are usable m². Pass it alongside area_m2 (built) whenever known — with only a built area, ICAEN matching falls back to a looser built→usable band"),
-        area_type: z.enum(["built", "useful"]).default("built").describe("How to read area_m2. Listings usually show built (construida)"),
-        floor: z.string().optional().describe("e.g. '3', 'bajo', 'principal', 'ático'"),
-        year_built: z.number().int().optional(),
-        energy_letter: z.string().length(1).optional(),
-        energy_kwh_m2: z.number().optional(),
-        co2_kg_m2: z.number().optional(),
-        exclude_refs: z.array(z.string()).max(1000).optional().describe("Radius searches only: cadastral parcel refs (14 or 20 characters) to skip, normally pagination.nextExcludeRefs from the previous call with the same inputs, so the next batch of unexamined parcels is inspected. Parcels examined by earlier calls are re-scored from the cache, so each call returns the ranking merged over all pages (pagination.rankingScope says so; if it reads this-page-only, keep the earlier results). Repeat while pagination.hasMore is true (stop if a call examines nothing)"),
-        number_from: z.number().int().optional().describe("Lowest house number to consider (street and radius lookups)"),
-        number_to: z.number().int().optional().describe("Highest house number to consider (street and radius lookups)"),
-        exclude_numbers: z.array(z.union([z.string(), z.number()])).max(100).optional().describe("House numbers already ruled out, e.g. ['12', '14B']"),
-        heating_fuel: z.string().optional().describe("Heating/energy system in the listing: 'gas', 'electric', 'gasoil', 'biomass', 'solar', 'geothermal' (also es/ca words such as 'gas natural', 'calefacció elèctrica')"),
-        has_elevator: z.boolean().optional().describe("Listing says the building has (true) / lacks (false) an elevator"),
-        has_terrace: z.boolean().optional().describe("Listing mentions a terrace (recorded; no open dataset lists terraces, so it does not change the ranking)"),
-        is_duplex: z.boolean().optional().describe("Listing is a duplex: a ±1 floor difference to the certificate is accepted"),
-        ground_floor_shop: z.string().optional().describe("Business on the building's ground floor, e.g. 'bakery', 'pharmacy', 'forn', 'farmàcia' (Barcelona premises census)"),
-        description: z.string().max(4000).optional().describe("Listing text. Parsed for walking-time / proximity clues ('2 min from Verdaguer', 'near Sagrada Família'), 'above a pharmacy', elevator / terrace / duplex / floor words"),
-        poi_constraints: z.array(z.object({
-          name: z.string().min(2).describe("Metro/rail station or landmark, e.g. 'Verdaguer'"),
-          max_minutes: z.number().positive().max(30).optional().describe("Walking minutes claimed (≈64 m straight-line per minute)"),
-          max_distance_m: z.number().positive().max(3000).optional().describe("Straight-line distance limit in metres (default 400)"),
-        })).max(5).optional().describe("Explicit proximity constraints (same as parsing them from description)"),
-        avoid_tourist_flats: z.boolean().optional().describe("Down-rank buildings with registered tourist flats (HUT). Default false: they are only reported"),
-        price_eur: z.number().positive().optional().describe("Asking price (used to match cross_portal_listings)"),
-        rooms: z.number().int().min(0).max(30).optional().describe("Bedrooms"),
-        bathrooms: z.number().int().min(0).max(20).optional(),
-        agency_name: z.string().max(200).optional(),
-        photo_hashes: z.array(z.string().regex(/^[0-9a-fA-F]{16}$/)).max(12).optional().describe("dHash of the listing's photos"),
-        cross_portal_listings: z.array(listingSchema).max(MAX_CANDIDATES).optional().describe("Candidate duplicates of this listing from other portals / agencies"),
-        fetch_listing_pages: z.boolean().optional().describe("Read public metadata of URL-only cross_portal_listings (default false)"),
-        fetch_metadata: z.boolean().optional().describe("Alias of fetch_listing_pages (the name match_cross_portal_listings uses); either one set to true enables it"),
-        orientation: z.string().optional().describe("Claimed orientation, e.g. 'south', 'SE', 'sur-este'"),
-        community_fee_eur: z.number().min(0).max(2000).optional().describe("Monthly community fees (gastos de comunidad) in EUR"),
-        portal_metadata: z.object({
-          portal: z.string().optional(),
-          listingUrl: z.string().max(2000).optional(),
-          showAddress: z.boolean().optional().describe("false = the portal hides the address, so the pin is approximate"),
-          neighborhood: z.string().max(100).optional(),
-          jsonLd: z.unknown().optional().describe("The page's JSON-LD (object, array or string)"),
-          rawMeta: z.record(z.string(), z.unknown()).optional(),
-          communityFeeEur: z.number().min(0).max(2000).optional(),
-        }).optional(),
-        new_build: z.boolean().optional().describe("New-build or fully rehabilitated building (obra nueva / rehabilitación integral; also read from description). The Cadastre usually still shows the old state of such a site, so the year pre-filter is switched off and empty plots, other-use parcels and undivided buildings inside the circle are returned under `anomalies`"),
-        operation: z.enum(["sale", "rent"]).optional().describe("What the listing offers. A certificate issued for the same purpose is weak support"),
-        listed_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Date the listing was published (yyyy-mm-dd). A certificate registered within the year before it is weak support. Default: today"),
-        widen_snapped_pin: z.boolean().optional().describe("Widen the default radius when the pin looks snapped / rounded (default true; an explicit radius_m is never changed)"),
+        ...findShape,
         top: z.number().int().min(1).max(30).default(10),
         verbosity: z.enum(["full", "compact"]).default("full").describe("compact = the same result without the explanatory notes and per-candidate diagnostics (evidence, logOdds, all but the best certificate), as one-line JSON: about a fifth of the size. Use it for routine screening; ask for full when a result needs explaining"),
+        include_facade_photos: facadeParam,
       },
     },
     async (a) => {
@@ -331,57 +408,50 @@ export function buildServer(opts: { preSpentSubrequests?: number } = {}) {
       if (hasPin && (a.lat === undefined || a.lon === undefined))
         return { content: [{ type: "text", text: "`lat` and `lon` must be given together." }], isError: true };
       try {
-        const r = await findListing(
-          {
-            certNumber: a.cert_number?.trim() || undefined,
-            street: a.street?.trim() || undefined,
-            municipality: a.municipality,
-            lat: a.lat,
-            lon: a.lon,
-            radiusM: hasPin ? a.radius_m : undefined, // unset = 150 m, widened for a snapped pin
-            postalCode: a.postal_code,
-            areaM2: a.area_m2,
-            usableM2: a.usable_m2,
-            areaType: a.area_type,
-            floor: a.floor,
-            yearBuilt: a.year_built,
-            energyLetter: a.energy_letter,
-            energyKwhM2: a.energy_kwh_m2,
-            co2KgM2: a.co2_kg_m2,
-            numberFrom: a.number_from,
-            numberTo: a.number_to,
-            excludeNumbers: a.exclude_numbers?.map(String),
-            excludeRefs: a.exclude_refs,
-            heatingFuel: a.heating_fuel,
-            hasElevator: a.has_elevator,
-            hasTerrace: a.has_terrace,
-            isDuplex: a.is_duplex,
-            groundFloorShop: a.ground_floor_shop?.trim() || undefined,
-            description: a.description,
-            poiConstraints: a.poi_constraints?.map((p) => explicitPoi(p.name, p.max_minutes, p.max_distance_m)),
-            avoidTouristFlats: a.avoid_tourist_flats,
-            priceEur: a.price_eur,
-            rooms: a.rooms,
-            bathrooms: a.bathrooms,
-            agencyName: a.agency_name,
-            photoHashes: a.photo_hashes,
-            crossPortalListings: a.cross_portal_listings?.map(toListing),
-            fetchListingPages: a.fetch_listing_pages || a.fetch_metadata,
-            orientation: a.orientation,
-            communityFeeEur: a.community_fee_eur,
-            portalMetadata: a.portal_metadata,
-            widenSnappedPin: a.widen_snapped_pin ?? true,
-            newBuild: a.new_build,
-            listedDate: a.listed_date,
-            operation: a.operation,
-          },
-          a.top,
-          5,
-          newBudget(),
-        );
-        return { content: [{ type: "text", text: renderResult(r, a.verbosity) }] };
+        const budget = newBudget();
+        const r = await findListing(toFacts(a), a.top, 5, budget);
+        return await answer(r, a.verbosity, a.include_facade_photos, budget);
       } catch (e) {
         return { content: [{ type: "text", text: `find_listing_building failed: ${(e as Error).message}` }], isError: true };
+      }
+    },
+  );
+
+  server.registerTool(
+    "identify_listing",
+    {
+      title: "Identify a hidden-address listing in one call (sweeps the whole circle)",
+      description:
+        "Same inputs as find_listing_building, for a listing with a map pin (lat + lon) and no house number. Runs the paginated radius search to the end by itself — " +
+        "several passes with exclude_refs, until every parcel in the circle was examined, the leading candidate is high-confidence, or max_passes is reached — and returns ONE " +
+        "ranking merged over all passes, with `sweep` (passes, why it stopped, parcels examined), `calibration.noneOfThese` and each candidate's `absoluteShare`. " +
+        "Use it instead of calling find_listing_building repeatedly. Expect 10–20 s per pass. If `sweep.complete` is false, call again with exclude_refs = pagination.nextExcludeRefs. " +
+        "Treat only confidence=high as an identified address; otherwise show the top 2–3 as possible buildings and check `anomalies`.",
+      inputSchema: {
+        ...findShape,
+        top: z.number().int().min(1).max(30).default(5),
+        max_passes: z.number().int().min(1).max(MAX_PASSES).default(DEFAULT_MAX_PASSES).describe("Most passes to run (each examines up to ~38 new parcels)"),
+        stop_at_high: z.boolean().default(true).describe("Stop as soon as the leading candidate is high-confidence"),
+        include_facade_photos: facadeParam,
+        verbosity: z.enum(["full", "compact"]).default("compact").describe("compact (default here) = no explanatory notes or per-candidate diagnostics; full = everything"),
+      },
+    },
+    async (a) => {
+      if (a.lat === undefined || a.lon === undefined)
+        return { content: [{ type: "text", text: "identify_listing needs `lat` + `lon` (the listing's approximate map pin). With a street or a certificate number, use find_listing_building." }], isError: true };
+      try {
+        const local: PassRunner = (f, top) => findListing(f, top, 5, newBudget()) as unknown as Promise<PassResult>;
+        // Where the passes run decides how many this invocation can afford.
+        const passLimit = opts.remotePass || opts.platformSubrequestLimit === undefined ? undefined : passesAffordable(opts.platformSubrequestLimit, opts.preSpentSubrequests ?? 0, SUBREQUEST_CAP);
+        const r = await sweepListing(toFacts(a as FindArgs), opts.remotePass ?? local, {
+          top: a.top, maxPasses: a.max_passes, stopAtHigh: a.stop_at_high, passLimit,
+          how: opts.remotePass ? "one Worker invocation per pass (service binding)" : "in-process",
+        });
+        if (r.sweep.stoppedBecause === "pass_limit")
+          r.warnings.push(`Only ${passLimit} pass(es) fit into this Worker invocation's subrequest limit (${opts.platformSubrequestLimit}). To sweep in one call, bind the Worker to itself as SELF (see wrangler.toml) or, on a plan with a higher limit, set SUBREQUEST_LIMIT.`);
+        return await answer(r, a.verbosity, a.include_facade_photos, new Budget(MAX_FACADE_PHOTOS));
+      } catch (e) {
+        return { content: [{ type: "text", text: `identify_listing failed: ${(e as Error).message}` }], isError: true };
       }
     },
   );

@@ -134,7 +134,10 @@ async function main() {
   for (const k of changed) console.log(`  ${k.padEnd(14)} ${String(LR_DEFAULTS[k]).padStart(6)} -> ${String(table[k]).padStart(6)}   (true buildings ${counts[k]?.hits ?? 0}, others ${counts[k]?.others ?? 0})`);
   if (before.found < 30) console.log(`WARNING: only ${before.found} cases have the true building among the candidates — too few to trust a fit; collect more listings.`);
   if (cv.mrr < before.mrr) console.log("WARNING: the held-out result is worse than the defaults: the fit is over-fitting, do not deploy it.");
-  writeFileSync(v.out!, JSON.stringify({ fittedOn: { cases: cases.length, found: before.found }, before, after, heldOut: cv, lr: Object.fromEntries(changed.map((k) => [k, table[k]])) }, null, 2));
+  // How often the true building was not among the candidates at all: the measured prior of "none of these".
+  const outOfScope = before.found >= 30 ? Math.round(((cases.length - before.found + 1) / (cases.length + 2)) * 1000) / 1000 : undefined;
+  if (outOfScope !== undefined) console.log(`  priorOutOfScope ${String(LR_DEFAULTS.priorOutOfScope).padStart(6)} -> ${String(outOfScope).padStart(6)}   (true building missing from the candidates in ${cases.length - before.found} of ${cases.length} cases)`);
+  writeFileSync(v.out!, JSON.stringify({ fittedOn: { cases: cases.length, found: before.found }, before, after, heldOut: cv, lr: { ...Object.fromEntries(changed.map((k) => [k, table[k]])), ...(outOfScope !== undefined ? { priorOutOfScope: outOfScope } : {}) } }, null, 2));
   console.log(`wrote ${changed.length} fitted ratios to ${v.out}`);
 }
 

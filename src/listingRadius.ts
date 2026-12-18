@@ -17,6 +17,7 @@ import {
   facadePhotoUrl, sedeUrl, unitListKey,
 } from "./cadastre.js";
 import { ev, LR_TABLE } from "./bayes.js";
+import { getPreIndex } from "./preindex.js";
 import { cadastreAddressesOf, mergeAddresses } from "./addresses.js";
 import { bboxAround, tileBBox, distanceM, distToBBox } from "./geo.js";
 import {
@@ -682,6 +683,8 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     }
     await bundlePut(setKey, lists, budget);
   }
+  // Unit lists just read from the live Cadastre go to the self-filling store, if one is bound (never at the cost of the reserve).
+  await getPreIndex()?.flushUnitLists?.(budget, RESERVE).catch(() => 0);
   // Rare fallback: the list lacked use/area -> read a capped number of units for the top candidates only.
   const needDetail = shortlist.filter((c) => c.units?.length && !c.units.every((u) => u.use !== undefined)).sort(order).slice(0, DETAIL_TOP);
   for (const c of needDetail) {

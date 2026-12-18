@@ -184,7 +184,10 @@ export async function queryRef(ref: string, budget?: Budget) {
     await throttle();
     const url = `${BASE}/COVCCallejero.svc/rest/Consulta_DNPRC?` + new URLSearchParams({ RefCat: ref });
     // 523-unit buildings take ~20 s to list, so allow 35 s.
-    return parseDnprc(xml.parse(await getText(url, 35000, budget)));
+    const live = parseDnprc(xml.parse(await getText(url, 35000, budget)));
+    // Write-through: a store that fills itself in (KV) remembers the list; it is written at the end of the search.
+    if (ref.length <= 14 && !live.errors.length) idx?.rememberUnitList?.(ref, live.units.length ? live.units : live.list);
+    return live;
   });
   // Only successful answers are worth keeping: an error document must be asked again next time.
   if (out.errors.length && !out.units.length && !out.list.length) forget(unitListKey(ref));

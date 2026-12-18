@@ -11,6 +11,7 @@
 import type { Budget } from "./http.js";
 import type { BBox } from "./geo.js";
 import type { ParcelFeature, VacantPlot, CadastreUnit } from "./cadastre.js";
+import { requestContext } from "./context.js";
 
 export type CertRow = Record<string, unknown>;
 export interface ValueRanges {
@@ -31,7 +32,15 @@ export interface PreIndex {
   unitList?(parcelRef: string, budget?: Budget): Promise<UnitList | undefined>;
   /** Parcels with no building inside the bbox; undefined = not indexed here (fall back to the live WFS). */
   vacantPlotsInBBox?(b: BBox, budget?: Budget): Promise<VacantPlot[] | undefined>;
+  /** Write-through: note a unit list that was just read from the live Cadastre (kept in memory until flushUnitLists). */
+  rememberUnitList?(parcelRef: string, units: CadastreUnit[]): void;
+  /** Store the remembered unit lists; stops while `keepFree` requests are still left in the budget. Returns blocks written. */
+  flushUnitLists?(budget?: Budget, keepFree?: number): Promise<number>;
 }
+
+/** Keep only what the finders read of a unit, so stored lists stay small. Pure. */
+export const slimUnit = (u: CadastreUnit): CadastreUnit =>
+  Object.fromEntries(Object.entries({ ref: u.ref, stair: u.stair, floor: u.floor, door: u.door, street: u.street, portal: u.portal, use: u.use, areaM2: u.areaM2, yearBuilt: u.yearBuilt }).filter(([, v]) => v !== undefined)) as unknown as CadastreUnit;
 
 /** Same shape as cadastre.parseDnprc returns. */
 export interface UnitList { units: CadastreUnit[]; list: CadastreUnit[]; errors: string[] }
@@ -47,7 +56,11 @@ export const CP_MANIFEST = "cp/_manifest.json";
 
 let current: PreIndex | undefined;
 export const setPreIndex = (p: PreIndex | undefined) => { current = p; };
-export const getPreIndex = () => current;
+/** The pre-index of the current request (context.ts) when one is set, else the process-wide one. */
+export const getPreIndex = (): PreIndex | undefined => {
+  const ctx = requestContext();
+  return ctx && ctx.preIndex !== undefined ? ctx.preIndex ?? undefined : current;
+};
 
 // ---------- sharded JSON (R2 / static assets / local directory) ----------
 /** Reads one shard by key ("icaen/08018.json.gz"); undefined when it does not exist. */
@@ -184,6 +197,66 @@ export const assetReader = (assets: { fetch(req: Request): Promise<Response> }, 
   }
 };
 
+// ---------- Cloudflare KV: unit lists that fill themselves in ----------
+export interface KvLike {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
+}
+/** The Cadastre refreshes its data about twice a year: a stored unit list is trusted for this long. */
+export const UNITS_TTL_S = 180 * 24 * 3600;
+export const unitBlockKey = (parcelRef: string) => `units:${parcelRef.slice(0, 5).toUpperCase()}`;
+
+/**
+ * Write-through unit-list store on Workers KV, one value per city block (`units:<block>` = { [parcelRef]: CadastreUnit[] }).
+ * Every unit list a search reads from the live Cadastre is remembered and written at the end of that search, so the parcels
+ * of an area the digest keeps searching stop costing live requests after the first time — no crawl needed. One read per block
+ * per request; every read and write is charged to the Budget. Two searches writing the same block at once can lose one
+ * entry: it is simply fetched (and stored) again next time.
+ */
+export function kvUnitIndex(kv: KvLike, opts: { ttlS?: number } = {}): PreIndex {
+  const blocks = new Map<string, Promise<Record<string, CadastreUnit[]>>>();
+  const pending = new Map<string, CadastreUnit[]>();
+  const load = (key: string, budget?: Budget) => {
+    if (!blocks.has(key)) {
+      budget?.take();
+      blocks.set(key, kv.get(key).then((s) => (s ? (JSON.parse(s) as Record<string, CadastreUnit[]>) : {})).catch(() => ({})));
+    }
+    return blocks.get(key)!;
+  };
+  return {
+    async unitList(parcelRef, budget) {
+      const ref = parcelRef.toUpperCase().slice(0, 14);
+      const units = (await load(unitBlockKey(ref), budget))[ref];
+      return Array.isArray(units) && units.length ? { units, list: [], errors: [] } : undefined;
+    },
+    rememberUnitList(parcelRef, units) {
+      if (units.length && units.every((u) => u.use !== undefined)) pending.set(parcelRef.toUpperCase().slice(0, 14), units.map(slimUnit));
+    },
+    async flushUnitLists(budget, keepFree = 0) {
+      const byBlock = new Map<string, string[]>();
+      for (const ref of pending.keys()) byBlock.set(unitBlockKey(ref), [...(byBlock.get(unitBlockKey(ref)) ?? []), ref]);
+      let written = 0;
+      for (const [key, refs] of byBlock) {
+        // a block not read yet costs a read as well as the write
+        if (budget && budget.remaining - (blocks.has(key) ? 1 : 2) < keepFree) break;
+        const merged = { ...(await load(key, budget)) };
+        for (const ref of refs) merged[ref] = pending.get(ref)!;
+        try {
+          budget?.take();
+          await kv.put(key, JSON.stringify(merged), { expirationTtl: opts.ttlS ?? UNITS_TTL_S });
+          blocks.set(key, Promise.resolve(merged));
+          for (const ref of refs) pending.delete(ref);
+          written++;
+        } catch (e) {
+          if ((e as Error).name === "BudgetExceededError") break;
+          // a failed write only means the list is fetched again another day
+        }
+      }
+      return written;
+    },
+  };
+}
+
 // ---------- Cloudflare D1 ----------
 export interface D1Like {
   prepare(sql: string): { bind(...v: unknown[]): { all<T = Record<string, unknown>>(): Promise<{ results: T[] }> } };
@@ -253,6 +326,12 @@ export function chainIndexes(...list: (PreIndex | undefined)[]): PreIndex | unde
     buildingsInBBox: (bb, b) => first((i) => i.buildingsInBBox, bb, b),
     unitList: (ref, b) => first((i) => i.unitList, ref, b),
     vacantPlotsInBBox: (bb, b) => first((i) => i.vacantPlotsInBBox, bb, b),
+    rememberUnitList: (ref, units) => { for (const i of xs) i.rememberUnitList?.(ref, units); },
+    flushUnitLists: async (b, keepFree) => {
+      let n = 0;
+      for (const i of xs) n += (await i.flushUnitLists?.(b, keepFree)) ?? 0;
+      return n;
+    },
   };
 }
 
@@ -262,6 +341,8 @@ export interface IndexEnv {
   ASSETS?: { fetch(req: Request): Promise<Response> };
   /** "1" / "true" to look for shards under index/ in the static assets (off by default: ASSETS only holds noise/heritage/transit). */
   INDEX_ASSETS?: string;
+  /** Optional KV namespace: unit lists read from the live Cadastre are stored here and reused (write-through, see kvUnitIndex). */
+  UNITS_KV?: KvLike;
 }
 
 /** Build the index implied by the Worker bindings (undefined when none are bound => everything stays live). */
@@ -271,5 +352,6 @@ export function indexFromEnv(env: IndexEnv, origin: string): PreIndex | undefine
     env.ICAEN_DB ? d1Index(env.ICAEN_DB) : undefined,
     env.INDEX_BUCKET ? shardIndex(r2Reader(env.INDEX_BUCKET), { bu: true, remote: true }) : undefined,
     fromAssets,
+    env.UNITS_KV ? kvUnitIndex(env.UNITS_KV) : undefined, // last: a crawled shard, when there is one, is complete
   );
 }

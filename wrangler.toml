@@ -27,3 +27,14 @@ binding = "CF_VERSION_METADATA"
 # INDEX_ASSETS = "1"   # read index/ shards from the static assets as well
 # LR_TABLE_JSON = '{"floorMatch": 6.2}'   # fitted likelihood ratios (`npm run fit:lr`), replacing the defaults in bayes.ts
 # RANK_BY = "logodds"                     # order candidates by the evidence log-odds instead of the points score
+# SUBREQUEST_LIMIT = "1000"               # only if your plan allows more than 50 subrequests: identify_listing then sweeps in-process
+#
+# identify_listing: one Worker invocation per pass (each with its own 50 subrequests) through a binding to this same Worker.
+# [[services]]
+# binding = "SELF"
+# service = "bcn-building-mcp"
+#
+# Self-filling unit-list store: every Cadastre unit list read live is saved here and reused (`wrangler kv namespace create UNITS_KV`).
+# [[kv_namespaces]]
+# binding = "UNITS_KV"
+# id = "<id>"
