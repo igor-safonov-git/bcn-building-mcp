@@ -103,6 +103,9 @@ export const FRONTAGE_SIGMA_M = 60;
 export const BARRI_POINTS = 15;
 export const BARRI_MARGIN_M = 30;
 
+/** Added when an ático listing's building has that attic floor; half is taken off when it has none. */
+export const ATTIC_POINTS = 8;
+
 // ---------- pure helpers ----------
 /**
  * Penalty for a building far from the listing's map pin: none up to PIN_FREE_M, then linear to PIN_FAR_POINTS at PIN_FAR_M.
@@ -232,6 +235,11 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
   if (m2OnFloor === "fits") { points += 10; reasons.push(`Cadastre: ${best.fit.n} of ${claimedFlatsM2.length} flats on floor ${fl} fit ${basis} ${lbl} (${claimedFlatsM2.join(", ")} m²)`); }
   else if (m2OnFloor === "close") { points += 4; reasons.push(`Cadastre: flats on floor ${fl} are close to ${basis} ${lbl} (${claimedFlatsM2.join(", ")} m²)`); }
   else if (m2OnFloor === "miss") points -= 6;
+  // An ático listing needs a building whose unit list has an attic floor (rare enough in the Cadastre to tell buildings apart).
+  if ((claimed === "AT" || claimed === "SA") && floors.length) {
+    if (floors.includes(claimed)) { points += ATTIC_POINTS; reasons.push(`Cadastre: the building has an attic floor for the listed ${f.floor}`); }
+    else points -= ATTIC_POINTS / 2;
+  }
   return {
     year: mode ?? featureYear,
     residentialFlats: flats.length,
