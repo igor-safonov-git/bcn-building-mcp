@@ -26,6 +26,7 @@ import {
   computeRarity, rarityScope, applyRarity, capSharedExactPair, computeTf, tfScale, TF_ADJUST, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
+import { fetchAddresses, type AddressPoint } from "./cadastreAddress.js";
 import { namesStreet } from "./streetMention.js";
 import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinSignals } from "./portalMetadata.js";
 
@@ -93,6 +94,10 @@ export const PIN_FREE_M = 110;
 export const PIN_FAR_M = 180;
 export const PIN_FAR_POINTS = 25;
 
+/** Added when a building's entrance on the listed street is at the pin, fading with distance. */
+export const FRONTAGE_POINTS = 8;
+export const FRONTAGE_SIGMA_M = 60;
+
 // ---------- pure helpers ----------
 /**
  * Penalty for a building far from the listing's map pin: none up to PIN_FREE_M, then linear to PIN_FAR_POINTS at PIN_FAR_M.
@@ -115,6 +120,21 @@ export function unregisteredCertificate(f: ListingFacts, certs: { energyKwhM2?: 
     listed === undefined || (cert !== undefined && (Math.abs(cert - listed) <= 0.02 * listed || (Number.isInteger(listed) && Math.abs(cert - listed) < 1)));
   return !certs.some((c) => near(f.energyKwhM2, c.energyKwhM2) && near(f.co2KgM2, c.co2KgM2));
 }
+
+/** Per parcel, the distance from the pin to its nearest entrance on the listed street (Cadastre address points). Pure. */
+export function frontageDistances(points: AddressPoint[], street: string, lat: number, lon: number): Map<string, number> {
+  const toks = streetTokens(street);
+  const out = new Map<string, number>();
+  for (const p of points) {
+    const name = deaccent(p.street ?? "").toUpperCase();
+    if (!toks.length || !toks.every((t) => name.includes(t))) continue;
+    const m = Math.round(distanceM(lat, lon, p.lat, p.lon));
+    if (m < (out.get(p.parcelRef) ?? Infinity)) out.set(p.parcelRef, m);
+  }
+  return out;
+}
+
+export const frontagePoints = (m: number) => Math.round(FRONTAGE_POINTS * Math.exp(-(m * m) / (2 * FRONTAGE_SIGMA_M ** 2)) * 10) / 10;
 
 export interface ParcelAnalysis {
   year?: number;
@@ -307,6 +327,8 @@ interface RadiusCtx {
   anomalies: Map<string, Anomaly>;
   /** The pin looks snapped, so its distance to a building says nothing. */
   snappedPin?: boolean;
+  /** Parcel -> distance from the pin to its entrance on the listed street; only when the listing names one. */
+  frontage?: Map<string, number>;
 }
 interface OutsideRadius { parcelRef: string; address?: string; distanceM: number; nearestPointM: number }
 
@@ -490,6 +512,12 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
   if (far) {
     score += far;
     reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
+  }
+  const entrance = c.parcelRef ? ctx.frontage?.get(c.parcelRef) : undefined;
+  if (entrance !== undefined) {
+    const pts = frontagePoints(entrance);
+    score += pts;
+    if (pts >= 1) reasons.push(`its entrance on the listed street is ${entrance} m from the map pin`);
   }
   if (d !== undefined) parcelSig.distance = d <= radius / 3 ? "near" : d <= (2 * radius) / 3 ? "mid" : "far";
   const ref = c.parcelRef;
@@ -729,6 +757,15 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
       warnings.push(fallback
         ? `Description clues (${names}) match none of the ${live.length} candidate parcels — ignored for narrowing, the whole circle was searched.`
         : `Description clues (${names}) narrowed the parcels to inspect from ${live.length} to ${hits}; a follow-up call with exclude_refs = pagination.nextExcludeRefs reaches the others.`);
+    }
+  }
+  // Entrances on the listed street (one request, ahead of the unit lists so a dense circle cannot use it up).
+  if (f.street && !pin.snappedLikely && budget.remaining > RESERVE) {
+    try {
+      ctx.frontage = frontageDistances(await fetchAddresses(bboxAround(lat, lon, radius), budget), f.street, lat, lon);
+    } catch (e) {
+      if (e instanceof BudgetExceededError) budgetHit("street entrance lookup skipped.");
+      else warnings.push(`Cadastre address lookup failed: ${(e as Error).message}`);
     }
   }
   // Core examination comes first: only RESERVE (retries / per-unit fallback) and HUT_HOLD (tourist flats) are kept.

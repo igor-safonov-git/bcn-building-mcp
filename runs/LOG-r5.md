@@ -67,3 +67,15 @@ Penalty only: 0 up to 110 m (≈ 95th percentile of real Habitaclia train pin er
 Caveats: (1) threshold and size were picked from several variants on these same train sets; (2) pisos pins are synthetic,
 85–110 m from the truth, so a 110 m free zone never penalises a true pisos building by construction; (3) shapes that reward
 nearness helped Habitaclia and hurt pisos, and were not used.
+
+## R5-5 H14 street frontage — KEPT
+With a listed street (and a pin that is not snapped), one Cadastre address request; a parcel gets up to +8 (σ = 60 m) by the
+distance from the pin to its nearest entrance on that street.
+| split | top-1 | top-3 | top-5 | MRR | wrong high | refused |
+|---|---|---|---|---|---|---|
+| hab | 73→75 | 99→102 | 108→110 | 0.6440→0.6600 | 0 | 14→14 (Overpass) |
+| pisos | 29 | 38 | 39 | 0.4703 | 0 | 0 |
+9 better, 0 worse. **pisos cases carry no `street` fact, so pisos says nothing about this change.**
+Also screened (hab, unfilled): using the entrance distance only inside the H13 penalty (0.6442, no gain); the same bonus on the
+footprint-centre distance as a control (0.6512); σ 40 / 90, weight 5 / 14 (0.650–0.663). Middle setting taken, not the best.
+Only 24/126 pins lie within 10 m of an entrance on the listed street; median pin-to-street-entrance distance 27 m.
