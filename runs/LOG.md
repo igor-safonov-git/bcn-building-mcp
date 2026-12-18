@@ -45,3 +45,10 @@ independently of the train cases.
 | R2-002 | …and push it to the back of the unit-list queue (38 cap) | queue order: a negative certificate score counts as 0 | 16→16 | 25→25 | 0.3172→0.3165 | 0 | reverted |
 | R2-003 | agents copy the built m² from the Cadastre | +10 when a flat on the claimed floor has the listed built m² (±1 m²). Value chosen from 3/6/10/15/25: every value raised train MRR (0.331–0.347); choosing by 5-fold CV gives held-out MRR 0.325 vs 0.317, top-3 29 vs 25, top-1 15 vs 16 | 16→18 | 25→29 | 0.3172→0.3429 | 0 | **kept** |
 | R2-004 | mixed-use parcels filed under their main use are dropped | keep a non-residential parcel that has registered dwellings | 16→16 | 25→25 | +0.0001 (one case, rank 15→14) | 0 | reverted (noise; the office-coded miss has 0 dwellings on the map) |
+| R2-005 | Cadastre attic levels (`+1`, `+2`) are not read as ático / top floor | parse `+N` unit floors as ático | 18→18 | 29→29 | 0.3429→0.3405 | 0 | reverted (a real parsing gap, but no train gain) |
+| R2-006 | ground-floor flats are coded EN / PR, so "bajo" finds no flat | read the neighbouring low-floor code when the claimed one is absent | 18→18 | 29→28 | 0.3429→0.3409 | 0 | reverted |
+| R2-007 | other flats' certificates, retested after 003 | same as R2-001 | 18→18 | 29→29 | 0.3429→0.3384 | 0 | reverted |
+| R2-008 | the listing's usable area is often the certificate's area | 35 points (not 25) when they agree within 1 m² | 18→17 | 29→28 | 0.3429→0.3353 | 0 | reverted |
+
+Stopped after R2-008: five consecutive iterations (004–008) without a kept change. The holdout set was not read or run before
+this point in Round 2.
