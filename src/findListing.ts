@@ -359,6 +359,9 @@ export function recencyPoints(c: EnergyCert, f: ListingFacts, s: Signals): { pts
   return { pts: 0 };
 }
 
+/** Scores are points with one decimal: keeps IEEE-754 artifacts (64.10000000000001) out of the output and out of tie checks. */
+export const roundScore = (n: number) => Math.round(n * 10) / 10;
+
 export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number): { score: number; reasons: string[]; signals: Signals } {
   let score = 0;
   const cost = (points: number) => (f.unregisteredEnergy ? 0 : points);
@@ -410,7 +413,7 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
   if (reasonMatches(c.reason, f.operation) && signals.floor !== "miss" && signals.area !== "miss") {
     score += 2; signals.reason = "match"; reasons.push(`certificate issued for ${f.operation === "rent" ? "rental" : "sale"} (${c.reason})`);
   }
-  return { score, reasons, signals };
+  return { score: roundScore(score), reasons, signals };
 }
 
 // ---------- confidence (pure) ----------
@@ -640,7 +643,7 @@ export function applyRarity(buildings: CandidateBuilding[], rarity: Rarity | und
       b.bestScore += RARITY_FEW_BONUS;
       reasons.push(`only ${rarity.count} buildings in ${rarity.scope} match kWh+CO₂`);
     } else continue;
-    b.score = b.bestScore;
+    b.score = b.bestScore = roundScore(b.bestScore);
     b.reasons = reasons;
   }
   return sortBuildings(buildings);
@@ -655,8 +658,13 @@ export function applyRarity(buildings: CandidateBuilding[], rarity: Rarity | und
 export function capSharedExactPair(buildings: CandidateBuilding[], certs: EnergyCert[], f: ListingFacts): CandidateBuilding[] {
   const { energyKwhM2: kwh, co2KgM2: co2 } = f;
   if (kwh === undefined || co2 === undefined) return buildings;
-  const same = (listed: number, cert?: number) =>
-    cert !== undefined && (Math.abs(cert - listed) <= 0.05 || (Number.isInteger(listed) && Math.abs(cert - listed) < 1));
+  // as close as the listing's own precision allows: 143.02 is not 142.99, but 143 stands for anything under one unit away
+  const same = (listed: number, cert?: number) => {
+    if (cert === undefined) return false;
+    const d = Math.abs(cert - listed);
+    if (Number.isInteger(listed)) return d < 1;
+    return d <= (Math.abs(listed * 10 - Math.round(listed * 10)) < 1e-6 ? 0.0501 : 0.0051);
+  };
   const keys = new Set(certs.filter((c) => same(kwh, c.energyKwhM2) && same(co2, c.co2KgM2) && numberAllowed(houseNumber(c), f)).map(rarityKey));
   if (keys.size < 2) return buildings;
   for (const b of buildings) {
@@ -876,8 +884,7 @@ async function breakTies(ranked: CandidateBuilding[], f: ListingFacts, budget: B
       b.cadastreAddresses = cadastreAddressesOf(units);
       b.cadastre = { year: an.year, residentialFlats: an.residentialFlats, nonFlatUnitsExcluded: an.excludedUnits, residentialFloors: an.floors, claimedFloorExists: an.floorExists, claimedFloorFlatsM2: an.claimedFlatsM2, examined: true };
       b.signals = { ...b.signals, floorExists: an.floorExists, m2OnFloor: an.m2OnFloor };
-      b.bestScore += an.points;
-      b.score = b.bestScore;
+      b.score = b.bestScore = roundScore(b.bestScore + an.points);
       b.reasons = [...new Set([...(b.reasons ?? []), ...an.reasons])];
       if (an.floorExists === "no" && b.confidence !== "low") {
         b.confidence = b.confidence === "high" ? "medium" : "low";

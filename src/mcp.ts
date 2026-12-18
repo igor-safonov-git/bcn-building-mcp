@@ -176,10 +176,33 @@ export interface ServerOptions {
   remotePass?: PassRunner;
   /** Subrequests this invocation may make in total (Cloudflare: 50 on the free plan). Limits in-process passes. Absent = no limit (Node). */
   platformSubrequestLimit?: number;
+  /**
+   * Load the data files a tool is about to use (the Worker loads them lazily from its static assets). Returns the asset
+   * requests made, which come off that tool's budget. Absent = the host loaded everything already (Node).
+   */
+  ensureAssets?: (need: AssetNeed) => Promise<number>;
 }
 
+/** What one call needs from the prepared data files. */
+export interface AssetNeed { barris?: boolean; transit?: boolean; layers?: boolean; parcels?: boolean }
+
+/** Which data files a listing search reads (noise / heritage are only used by screen_building). Pure. */
+export const findAssetNeed = (f: ListingFacts): AssetNeed => {
+  // Radius mode (a pin, no certificate number) reads the static building index, and needs the barri outlines to know the
+  // circle is inside the city.
+  const radius = f.lat !== undefined && f.lon !== undefined && !f.certNumber?.trim();
+  return {
+    barris: !!(radius || f.neighbourhood || f.portalMetadata),
+    transit: !!(f.description?.trim() || f.poiConstraints?.length),
+    parcels: radius,
+  };
+};
+
 export function buildServer(opts: ServerOptions = {}) {
-  const newBudget = () => new Budget(SUBREQUEST_CAP, opts.preSpentSubrequests);
+  const newBudget = (spent = opts.preSpentSubrequests ?? 0) => new Budget(SUBREQUEST_CAP, spent);
+  /** Load what a listing search reads; returns the subrequests this invocation has made before the search starts. */
+  const spentAfterAssets = async (f: ListingFacts, need = findAssetNeed(f)) =>
+    (opts.preSpentSubrequests ?? 0) + ((await opts.ensureAssets?.(need)) ?? 0);
   const server = new McpServer({ name: "bcn-building", version: "0.2.0" });
 
   server.registerTool(
@@ -206,6 +229,7 @@ export function buildServer(opts: ServerOptions = {}) {
       },
     },
     async ({ address_or_ref, certificates, claimed_area_m2, claimed_floor, unit_detail, layers }) => {
+      if (layers !== false) await opts.ensureAssets?.({ transit: true, layers: true });
       const r = await screen(address_or_ref, {
         certificates: certificates ?? 5,
         claimedAreaM2: claimed_area_m2,
@@ -410,8 +434,9 @@ export function buildServer(opts: ServerOptions = {}) {
       if (hasPin && (a.lat === undefined || a.lon === undefined))
         return { content: [{ type: "text", text: "`lat` and `lon` must be given together." }], isError: true };
       try {
-        const budget = newBudget();
-        const r = await findListing(toFacts(a), a.top, 5, budget);
+        const facts = toFacts(a);
+        const budget = newBudget(await spentAfterAssets(facts));
+        const r = await findListing(facts, a.top, 5, budget);
         return await answer(r, a.verbosity, a.include_facade_photos, budget);
       } catch (e) {
         return { content: [{ type: "text", text: `find_listing_building failed: ${(e as Error).message}` }], isError: true };
@@ -442,10 +467,14 @@ export function buildServer(opts: ServerOptions = {}) {
       if (a.lat === undefined || a.lon === undefined)
         return { content: [{ type: "text", text: "identify_listing needs `lat` + `lon` (the listing's approximate map pin). With a street or a certificate number, use find_listing_building." }], isError: true };
       try {
-        const local: PassRunner = (f, top) => findListing(f, top, 5, newBudget()) as unknown as Promise<PassResult>;
+        const facts = toFacts(a as FindArgs);
+        // With remote passes this invocation searches nothing itself: each pass loads the building index in its own.
+        const need = findAssetNeed(facts);
+        const spent = await spentAfterAssets(facts, opts.remotePass ? { ...need, parcels: false } : need);
+        const local: PassRunner = (f, top) => findListing(f, top, 5, newBudget(spent)) as unknown as Promise<PassResult>;
         // Where the passes run decides how many this invocation can afford.
-        const passLimit = opts.remotePass || opts.platformSubrequestLimit === undefined ? undefined : passesAffordable(opts.platformSubrequestLimit, opts.preSpentSubrequests ?? 0, SUBREQUEST_CAP);
-        const r = await sweepListing(toFacts(a as FindArgs), opts.remotePass ?? local, {
+        const passLimit = opts.remotePass || opts.platformSubrequestLimit === undefined ? undefined : passesAffordable(opts.platformSubrequestLimit, spent, SUBREQUEST_CAP);
+        const r = await sweepListing(facts, opts.remotePass ?? local, {
           top: a.top, maxPasses: a.max_passes, stopAtHigh: a.stop_at_high, passLimit,
           how: opts.remotePass ? "one Worker invocation per pass (service binding)" : "in-process",
         });

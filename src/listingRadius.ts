@@ -23,7 +23,7 @@ import { bboxAround, tileBBox, distanceM, distToBBox } from "./geo.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, yearPoints, floorCode, usableArea, builtArea,
   numberAllowed, streetTokens, deaccent, buildWhere, houseNumber, DEFAULT_RADIUS_M, MAX_RADIUS_M,
-  computeRarity, rarityScope, applyRarity, capSharedExactPair, computeTf, tfScale, TF_ADJUST, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
+  computeRarity, rarityScope, applyRarity, capSharedExactPair, roundScore, computeTf, tfScale, TF_ADJUST, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
 import { findBarri, metresOutside, barrisLoaded, insideBarcelona, type Barri } from "./barris.js";
@@ -637,6 +637,7 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     reasons.push(`outside ${ctx.barri.name}, the barri the listing states`);
   }
   if (d !== undefined) parcelSig.distance = d <= radius / 3 ? "near" : d <= (2 * radius) / 3 ? "mid" : "far";
+  score = roundScore(score);
   const ref = c.parcelRef;
   const cand: CandidateBuilding = {
     number,
@@ -860,6 +861,17 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   const earlier = live.filter((c) => excludeSet.has(c.parcelRef!)); // examined by earlier pages, list cached
   const known = [...earlier, ...live.filter((c) => !excludeSet.has(c.parcelRef!) && peek(unitListKey(c.parcelRef!))).sort(order).slice(0, MAX_EXAMINED)];
   let fresh = live.filter((c) => !peek(unitListKey(c.parcelRef!)));
+  // A block-sharded store (KV) answers many parcels per read: take its hits first, so that one pass covers a warm area.
+  const store = getPreIndex();
+  if (store?.prefetchUnitBlocks && fresh.length) {
+    const hits = await store
+      .prefetchUnitBlocks([...fresh].sort(order).map((c) => c.parcelRef!), budget, { keepFree: RESERVE + 6, maxBlocks: 16, maxConsecutiveEmpty: 4 })
+      .catch(() => new Map<string, CadastreUnit[]>());
+    for (const [ref, units] of hits) seed(unitListKey(ref), { units, list: [], errors: [] });
+    const taken = new Set(fresh.filter((c) => hits.has(c.parcelRef!)).sort(order).slice(0, Math.max(0, MAX_EXAMINED - (known.length - earlier.length))));
+    known.push(...taken);
+    fresh = fresh.filter((c) => !taken.has(c));
+  }
   // Places the description names shrink the circle before any unit list is requested.
   let searchNarrowing: SearchNarrowing | undefined;
   let outsideAnchors: Cand[] = []; // only when the listing names a street: may take the slots the anchors leave unused
@@ -897,7 +909,10 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
       else warnings.push(`Cadastre address lookup failed: ${(e as Error).message}`);
     }
   }
-  // Core examination comes first: only RESERVE (retries / per-unit fallback) and HUT_HOLD (tourist flats) are kept.
+  // Core examination comes first: only RESERVE (retries / per-unit fallback) and HUT_HOLD (tourist flats) are kept — and,
+  // with a write-back store, a few requests (held, so no retry can spend them) to save what is read now for later searches.
+  const flushReserve = store?.flushUnitLists && budget.remaining > RESERVE + 6 ? Math.min(4, Math.max(2, Math.floor((budget.remaining - RESERVE) / 8))) : 0;
+  budget.hold(flushReserve);
   const K = Math.max(0, Math.min(MAX_PARCEL_DETAIL, MAX_EXAMINED - (known.length - earlier.length), budget.remaining - RESERVE));
   // An entrance on the listed street outweighs the description's places.
   const onStreet = outsideAnchors.filter((c) => ctx.frontage?.has(c.parcelRef!));
@@ -910,6 +925,9 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   const shortlist = [...known, ...picked];
 
   const { failed, skipped } = await examineShortlist(shortlist, ctx);
+  // Unit lists just read from the live Cadastre go to the self-filling store, if one is bound (never at the cost of the reserve).
+  budget.unhold(flushReserve);
+  await store?.flushUnitLists?.(budget, RESERVE).catch(() => 0);
   if (picked.some((c) => c.detailed)) {
     const lists: Lists = { ...stored };
     for (const c of shortlist) {
@@ -918,8 +936,6 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     }
     await bundlePut(setKey, lists, budget);
   }
-  // Unit lists just read from the live Cadastre go to the self-filling store, if one is bound (never at the cost of the reserve).
-  await getPreIndex()?.flushUnitLists?.(budget, RESERVE).catch(() => 0);
   // Rare fallback: the list lacked use/area -> read a capped number of units for the top candidates only.
   const needDetail = shortlist.filter((c) => c.units?.length && !c.units.every((u) => u.use !== undefined)).sort(order).slice(0, DETAIL_TOP);
   for (const c of needDetail) {

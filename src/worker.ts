@@ -1,7 +1,7 @@
 // Cloudflare Worker entry: same routes and behaviour as src/server.ts (Express),
 // using the SDK's Web Standard Streamable HTTP transport (the core that the Node transport wraps).
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { buildServer } from "./mcp.js";
+import { buildServer, findAssetNeed, type AssetNeed } from "./mcp.js";
 import { healthBody, VersionMetadata } from "./buildInfo.js";
 import { fetchLayerJson } from "./assetLoader.js";
 import { setLayerData, layersLoaded } from "./layers.js";
@@ -67,25 +67,28 @@ export function remotePassRunner(self: { fetch(req: Request): Promise<Response> 
   };
 }
 
-let assetsTried = false;
+let layersTried = false;
 /**
- * Load prepared layer files from the ASSETS binding once per isolate (no-op if not bound / not deployed). Returns how many
- * asset requests this invocation made: they count against Cloudflare's 50-subrequest limit like any other fetch.
+ * Load the needed prepared files from the ASSETS binding, once per isolate (no-op if not bound / not deployed). Lazy because
+ * parsing them costs CPU: heritage.json and noise.json alone are ~200 ms. Returns how many asset requests this call made:
+ * they count against Cloudflare's 50-subrequest limit like any other fetch. A request arriving while another one is still
+ * loading loads for itself (no promise is shared between requests).
  */
-async function loadLayerAssets(env: Env, origin: string): Promise<number> {
+async function loadAssets(env: Env, origin: string, need: AssetNeed): Promise<number> {
   if (!env.ASSETS) return 0;
   let requests = 0;
   const assets = { fetch: (r: Request) => { requests++; return env.ASSETS!.fetch(r); } };
   const get = (name: string) => fetchLayerJson(assets, origin, name);
-  // Compact metro/rail exits for "2 min from Verdaguer" (transit.json.gz). Before the once-only gate: a request arriving while
-  // another one is still loading must not run without them (each loads for itself; no promise is shared between requests).
-  if (!transitLoaded()) setTransitData(await get("transit.json"));
-  if (!barrisLoaded()) setBarriData(await get("barris.json"));
-  if (!parcelsSummaryLoaded()) setParcelsSummaryData(await get("parcels-summary.json"));
-  if (assetsTried) return requests;
-  assetsTried = true;
-  const have = layersLoaded();
-  setLayerData({ noise: have.noise ? undefined : await get("noise.json"), heritage: have.heritage ? undefined : await get("heritage.json") });
+  // Compact metro/rail exits for "2 min from Verdaguer" (transit.json.gz).
+  if (need.transit && !transitLoaded()) { const d = await get("transit.json"); if (d) setTransitData(d); }
+  if (need.barris && !barrisLoaded()) { const d = await get("barris.json"); if (d) setBarriData(d); }
+  // Static building index: a pin search inside the city reads it instead of the live Cadastre map.
+  if (need.parcels && !parcelsSummaryLoaded()) { const d = await get("parcels-summary.json"); if (d) setParcelsSummaryData(d); }
+  if (need.layers && !layersTried) {
+    const have = layersLoaded();
+    setLayerData({ noise: have.noise ? undefined : await get("noise.json"), heritage: have.heritage ? undefined : await get("heritage.json") });
+    layersTried = true;
+  }
   return requests;
 }
 
@@ -112,7 +115,7 @@ export default {
       let body: { facts?: ListingFacts; top?: number };
       try { body = JSON.parse(await request.text()); } catch { return new Response("invalid json", { status: 400 }); }
       if (!body?.facts || typeof body.facts !== "object") return new Response("facts required", { status: 400 });
-      const spent = await loadLayerAssets(env, url.origin);
+      const spent = await loadAssets(env, url.origin, findAssetNeed(body.facts));
       return withRequestContext(contextFromEnv(env, url.origin), async () => {
         try {
           const top = Math.max(1, Math.min(30, Number(body.top) || 10));
@@ -144,11 +147,10 @@ export default {
       }
     }
 
-    const assetRequests = await loadLayerAssets(env, url.origin);
     // Pre-index, fitted likelihood ratios and ranking are per request (context.ts), read from the bindings.
     return withRequestContext(contextFromEnv(env, url.origin), async () => {
       const server = buildServer({
-        preSpentSubrequests: assetRequests,
+        ensureAssets: (need) => loadAssets(env, url.origin, need),
         remotePass: env.SELF ? remotePassRunner(env.SELF, internal) : undefined,
         platformSubrequestLimit: Number(env.SUBREQUEST_LIMIT) > 0 ? Number(env.SUBREQUEST_LIMIT) : DEFAULT_PLATFORM_LIMIT,
       });

@@ -39,6 +39,10 @@ export class Budget {
   release() {
     this.held = 0;
   }
+  /** Give back `n` held units, leaving other holds in place. */
+  unhold(n: number) {
+    this.held = Math.max(0, this.held - n);
+  }
   take(n = 1) {
     if (this.used + n > this.cap - this.held) {
       this.refused++;

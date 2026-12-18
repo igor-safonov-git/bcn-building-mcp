@@ -30,9 +30,37 @@ export function parseGeocoder(json: { features?: PeliasFeature[] }): GeoResult |
   };
 }
 
+// ICGC only knows Catalan street types: "Calle del Rec, 22" resolves to "Carrer del Call 22".
+// A full word must be followed by a space; an abbreviation with a dot, slash or ordinal may be glued to the name.
+const STREET_PREFIXES: [string, RegExp][] = (
+  [
+    ["Carrer", String.raw`calle(?!\S)|c/\.?|c\.`],
+    ["Avinguda", String.raw`avenida(?!\S)|avda(?!\p{L})\.?|av\.`],
+    ["Plaça", String.raw`plaza(?!\S)|pza(?!\p{L})\.?|pl\.`],
+    ["Passeig", String.raw`paseo(?!\S)|p\.?º|pso\.`],
+    ["Passatge", String.raw`pasaje(?!\S)|pje(?!\p{L})\.?`],
+    ["Travessera", String.raw`traves[ií]a(?!\S)|trav\.`],
+    ["Camí", String.raw`camino(?!\S)|cno\.`],
+    ["Carretera", String.raw`carretera(?!\S)|ctra\.`],
+    ["Ronda", String.raw`ronda(?!\S)|rda\.`],
+    ["Rambla", String.raw`rambla(?!\S)|rbla\.`],
+  ] as const
+).map(([catalan, forms]) => [catalan, new RegExp(String.raw`^\s*(?:${forms})\s*`, "iu")]);
+
+/** Rewrites a leading Spanish or abbreviated street type in Catalan; any other address is returned unchanged. */
+export function normaliseCatalanAddress(address: string): string {
+  for (const [catalan, prefix] of STREET_PREFIXES) {
+    const m = prefix.exec(address);
+    if (!m) continue;
+    const rest = address.slice(m[0].length);
+    return rest ? `${catalan} ${rest}` : catalan;
+  }
+  return address;
+}
+
 export async function geocode(address: string): Promise<GeoResult | null> {
   const url =
     "https://eines.icgc.cat/geocodificador/cerca?" +
-    new URLSearchParams({ text: address, layers: "address", size: "1" });
+    new URLSearchParams({ text: normaliseCatalanAddress(address), layers: "address", size: "1" });
   return parseGeocoder(await getJson(url));
 }
