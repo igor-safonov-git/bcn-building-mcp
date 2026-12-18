@@ -237,7 +237,7 @@ export function yearTier(f: ListingFacts, year?: number, energyHit = false): num
 }
 const energyHitOf = (c: { b?: CandidateBuilding & { _all?: CandidateCert[] } }) => {
   const s = (c.b?._all ?? c.b?.matches)?.[0]?.signals;
-  return s?.kwh === "exact" || s?.kwh === "close";
+  return !!s?.kwh && s.kwh !== "miss";
 };
 /** Position of a candidate: Cadastre footprint centre, else the ICAEN pin. */
 const pos = (c: { feat?: ParcelFeature; b?: CandidateBuilding }) =>
