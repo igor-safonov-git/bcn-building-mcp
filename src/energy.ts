@@ -14,12 +14,18 @@ const PLACEHOLDER_PAIRS: [number, number][] = [
 /** Values no real certificate carries, whatever the other figure is. */
 const isSentinel = (v: number) => v === 999 || v === 999.9 || v >= 9999;
 
+/** A kilowatt-hour of any fuel emits well under this many kg of CO₂ (typically about a fifth): a higher figure is a typing error. */
+const MAX_CO2_PER_KWH = 0.5;
+
 /** Which of the listing's energy figures are dummies? Undefined when they look like real values. */
 export function detectPlaceholderEnergy(energy: number | undefined, co2: number | undefined): IgnoredEnergy | undefined {
   if (energy !== undefined && co2 !== undefined && PLACEHOLDER_PAIRS.some(([e, c]) => e === energy && c === co2))
     return { energy_kwh_m2: energy, co2_kg_m2: co2, reason: `${energy}/${co2} is a known placeholder pair` };
   const bad = (v: number | undefined): v is number => v !== undefined && (!Number.isFinite(v) || v <= 0 || isSentinel(v));
-  if (!bad(energy) && !bad(co2)) return undefined;
+  if (!bad(energy) && !bad(co2)) {
+    if (energy === undefined || co2 === undefined || co2 <= energy * MAX_CO2_PER_KWH) return undefined;
+    return { co2_kg_m2: co2, reason: `${co2} kg CO₂ is impossible next to ${energy} kWh/m² (a typing error)` };
+  }
   return {
     ...(bad(energy) ? { energy_kwh_m2: energy } : {}),
     ...(bad(co2) ? { co2_kg_m2: co2 } : {}),
