@@ -110,3 +110,13 @@ Meets the rule; it is noise-level.
 ## R5-8 quietness / arterial cues — SKIPPED (not measured)
 Habitaclia cases already name the street, so candidates mostly share its noise level, and "tranquilo" is routine listing
 language. Little expected signal for another data dependency in scoring.
+
+## Final verification and holdout (single run, code frozen at 8ef78c8)
+npm run build, npm test (306/306), npm run build:worker: pass. Baseline run from a temporary worktree of 614dc13 (removed
+afterwards). Fill pass with all hosts, then clean mixed pass (`runs/r5-holdout.sh`); baseline Habitaclia was re-run once to
+record one Open Data BCN answer that had failed transiently. Only Overpass refused (3 per build on Habitaclia holdout).
+| split | build | top-1 | top-3 | top-5 | MRR | wrong high |
+|---|---|---|---|---|---|---|
+| hab holdout | base → final | 28→30 | 40→44 | 45→46 | 0.5958→0.6309 | 0→0 |
+| pisos holdout | base → final | 9→8 | 13→16 | 16→16 | 0.3776→0.3796 | 0→0 |
+See REPORT-r5.md.
