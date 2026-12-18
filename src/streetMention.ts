@@ -40,7 +40,10 @@ function pattern(address: string): RegExp | undefined {
     return OPTIONAL.has(w) && core.length > 1 ? `(?:${token}${FILLER}*)?` : `${token}${i < core.length - 1 ? `${FILLER}*` : ""}`;
   }).join("");
   const own = type ? `|${type[1]}` : "";
-  return new RegExp(String.raw`(?<![a-z])(?:(?:${GENERIC}${own})\s*${FILLER}*){1,2}${body}(?![a-z0-9])`, "g");
+  // "Inmueble situado en nou de la rambla de Barcelona": no street word. Only for names of two words or more (one word is as
+  // likely a district), and only when the town or a house number follows.
+  const bare = core.length > 1 && !type ? String.raw`|(?<=\b(?:situad|ubicad)[oa] en )${body}(?= de barcelona|,? \d)` : "";
+  return new RegExp(String.raw`(?<![a-z])(?:(?:(?:${GENERIC}${own})\s*${FILLER}*){1,2}${body}(?![a-z0-9])${bare})`, "g");
 }
 
 /** A house number written straight after a street name: ", 42", " n.º 42", " número 42" — not a distance, floor or size. */

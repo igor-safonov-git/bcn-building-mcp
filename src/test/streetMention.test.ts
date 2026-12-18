@@ -29,3 +29,10 @@ test("the house number counts only when it is the candidate's own and is a numbe
   assert.equal(namesStreet("en la calle Estadella, 42 m² útiles", ["Carrer ESTADELLA 42"]), "street");
   assert.equal(namesStreet("calle Estadella 3ª planta", ["Carrer ESTADELLA 3"]), "street");
 });
+
+test("an address without a street word: a name of two words or more, followed by the town or a number", () => {
+  assert.ok(names("Inmueble situado en nou de la rambla de barcelona", "Carrer NOU DE LA RAMBLA 125"));
+  assert.ok(!names("situado en el barrio de sant antoni de barcelona", "Carrer SANT ANTONI 3"));
+  assert.ok(!names("ubicado en sants de barcelona", "Calle SANTS 323"));
+  assert.ok(!names("situado en nou de la rambla y alrededores", "Carrer NOU DE LA RAMBLA 125"));
+});
