@@ -28,6 +28,7 @@ export interface ListingFacts {
   certNumber?: string; // ICAEN registration number (num_cas): direct lookup, beats every other input
   street?: string; // "Carrer de Pallars" — optional when lat/lon, cert_number or a kWh/CO₂ value are given
   municipality?: string; // "Barcelona" (street-only lookups default to Barcelona)
+  neighbourhood?: string; // the barri the portal states ("el Putxet i el Farró"); radius mode, Barcelona
   lat?: number; // the portal's approximate map pin
   lon?: number;
   radiusM?: number; // default 150, max 300 (only with lat/lon)
@@ -38,6 +39,7 @@ export interface ListingFacts {
   usableM2?: number; // useful area (útil) when the listing shows both: compared directly with ICAEN, tightly
   floor?: string; // "3", "bajo", "principal", "ático", "entresuelo"
   altFloor?: string; // set internally: the description states another floor than `floor`; both are treated as possible
+  tf?: TfStats; // set internally: how common each value is among the certificates searched
   unregisteredEnergy?: boolean; // set internally: no certificate nearby agrees with the listing's figures, so a mismatch costs nothing
   yearBuilt?: number;
   energyLetter?: string; // A–G as shown in listing
@@ -226,6 +228,45 @@ export function floorPoints(listing?: string, cert?: string, opts: { duplex?: bo
 }
 
 // ---------- scoring (pure, deterministic) ----------
+/** A letter, year or size that many certificates nearby share says less than a rare one: match points are scaled by rarity. */
+export const TF_ADJUST = true;
+export const TF_CLAMP: [number, number] = [0.5, 2];
+/** Two certificate areas within this share of each other count as "the same size" for its frequency. */
+export const TF_AREA_BAND = 0.05;
+/** Under this many certificates a frequency is mostly chance, so nothing is scaled. */
+export const TF_MIN_CERTS = 20;
+
+type TfKind = "letter" | "year" | "area";
+/** How common each value is among the certificates searched, and the typical (median) frequency to compare with. */
+export type TfStats = Record<TfKind, { freq: (v: string | number) => number; median: number }>;
+
+export function computeTf(certs: EnergyCert[]): TfStats | undefined {
+  if (certs.length < TF_MIN_CERTS) return undefined;
+  const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 1; };
+  const exact = (values: (string | number)[]) => {
+    const n = new Map<string | number, number>();
+    for (const v of values) n.set(v, (n.get(v) ?? 0) + 1);
+    const freq = (v: string | number) => Math.max(1, n.get(v) ?? 0) / Math.max(1, values.length);
+    return { freq, median: median(values.map(freq)) };
+  };
+  const areas = certs.map((c) => c.areaM2).filter((a): a is number => !!a);
+  const areaFreq = (v: string | number) => Math.max(1, areas.filter((a) => Math.abs(a - Number(v)) <= TF_AREA_BAND * Number(v)).length) / Math.max(1, areas.length);
+  return {
+    letter: exact(certs.flatMap((c) => (c.energyLetter ? [c.energyLetter.toUpperCase()] : []))),
+    year: exact(certs.flatMap((c) => (c.yearBuilt ? [c.yearBuilt] : []))),
+    area: { freq: areaFreq, median: median(areas.map(areaFreq)) },
+  };
+}
+
+/** `pts` scaled by log(1/frequency) / log(1/median frequency), clamped. Penalties are not scaled. Pure. */
+export function tfScale(pts: number, tf: TfStats | undefined, kind: TfKind, value: string | number | undefined): number {
+  if (!tf || pts <= 0 || value === undefined) return pts;
+  const { freq, median } = tf[kind];
+  if (median >= 1) return pts;
+  const w = Math.log(1 / freq(value)) / Math.log(1 / median);
+  return Math.round(pts * Math.min(TF_CLAMP[1], Math.max(TF_CLAMP[0], w)) * 10) / 10;
+}
+
 export const yearPoints = (listing: number | undefined, year: number | undefined, src: string) => {
   if (!listing || !year) return { pts: 0 as number, reasons: [] as string[], sig: undefined as Signals["year"] };
   const d = Math.abs(year - listing);
@@ -338,14 +379,14 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
     else { score -= truncated(f.co2KgM2, c.co2KgM2) ? 0 : cost(5); signals.co2 = "miss"; }
   }
   if (f.energyLetter && c.energyLetter) {
-    if (c.energyLetter.toUpperCase() === f.energyLetter.toUpperCase()) { score += 10; reasons.push(`letter ${c.energyLetter}`); signals.letter = "match"; }
+    if (c.energyLetter.toUpperCase() === f.energyLetter.toUpperCase()) { score += tfScale(10, f.tf, "letter", c.energyLetter.toUpperCase()); reasons.push(`letter ${c.energyLetter}`); signals.letter = "match"; }
     else { score -= cost(10); signals.letter = "miss"; }
   }
   // A whole-building certificate carries the building's area and no floor: neither can be held against one flat.
   const whole = isWholeBuildingCert(c);
   if (whole) reasons.push("whole-building certificate (its area and floor are not compared with the flat)");
   const ap = whole ? undefined : areaPoints(f, c.areaM2);
-  if (ap) { score += ap.pts; reasons.push(ap.why); if (ap.sig) signals.area = ap.sig; }
+  if (ap) { score += tfScale(ap.pts, f.tf, "area", c.areaM2); reasons.push(ap.why); if (ap.sig) signals.area = ap.sig; }
   let fp = whole ? { pts: 0 } as ReturnType<typeof floorPoints> : floorPoints(f.floor, c.floor, { duplex: f.isDuplex });
   if (f.altFloor && !whole) {
     // Listing text and floor parameter disagree: a certificate for the text's floor counts as a near (not exact) match.
@@ -359,7 +400,7 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
   else if (fp.pts === 7) signals.floor = "near";
   else if (fp.pts < 0) signals.floor = "miss";
   const yp = yearPoints(f.yearBuilt, yearOverride ?? c.yearBuilt, yearOverride ? "Cadastre year" : "year");
-  score += yp.pts;
+  score += tfScale(yp.pts, f.tf, "year", yearOverride ?? c.yearBuilt);
   reasons.push(...yp.reasons);
   if (yp.sig) signals.year = yp.sig;
   const hp = heatingPoints(f.heatingFuel, c);
@@ -605,6 +646,27 @@ export function applyRarity(buildings: CandidateBuilding[], rarity: Rarity | und
   return sortBuildings(buildings);
 }
 
+/**
+ * An exact kWh/m² + CO₂ pair identifies a building only if no other building in the search scope registered the same pair —
+ * at the precision the listing shows it: portals drop decimals, so a whole-number figure stands for any certificate under one
+ * unit away, and which of those happens to lie within ±0.05 says nothing. When two or more buildings share the pair, none of
+ * them may stay `high`. Call after applyRarity. Mutates `buildings`.
+ */
+export function capSharedExactPair(buildings: CandidateBuilding[], certs: EnergyCert[], f: ListingFacts): CandidateBuilding[] {
+  const { energyKwhM2: kwh, co2KgM2: co2 } = f;
+  if (kwh === undefined || co2 === undefined) return buildings;
+  const same = (listed: number, cert?: number) =>
+    cert !== undefined && (Math.abs(cert - listed) <= 0.05 || (Number.isInteger(listed) && Math.abs(cert - listed) < 1));
+  const keys = new Set(certs.filter((c) => same(kwh, c.energyKwhM2) && same(co2, c.co2KgM2) && numberAllowed(houseNumber(c), f)).map(rarityKey));
+  if (keys.size < 2) return buildings;
+  for (const b of buildings) {
+    if (b.confidence !== "high" || !keys.has(b.parcelRef ?? `#${b.address ?? "?"}`)) continue;
+    b.confidence = "medium";
+    b.confidenceWhy = `${keys.size} buildings in the search scope have a certificate with these kWh/m² and CO₂ figures`;
+  }
+  return buildings;
+}
+
 // ---------- energy figures nobody has ----------
 /**
  * Listing figures that match no certificate anywhere in the town are wrong (rounded, estimated, made up): scoring them
@@ -724,7 +786,7 @@ const placeholderOnlyResult = (f: ListingFacts, budget: Budget) => ({
 
 /** The echoed query without bulky caller payloads (duplicate listings, page data). */
 function publicQuery(q: ListingFacts): ListingFacts {
-  const { crossPortalListings, portalMetadata, photoHashes, widenSnappedPin, altFloor, ...rest } = q;
+  const { crossPortalListings, portalMetadata, photoHashes, widenSnappedPin, altFloor, tf, ...rest } = q;
   return rest;
 }
 
@@ -832,7 +894,7 @@ async function findByStreet(f: ListingFacts, topBuildings: number, crossCheck: n
   const warnings: string[] = [];
   const certs = await fetchStreetCerts(f, 20000, budget);
   const checked = await ignoreUnmatchedEnergy(f, certs, budget, warnings);
-  f = checked.facts;
+  f = TF_ADJUST ? { ...checked.facts, tf: computeTf(certs) } : checked.facts;
   const streets = [...new Set(certs.map((c) => c.address?.replace(/\s*\d+[A-Z]?\s*$/i, "")))].slice(0, 10);
   const postcodes = [...new Set(certs.map((c) => c.postalCode).filter(Boolean))].sort();
   if (!f.postalCode && postcodes.length > 1)
@@ -844,6 +906,7 @@ async function findByStreet(f: ListingFacts, topBuildings: number, crossCheck: n
   ranked = applyCadastreYears(ranked, f, years);
   const rarity = computeRarity(certs, f, rarityScope(f, "street"));
   ranked = applyRarity(ranked, rarity);
+  capSharedExactPair(ranked, certs, f);
   await breakTies(ranked, f, budget, warnings);
   ranked = ranked.slice(0, topBuildings);
   ranked.forEach((b) => delete (b as { _all?: unknown })._all);

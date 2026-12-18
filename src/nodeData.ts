@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { setTransitData, transitLoaded } from "./poi.js";
+import { setBarriData, barrisLoaded } from "./barris.js";
 import { setPreIndex, shardIndex, ShardReader } from "./preindex.js";
 import { applyLrOverrides } from "./bayes.js";
 import { initReplayCache } from "./replayCache.js";
@@ -26,6 +27,8 @@ let done = false;
 export function initNodeData(env: Record<string, string | undefined> = process.env) {
   if (done) return;
   done = true;
+  for (const dir of [env.DATA_DIR ?? join(process.cwd(), "data"), join(process.cwd(), "public-data")])
+    if (!barrisLoaded()) setBarriData(readJson(join(dir, "barris.json")) ?? readJson(join(dir, "barris.json.gz")));
   if (!transitLoaded()) {
     for (const dir of [env.DATA_DIR ?? join(process.cwd(), "data"), join(process.cwd(), "public-data")])
       for (const name of ["transit.json", "transit.json.gz"]) {
@@ -37,7 +40,8 @@ export function initNodeData(env: Record<string, string | undefined> = process.e
 }
 
 function afterTransit(env: Record<string, string | undefined>) {
-  // HTTP_CACHE_DIR: record every outbound response there and replay it next time (HTTP_CACHE_OFFLINE=1: never go live).
+  // HTTP_CACHE_DIR: record outbound responses there and replay them next time (HTTP_CACHE_OFFLINE=1: never go live;
+  // HTTP_CACHE_MODE=mixed: go live for the Cadastre only). See replayCache.ts.
   initReplayCache(env);
   // Fitted likelihood ratios (`npm run fit:lr` writes the file): replace the expert defaults.
   if (env.LR_TABLE_FILE) {

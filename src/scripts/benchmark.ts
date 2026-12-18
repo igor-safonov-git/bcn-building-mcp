@@ -19,11 +19,12 @@ import { parseArgs } from "node:util";
 import { findListing, ListingFacts, CandidateBuilding, normNumber, streetTokens, deaccent } from "../findListing.js";
 import { brier, logLoss, lrKeysOf, type LrKey, type RankBy } from "../bayes.js";
 import { initNodeData } from "../nodeData.js";
+import { findBarri } from "../barris.js";
 import { geocode } from "../geocode.js";
 import { RealListing, normaliseListing, addListing } from "../groundTruth.js";
 import { existsSync } from "node:fs";
 import { clearMemoryCache } from "../cache.js";
-import { replayStats, initReplayCache } from "../replayCache.js";
+import { replayStats, initReplayCache, formatReplayStats } from "../replayCache.js";
 import { fetchAddresses, resolvePortal } from "../cadastreAddress.js";
 import { bboxAround } from "../geo.js";
 export type { RealListing } from "../groundTruth.js";
@@ -86,6 +87,15 @@ export function isHit(c: CandidateBuilding, truth: BenchCase["truth"]): boolean 
   return false;
 }
 
+/**
+ * The facts of a case, with the barri the portal stated: Habitaclia cases carry it as the second part of their note
+ * ("district; barri; url"). Anything that is not one of the official barris is ignored. Needs the barri data loaded.
+ */
+export function factsOf(c: BenchCase): ListingFacts {
+  const barri = c.note?.split("; ")[1];
+  return !c.facts.neighbourhood && findBarri(barri) ? { ...c.facts, neighbourhood: barri } : c.facts;
+}
+
 /** 1-based rank of the truth among the candidates, or undefined. Pure. */
 export const rankOf = (cands: CandidateBuilding[], truth: BenchCase["truth"]) => {
   const i = cands.findIndex((c) => isHit(c, truth));
@@ -98,7 +108,7 @@ export async function runBenchmark(cases: BenchCase[], find: Finder, top = 10, d
     // every case is an independent search: nothing cached by an earlier case may widen what this one examines
     clearMemoryCache();
     try {
-      const r = await find(c.facts, top);
+      const r = await find(factsOf(c), top);
       const first = r.candidates[0];
       const rank = rankOf(r.candidates, c.truth);
       const ref = c.truth.parcelRef?.slice(0, 14).toUpperCase();
@@ -316,7 +326,12 @@ async function main() {
   }
   if (v.generate) return generate(Number(v.generate), v.out ?? "fixtures/benchmark.sample.json");
   if (v["from-listings"]) initReplayCache(process.env);
-  if (v["from-listings"]) return fromListings(v["from-listings"], v.out ?? "fixtures/benchmark.real.json");
+  if (v["from-listings"]) {
+    await fromListings(v["from-listings"], v.out ?? "fixtures/benchmark.real.json");
+    const stats = replayStats();
+    if (stats) console.error(formatReplayStats(stats));
+    return;
+  }
   initNodeData();
   const file = positionals[0] ?? "fixtures/benchmark.sample.json";
   const parsed = JSON.parse(readFileSync(file, "utf8")) as { cases: BenchCase[] } | BenchCase[];
@@ -327,8 +342,8 @@ async function main() {
   const report = await runBenchmark(cases, (f, top) => findListing(f, dump ? Math.max(top, 30) : top, 5, undefined, { enrich: !v["no-enrich"], rankBy }), Number(v.top), dump);
   if (dump) { writeFileSync(v.dump!, JSON.stringify({ cases: dump })); console.error(`wrote the evidence of ${dump.length} cases to ${v.dump}`); }
   const rs = replayStats();
-  if (rs) console.error(`replay cache: ${rs.replayed} replayed, ${rs.recorded} recorded live, ${rs.missed} missed (offline)`);
-  console.log(v.json ? JSON.stringify(report, null, 2) : formatReport(report));
+  if (rs) console.error(formatReplayStats(rs));
+  console.log(v.json ? JSON.stringify({ ...report, ...(rs ? { replayCache: rs } : {}) }, null, 2) : formatReport(report));
 }
 
 if (process.argv[1]?.endsWith("benchmark.js")) main().catch((e) => { console.error(e); process.exit(1); });

@@ -23,9 +23,11 @@ import { bboxAround, tileBBox, distanceM, distToBBox } from "./geo.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, yearPoints, floorCode, usableArea, builtArea,
   numberAllowed, streetTokens, deaccent, buildWhere, houseNumber, DEFAULT_RADIUS_M, MAX_RADIUS_M,
-  computeRarity, rarityScope, applyRarity, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
+  computeRarity, rarityScope, applyRarity, capSharedExactPair, computeTf, tfScale, TF_ADJUST, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
+import { findBarri, metresOutside, type Barri } from "./barris.js";
+import { fetchAddresses, type AddressPoint } from "./cadastreAddress.js";
 import { namesStreet } from "./streetMention.js";
 import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinSignals } from "./portalMetadata.js";
 
@@ -87,7 +89,36 @@ export const STREET_POINTS = 40;
 /** Added on top when the text also gives this building's house number. */
 export const HOUSE_NUMBER_POINTS = 40;
 
+/** A portal pin is rarely further than this from the listed building (≈ 95th percentile of real pin errors). */
+export const PIN_FREE_M = 110;
+/** Distance from which the penalty stays at its full size. */
+export const PIN_FAR_M = 180;
+export const PIN_FAR_POINTS = 25;
+
+/** Added when a building's entrance on the listed street is at the pin, fading with distance. */
+export const FRONTAGE_POINTS = 8;
+export const FRONTAGE_SIGMA_M = 60;
+
+/** Taken off a building clearly outside the barri the listing states (the margin allows for border streets and footprint centres). */
+export const BARRI_POINTS = 15;
+export const BARRI_MARGIN_M = 30;
+
+/** Added when an ático listing's building has that attic floor; half is taken off when it has none. */
+export const ATTIC_POINTS = 8;
+
+/** Taken off for a bajo listing when the building has no residential unit on the ground floor. */
+export const NO_GROUND_FLAT_POINTS = 10;
+
 // ---------- pure helpers ----------
+/**
+ * Penalty for a building far from the listing's map pin: none up to PIN_FREE_M, then linear to PIN_FAR_POINTS at PIN_FAR_M.
+ * Nearness is deliberately not rewarded: within the usual pin error, a closer building is hardly more likely than the next one.
+ * Nothing when the pin looks snapped to a street / neighbourhood centre, rounded, or off any building. Pure.
+ */
+export function pinPenalty(distanceM: number | undefined, snappedPin = false): number {
+  if (snappedPin || distanceM === undefined || distanceM <= PIN_FREE_M) return 0;
+  return -Math.round((PIN_FAR_POINTS * Math.min(1, (distanceM - PIN_FREE_M) / (PIN_FAR_M - PIN_FREE_M))) * 10) / 10;
+}
 /**
  * Is the listing's certificate missing from this circle? True when the listing gives kWh/m² or CO₂ and not one certificate
  * agrees with both (±2 %, or under one unit of a whole-number figure: portals drop the decimals). Then another certificate's
@@ -100,6 +131,21 @@ export function unregisteredCertificate(f: ListingFacts, certs: { energyKwhM2?: 
     listed === undefined || (cert !== undefined && (Math.abs(cert - listed) <= 0.02 * listed || (Number.isInteger(listed) && Math.abs(cert - listed) < 1)));
   return !certs.some((c) => near(f.energyKwhM2, c.energyKwhM2) && near(f.co2KgM2, c.co2KgM2));
 }
+
+/** Per parcel, the distance from the pin to its nearest entrance on the listed street (Cadastre address points). Pure. */
+export function frontageDistances(points: AddressPoint[], street: string, lat: number, lon: number): Map<string, number> {
+  const toks = streetTokens(street);
+  const out = new Map<string, number>();
+  for (const p of points) {
+    const name = deaccent(p.street ?? "").toUpperCase();
+    if (!toks.length || !toks.every((t) => name.includes(t))) continue;
+    const m = Math.round(distanceM(lat, lon, p.lat, p.lon));
+    if (m < (out.get(p.parcelRef) ?? Infinity)) out.set(p.parcelRef, m);
+  }
+  return out;
+}
+
+export const frontagePoints = (m: number) => Math.round(FRONTAGE_POINTS * Math.exp(-(m * m) / (2 * FRONTAGE_SIGMA_M ** 2)) * 10) / 10;
 
 export interface ParcelAnalysis {
   year?: number;
@@ -192,6 +238,16 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
   if (m2OnFloor === "fits") { points += 10; reasons.push(`Cadastre: ${best.fit.n} of ${claimedFlatsM2.length} flats on floor ${fl} fit ${basis} ${lbl} (${claimedFlatsM2.join(", ")} m²)`); }
   else if (m2OnFloor === "close") { points += 4; reasons.push(`Cadastre: flats on floor ${fl} are close to ${basis} ${lbl} (${claimedFlatsM2.join(", ")} m²)`); }
   else if (m2OnFloor === "miss") points -= 6;
+  // An ático listing needs a building whose unit list has an attic floor (rare enough in the Cadastre to tell buildings apart).
+  if ((claimed === "AT" || claimed === "SA") && floors.length) {
+    if (floors.includes(claimed)) { points += ATTIC_POINTS; reasons.push(`Cadastre: the building has an attic floor for the listed ${f.floor}`); }
+    else points -= ATTIC_POINTS / 2;
+  }
+  // A bajo flat needs a home on the ground floor: a building whose ground floor is only shops has none.
+  if (claimed === "0" && usesRead && floors.length && !floors.includes("0")) {
+    points -= NO_GROUND_FLAT_POINTS;
+    reasons.push("Cadastre: no home on the ground floor of this building");
+  }
   return {
     year: mode ?? featureYear,
     residentialFlats: flats.length,
@@ -290,6 +346,12 @@ interface RadiusCtx {
   dead: Set<string>;
   excludeSet: Set<string>;
   anomalies: Map<string, Anomaly>;
+  /** The pin looks snapped, so its distance to a building says nothing. */
+  snappedPin?: boolean;
+  /** Parcel -> distance from the pin to its entrance on the listed street; only when the listing names one. */
+  frontage?: Map<string, number>;
+  /** The barri the listing states. */
+  barri?: Barri;
 }
 interface OutsideRadius { parcelRef: string; address?: string; distanceM: number; nearestPointM: number }
 
@@ -428,7 +490,7 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
   } else {
     const yp = yearPoints(f.yearBuilt, cadYear, "Cadastre year");
     parcelSig.year = yp.sig;
-    score = yp.pts + (an?.points ?? 0);
+    score = tfScale(yp.pts, f.tf, "year", cadYear) + (an?.points ?? 0);
     reasons.push(...yp.reasons);
   }
   if (an) reasons.push(...an.reasons);
@@ -469,6 +531,22 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     });
   const conf = confidenceFor(certSignals, parcelSig, f);
   const d = c.feat?.distanceM ?? c.b?.distanceM;
+  const far = pinPenalty(d, ctx.snappedPin);
+  if (far) {
+    score += far;
+    reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
+  }
+  const entrance = c.parcelRef ? ctx.frontage?.get(c.parcelRef) : undefined;
+  if (entrance !== undefined) {
+    const pts = frontagePoints(entrance);
+    score += pts;
+    if (pts >= 1) reasons.push(`its entrance on the listed street is ${entrance} m from the map pin`);
+  }
+  const at = pos(c) as { lat?: number; lon?: number };
+  if (ctx.barri && at.lat !== undefined && metresOutside(ctx.barri, at.lat, at.lon!) > BARRI_MARGIN_M) {
+    score -= BARRI_POINTS;
+    reasons.push(`outside ${ctx.barri.name}, the barri the listing states`);
+  }
   if (d !== undefined) parcelSig.distance = d <= radius / 3 ? "near" : d <= (2 * radius) / 3 ? "mid" : "far";
   const ref = c.parcelRef;
   const cand: CandidateBuilding = {
@@ -626,7 +704,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
 
   // Energy figures no certificate in town has would only penalise every certificate here: drop them before scoring.
   const checked = await ignoreUnmatchedEnergy(f, certs, budget, warnings);
-  f = checked.facts;
+  f = TF_ADJUST ? { ...checked.facts, tf: computeTf(certs) } : checked.facts;
 
   // Parcels whose every certificate is excluded / outside number_from..number_to are out for good.
   const byParcel = new Map<string, { allowed: boolean }>();
@@ -653,7 +731,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // Pagination: parcels earlier calls already examined (exclude_refs) are skipped by the request cap and the anomaly list.
   const excludeRefs = f.excludeRefs ?? [];
   const excludeSet = new Set(excludeRefs);
-  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map() };
+  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely, barri: findBarri(f.neighbourhood ?? meta.neighborhood) };
   const { anomalies } = ctx;
   const { parcelsInRadius, roughDropped, outsideRadius } = filterParcels(ctx);
 
@@ -709,6 +787,15 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
         : `Description clues (${names}) narrowed the parcels to inspect from ${live.length} to ${hits}; a follow-up call with exclude_refs = pagination.nextExcludeRefs reaches the others.`);
     }
   }
+  // Entrances on the listed street (one request, ahead of the unit lists so a dense circle cannot use it up).
+  if (f.street && !pin.snappedLikely && budget.remaining > RESERVE) {
+    try {
+      ctx.frontage = frontageDistances(await fetchAddresses(bboxAround(lat, lon, radius), budget), f.street, lat, lon);
+    } catch (e) {
+      if (e instanceof BudgetExceededError) budgetHit("street entrance lookup skipped.");
+      else warnings.push(`Cadastre address lookup failed: ${(e as Error).message}`);
+    }
+  }
   // Core examination comes first: only RESERVE (retries / per-unit fallback) and HUT_HOLD (tourist flats) are kept.
   const K = Math.max(0, Math.min(MAX_PARCEL_DETAIL, MAX_EXAMINED - (known.length - earlier.length), budget.remaining - RESERVE));
   const picked = pickFresh(fresh, K, f, order);
@@ -746,6 +833,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     if (cand) out.push(cand);
   }
   applyRarity(out, computeRarity(certs, { ...f, radiusM: radius }, rarityScope({ ...f, radiusM: radius }, "radius")));
+  capSharedExactPair(out, certs, f);
   out.sort((a, b) => b.bestScore - a.bestScore || (a.energyDeviation ?? 0) - (b.energyDeviation ?? 0) || cmpDist(a.distanceM, b.distanceM) || (a.parcelRef ?? a.number).localeCompare(b.parcelRef ?? b.number));
   await addVacantPlots(ctx);
   const anomalyList = sortAnomalies([...anomalies.values()], !!f.newBuild);

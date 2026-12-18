@@ -1,0 +1,1637 @@
+{
+  "description": "holdout part of habitaclia.cases.json (split.js: stratified by category, ordered by id hash, 30 % held out)",
+  "cases": [
+    {
+      "id": "habitaclia-i10024004257532",
+      "category": "ground",
+      "note": "Sant Andreu; Sant Andreu de Palomar; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-renart-3-sant-andreu-08030-barcelona-espana/sant-andreu/barcelona-capital/cc19a1ab-6230-4b1b-95b1-55f75026cab4/d; portal pin",
+      "facts": {
+        "street": "Carrer de Renart",
+        "municipality": "Barcelona",
+        "areaM2": 38,
+        "usableM2": 28.9,
+        "floor": "Bajo",
+        "yearBuilt": 1977,
+        "energyLetter": "G",
+        "energyKwhM2": 266,
+        "co2KgM2": 46,
+        "description": "Pis en venda a Barcelona, Sant Andreu\n\nOportunitat única al cor de Sant Andreu de Palomar. Acollidor pis de 38 m² construïts (28,90 m² útils), amb accés adaptat sense escales. Ideal per a parelles, inversors o persones amb mobilitat reduïda. Descripció de l'immoble: Espai diàfan: ambient ampli que integra el dormitori, la sala principal i una cuina pràctica, a més d’un bany complet i funcional. Confort: equipat amb aire condicionat amb bomba de fred i calor per a tot l’any. Ubicació privilegiada: situat en un carrer de vianants molt tranquil, al costat del nou Mercat de Sant Andreu i a pocs metres del carrer Gran de Sant Andreu, la Rambla de Fabra i Puig i tota mena de serveis culturals, esportius i mèdics. Accessibilitat i transport: accés directe sense barreres des del vestíbul i excel·lent connexió amb metro, autobusos, Rodalies i la propera estació intermodal de La Sagrera. Les despeses de compravenda són a càrrec del comprador: ITP (tipus vigent), notaria i registre. Nº [registration removed] Nº [registration removed] CHB04509526001 Nº REGISTRE CERTIFICAT ENERGÈTIC PS671BBTC",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 189000,
+        "lat": 41.43315264808919,
+        "lon": 2.185164176319063,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1974813DF3817D",
+        "number": "3"
+      }
+    },
+    {
+      "id": "habitaclia-i10024004257535",
+      "category": "second-hand",
+      "note": "Les Corts; La Maternitat i Sant Ramon; https://www.habitaclia.com/comprar/planta-intermedia/av-de-madrid-33-les-corts-08028-barcelona-espana/les-corts/barcelona-capital/b4587ec9-da6f-43fc-99a9-0e41b7291007/d; portal pin",
+      "facts": {
+        "street": "Av. de Madrid",
+        "municipality": "Barcelona",
+        "areaM2": 98,
+        "usableM2": 74,
+        "floor": "5",
+        "yearBuilt": 1976,
+        "energyLetter": "F",
+        "energyKwhM2": 228,
+        "co2KgM2": 47,
+        "orientation": "Sur",
+        "description": "Pis en Venda a Barcelona, Les Corts\n\nEs ven fantàstic pis de 98 m² construïts (74 m² útils), situat a la mateixa Avinguda Madrid, una de les principals i més dinàmiques artèries de la ciutat. L’habitatge ha estat reformat integralment fa només cinc anys, fet que el converteix en un pis preparat per entrar-hi a viure. Aquest pis es troba en una sisena planta real d’un edifici amb ascensor, la qual cosa li confereix una extraordinària lluminositat i unes vistes obertes. Gràcies a la seva orientació i al fet que és totalment exterior, totes les estances reben llum natural tot el dia. Un dels trets més diferencials de l’habitatge és el gran balcó perimetral que envolta tot el pis. Disposa d'un gran saló-menjador, ampli i lluminós; la cuina, independent i molt pràctica, amb galeria; quatre dormitoris, distribuïts en dos de matrimoni i dos d’individuals; un bany complet i un còmode lavabo. Un gran valor afegit és la plaça d’aparcament inclosa en el preu, situada al mateix carrer, a la cantonada de l’edifici, amb capacitat per a un cotxe petit o mitjà. L’emplaçament del pis és immillorable: l’Avinguda Madrid és un dels carrers principals del barri, excel·lentment comunicat amb transport públic i amb una àmplia oferta de botigues, supermercats i tots els equipaments necessaris per al dia a dia. Es tracta d’una oportunitat única per zona i característiques. Les despeses de compravenda són a càrrec del comprador: ITP (tipus vigent), notaria i registre. Nº [registration removed] Nº [registration removed] CHB03154420001 Nº REGISTRE CERTIFICAT ENERGÈTIC 91TT7RWD",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 650000,
+        "lat": 41.376943063358276,
+        "lon": 2.1250489361582368,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "6812621DF2861D",
+        "number": "33"
+      }
+    },
+    {
+      "id": "habitaclia-i10125004018771",
+      "category": "second-hand",
+      "note": "Eixample; L'Antiga Esquerra de l'Eixample; https://www.habitaclia.com/comprar/planta-intermedia/enric-granados/eixample/barcelona-capital/f0039d72-062e-459e-b7e7-4da0c623db79/d; portal pin",
+      "facts": {
+        "street": "ENRIC GRANADOS",
+        "municipality": "Barcelona",
+        "areaM2": 128,
+        "floor": "2",
+        "yearBuilt": 1964,
+        "energyLetter": "E",
+        "energyKwhM2": 163,
+        "co2KgM2": 34,
+        "description": "Exclusiva vivienda en Enric Granados, en el corazón de Barcelona.\n\nDescubra esta magnífica vivienda ubicada en la prestigiosa calle Enric Granados, una de las direcciones más reconocidas y valoradas de Barcelona. Un enclave privilegiado que combina el encanto de sus calles, una cuidada oferta gastronómica y comercial y una excelente comunicación con los principales puntos de la ciudad.\n\nLa propiedad cuenta con 116 m2 de superficie útil y 128 m2 de superficie construida, ofreciendo una distribución amplia y funcional, ideal para quienes buscan comodidad y espacio para toda la familia.\n\nLa zona de noche cuenta con cuatro dormitorios, tres de ellos dobles y uno individual. Una de las habitaciones dobles dispone de acceso directo a un agradable balcón, desde el que se pueden disfrutar de vistas despejadas y de un ambiente tranquilo.\n\nEl área de día está formada por un amplio y luminoso salón-comedor, con salida a otro balcón que favorece la entrada de luz natural y permite disponer de un agradable espacio exterior para disfrutar del entorno. La cocina independiente ofrece diferentes opciones de distribución y equipamiento, adaptándose a las necesidades de sus futuros propietarios.\n\nLa vivienda se completa con dos cuartos de baño completos, aportando mayor comodidad y funcionalidad al conjunto.\n\nEl inmueble se encuentra en una finca señorial con ascensor y servicio de portería, elementos que aportan un plus de comodidad, tranquilidad y seguridad.\n\nUna propiedad que reúne amplitud, funcionalidad y una ubicación excepcional, en una de las calles con mayor personalidad de Barcelona. Una oportunidad para disfrutar del carácter de una finca clásica en un entorno urbano especialmente atractivo y exclusivo.\n\nPara ampliar información o concertar una visita, no dude en ponerse en contacto con nosotros. Estaremos encantados de atenderle.\n\nDatos de la vivienda:\n- Superficie útil: 116 m2\n- Superficie construida: 128 m2\n- Referencia del certificado energético: H14MVYVSN\n- No es gran tenedor.\n- Número [registration removed]\n- Número [registration removed]",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 725000,
+        "lat": 41.3883542585707,
+        "lon": 2.1618827314821374,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9923408DF2892D",
+        "number": "21"
+      }
+    },
+    {
+      "id": "habitaclia-i10266000005116",
+      "category": "second-hand",
+      "note": "Sants - Montjuïc; Sants; https://www.habitaclia.com/comprar/planta-intermedia/olzinelles/sants-montjuic/barcelona-capital/c9c7f21d-8c16-439a-a092-d701f3e262b8/d; portal pin",
+      "facts": {
+        "street": "OLZINELLES",
+        "municipality": "Barcelona",
+        "areaM2": 58,
+        "floor": "1",
+        "yearBuilt": 1959,
+        "energyLetter": "F",
+        "energyKwhM2": 213,
+        "co2KgM2": 38,
+        "orientation": "Oeste",
+        "description": "3 habitaciones en Sants una ubicación que vale más que cualquier reforma\n\nHay viviendas que destacan por sus acabados, otras por sus espacios… y otras cuyo verdadero valor está en algo que no se puede cambiar: su ubicación. Este piso situado en la calle Olzinelles, en Barcelona, es una oportunidad para quienes buscan vivir en una zona consolidada, con todos los servicios cerca y unas comunicaciones excelentes para moverse por la ciudad.\n\nSe trata de un primer piso sin ascensor, situado en una finca de carácter tradicional y con una vivienda que conserva su estado de origen, ofreciendo además la posibilidad de adaptarla y actualizarla según las necesidades y gustos de cada nuevo propietario.\n\nLa vivienda cuenta con tres habitaciones: una habitación matrimonial y dos habitaciones individuales, una distribución práctica tanto para una familia como para quienes necesiten disponer de dormitorios adicionales, despacho o espacio de trabajo.\n\nLa cocina es independiente y dispone de un práctico descalcificador de agua. Además, la vivienda cuenta con un pequeño patio con desagüe, un espacio exterior que aporta un agradable desahogo y diferentes posibilidades de uso.\n\nEl salón-comedor ofrece un espacio cómodo para disfrutar del día a día y, gracias a la distribución y a sus estancias exteriores, la vivienda disfruta de una agradable luminosidad.\n\nPero, sin duda, el gran protagonista de esta vivienda es su ubicación.\n\nSituada en una zona privilegiada de Barcelona, se encuentra muy próxima a la estación de Sants y a Plaza de Sants, una de las áreas mejor comunicadas de la ciudad. Desde aquí resulta especialmente cómodo desplazarse mediante metro, tren y autobús, permitiendo conectar fácilmente con diferentes puntos de Barcelona y alrededores.\n\nAdemás, en su entorno encontramos todo aquello que facilita el día a día: supermercados, comercios, colegios, servicios y todo tipo de establecimientos a pocos minutos de casa.\n\nUna ubicación pensada para quienes quieren disfrutar de Barcelona sin perder tiempo en desplazamientos y tener la ciudad prácticamente a la puerta de casa.\n\nEn definitiva, una vivienda de tres habitaciones, luminosa, con cocina independiente y pequeño patio, situada en una zona consolidada y excelentemente comunicada. Un piso que ofrece algo que ninguna reforma puede conseguir: estar exactamente donde quieres vivir.\n\nPorque cuando se trata de Barcelona, la ubicación no es solo un detalle… es parte del hogar.\n\nINFORMACIÓN ECONÓMICA DE LA COMPRAVENTA\n\nEl precio anunciado no incluye impuestos ni gastos derivados de la compraventa.\n\nLa transmisión está sujeta al Impuesto sobre Transmisiones Patrimoniales (ITP), aplicándose el tipo impositivo vigente en Cataluña sobre el mayor valor entre el precio de compraventa y el valor de referencia catastral, conforme a la normativa fiscal aplicable en cada momento.\n\nAsimismo, la parte compradora deberá asumir los gastos notariales, registrales y, en su caso, los derivados de financiación hipotecaria. Los gastos de notaría pueden variar en función del precio final de compraventa y de las circunstancias de la operación.\n\nLos honorarios de intermediación inmobiliaria se encuentran incluidos en el precio anunciado, por lo que no representan ningún coste adicional para la parte compradora, salvo pacto expreso en contrario.\n\nLa información contenida en este anuncio tiene carácter meramente informativo, no contractual, y puede estar sujeta a modificaciones, errores u omisiones involuntarias.\n\n\n[registration removed]\n[registration removed]",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 285000,
+        "lat": 41.37259274714318,
+        "lon": 2.137008196631541,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7906439DF2870F",
+        "number": "51"
+      }
+    },
+    {
+      "id": "habitaclia-i11613000033084",
+      "category": "ground",
+      "note": "Horta - Guinardó; El Carmel; https://www.habitaclia.com/comprar/planta-intermedia/calle-panta-de-tremp/horta-guinardo/barcelona-capital/ce657011-25ae-4159-96c3-c334be6e89a1/d; portal pin",
+      "facts": {
+        "street": "Calle Panta de Tremp",
+        "municipality": "Barcelona",
+        "areaM2": 35,
+        "floor": "Bajo",
+        "energyLetter": "C",
+        "energyKwhM2": 177,
+        "co2KgM2": 36,
+        "orientation": "Suroeste",
+        "description": "Piso en venta en el Carmel 08032\n\n¡MAGNÍFICA OPORTUNIDAD EN VENTA!\n\nSe vende increíble inmueble de 35m² aprox. Completamente reformado a estrenar con materiales de alta calidad, acabados modernos y una cuidada estética contemporánea. Un inmueble pensado para ofrecer confort, funcionalidad y diseño en cada rincón.\n\nSe entrega totalmente amueblado y equipado con electrodomésticos, listo desde el primer día, sin necesidad de realizar ninguna inversión adicional.\n\nDistribución y características:\n\n- Amplia habitación doble tipo suite, con iluminación perimetral que aporta calidez y estilo.\n- Espacioso salón-comedor, muy acogedor, con iluminación LED integrada.\n- Cocina americana totalmente equipada con horno, vitrocerámica, campana extractora, nevera y lavadora.\n- Baño completo\n\nIDEAL para quienes buscan un espacio actual, cómodo y funcional, perfecta tanto para uso propio como para inversión, gracias a su excelente presentación y gran atractivo en alquiler.\n\nUna propiedad con mucho encanto, lista para disfrutar o rentabilizar desde el primer momento.\n\nContacta con nosotros para más información o para concertar una visita!",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 159000,
+        "lat": 41.42560701784067,
+        "lon": 2.153164561142944,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9165232DF2896E",
+        "number": "39"
+      }
+    },
+    {
+      "id": "habitaclia-i12171004355590",
+      "category": "no-energy",
+      "note": "Sants - Montjuïc; La Marina del Port; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-la-mare-de-deu-de-port/sants-montjuic/barcelona-capital/61493f8a-54a0-417e-8ae8-954fd042ae85/d; portal pin",
+      "facts": {
+        "street": "Carrer de la Mare de Déu de Port",
+        "municipality": "Barcelona",
+        "areaM2": 75,
+        "floor": "10",
+        "yearBuilt": 1972,
+        "orientation": "Suroeste",
+        "description": "Altura, sol y vistas privilegiadas a Montjuïc\n\n*SIN comisión al comprador.\n\n​Te presentamos este impecable piso en planta alta, una vivienda luminosa y muy bien distribuida pensada para disfrutar del día a día con comodidad y amplitud.\n\n​Cuenta con 3 habitaciones con abundante sol directo y un acogedor salón comedor. \n\nDesde su balcón aterrazado podrás contemplar unas vistas panorámicas y privilegiadas a la montaña de Montjuïc, un auténtico valor añadido para desconectar al aire libre.\n\n​La propiedad incluye una plaza de parking doble de muy fácil acceso, que además dispone de un box trasero para mayor comodidad.\n\n​Ubicado en una zona inmejorable y privilegiada, rodeado de todos los servicios que necesitas a tu alcance.\n\n*​NO COBRAMOS NINGÚN TIPO DE COMISIÓN AL CLIENTE COMPRADOR.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 355000,
+        "lat": 41.364233465694475,
+        "lon": 2.138581882124072,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8096813DF2789E",
+        "number": "407"
+      }
+    },
+    {
+      "id": "habitaclia-i12644004344190",
+      "category": "second-hand",
+      "note": "Sant Martí; El Parc i la Llacuna del Poblenou; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-la-marina-110/sant-marti/barcelona-capital/dc193f93-c4c0-44f5-8389-440e31b4726c/d; portal pin",
+      "facts": {
+        "street": "Carrer de la Marina",
+        "municipality": "Barcelona",
+        "areaM2": 91,
+        "floor": "1",
+        "yearBuilt": 1970,
+        "energyLetter": "E",
+        "energyKwhM2": 146,
+        "co2KgM2": 29,
+        "orientation": "Sureste",
+        "description": "Vivienda con ascensor y parking en la misma finca.\n\nEn exclusiva, presentamos este hogar en muy buen estado de conservación, ubicado en una finca con ascensor y plaza de aparcamiento, dentro de una comunidad especialmente cuidada y muy bien valorada por sus vecinos.\n\nLa vivienda destaca por su luminosidad, amplitud y cómoda distribución. Un agradable recibidor nos da paso a un amplio salón-comedor con grandes ventanales que favorecen la entrada de luz natural, creando un ambiente cálido, acogedor y con total privacidad. La cocina, independiente y funcional, dispone de zona de lavadero y una amplia galería exterior que proporciona un práctico espacio adicional.\n\nLa zona de descanso cuenta con tres dormitorios: un dormitorio principal doble, una habitación individual de buenas dimensiones y una tercera estancia ideal como despacho, vestidor o dormitorio auxiliar. Completa la distribución un baño completo y un aseo de cortesía.\n\nEquipada con climatización mediante bomba de frío y calor, la vivienda ofrece confort durante todo el año.\n\nDispone, además, de plaza de aparcamiento en la misma finca, un importante valor añadido que garantiza comodidad en el día a día.\n\nSu excelente ubicación, en una amplia avenida arbolada con agradables espacios peatonales, permite disfrutar de todos los servicios a escasos minutos de casa: comercios, supermercados, centros educativos, restauración, transporte público y todo tipo de equipamientos. Su proximidad a una de las principales zonas verdes de la ciudad invita a disfrutar de paseos, actividades deportivas y momentos de desconexión al aire libre.\n\nUna excelente oportunidad para quienes buscan una vivienda lista para entrar a vivir, con ascensor, aparcamiento y una ubicación privilegiada que combina tranquilidad, comodidad y calidad de vida.\n\n\n\nEl cumplimiento de la ley 3/2917 del 13 de febrero de 2018 del CÓDIGO CIVIL DE CATALUNYA, por el que se aprueba el Reglamento de información al consumidor en la compraventa y arrendamiento de viviendas en CATALUNYA, se informa al cliente que los gastos notariales, registrales e impuestos que le sean de aplicación (ITP o IVA AJD) y otros gastos relacionados con la compraventa no están incluidos en el precio.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 480000,
+        "lat": 41.3946456,
+        "lon": 2.1875436,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2231101DF3823A",
+        "number": "110"
+      }
+    },
+    {
+      "id": "habitaclia-i12644004344205",
+      "category": "second-hand",
+      "note": "Eixample; L'Antiga Esquerra de l'Eixample; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-muntaner-191/eixample/barcelona-capital/ed91e590-d251-454f-ad6c-c9f6a8dd240f/d; portal pin",
+      "facts": {
+        "street": "Carrer de Muntaner",
+        "municipality": "Barcelona",
+        "areaM2": 200,
+        "floor": "3",
+        "yearBuilt": 1930,
+        "energyLetter": "E",
+        "energyKwhM2": 195,
+        "co2KgM2": 40,
+        "orientation": "Este",
+        "description": "MUY AMPLIO,  CON MUCHA LUZ NATURAL\n\nElegancia, amplitud y luz natural en una finca regia junto a la Avenida Diagonal\n\nEn la calle Muntaner, a escasos metros de la Avenida Diagonal, presentamos esta distinguida vivienda de 200 m², situada en la tercera planta de una elegante finca regia de 1930, con ascensor y una exclusiva comunidad de tan solo doce viviendas, distribuidas en dos por planta.\n\nUna propiedad con carácter, que conserva la esencia de la arquitectura clásica barcelonesa y destaca por la generosidad de sus espacios, sus techos de 3,20 metros de altura y sus suelos de parquet de madera natural.\n\nSu doble orientación, hacia la fachada principal de la calle Muntaner y hacia un gran patio de manzana característico del Eixample, permite disfrutar de una excelente entrada de luz natural por ambos extremos de la vivienda.\n\nDispone de cinco dormitorios, un salón principal de grandes dimensiones, una espaciosa cocina y amplias zonas de paso. Una distribución que transmite desde el primer momento una agradable sensación de amplitud y distinción, difícil de encontrar en las construcciones actuales.\n\nComo valor añadido, la vivienda dispone de un trastero privativo situado en la azotea del edificio, así como de una zona comunitaria habilitada para el estacionamiento de bicicletas en la portería.\n\nLa vivienda se encuentra en un estado de conservación que permite entrar a vivir, aunque sus extraordinarias dimensiones y características arquitectónicas ofrecen un magnífico potencial para realizar una actualización personalizada, combinando la elegancia de una finca regia con el diseño, el confort y las prestaciones de una residencia contemporánea de alto standing.\n\nSu privilegiada ubicación, en una de las zonas más prestigiosas y consolidadas de Barcelona, permite disfrutar de una excelente oferta comercial, gastronómica y de servicios, así como de magníficas conexiones de transporte.\n\nUna propiedad singular, ideal para quienes valoran la amplitud, la luminosidad, la privacidad de una comunidad reducida y la belleza de la arquitectura clásica barcelonesa.\n\nUna vivienda con personalidad, categoría y un extraordinario potencial para convertirse en una residencia excepcional en pleno Eixample de Barcelona.\n\n\n\nEl cumplimiento de la ley 3/2917 del 13 de febrero de 2018 del CÓDIGO CIVIL DE CATALUNYA, por el que se aprueba el Reglamento de información al consumidor en la compraventa y arrendamiento de viviendas en CATALUNYA, se informa al cliente que los gastos notariales, registrales e impuestos que le sean de aplicación (ITP o IVA AJD) y otros gastos relacionados con la compraventa no están incluidos en el precio.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 5,
+        "bathrooms": 2,
+        "priceEur": 1350000,
+        "lat": 41.3928956,
+        "lon": 2.150746,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9028502DF2892G",
+        "number": "191"
+      }
+    },
+    {
+      "id": "habitaclia-i13895004373568",
+      "category": "placeholder-energy",
+      "note": "Horta - Guinardó; El Carmel; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-fastenrath/horta-guinardo/barcelona-capital/37bdc8ff-f357-4e86-88ad-0833c6d8ea54/d; portal pin",
+      "facts": {
+        "street": "Carrer de Fastenrath",
+        "municipality": "Barcelona",
+        "areaM2": 76,
+        "floor": "2",
+        "yearBuilt": 1970,
+        "energyLetter": "E",
+        "energyKwhM2": 999,
+        "co2KgM2": 99,
+        "description": "**PISO TOTALMENTE EXTERIOR Y MUY LUMINOSO – 3 HABITACIONES – TRASTERO INCLUIDO**\n\nVivienda situada en la calle Fastenrath, en el barrio de El Carmel.\n\nLa vivienda dispone de 76 m² construidos, ubicada en una 2ª planta de una finca sin ascensor del año 1970, y destaca por ser totalmente exterior, favoreciendo la entrada de luz natural.\n\nSe distribuye en:\n\n- 3 habitaciones.\n- 1 baño completo.\n- Salón-comedor.\n- Cocina.\n- Armarios empotrados.\n- Calefacción individual de gas natural.\n- Aire acondicionado.\n- Trastero incluido en el precio en el terrado comunitario.\n\nSituada en una tranquila finca de únicamente cuatro vecinos, con las instalaciones de fontanería y electricidad recientemente renovadas. Además, dispone de terraza comunitaria.\n\nExiste la posibilidad de adquirir una plaza de aparcamiento por 20.000 € adicionales.\n\nExcelente comunicación mediante transporte público, con parada de autobús justo delante de la finca y a tan solo cuatro minutos andando de la estación de metro de El Carmel.\n\n**Plaza de parking opcional: 20.000 €.**\n\n¡Una excelente oportunidad para disfrutar de una vivienda exterior, luminosa y bien comunicada!\n\n¡Le esperamos en [agency]!\n\n¿Necesita vender para comprar? ¡VALORAMOS SU PISO GRATIS Y SIN COMPROMISO! También disponemos de un departamento financiero para asesorarle y ayudarle a conseguir las mejores condiciones hipotecarias.\n\n*El precio del inmueble no incluye impuestos ni gastos derivados de la compraventa.*",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 220000,
+        "lat": 41.42189414700018,
+        "lon": 2.152050621572357,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9361301DF2896A",
+        "number": "191"
+      }
+    },
+    {
+      "id": "habitaclia-i15516004282712",
+      "category": "second-hand",
+      "note": "Horta - Guinardó; El Carmel; https://www.habitaclia.com/comprar/planta-intermedia/horta-guinardo/barcelona-capital/d40ca134-9713-4f5d-b453-83acad15242b/d; portal pin",
+      "facts": {
+        "street": "Carrer de Fastenrath",
+        "municipality": "Barcelona",
+        "areaM2": 76,
+        "floor": "1",
+        "yearBuilt": 1970,
+        "energyLetter": "G",
+        "energyKwhM2": 99,
+        "co2KgM2": 99,
+        "description": "PISO EN VENTA EN CALLE DE FASTENRATH\n\n76 m2 · 3 HABITACIONES · TODO EXTERIOR · MUY LUMINOSO · TRASTERO INCLUIDO\n\n[agency] presenta esta vivienda situada en la calle Fastenrath, en el barrio de El Carmel. Un piso muy luminoso, totalmente exterior y con una distribución que aprovecha sus 76 m2 construidos.\n\nDispone de tres habitaciones, un baño, armarios empotrados, calefacción individual de gas natural y aire acondicionado. Además, incluye un trastero en el precio de venta.\n\nLa finca cuenta con solo cuatro vecinos y recientemente se han renovado las instalaciones de fontanería y electricidad, una mejora importante para el edificio.\n\nComo espacios adicionales, dispone de una terraza comunitaria de uso y la posibilidad de adquirir una plaza de parking por 20.000 € adicionales.\n\nSu ubicación ofrece buenas conexiones: justo delante de la finca hay una parada de autobús y la estación de metro de El Carmel se encuentra a unos cuatro minutos caminando.\n\nSe trata de una segunda planta exterior en una finca sin ascensor.\n\nPRECIO: 220.000 €.\nParking opcional: 20.000 € adicionales.\n\nContacta con [agency] para más información o concertar una visita.\n\nEl precio no incluye impuestos ni gastos derivados de la compraventa.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 220000,
+        "lat": 41.42253177802551,
+        "lon": 2.152949330848969,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9361301DF2896A",
+        "number": "191"
+      }
+    },
+    {
+      "id": "habitaclia-i1554004011472",
+      "category": "second-hand",
+      "note": "Les Corts; Barri de les Corts; https://www.habitaclia.com/comprar/planta-intermedia/carrer-numancia-165/les-corts/barcelona-capital/41821f76-b8f5-43f4-92d8-9d5cfa93dd40/d; portal pin",
+      "facts": {
+        "street": "Carrer NUMANCIA",
+        "municipality": "Barcelona",
+        "areaM2": 83,
+        "floor": "1",
+        "yearBuilt": 2025,
+        "energyLetter": "B",
+        "energyKwhM2": 32,
+        "co2KgM2": 5,
+        "description": "Obra nueva amueblada en Diagonal, frente a LIlla  Piscina en azotea\n\nEstrena un hogar exclusivo en una de las ubicaciones más demandadas de Barcelona: en la esquina de Numància con la avenida Diagonal, justo frente a L'Illa Diagonal. Es un piso de obra nueva que se entrega totalmente amueblado, con terraza y piscina comunitaria en la azotea con vistas sobre la ciudad.\n\nUNA VIVIENDA LISTA PARA DISFRUTAR\nSus 83 m2 están distribuidos de manera práctica y equilibrada. Desde la entrada, la sensación es de amplitud, calma y calidad. La zona de día se organiza en un gran salón-comedor con cocina abierta, un ambiente moderno, fluido y acogedor. La luz natural entra con generosidad por los grandes ventanales y realza los acabados y la amplitud de cada estancia.\n\nLa cocina, de diseño contemporáneo, se entrega equipada con electrodomésticos. La vivienda se entrega completamente amueblada, con una selección de piezas que encajan con su carácter actual y sofisticado. Se puede entrar a vivir desde el primer día, sin reformas, compras ni complicaciones.\n\nLa terraza de 5 m2 aporta el espacio exterior que marca la diferencia en una vivienda urbana. Es un rincón privado con vistas despejadas para tomar un café, teletrabajar o desconectar al final del día.\n\nTiene dos habitaciones. El dormitorio principal cuenta con armario empotrado, y la segunda habitación es versátil: dormitorio, despacho o zona de invitados. El baño completo, con ducha, presenta un diseño moderno y funcional.\n\nCONFORT Y EFICIENCIA DE NUEVA GENERACIÓN\n• Climatización y agua caliente por aerotermia: confort todo el año con un consumo mínimo\n• Certificado energético B en consumo y A en emisiones\n• Acabados de altísima calidad, a estrenar\n\nUN EDIFICIO SINGULAR\n• Piscina comunitaria en la azotea con vistas: refrescarse y contemplar Barcelona sin salir de casa\n• Solo dos viviendas por rellano, para más privacidad y exclusividad\n• Jardines comunitarios\n• Ascensor\n• Trastero incluido\n• Obra nueva (2025)\n\nLA UBICACIÓN\nVivir frente a L'Illa Diagonal significa tener a pocos pasos comercios, restaurantes, supermercados, gimnasios, colegios, universidades y oficinas. El metro (L3 Maria Cristina) y el tranvía están junto a casa, y Pedralbes y Sarrià quedan a pocos minutos. Es una zona consolidada, dinámica y cómoda durante todo el año.\n\nPARA QUIÉN\nEs ideal para parejas y profesionales que valoran el diseño, la comodidad y una ubicación de primer nivel. También es una excelente opción de inversión: producto nuevo, amueblado, eficiente y en una de las zonas con mayor demanda de Barcelona.\n\nDescubre la vivienda en nuestro vídeo y recórrela con el tour virtual 360º.\n\nContacta con [agency] y reserva tu visita privada.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 745000,
+        "lat": 41.388813344,
+        "lon": 2.133112524,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7424651DF2872C",
+        "number": "165"
+      }
+    },
+    {
+      "id": "habitaclia-i1554004011484",
+      "category": "top-floor",
+      "note": "Nou Barris; Vilapicina i la Torre Llobeta; https://www.habitaclia.com/comprar/atico/passeig-de-fabra-i-puig/nou-barris/barcelona-capital/7cd48e9d-4115-4065-819a-922c4b31d6ec/d; portal pin",
+      "facts": {
+        "street": "Passeig de Fabra i Puig",
+        "municipality": "Barcelona",
+        "areaM2": 96,
+        "usableM2": 90,
+        "floor": "ático",
+        "yearBuilt": 2007,
+        "energyLetter": "D",
+        "energyKwhM2": 70,
+        "co2KgM2": 13,
+        "orientation": "Sur",
+        "description": "Ático orientado al sur con gran terraza en Passeig de Fabra i Puig\n\n[agency] presenta en exclusiva este magnífico ático en el Passeig de Fabra i Puig, un piso pensado para quienes buscan luz, espacio exterior y la comodidad de vivir en un edificio actual.\n\nVIVIR ARRIBA, RODEADO DE LUZ\nLa vivienda ocupa la última planta de un edificio de 2007 con ascensor y acceso adaptado. Es exterior, con orientación sur y abierta a la arboleda del paseo: vistas despejadas y sol que recorre toda la casa a lo largo del día.\n\nLA TERRAZA: EL CORAZÓN DEL ÁTICO\nSu gran protagonista es el espacio exterior. Una amplia terraza conectada con el salón y un largo balcón-terraza que acompaña la fachada convierten el exterior en una estancia más: desayunos al sol, cenas al aire libre y un rincón de calma con vistas sobre las copas de los árboles.\n\nDISTRIBUCIÓN\n- 96 m2 construidos (90 m2 útiles).\n- Salón-comedor muy luminoso con salida directa a la terraza.\n- Cocina independiente, totalmente equipada con horno, placa y amplio almacenaje.\n- 3 dormitorios: 2 dobles y 1 individual. El principal, con baño en suite.\n- 2 baños completos.\n- Armarios empotrados.\n\nCALIDADES Y CONFORT\nSuelos de parquet, carpintería exterior de aluminio con doble acristalamiento Climalit, aire acondicionado central con bomba de frío y calor y calefacción. Edificio en buen estado de conservación. Certificado energético: consumo 70 kWh/m2 año y emisiones 13 kg CO2/m2 año.\n\nUBICACIÓN\nEn pleno Passeig de Fabra i Puig, una zona consolidada con todos los servicios a pie de calle: metro, colegios, centros médicos, comercios, centros comerciales y zonas infantiles.\n\nUn ático así es difícil de encontrar. Contacta con [agency] y te lo enseñamos.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 489000,
+        "lat": 41.43015134610942,
+        "lon": 2.174172992530657,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1671125DF3817B",
+        "number": "144"
+      }
+    },
+    {
+      "id": "habitaclia-i21572004123013",
+      "category": "second-hand",
+      "note": "Sarrià - Sant Gervasi; Sant Gervasi- Galvany; https://www.habitaclia.com/comprar/planta-intermedia/carrer-carrer-aribau-306/sarria-sant-gervasi/barcelona-capital/f453c7eb-db7d-45bb-a767-23c381af6758/d; portal pin",
+      "facts": {
+        "street": "Carrer Aribau",
+        "municipality": "Barcelona",
+        "areaM2": 140,
+        "floor": "2",
+        "energyLetter": "A",
+        "energyKwhM2": 21,
+        "co2KgM2": 3,
+        "orientation": "Suroeste",
+        "description": "Espectacular piso de lujo amueblado a estrenar en Augusta Residences, Aribau 306 con rooftop con piscina y solárium\n\nVivienda reformada de diseño a estrenar de 138 m2 más balcón de 2 m2, esta exclusiva propiedad destaca por su cuidado diseño y sus acabados de alta calidad, en pleno Sant Gervasi-Galvany de Barcelona. \n\nEl proyecto de interiorismo, firmado por Marcelo Levit, aporta una identidad propia a cada estancia mediante una cuidada combinación de mobiliario, materiales y texturas. El resultado son espacios elegantes, cálidos y funcionales, concebidos para disfrutar de una experiencia residencial de máximo confort. \n\nLa zona de día con un  amplio salón-comedor, con grandes ventanales que favorecen la entrada de luz natural, ofrece un ambiente acogedor. \n\nLa cocina independiente de diseño, equipada con electrodomésticos Siemens de alta gama, combina líneas contemporáneas y acabados de calidad. Se complementa con una zona destinada a lavadora y secadora. \n\nEn la zona de noche la vivienda dispone de 3 habitaciones (una suite, una doble y una individual) y 2 baños completos, con una distribución que diferencia los espacios de día y de descanso. \n\nEntre sus acabados destacan los techos altos, el parquet de roble natural en espiga, las persianas eléctricas graduables, las carpinterías con excelentes prestaciones de aislamiento acústico y la climatización por aerotermia. Los baños incorporan grifería y revestimientos porcelánicos de Porcelanosa. \n\nTrastero y una plaza de parking incluidos en el precio. \n\nEl inmueble forma parte de Augusta Residences, un exclusivo proyecto residencial de tan solo 12 viviendas situado en Aribau 306. Una cuidada restauración que recupera la esencia y el carácter de una finca clásica de Barcelona, combinando su arquitectura original con un diseño contemporáneo, materiales de alta calidad y las últimas prestaciones en confort. \n\nEl edificio ofrece un espectacular rooftop con piscina desbordante de acero inoxidable, cascada integrada y zona de solárium, además de un elegante lobby con una obra escultórica de Eduardo Pérez Cabrero que aporta una identidad artística singular al edificio. Dispone también de servicio de conserjería. \n\nLa propiedad del inmueble ofertado hace constar que tiene condición de Gran Tenedor según la definición establecida en el Artículo 3.k) de la Ley 12/2023, de 24 de mayo (Ley de Vivienda). El inmueble dispone de cédula de habitabilidad vigente, referencia CHB025429*****, y de certificado de eficiencia energética.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 1490000,
+        "lat": 41.398906066,
+        "lon": 2.146227927,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8736726DF2883F",
+        "number": "306"
+      }
+    },
+    {
+      "id": "habitaclia-i23591004311181",
+      "category": "placeholder-energy",
+      "note": "Sant Martí; Provençals del Poblenou; https://www.habitaclia.com/comprar/planta-intermedia/gran-via-de-les-corts-catalanes/sant-marti/barcelona-capital/01b3396f-dd30-4c9c-8282-78e63c85590a/d; portal pin",
+      "facts": {
+        "street": "Gran Via de les Corts Catalanes",
+        "municipality": "Barcelona",
+        "areaM2": 72,
+        "usableM2": 68,
+        "floor": "9",
+        "yearBuilt": 1967,
+        "energyLetter": "F",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "description": "OPORTUNIDAD! 9 PLANTA CON ASCENSOR Y VISTAS AL MAR  3 HABITACIONES CON BALCON\n\n[agency] PRESENTA\n Piso de 72 m2 construidos y 68 m2 útiles en Provençals del Poblenou, situado en una 9ª planta con ascensor y con balcón con vistas al mar, un detalle muy valorado para quienes buscan altura, amplitud visual y una ubicación bien conectada.\n\nLa vivienda se distribuye en 3 habitaciones, una de ellas doble exterior y dos individuales interiores, lo que permite adaptarla tanto a familias como a quienes necesiten espacio extra para despacho, estudio o habitación auxiliar. \n\nDispone de 1 baño completo, cocina independiente y un salón-comedor con salida al balcón, aportando una distribución cómoda y funcional para el día a día.\nEl inmueble se encuentra en buenas condiciones, por lo que ofrece una base ideal para entrar a vivir o actualizar según el estilo y necesidades del comprador. \nSu ubicación en una planta alta aporta despeje y unas agradables vistas al mar que marcan la diferencia.\nUbicado en Provençals del Poblenou, en una zona con servicios, comercios, transporte público y buena conexión con distintos puntos de la ciudad, este piso es una opción muy interesante tanto como vivienda habitual como inversión.\n\nUna oportunidad para quienes valoran la altura, el ascensor, la distribución de 3 habitaciones y el atractivo de contar con balcón y vistas al mar en Barcelona.\n\nNOTA IMPORTANTE: El precio del inmueble no incluye impuestos (ITP), gastos notariales, registrales ni de gestoría. Estos conceptos pueden suponer hasta un 15% adicional sobre el valor de compra, en función de la situación del comprador (bonificaciones, edad u otros supuestos). Los honorarios de agencia no están incluidos en el precio del anuncio y podrán alcanzar hasta un 3% más IVA sobre el valor publicado del inmueble a la venta.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 256000,
+        "lat": 41.41829194149751,
+        "lon": 2.2072489141954748,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3855311DF3835F",
+        "number": "1154"
+      }
+    },
+    {
+      "id": "habitaclia-i23591004311277",
+      "category": "placeholder-energy",
+      "note": "Sant Martí; Provençals del Poblenou; https://www.habitaclia.com/comprar/planta-intermedia/gran-via-de-les-corts-catalanes/sant-marti/barcelona-capital/01011988-4902-4d80-bfda-fdabce8784ce/d; portal pin",
+      "facts": {
+        "street": "Gran Via de les Corts Catalanes",
+        "municipality": "Barcelona",
+        "areaM2": 72,
+        "floor": "2",
+        "yearBuilt": 1967,
+        "energyLetter": "E",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "description": "REFORMA INTEGRAL DE ALTO NIVEL CON BALCÓN EN SANT MARTÍ\n\n[agency] | DISEÑO CONTEMPORÁNEO Y REFORMA INTEGRAL EN SANT MARTÍ\n\nDiseño, elegancia y confort definen esta vivienda completamente reformada, donde la atención al detalle, los materiales seleccionados y una distribución funcional crean un hogar moderno, sofisticado y acogedor.\n\nSituada en Gran Via de les Corts Catalanes, entre Sant Martí y Provençals del Poblenou, cuenta con 72 m2 construidos según Catastro. Se encuentra en una segunda planta de una finca con dos ascensores e ITE favorable.\n\nEl corazón de la vivienda es su amplio salón-comedor con cocina abierta, un espacio de líneas depuradas, tonos neutros y detalles en madera que transmite armonía y amplitud. Su distribución permite diferenciar las zonas de estar y comedor, mientras que los grandes ventanales favorecen la entrada de luz natural y realzan la elegancia de los acabados.\n\nDesde el salón se accede a un agradable balcón exterior, un rincón perfecto para disfrutar del aire libre y desconectar del ritmo de la ciudad.\n\nLa cocina, de estética minimalista, incorpora mobiliario de líneas rectas, placa de inducción, horno y superficies de efecto mármol, combinando diseño, funcionalidad y una cuidada integración con el salón.\n\nDispone de dos dormitorios y un baño completamente renovado, con revestimientos de gran formato, ducha con mampara de cristal, sanitarios suspendidos y espejo retroiluminado.\n\nLa reforma se completa con pavimentos de acabado madera, carpintería renovada, iluminación LED empotrada y climatización frío/calor por conductos con equipos nuevos a estrenar. Una selección de acabados que aporta continuidad estética, bienestar y confort a toda la vivienda.\n\nUBICACIÓN Y COMUNICACIONES\n\nUn entorno consolidado, con comercios, servicios y zonas verdes. Excelente conexión con Barcelona: metro Besòs (L4) a pocos metros, Sant Martí (L2), autobús H12 por Gran Via y tranvía en Sant Martí de Provençals.\n\nUna vivienda de diseño, lista para entrar a vivir. Contacta con [agency] para concertar tu visita.\n\nNOTA IMPORTANTE: El precio del inmueble no incluye impuestos (ITP), gastos notariales, registrales ni de gestoría. Estos conceptos pueden suponer hasta un 15% adicional sobre el valor de compra, en función de la situación del comprador (bonificaciones, edad u otros supuestos). Los honorarios de agencia no están incluidos en el precio del anuncio y son del 3% más IVA sobre el valor publicado del inmueble a la venta.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 355000,
+        "lat": 41.41825850543557,
+        "lon": 2.2081632603246817,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3957108DF3835F",
+        "number": "1174"
+      }
+    },
+    {
+      "id": "habitaclia-i29169000003337",
+      "category": "ground",
+      "note": "Sant Martí; https://www.habitaclia.com/comprar/bajo/sant-marti/barcelona-capital/08945b3d-8d5d-4549-80f7-59e952ce3c09/d; portal pin",
+      "facts": {
+        "street": "MERIDIANA",
+        "municipality": "Barcelona",
+        "areaM2": 82,
+        "floor": "Entresuelo",
+        "description": "Vivienda de 82 m2 con una excelente distribución, compuesta por un amplio salón-comedor, cocina independiente, 3 dormitorios y 1 baño. Situada en una planta entresuelo con ascensor, esta propiedad ofrece un gran potencial para reformarla a tu gusto y revalorizarla.\nUbicada en el consolidado y demandado barrio de El Camp de l'Arpa del Clot, disfruta de una excelente conexión con el resto de la ciudad gracias a su proximidad a la C-33 y a una completa oferta de servicios, comercios y transporte público.\nSu privilegiada ubicación permite estar a pocos minutos del Hospital de Sant Pau, del Centro Comercial Glòries y de la Playa de Bogatell, combinando la comodidad de la vida urbana con la cercanía al mar.\nUna vivienda con infinitas posibilidades en una de las zonas con mayor proyección de Barcelona. ¡No dejes pasar esta oportunidad!",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 319000,
+        "lat": 41.410926981183465,
+        "lon": 2.1871466673244413,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2048603DF3824G",
+        "number": "147"
+      }
+    },
+    {
+      "id": "habitaclia-i29169000003410",
+      "category": "no-energy",
+      "note": "Sant Martí; El Poblenou; https://www.habitaclia.com/comprar/planta-intermedia/sant-marti/barcelona-capital/5c6fb52f-bfdd-4162-9fd9-042f791d8d4e/d; portal pin",
+      "facts": {
+        "street": "ROC BORONAT",
+        "municipality": "Barcelona",
+        "areaM2": 56,
+        "floor": "7",
+        "description": "Oportunidad  en El Poblenou\n\nPiso de 56 m2 para actualizar, ideal para adaptarlo a tu estilo en uno de los barrios con mayor proyección.\nDistribución funcional: Salón-comedor, cocina, 2 habitaciónes  y 1 baño completo.\nUbicación inmejorable: Situado en El Poblenou (Sant Martí), un entorno tranquilo y residencial muy cerca del mar, rodeado de transporte público y ocio.\nGran potencial: Perfecto como primera vivienda o como un activo de alta rentabilidad para inversores.\n\nIdeal para quienes buscan crear su nuevo hogar en uno de los entornos más dinámicos y demandados de la ciudad.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 329000,
+        "lat": 41.39731871532564,
+        "lon": 2.20134236822355,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3332410DF3833C",
+        "number": "3"
+      }
+    },
+    {
+      "id": "habitaclia-i2959003969677",
+      "category": "no-energy",
+      "note": "Sants - Montjuïc; La Marina del Port; https://www.habitaclia.com/comprar/planta-intermedia/barcelona-mare-de-deu-del-port/sants-montjuic/barcelona-capital/cbfaec2d-f333-4d35-90b9-227f90da3e05/d; portal pin",
+      "facts": {
+        "street": "MARE DE DEU DEL PORT",
+        "municipality": "Barcelona",
+        "areaM2": 67,
+        "floor": "10",
+        "yearBuilt": 1972,
+        "description": "VIVE BARCELONA DESDE LAS ALTURAS LUZ, TERRAZA Y VISTAS A MONTJUÏC\n\nVIVE BARCELONA DESDE LAS ALTURAS: LUZ, TERRAZA Y VISTAS A MONTJUÏC\nHay viviendas que destacan por su distribución y otras que enamoran por lo que ofrecen desde el primer momento. Esta es una de ellas.\n Situada en la zona de Sants-Montjuïc, en Barcelona, esta vivienda ubicada en una decimoquinta planta ofrece un privilegio cada vez más difícil de encontrar: altura, luminosidad y unas agradables vistas a la montaña de Montjuïc que se convierten en protagonistas de la vida cotidiana.\n Su gran atractivo es, sin duda, su terraza cubierta con vistas a Montjuïc, un espacio que invita a disfrutar de la luz natural, contemplar el paisaje y desconectar del ritmo de la ciudad sin renunciar a vivir en Barcelona. Su posición elevada proporciona una perspectiva abierta y una luminosidad que se extiende al interior de la vivienda, creando una agradable sensación de amplitud y bienestar.\n La vivienda se organiza de forma diferenciada en dos ambientes: zona de día y zona de noche.\n La zona de día comienza con un recibidor que da paso a una cocina independiente y exterior, así como a un amplio salón-comedor, también exterior, desde el que disfrutar de la claridad que caracteriza a esta propiedad.\n La zona de noche dispone de cuatro habitaciones, dos habitaciones amplias exteriores y un baño completo equipado con un amplio plato de ducha, otras dos estancias que aportan versatilidad a la vivienda, una de ellas, de dimensiones reducidas, está equipada con un práctico mueble cama realizado a medida, convirtiéndose en una solución ideal como espacio auxiliar para invitados, la otra habitación tiene acceso desde la terraza y actualmente se utiliza como vestidor y zona de lavandería, aunque conserva su condición de habitación, ofreciendo diferentes posibilidades de aprovechamiento según las necesidades de cada propietario.\n En definitiva, una vivienda de cuatro habitaciones que destaca por su ubicación en altura, su extraordinaria luminosidad y, especialmente, por una terraza cubierta desde la que disfrutar de las vistas a Montjuïc.\n Y para completar esta propuesta, el precio incluye una plaza de aparcamiento, un valor añadido especialmente práctico y apreciado en Barcelona.\n Una oportunidad para quienes buscan una vivienda luminosa, funcional y con el privilegio de disfrutar de Barcelona desde una perspectiva diferente.\n  \n  \n El Precio no incluye gastos de gestión.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 4,
+        "bathrooms": 1,
+        "priceEur": 355000,
+        "lat": 41.36473911717603,
+        "lon": 2.138467165850443,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8096813DF2789E",
+        "number": "407"
+      }
+    },
+    {
+      "id": "habitaclia-i31364000002007",
+      "category": "top-floor",
+      "note": "Gràcia; Vila de Gràcia; https://www.habitaclia.com/comprar/atico/de-sant-pere-martir/gracia/barcelona-capital/ae3e4be9-5255-4743-8288-aa21ed7ae065/d; portal pin",
+      "facts": {
+        "street": "Carrer de Sant Pere Màrtir",
+        "municipality": "Barcelona",
+        "areaM2": 65,
+        "floor": "ático",
+        "yearBuilt": 1980,
+        "energyLetter": "E",
+        "energyKwhM2": 135,
+        "co2KgM2": 25,
+        "orientation": "Sureste",
+        "description": "ESTUPENDO [agency] EN PRIMER PISO CON ESCALERA PROPIA Y TERREZA 40M2 EN EL CORAZÓN DE GRÀCIA\n\nEstupendo ático / casa, tipica de Gracia, especial para parejas Barcelona, Gràcia / Vila de Gràcia, con orientacion Suroeste por la parte delantera y Noreste por la parte trasera. Con una excelente terraza arriba de +40m2\r\n\r\nPor sólo 447.000€, dispone de un total de 65m2. Consta de 1 habitación individual de 7m2, 1 habitación doble de 9m2 y 1 baño completo con ducha, con cocina abierta totalmente equipada (SE ESTÁ RENOVANADO); nevera, horno, lavavajillas, vitrocerámica, campana estractora y salón comedor de unos 14m2 La entrada es individual desde la calle, exclusiva para el piso, mediante una escalera (escriturada). Fachada protegida, balcón delantero y una pequeña terraza trasera donde se ubica el lavadero con la lavadora. se accede a la terraza de arriba, mediante una escalera desde el comedor. Alarma. Calefacción a gas, A/C también con bomba de calor. Todo dado de alta. Parket, puerta blindada, Capintería de aluminio y climalit. Gran calidad. COBRAMOS HONORARIOS AL COMPRADOR Y AL VENDEDOR.\r\nMuy cerca de la plaça de la vila. con sus terrazas, sus comercios, colegios, a 100 m. de Gran de Gracia. Metro L5/L3 Diagonal o L3 Fontana. FFGG Gràcia. Bus 22\r\n.",
+        "operation": "sale",
+        "hasTerrace": true,
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 447000,
+        "lat": 41.3996195302811,
+        "lon": 2.1570652494960996,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9636616DF2893F",
+        "number": "30"
+      }
+    },
+    {
+      "id": "habitaclia-i36562004212933",
+      "category": "no-energy",
+      "note": "Les Corts; Barri de les Corts; https://www.habitaclia.com/comprar/planta-intermedia/les-corts/barcelona-capital/524b51ea-8e4e-4286-bce6-0f59a2a52824/d; portal pin",
+      "facts": {
+        "street": "Carrer LORETO",
+        "municipality": "Barcelona",
+        "areaM2": 153,
+        "floor": "3",
+        "yearBuilt": 1951,
+        "orientation": "Este",
+        "description": "Espectacular piso recién estrenado cerca de Francesc Maciá\n\n[agency] Real Estate presenta un fantástico piso a escasos metros de Turó Park. Con una distribución inteligente que separa las zonas de descanso de las áreas de cocina y comedor, la vivienda ofrece una privacidad inigualable. Los amplios espacios, todos con grandes ventanas, permiten que la luz natural inunde cada rincón, creando un ambiente luminoso y acogedor.\n\nEl salón-comedor, con una superficie de 31,72 m2, es uno de los ambientes más agradables, adornado con una bóveda catalana enyesada que añade un toque de elegancia clásica. La cocina está equipada con lo último en electrodomésticos, mientras que los suelos de parquet laminado tipo roble natural y los tonos beige y madera natural aportan calidez y confort a cada espacio.\n\nEl salón-comedor cuenta con dos grandes ventanales que inundan el espacio de luz natural, creando un ambiente luminoso y agradable. Además, incluye una biblioteca hecha a medida que proporciona soluciones prácticas de almacenamiento, mientras añade un elemento de sofisticación y funcionalidad al diseño.\n \nEste espacio está estratégicamente ubicado para comunicarse directamente con la cocina mediante divisorias correderas de aluminio con perfil minimalista de hierro, lo que facilita un flujo armonioso entre las distintas áreas del apartamento. Este detalle añade un toque de continuidad y amplitud, fundiendo los espacios con sutileza.\n \nLa distribución ha sido pensada para maximizar la funcionalidad y la comodidad, asegurando que cada área del salón-comedor sea aprovechada al máximo.\n\nLa cocina, con mobiliario SANTOS, es un espacio fresco, organizado y funcional con un toque de elegancia y belleza atemporal.\nCon la gama de colores neutros en tonos grises, blancos y beige, dentro de sus 14 m2 encontramos un oasis de tranquilidad e inspiración culinaria. Los electrodomésticos SIEMENS en color negro aseguran calidad en un ambiente sobrio y en armonía.\nLa cocina se complementa con un lavadero y un aseo de cortesía. Todos ellos con pavimento y revestimiento de gres porcelánico con un acabado impecable y limpio que brinda el efecto microcemento. \n\nLa zona de noche de esta vivienda ha sido diseñada para ofrecer el máximo confort y privacidad a sus residentes. Esta área está separada de la zona de día por un distribuidor de 17,51 m2, asegurando tranquilidad y aislamiento.\n \nEn una zona del distribuidor se encuentra el despacho de la vivienda. Con una superficie de 6 m2, es el espacio es perfecto para trabajar desde casa, ofreciendo un ambiente tranquilo y aislado del bullicio de las áreas comunes. Al igual que el resto de la estancia, el despacho cuenta con acabados de alta calidad que aseguran un entorno de trabajo cómodo y sofisticado.\n\nLa vivienda cuenta con un total de tres amplias habitaciones meticulosamente diseñadas. Todas ellas con abundante luz natural gracias a su distribución, ninguno de los espacios resulta encajonado. \n\nLa habitación principal, con una superficie de 15,52 m2, es una suite que incluye un vestidor y un baño privado. Los acabados de alta calidad, como el parquet laminado tipo roble natural, proporcionan una sensación de calidez y elegancia. La suite está equipada con armarios a medida, puertas lacadas y ventanas de estilo minimalista con rotura de puente térmico, asegurando tanto el confort como la eficiencia energética.\n\nIMPORTANTE:  Por motivos de confidencialidad, algunas de las imágenes publicadas corresponden a renders generados con IA, basados en fotografías reales del inmueble, y reproducen fielmente la esencia, el estilo y la distribución de la vivienda, con el objetivo de facilitar una mejor comprensión del espacio.\nGracias por su interés en esta propiedad. Si desea realizar una visita y obtener más detalles, no dude en ponerse en contacto con nosotros y agradecemos de nuevo su interés en [agency].",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 4,
+        "bathrooms": 3,
+        "priceEur": 1250000,
+        "lat": 41.391876150703624,
+        "lon": 2.141974138822661,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8427913DF2882G",
+        "number": "48"
+      }
+    },
+    {
+      "id": "habitaclia-i3780004407939",
+      "category": "no-energy",
+      "note": "Sant Andreu; Sant Andreu de Palomar; https://www.habitaclia.com/comprar/planta-intermedia/sant-andreu/barcelona-capital/f4b285af-e6e6-4039-81d7-234750509f95/d; portal pin",
+      "facts": {
+        "street": "Cinca",
+        "municipality": "Barcelona",
+        "areaM2": 74,
+        "floor": "2",
+        "yearBuilt": 2009,
+        "orientation": "Oeste",
+        "description": "Piso en venta en Sant Andreu de 2 habitaciones y balcón, Barcelona\n\nTe gustará saber:\n· Piso en venta en Sant Andreu, Barcelona, de 2 habitaciones y balcón.\n· Inmueble ocupado por persona sin justo título, por lo que la vivienda no se puede visitar. Compra sin hipoteca.\n· El estado de conservación no se ha podido verificar y la distribución es orientativa.\n· Ubicado en la 2ª planta (altura real) de un edificio construido en 2009 con 4 plantas en total.\n· Tiene una superficie de 74 m² y un balcón de 9,75 m².\n· Es exterior y cuenta con orientación oeste.\n· Dispone de 1 baño completo.\n\nEs especial por:\n· Oportunidad de inversión en Sant Andreu, situándose en una finca reciente de 2009.\n· Cuenta con un estupendo balcón de casi 10 m² orientado al oeste, perfecto para disfrutar de la luz natural de las tardes.\n· Ubicado en la calle Cinca, en un barrio lleno de vida tradicional, con el histórico Mercado de Sant Andreu a pocos pasos para comprar producto fresco de proximidad.\n· Entorno rodeado de comercios locales, plazas acogedoras, servicios y excelentes conexiones de transporte público para moverte por toda la ciudad.\n\nCondiciones:\n· Información legal (Art. 20.1 TRLDCU): El precio del inmueble se incrementará en los siguientes importes a cargo del comprador:\n· Impuestos: IVA al 10% o ITP sobre el mayor de los valores (precio o referencia catastral) oscilando entre el 10% y el 11%.\n· Gastos de Notaría y Registro: Coste estimado de 700 € – 1.100 € para notaría y 500 € – 800 € para registro (a efectos de información mínima legal, no presupuesto vinculante).\n· Financiación: En caso de precisar financiación bancaria, los gastos adicionales deberán consensuarse con la entidad financiera.\n· Nota: Para el cálculo del precio final definitivo, contacta para que podamos emitir una oferta personalizada en función de tus circunstancias personales.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 248000,
+        "lat": 41.43695860154909,
+        "lon": 2.1933441378072303,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2677414DF3827H",
+        "number": "36"
+      }
+    },
+    {
+      "id": "habitaclia-i38561000000926",
+      "category": "no-energy",
+      "note": "Sants - Montjuïc; Sants-Badal; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-sants/sants-montjuic/barcelona-capital/f35f3c5b-379a-4e02-9e0c-b751c621bd15/d; portal pin",
+      "facts": {
+        "street": "Carrer de Sants",
+        "municipality": "Barcelona",
+        "areaM2": 155,
+        "yearBuilt": 2001,
+        "orientation": "Sur",
+        "description": "OPORTUNIDAD PISO EN CARRE DE SANTS,\n\n-Vivienda de 4 habitaciones y 2 baños uno de ellos en suitte, exterior 2 patios de 15 y 10 m2.-  Con  Trastero de 6 m2.\nsoleado, finca del año 2001 sin reformas pendientes.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 469000,
+        "lat": 41.375994378220305,
+        "lon": 2.1284411243908608,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7110419DF2871A",
+        "number": "248"
+      }
+    },
+    {
+      "id": "habitaclia-i3901004274217",
+      "category": "second-hand",
+      "note": "Sarrià - Sant Gervasi; El Putget i el Farró; https://www.habitaclia.com/comprar/planta-intermedia/sarria-sant-gervasi/barcelona-capital/28cc99d0-04b5-4e6f-a8b7-60ee7454f593/d; portal pin",
+      "facts": {
+        "street": "Carrer de Manuel Angelon",
+        "municipality": "Barcelona",
+        "areaM2": 88,
+        "floor": "1",
+        "yearBuilt": 1959,
+        "energyLetter": "E",
+        "energyKwhM2": 162,
+        "co2KgM2": 32,
+        "description": "Luminoso piso reformado Sant Gervasi\n\nLuminoso piso en segunda planta real, sin ascensor, totalmente exterior y con salida a balcón. La vivienda ha sido recientemente reformada, ofreciendo un ambiente moderno y listo para entrar a vivir. Dispone de 3 habitaciones, ideales tanto para familias como para quienes necesiten espacio de teletrabajo. Cuenta además con 2 baños completos, aportando comodidad y funcionalidad en el día a día.\n\nUbicado en el prestigioso barrio de Sant Gervasi, una de las zonas más valoradas de Barcelona por su tranquilidad, seguridad y calidad de vida. El entorno combina perfectamente zonas residenciales con una amplia oferta de comercios, colegios de prestigio, centros médicos y excelentes conexiones de transporte público. Es un barrio muy apreciado por familias y profesionales que buscan un ambiente relajado sin renunciar a la cercanía con el centro de la ciudad.\n\nEl precio no incluye impuestos ni gastos de compraventa (ITP, notaría, registro y gestoría). La información, incluidas superficies y características, es orientativa y no contractual. La oferta puede modificarse o retirarse sin previo aviso. Cédula de habitabilidad vigente y certificado energético E con ref: 8B0SRM*** disponible. \n\nEn [agency] trabajamos para ofrecerte una experiencia inmobiliaria rigurosa, transparente y personalizada.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 535000,
+        "lat": 41.403130743985116,
+        "lon": 2.1432778204220995,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8541817DF2884B",
+        "number": "14"
+      }
+    },
+    {
+      "id": "habitaclia-i3901004274342",
+      "category": "second-hand",
+      "note": "Sarrià - Sant Gervasi; Sant Gervasi i la Bonanova; https://www.habitaclia.com/comprar/planta-intermedia/sarria-sant-gervasi/barcelona-capital/a6014f98-4451-4cc3-afd8-d72f1afb85e0/d; portal pin",
+      "facts": {
+        "street": "BONANOVA",
+        "municipality": "Barcelona",
+        "areaM2": 204,
+        "floor": "5",
+        "yearBuilt": 1950,
+        "energyLetter": "E",
+        "energyKwhM2": 195,
+        "co2KgM2": 41,
+        "orientation": "Noroeste",
+        "description": "Amplio piso a reformar junto a Plaça de la Bonanova\n\n[agency] presenta esta magnífica tercera planta con grandes posibilidades de reforma, situada en una elegante finca con servicio de conserjería y dos ascensores, justo en la esquina de la Plaça de la Bonanova.\n\nLa vivienda destaca por sus espacios amplios, luminosidad y múltiples opciones de distribución, ofreciendo una excelente oportunidad para crear un hogar a medida.\n\nUn espacioso recibidor con armario empotrado da paso a un gran salón exterior, con abundante luz natural y dimensiones que permiten crear diferentes ambientes. Junto a él se encuentra un comedor independiente, que podría integrarse en el salón para ampliar la zona de día o transformarse en un dormitorio adicional.\n\nLa cocina, amplia y distribuida en dos ambientes, dispone de espacio para una zona de comedor diario y un lavadero independiente con ventilación a patio de luces. En esta misma zona encontramos un baño completo y una estancia polivalente, ideal como despacho, dormitorio o habitación de invitados.\n\nLa zona de descanso cuenta con dos dormitorios exteriores, luminosos y con armarios empotrados, además de un segundo baño completo.\n\nLa finca se encuentra en excelente estado y dispone de una amplia portería, servicio de conserjería, acceso con puerta automática, video-portero y dos ascensores.\n\nUbicada en Sant Gervasi-La Bonanova, una de las zonas residenciales más apreciadas de Barcelona, la propiedad disfruta de un entorno tranquilo y agradable, rodeado de comercios, cafeterías, servicios y zonas verdes.\n\nUna oportunidad única para reformar y personalizar una vivienda espaciosa en una ubicación privilegiada de Barcelona.\n\nAlgunas imágenes han sido generadas mediante inteligencia artificial con fines ilustrativos, mostrando posibles propuestas de decoración y distribución de los espacios.\n\nInformación adicional: El precio no incluye impuestos ni gastos de compraventa (ITP, notaría, registro y gestoría). La información, incluidas superficies y características, es orientativa y no contractual. La oferta puede modificarse o retirarse sin previo aviso. Cédula de habitabilidad vigente. Certificado energético con calificación E, referencia MP0SHJ***, disponible.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 8,
+        "bathrooms": 2,
+        "priceEur": 950000,
+        "lat": 41.40572767405236,
+        "lon": 2.132884669401392,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7543614DF2874D",
+        "number": "9"
+      }
+    },
+    {
+      "id": "habitaclia-i3901004274401",
+      "category": "top-floor",
+      "note": "Sarrià - Sant Gervasi; Sant Gervasi- Galvany; https://www.habitaclia.com/comprar/atico/sarria-sant-gervasi/barcelona-capital/7dc12f76-9ef3-4098-8272-b2bb0381c9c8/d; portal pin",
+      "facts": {
+        "street": "Carrer de Bori i Fontestà",
+        "municipality": "Barcelona",
+        "areaM2": 211,
+        "floor": "7",
+        "yearBuilt": 1964,
+        "energyLetter": "E",
+        "energyKwhM2": 126,
+        "co2KgM2": 28,
+        "orientation": "Este",
+        "description": "Ático en Turo Park\n\n[agency] presenta este excepcional ático situado en una de las zonas residenciales más exclusivas y cotizadas de Barcelona, a escasos metros del emblemático Turó Park.\n\nLa vivienda dispone de 184 m2 construidos, a los que se suma una espectacular terraza privada de aproximadamente 130 m2, un espacio único donde disfrutar del clima mediterráneo con total privacidad.\n\nLa distribución ha sido diseñada para ofrecer amplitud, comodidad y una perfecta separación entre la zona de día y la zona de noche.\n\nLa zona de día cuenta con un amplio y luminoso salón-comedor, presidido por grandes ventanales que inundan la estancia de luz natural. La cocina office, de generosas dimensiones, se complementa con una práctica y espaciosa zona de aguas independiente.\n\nLa zona de noche alberga cuatro dormitorios dobles y tres baños completos, destacando la suite principal con baño privado.\n\nEn la planta superior encontramos la protagonista de esta vivienda: una impresionante terraza de 130 m2, distribuida en dos ambientes para disfrutar durante todo el año. Un espacio ideal para organizar comidas y cenas al aire libre, una elegante zona chill out y un magnífico espacio de juegos para los más pequeños de la casa.\n\nSituada en una octava planta real, la vivienda disfruta de una excelente orientación al mar, abundante luz natural durante todo el día y unas agradables vistas abiertas que aportan una extraordinaria sensación de amplitud.\n\nEl precio incluye una plaza de aparcamiento para vehículo grande y un trastero, aportando un valor añadido imprescindible en esta ubicación.\n\nLa finca dispone de servicio de conserjería, garantizando comodidad, seguridad y una excelente calidad de vida.\n\nUna propiedad difícil de encontrar por sus dimensiones, su extraordinaria terraza y su privilegiada ubicación en el corazón de Turó Park, uno de los barrios más exclusivos de Barcelona.\n\nPara más información o concertar una visita privada, no dude en ponerse en contacto con [agency].\n\nEl precio no incluye impuestos ni gastos de compraventa (ITP, notaría, registro y gestoría). La información, incluidas superficies y características, es orientativa y no contractual. La oferta puede modificarse o retirarse sin previo aviso. Cédula de habilidad vigente. Certificado energético E, ref. 3D94GV***, disponible",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 4,
+        "bathrooms": 3,
+        "priceEur": 2180000,
+        "lat": 41.39264293407734,
+        "lon": 2.1385205879271325,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8130215DF2883A",
+        "number": "16"
+      }
+    },
+    {
+      "id": "habitaclia-i42616000001293",
+      "category": "second-hand",
+      "note": "Les Corts; Barri de les Corts; https://www.habitaclia.com/comprar/planta-intermedia/calle-travessera-les-corts/les-corts/barcelona-capital/0b169ff5-324d-4047-9354-e6ad14f87c55/d; portal pin",
+      "facts": {
+        "street": "Calle TRAVESSERA LES CORTS",
+        "municipality": "Barcelona",
+        "areaM2": 146,
+        "floor": "3",
+        "yearBuilt": 1972,
+        "energyLetter": "E",
+        "energyKwhM2": 109,
+        "co2KgM2": 22,
+        "description": "Espectacular piso con terraza de 12 m2 en Les Corts!\n\nTe presentamos este impresionante piso de 146 m2 construidos, ubicado en la prestigiosa zona de Les Corts. Una propiedad amplia y luminosa diseñada para ofrecer el máximo confort y estilo.\n\nEl corazón de la vivienda es su gran salón de 30 m2, muy luminoso, que conecta directamente con una fantástica terraza privada de 12 m2 con vistas despejadas y en orientación sur, el espacio perfecto para relajarse y disfrutar al aire libre en familia o con amigos. El piso es exterior a calle y patio de manzana.\n\nCaracterísticas principales:\n\nSuperficie: 146 m2 construidos con una distribución excelente.\n\nZona de día: Salón comedor de 30 m2 con acceso a la terraza privada 12 m2.\n\nHabitaciones: 3 habitaciones dobles muy espaciosas dos de ellas exteriores y una de estas dos en suitte. Además de una individual grande + otra de servicio.\n\nBaños: 2 baños completos y un práctico aseo adicional con ducha.\n\nZona de aguas: Práctica habitación lavadero independiente, ideal para mayor comodidad y organización en el hogar.\n\nSeguridad y confort: Puerta blindada, finca con ascensor accesible desde el vestíbulo.\n\nExtras: Plaza de parking opcional disponible en la misma finca con acceso directo en ascensor. (24.000€)\n\nUbicación inmejorable: Excelente comunicación gracias a la cercanía de paradas de autobús y metro, facilitando al máximo los desplazamientos por la ciudad.\n\nUna oportunidad excepcional tanto para familias que buscan amplitud y calidad de vida como para quienes valoran vivir en un entorno tranquilo y excelentemente comunicado.\n\n📞 ¡No dejes escapar esta gran oportunidad!\n\nContacta ahora con nosotros para solicitar más información o concertar una visita sin compromiso. ¡Ven a enamorarte de tu próximo hogar!\n\nAVISO LEGAL: De conformidad con el artículo 20.1.c) del TRLGDCU y con el Real Decreto 515/1989, el precio anunciado no incluye impuestos ni gastos de la compraventa, salvo indicación expresa. Si la operación está sujeta a IVA, se aplicará el tipo vigente conforme a la Ley 37/1992 y, cuando proceda, AJD. Si la operación está sujeta a ITP, este se liquidará conforme al Real Decreto Legislativo 1/1993 y a la normativa tributaria vigente en Cataluña. Los gastos de notaría y registro se abonarán según arancel, de conformidad con el Real Decreto 1426/1989 y el Real Decreto 1427/1989. Vivienda en Zona Tensionada. El vendedor no es gran Tenedor. Cédula de Habitabilidad: vigente. Certificado CEE 6D1Z28W1T [registration removed][registration removed] Nº de registro de [registration removed]| [registration removed]|",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 5,
+        "bathrooms": 3,
+        "priceEur": 890000,
+        "lat": 41.386458392381186,
+        "lon": 2.132902134594019,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7622108DF2872B",
+        "number": "271"
+      }
+    },
+    {
+      "id": "habitaclia-i44503000000269",
+      "category": "second-hand",
+      "note": "Sant Martí; El Clot; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-la-independencia/sant-marti/barcelona-capital/2fe94181-4c85-48b6-b811-3cd77a1a3a01/d; portal pin",
+      "facts": {
+        "street": "Carrer de la Independència",
+        "municipality": "Barcelona",
+        "areaM2": 96,
+        "floor": "2",
+        "yearBuilt": 2004,
+        "energyLetter": "E",
+        "energyKwhM2": 131,
+        "co2KgM2": 31,
+        "orientation": "Suroeste",
+        "description": "con mucho sol, balcón y parking privado\n\nVivienda soleada con amplio balcón, parking y trastero en El Clot\n\nPresentamos esta propiedad situada en una segunda planta de una finca construida en 2004, de seis plantas y con tan solo tres vecinos por planta. Un entorno tranquilo y familiar, con acceso mediante dos puertas de seguridad, ascensor de grandes dimensiones y terraza comunitaria con vistas panorámicas a la Sagrada Familia.\n\nLa propiedad cuenta con una superficie total de 96 m², distribuidos en 85 m² de vivienda y un balcón de 11 m² a la calle. Destaca por su abundante luz natural y por ser una vivienda muy soleada, que ofrece espacios cálidos y acogedores.\n\nSu distribución ofrece un amplio salón-comedor, cocina independiente, tres habitaciones de generosas dimensiones y dos baños. La habitación principal es una suite con baño privado.\n\nLa cocina ofrece la posibilidad de integrarse en el salón-comedor mediante una pequeña obra, creando un espacio abierto y conectado, adaptable a tus preferencias.\n\nUno de sus principales atractivos es el balcón, al que se accede directamente desde el salón-comedor, la cocina y la suite, creando una agradable conexión entre las principales estancias y el exterior.\n\nLa propiedad dispone, además, de una plaza privada de aparcamiento y un trastero en la misma finca, que aportan comodidad y espacio adicional de almacenamiento.\n\nSituada en el barrio de El Clot, junto al Parc de les Glòries, en una zona muy bien comunicada y con múltiples opciones de transporte público para desplazarse por Barcelona.\n\nUna vivienda que reúne luz, sol, amplitud y espacio exterior, con la comodidad de contar con parking y trastero en el mismo edificio.\n\nContacta con nosotros para obtener más información y concertar una visita.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 650000,
+        "lat": 41.40690862511169,
+        "lon": 2.1846591983040753,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2044129DF3824C",
+        "number": "244"
+      }
+    },
+    {
+      "id": "habitaclia-i45050000000420",
+      "category": "new-build",
+      "note": "Sant Andreu; Sant Andreu de Palomar; https://www.habitaclia.com/comprar/planta-intermedia/obra-nueva/fernando-pessoa/sant-andreu/barcelona-capital/e4832157-5493-4ec6-a828-7088d30d2fea/d; portal pin",
+      "facts": {
+        "street": "Fernando Pessoa",
+        "municipality": "Barcelona",
+        "areaM2": 61,
+        "energyLetter": "A",
+        "energyKwhM2": 100,
+        "co2KgM2": 100,
+        "description": "NOU BARCELONA:\n[agency] Promotores – Nueva promoción en Sant Andreu, Barcelona\nDescubre nuestra nueva promoción de viviendas de 1, 2, 3 y 4 dormitorios, con áticos de grandes terrazas y completas zonas comunes.\nTipologías y precios desde:\n1 dormitorio: desde 394.000 €\n2 dormitorios: desde 435.000 €\n3 dormitorios: desde 613.000 €\n4 dormitorios: desde 811.000 €\n(Precios sin IVA.)\n- Características de la promoción:\nPiscina y área de relax.\nGimnasio.\nCoworking y sala multiusos.\nPlazas de aparcamiento.\nUbicación privilegiada: A solo 2 minutos a pie de Westfield La Maquinista, con excelentes conexiones de tren, autobús y la futura estación de AVE de La Sagrera.\nSituada en una zona en plena transformación, rodeada de parques y espacios verdes.\nConsulta disponibilidad y contacta con nosotros para más información.\n- Promoción: Calle Fernando Pessoa, 40\n- Punto de venta: Calle de Fernando Pessoa, 41 - Sant Andreu, Barcelona.\nLos precios son sin IVA y no incluyen trastero ni garaje.\nLas infografías son una guía visual del proyecto final, pudiendo sufrir ligeras modificaciones por requisitos técnicos y/o jurídicos siempre manteniendo el estándar de calidad y precio acordado.\nEl mobiliario mostrado es decorativo; el equipamiento final se rige estrictamente por la Memoria de Calidades del proyecto.\n[agency].\n\n¿Prefieres que te llamemos?\nNos pondremos en contacto contigo desde uno de estos números:\n[phone removed] | [phone removed]\nDe acuerdo con la normativa vigente, nuestras llamadas comerciales se realizan desde estos números, que solo permiten llamadas salientes.\n[agency]",
+        "operation": "sale",
+        "newBuild": true,
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 403000,
+        "lat": 41.44174624274857,
+        "lon": 2.1925181276736794,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2680607DF3828B",
+        "number": "30"
+      }
+    },
+    {
+      "id": "habitaclia-i4553004324536",
+      "category": "no-energy",
+      "note": "Sant Andreu; Sant Andreu de Palomar; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-palomar/sant-andreu/barcelona-capital/a781520f-2b76-4124-895f-23c181fca0be/d; portal pin",
+      "facts": {
+        "street": "Carrer de Palomar",
+        "municipality": "Barcelona",
+        "areaM2": 98,
+        "usableM2": 80,
+        "floor": "4",
+        "yearBuilt": 1977,
+        "orientation": "Norte",
+        "description": "¡AMPLIO PISO DE 4 HABITACIONES CON GRAN BALCÓN, EN EXCELENTE ZONA Y CON PARKING INCLUIDO!\n\nSi buscas una vivienda espaciosa, cómoda y con una distribución ideal para toda la familia, ¡esta puede ser tu oportunidad!\n\nTe presentamos este fantástico piso situado en una excelente zona, que destaca por su amplitud, funcionalidad y las múltiples posibilidades que ofrece para adaptarlo a tus necesidades.\n\nLa vivienda dispone de 98 m² construidos y 80 m² útiles, con una distribución muy bien aprovechada. Es una cuarta planta real. Cuenta con cuatro habitaciones, dos de ellas dobles y dos individuales, ideales tanto para familias como para quienes necesitan disponer de un despacho, habitación de invitados o espacio adicional.\n\nAdemás, dispone de dos baños, aportando comodidad y practicidad para el día a día, y un amplio balcón, perfecto para disfrutar de un espacio exterior, relajarse, tomar un café o compartir momentos al aire libre.\n\nLa finca cuenta con ascensor, un elemento que aporta comodidad y accesibilidad.\n\nComo valor añadido, la vivienda dispone de una plaza de parking opcional, no incluida en el precio, una gran ventaja para quienes buscan comodidad a la hora de aparcar.\n\n¿Por qué elegir esta vivienda?\n\n98 m² construidos y 80 m² útiles.\n\n4 habitaciones (2 dobles y 2 individuales).\n\n2 baños.\n\nAmplio balcón.\n\nFinca con ascensor.\n\nPlaza de parking.\n\nExcelente ubicación.\n\nUna vivienda con mucho espacio y posibilidades, ideal para quienes desean disfrutar de amplitud, comodidad y una buena ubicación.\n\n¡No dejes pasar esta oportunidad! Contacta con nosotros y solicita tu visita. Estaremos encantados de enseñártela.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 410000,
+        "lat": 41.44205726885067,
+        "lon": 2.1885192523690193,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2382303DF3828C",
+        "number": "12"
+      }
+    },
+    {
+      "id": "habitaclia-i48435000000242",
+      "category": "ground",
+      "note": "Sarrià - Sant Gervasi; Sant Gervasi- Galvany; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-l-avenir/sarria-sant-gervasi/barcelona-capital/d16326e5-a72e-4471-92cb-14a21329149f/d; portal pin",
+      "facts": {
+        "street": "Carrer de l'Avenir",
+        "municipality": "Barcelona",
+        "areaM2": 105,
+        "floor": "Entresuelo",
+        "yearBuilt": 1976,
+        "energyLetter": "E",
+        "energyKwhM2": 145,
+        "co2KgM2": 30,
+        "orientation": "Sureste",
+        "description": "Vivienda en el corazón de Galvany\n\nUbicada en una de las zonas más cotizadas de Barcelona, esta vivienda de 100 m² representa una excelente oportunidad para crear un hogar totalmente personalizado en el prestigioso barrio de Sant Gervasi-Galvany.\n\nLa propiedad dispone de un luminoso salón-comedor con salida a terraza, ideal para disfrutar de agradables momentos al aire libre. La zona de noche cuenta con cuatro habitaciones, distribuidas en dos amplias habitaciones dobles con acceso a una terraza cubierta, una tercera habitación doble orientada a patio interior y una habitación individual. Además, dispone de dos baños completos, cocina independiente y lavadero.\n\nEl piso se encuentra para reformar, ofreciendo múltiples posibilidades de redistribución y actualización para adaptarlo a las necesidades y gustos de sus futuros propietarios. Su distribución y superficie permiten desarrollar un proyecto de reforma con gran potencial, convirtiéndolo en una vivienda moderna, funcional y de alto valor.\n\nGalvany es uno de los barrios más demandados de la ciudad, caracterizado por su excelente calidad de vida y por disponer de todo tipo de servicios a pocos pasos: comercios, supermercados, restaurantes, colegios, centros médicos y zonas verdes. Además, la vivienda goza de una ubicación privilegiada con excelentes comunicaciones, gracias a la proximidad de diversas líneas de autobús, estaciones de Ferrocarrils de la Generalitat y rápidos accesos a las principales vías de entrada y salida de Barcelona.\n\nUna oportunidad única para vivir o invertir en una de las mejores zonas de la ciudad.\n\n- ITP: Tipo vigente\n- Gastos notariales y registrales según arancel\n- Número Registro: [registration removed]\n- Número [registration removed] - [agency]\n\n--------------------------------------------------------------------------------------------------------\nUbicat en una de les zones més cotitzades de Barcelona, aquest habitatge de 100 m² representa una excel·lent oportunitat per crear una llar totalment personalitzada al prestigiós barri de Sant Gervasi-Galvany.\n\nLa propietat disposa d’un lluminós saló-menjador amb sortida a una terrassa, ideal per gaudir d’agradables moments a l’aire lliure. La zona de nit compta amb quatre habitacions, distribuïdes en dues àmplies habitacions dobles amb accés a una terrassa coberta, una tercera habitació doble orientada a pati interior i una habitació individual. A més, disposa de dos banys complets, cuina independent i safareig.\n\nEl pis es troba per reformar, oferint múltiples possibilitats de redistribució i actualització per adaptar-lo a les necessitats i gustos dels seus futurs propietaris. La seva distribució i superfície permeten desenvolupar un projecte de reforma amb un gran potencial, convertint-lo en un habitatge modern, funcional i d’alt valor.\n\nGalvany és un dels barris més demandats de la ciutat, caracteritzat per la seva excel·lent qualitat de vida i per disposar de tota mena de serveis a pocs passos: comerços, supermercats, restaurants, escoles, centres mèdics i zones verdes. A més, l’habitatge gaudeix d’una ubicació privilegiada amb excel·lents comunicacions, gràcies a la proximitat de diverses línies d’autobús, estacions dels Ferrocarrils de la Generalitat i ràpids accessos a les principals vies d’entrada i sortida de Barcelona.\n\nUna oportunitat única per viure o invertir en una de les millors zones de la ciutat.\n\nITP: Tipus vigent\nDespeses notarials i registrals segons aranzel\nNúmero de Registre: [registration removed]\nNúmero [registration removed] - [agency]\n\n--------------------------------------------------------------------------------------------------------\nLocated in one of Barcelona’s most sought-after areas, this 100 m² property represents an excellent opportunity to create a fully customized home in the prestigious Sant Gervasi-Galvany neighborhood.\n\nThe property features a bright living-dining room with access to a terrace, ideal for enjoying pleasant moments outdoors. The sleeping area comprises four bedrooms, including two spacious double bedrooms with access to a covered terrace, a third double bedroom overlooking an interior courtyard, and a single bedroom. In addition, the property offers two full bathrooms, an independent kitchen, and a laundry area.\n\nThe apartment requires renovation, offering multiple possibilities for redistribution and modernization to suit the needs and preferences of its future owners. Its layout and size provide the perfect foundation for a refurbishment project with significant potential, transforming it into a modern, functional, and high-value residence.\n\nGalvany is one of the city’s most desirable neighborhoods, renowned for its excellent quality of life and its wide range of amenities within walking distance, including shops, supermarkets, restaurants, schools, medical centers, and green spaces. Furthermore, the property enjoys a prime location with excellent transport connections, thanks to its proximity to several bus lines, Ferrocarrils de la Generalitat stations, and quick ...",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 665000,
+        "lat": 41.39433804975832,
+        "lon": 2.1449473266372934,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8531607DF2883B",
+        "number": "66"
+      }
+    },
+    {
+      "id": "habitaclia-i49951000007579",
+      "category": "second-hand",
+      "note": "Ciutat Vella; El Raval; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-vistalegre/ciutat-vella/barcelona-capital/e9af93d8-dd20-4cb0-8df9-7b1686e29077/d; portal pin",
+      "facts": {
+        "street": "Carrer de Vistalegre",
+        "municipality": "Barcelona",
+        "areaM2": 47,
+        "floor": "1",
+        "yearBuilt": 1918,
+        "energyLetter": "E",
+        "energyKwhM2": 198,
+        "co2KgM2": 38,
+        "description": "[agency] presenta esta vivienda de 47 m² con vistas agradables. Destaca por su excelente luminosidad natural, su óptimo estado de conservación y un balcón privado.\r\n\r\n- 47 m² construidos\r\n- 2 habitaciones acogedoras\r\n- 2 baños completos\r\n- Salón luminoso\r\n- Distribución exterior\r\n\r\n- Balcón\r\n- Calefacción central\r\n\r\n- Casa accesible\r\n\r\nEl piso se sitúa en un entorno cómodo y funcional, ideal para el día a día, permitiendo acceder de manera práctica a todas las opciones y servicios de la zona.\r\n\r\n[agency] cuenta con un equipo experto para gestionar la compraventa y la financiación de forma sencilla y personalizada. Estudio gratuito y acompañamiento hasta la firma de su hipoteca, tanto para residentes como no residentes. Contacte para concertar una visita.\r\n\r\nGastos de compraventa (notaría, registro, impuestos) y honorarios de agencia no incluidos en el precio publicitado.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 2,
+        "priceEur": 230000,
+        "lat": 41.3787293738173,
+        "lon": 2.1666112489008356,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0412402DF3801C",
+        "number": "19"
+      }
+    },
+    {
+      "id": "habitaclia-i52292000000462",
+      "category": "no-energy",
+      "note": "Gràcia; Vila de Gràcia; https://www.habitaclia.com/comprar/planta-intermedia/gracia/barcelona-capital/933b279b-5965-46a5-8847-a0a484eb9055/d; portal pin",
+      "facts": {
+        "street": "Carrer de Francisco Giner",
+        "municipality": "Barcelona",
+        "areaM2": 70,
+        "usableM2": 61,
+        "floor": "1",
+        "yearBuilt": 1900,
+        "orientation": "Suroeste",
+        "description": "PISO EN GRACIA CON BALCÓN\n\nEn pleno barrio de Gràcia, en Barcelona, [agency] presenta este piso en    venta, situado en una primera planta, exterior y con orientación noreste.       \n                          \nLa vivienda cuenta con 70 m² construidos y 61 m² útiles, con 2  habitaciones y 1 baño, además de un balcón para disfrutar del aire libre sin salir de casa. Tiene suelo de parquet o tarima, carpintería interior de madera y calefacción de gas natural.    \n \nEn cuanto al entorno, hay transporte público, supermercados y escuelas a menos de 5\n\nSu precio es de 385.000 €. Si quieres conocerla, contacta con nosotros y te informaremos sin compromiso.\n\nAviso legal y condiciones generales de información: Toda la información contenida en este anuncio tiene carácter orientativo y carece de validez contractual. Los datos relativos a superficies, precios, calidades y estado del inmueble se facilitan de buena fe y pueden modificarse sin previo aviso por motivos técnicos o comerciales. La agencia no se responsabiliza de posibles errores tipográficos u omisiones en la actualización de los datos. Algunas imágenes pueden incluir representaciones virtuales, infografías o recreaciones digitales elaboradas con fines ilustrativos para mostrar el potencial del inmueble. Dichas imágenes no constituyen documento contractual ni reflejan necesariamente su estado actual. Las posibles diferencias no implican variación sustancial ni derecho a reclamación, ya que las viviendas se transmiten a cuerpo cierto, conforme a su estado físico y jurídico al momento de la firma. Para viviendas de segunda mano, el comprador asumirá el pago del ITP y los gastos de Notaría y Registro. En todos los casos, el precio publicado no incluye impuestos, gastos de compraventa ni honorarios de intermediación inmobiliaria si corresponden, los cuales se informarán previamente y con transparencia antes de cualquier compromiso o contrato. Nuestra agencia dispone de un departamento financiero especializado que ofrece asesoramiento gratuito y sin compromiso para ayudar al cliente a conocer sus opciones de financiación antes de tomar decisiones. Se recomienda realizar esta consulta previa para agilizar el proceso y recibir un servicio personalizado. Asimismo, ofrecemos un servicio integral de intermediación para clientes que necesiten vender su vivienda antes de adquirir otra, garantizando acompañamiento profesional en todas las fases: valoración, comercialización, negociación y cierre. Este anuncio y el material gráfico incluido pueden modificarse o retirarse sin previo aviso. Se aconseja verificar personalmente las características y condiciones del inmueble antes de formalizar cualquier compromiso contractual.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 385000,
+        "lat": 41.39973521634836,
+        "lon": 2.159322413120776,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9736309DF2893F",
+        "number": "41"
+      }
+    },
+    {
+      "id": "habitaclia-i5352001947471",
+      "category": "second-hand",
+      "note": "Ciutat Vella; Barri Gòtic; https://www.habitaclia.com/comprar/apartamento/ciutat-vella/barcelona-capital/21d90bc1-955e-40eb-8615-d40e876ab2fc/d; portal pin",
+      "facts": {
+        "street": "Via Laietana",
+        "municipality": "Barcelona",
+        "areaM2": 117,
+        "floor": "1",
+        "yearBuilt": 1926,
+        "energyLetter": "C",
+        "energyKwhM2": 45,
+        "co2KgM2": 8,
+        "description": "EXCLUSIVA VIVIENDA REFORMADA Y MUY LUMINOSA EN EL CENTRO DE BARCELONA\n\nEXCLUSIVA VIVIENDA REFORMADA Y MUY LUMINOSA EN EL CENTRO DE BARCELONA\n\n[agency] Barcelona, firma especializada en la comercialización de propiedades singulares en las ubicaciones más destacadas de la ciudad, presenta esta magnífica vivienda de 117 m², totalmente renovada y situada en una de las calles más representativas del barrio de El Born.\n\nEl inmueble, de carácter exterior, sobresale por la gran cantidad de luz natural que recibe y por una reforma integral realizada con materiales y acabados de primera calidad. Su privilegiada ubicación, a pocos metros de la Catedral de Barcelona y del Port Vell, permite disfrutar plenamente de la esencia de la ciudad, con una amplia oferta gastronómica, cultural y de ocio en sus alrededores.\n\nLa propiedad se encuentra en una distinguida finca clásica completamente rehabilitada y dotada de ascensor, donde se conserva el atractivo de la arquitectura tradicional mientras se incorporan todas las comodidades de una vivienda contemporánea.\n\nEl diseño interior ha sido concebido para proporcionar confort y funcionalidad, con una distribución equilibrada que separa de manera independiente los espacios destinados a la vida diaria de los dormitorios.\n\nEntre sus principales características encontramos un sistema de climatización centralizada, con aire acondicionado y calefacción regulables desde diferentes estancias. La vivienda incorpora además un sistema domótico que permite gestionar la iluminación y adaptar fácilmente el ambiente de cada espacio según las necesidades del momento.\n\nSu localización constituye otro de sus grandes atractivos. Situada en pleno barrio de El Born, la vivienda está rodeada de comercios, servicios, mercados, restaurantes y espacios de ocio, además de encontrarse muy próxima al Maremagnum. El Hospital del Mar se encuentra también en las inmediaciones, mientras que la zona ofrece una excelente red de transporte público y una conexión cómoda con las principales arterias de Barcelona.\n\nUna propiedad excepcional que reúne ubicación, diseño, confort y calidad, ideal para quienes buscan disfrutar de una vivienda exclusiva en uno de los barrios con mayor personalidad y atractivo de Barcelona.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 2,
+        "priceEur": 895000,
+        "lat": 41.38280381581494,
+        "lon": 2.1805827085336205,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1517901DF3811F",
+        "number": "11"
+      }
+    },
+    {
+      "id": "habitaclia-i5377004417867",
+      "category": "top-floor",
+      "note": "Sants - Montjuïc; La Font de la Guatlla; https://www.habitaclia.com/comprar/atico/carrer-d-indibil/sants-montjuic/barcelona-capital/1a587c21-5673-4029-822c-38734de4343a/d; portal pin",
+      "facts": {
+        "street": "Carrer d'Indíbil",
+        "municipality": "Barcelona",
+        "areaM2": 138,
+        "usableM2": 91,
+        "floor": "6",
+        "yearBuilt": 1979,
+        "energyLetter": "E",
+        "energyKwhM2": 108,
+        "co2KgM2": 22,
+        "orientation": "Noreste",
+        "description": "[agency] (Plaza España) -en exclusiva-\n\nPresenta este magnífico ático, totalmente reformado y con vistas espectaculares. Puede ser tuyo por 700.000 €, un ajuste de precio que lo convierte en una gran oportunidad para disfrutar de un hogar a la altura de tus sueños.\n\nBarcelona a tus pies: ático de diseño con una espectacular terraza de 32 m² y vistas despejadas a Montjuïc.\n\nImagina desayunar al aire libre, disfrutar de largas horas de sol y terminar el día contemplando Montjuïc desde tu propia terraza. Este ático combina diseño contemporáneo, confort y tranquilidad en una ubicación que permite disfrutar de todo lo que ofrece Barcelona.\n\nLa vivienda dispone de 91 m² útiles y una terraza de 32 m² útiles, con vistas panorámicas a Montjuïc. Un espacio exterior excepcional para compartir comidas, relajarse leyendo un libro o disfrutar de agradables veladas sobre la ciudad. Ubicada en la última planta de un edificio muy bien conservado y con dos ascensores.\n\nReformado integralmente en 2018 con materiales de alta calidad, el ático se transformó por completo para crear un hogar moderno y vanguardista. Su distribución actual ofrece dos dormitorios dobles, uno de ellos con acceso directo a la terraza, dos baños (uno en suite) y un amplio vestidor. La zona de día destaca por su magnífica cocina office con una gran isla central, abierta a un espacioso salón-comedor que se prolonga hacia la espectacular terraza.\nInicialmente esta vivienda constaba de cuatro dormitorios y dos baños completos, facilmente recuperables (adjuntamos plano).\n\nEl confort se cuida en cada detalle: aire acondicionado por conductos con bomba de calor, calefacción de gas, electrodomésticos integrados en la cocina dando un aspecto más elegante y persianas eléctricas.\n\nSu entorno completa la propuesta: cerca de Plaça d’Espanya, con excelentes conexiones de transporte público, comercios y servicios, y a poca distancia de los paseos y espacios verdes de Montjuïc. Una ubicación ideal para combinar el ritmo cosmopolita de Barcelona con la calma de un hogar tranquilo.\n\nDiseño, vistas y una terraza que enamora, tu próximo hogar puede estar aquí.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 2,
+        "bathrooms": 2,
+        "priceEur": 700000,
+        "lat": 41.36995203105772,
+        "lon": 2.143143708759567,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8403203DF2880C",
+        "number": "6"
+      }
+    },
+    {
+      "id": "habitaclia-i55644000000444",
+      "category": "ground",
+      "note": "Sarrià - Sant Gervasi; Sant Gervasi- Galvany; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-balmes/sarria-sant-gervasi/barcelona-capital/0fc837ba-badd-4bc8-8972-a21f66457cff/d; portal pin",
+      "facts": {
+        "street": "Carrer de Balmes",
+        "municipality": "Barcelona",
+        "areaM2": 160,
+        "floor": "Entresuelo",
+        "yearBuilt": 1945,
+        "orientation": "Sureste",
+        "description": "Piso entresuelo con patio en calle Balmes, entre Avenida Diagonal y Travesera de Gracia,\n\n[agency] os presenta en Exclusiva Piso entresuelo de 160 m² construidos, situado en la calle Balmes, entre Avenida Diagonal y Travesera de Gracia, en una ubicación privilegiada y muy bien comunicada.\nLa vivienda se caracteriza por su doble orientación, con estancias que dan tanto a la calle Balmes como a la tranquila manzana de patios interiores, proporcionando una distribución muy equilibrada entre zona exterior e interior.\nAl acceder a la vivienda encontramos un amplio recibidor que organiza claramente las diferentes zonas del piso.\nA mano izquierda se encuentra la zona de dormitorios. Dispone de dos dormitorios grandes y un tercer dormitorio que actualmente se utiliza como despacho. Estas tres habitaciones comparten un baño completo. Al final de esta zona se encuentra la suite principal, que ofrece mayor privacidad.\nEn el lado derecho del recibidor encontramos un vestidor independiente y un cuarto de plancha, junto a una galería.\nA medida que avanzamos hacia la parte interior de la vivienda, orientada a la manzana de patios, encontramos la cocina, acompañada de un amplio office y una zona de lavado, formando un espacio práctico y bien diferenciado de la zona de descanso.\nEl salón-comedor es uno de los espacios principales de la vivienda. Se puede acceder a él tanto desde el pasillo como directamente desde la cocina-office y cuenta con salida al patio interior, creando una agradable conexión entre la zona de día y el exterior.\nEn conjunto, es una vivienda de 160 m² construidos, con una distribución muy funcional, amplias habitaciones y una clara separación entre las zonas de día y de noche. Su doble orientación, el salón con acceso al patio y la amplitud de sus estancias son algunos de sus principales atractivos.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 1300000,
+        "lat": 41.39626458563912,
+        "lon": 2.1529641828439026,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9232603DF2893C",
+        "number": "185"
+      }
+    },
+    {
+      "id": "habitaclia-i5612002809200",
+      "category": "second-hand",
+      "note": "Eixample; Dreta de l'Eixample; https://www.habitaclia.com/comprar/planta-intermedia/gran-via-de-les-corts-catalanes-620/eixample/barcelona-capital/24aed2f7-bbe7-404d-a31b-22ad8dadb87a/d; portal pin",
+      "facts": {
+        "street": "Gran Via de les Corts Catalanes",
+        "municipality": "Barcelona",
+        "areaM2": 162,
+        "floor": "2",
+        "energyLetter": "E",
+        "energyKwhM2": 188,
+        "co2KgM2": 35,
+        "orientation": "Suroeste",
+        "description": "Exclusivo piso reformado en venta en la Dreta de l’Eixample, Barcelona\n\nExclusivo piso reformado de 175 m² construidos, con balcones interiores y exteriores. Se encuentra ubicado en la cuarta planta real de una finca regia construida en 1925 con ascensor, en una de las avenidas más importantes y codiciadas de Barcelona, Gran Via de les Corts Catalanes. La vivienda destaca por el equilibrio entre la esencia clásica del modernismo catalán y las comodidades contemporáneas, los detalles originales como la volta catalana y los techos de mosaico Nolla, al igual que su distribución funcional con amplios y luminosos espacios.\n\nLa distribución de la propiedad separa perfectamente la zona de noche y la de día. Al entrar nos recibe un amplio salón-comedor con acceso a un balcón con vistas privilegiadas hacia el Teatro Coliseum. Los amplios ventanales permiten la entrada de luz durante todo el día, inundando los espacios con iluminación natural. La cocina de diseño, conectada con el comedor por medio de una puerta corrediza, es un espacio ideal para los amantes de la gastronomía. Además, está equipada con electrodomésticos AEG de alta gama. La zona de noche se compone por tres habitaciones, una habitación doble interior y dos habitaciones dobles en tipo suite con baño privado, las cuales comparten un balcón con vistas al interior. Los baños reformados aportan un toque moderno y elegante. Las ventanas insonorizadas y las puertas de calidad garantizan un entorno tranquilo, incluso estando en una de las zonas más dinámicas de la ciudad. El edificio dispone de ascensor y servicio de conserjería, lo que añade un plus de comodidad al día a día.\n\nLa vivienda se encuentra en el corazón de la Dreta de l’Eixample, una de las zonas más codiciadas de Barcelona. Desde aquí se accede fácilmente a la Plaza Catalunya, Passeig de Gràcia y Rambla Catalunya. El entorno ofrece una gran oferta gastronómica, comercial y cultural, con excelentes conexiones de transporte y todos los servicios necesarios a pocos pasos.\n\nEn [agency] entendemos que encontrar el hogar ideal va más allá de una inversión: es encontrar ese lugar que encaja con tu estilo de vida.\n\nDescubre las propiedades que tenemos entrando a nuestro sitio web y conoce todos los inmuebles exclusivos que solo [agency] tiene para ti.\n\n¡Contáctanos para más información!",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 1300000,
+        "lat": 41.3876854,
+        "lon": 2.1669056,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0422307DF3802C",
+        "number": "620"
+      }
+    },
+    {
+      "id": "habitaclia-i5612002809487",
+      "category": "second-hand",
+      "note": "Eixample; Fort Pienc; https://www.habitaclia.com/comprar/planta-intermedia/gran-via-de-les-corts-catalanes-751/eixample/barcelona-capital/bc1108b4-9075-4f50-a9bc-89d6edd368d9/d; portal pin",
+      "facts": {
+        "street": "Gran Via de les Corts Catalanes",
+        "municipality": "Barcelona",
+        "areaM2": 209,
+        "floor": "2",
+        "energyLetter": "B",
+        "energyKwhM2": 29,
+        "co2KgM2": 5,
+        "orientation": "Suroeste",
+        "description": "Piso de lujo en Gran Vía de les Corts Catalanes, Barcelona\n\nPresentamos en exclusiva esta propiedad de lujo de 209 m² construidos situado en Gran Vía de les Corts Catalanes, una ubicación privilegiada. La vivienda es completamente exterior y destaca por su amplitud, luminosidad y diseño contemporáneo. Sus grandes ventanales de suelo a techo permiten disfrutar de abundante luz natural durante gran parte del día, además de ofrecer agradables vistas abiertas sobre una de las vías más emblemáticas de la ciudad. Una propiedad pensada para quienes buscan espacios generosos, comodidad y una distribución adaptada a un estilo de vida actual. \n\nLa zona de día se organiza en torno a un amplio salón-comedor conectado con una moderna cocina de concepto abierto, creando un ambiente diáfano y funcional tanto para el día a día como para recibir invitados. La zona de descanso dispone de cuatro amplios dormitorios, entre los que destaca el dormitorio principal en suite con un espacio para vestidor. La vivienda cuenta además con tres baños completos equipados con materiales de alta calidad y una práctica zona de lavandería independiente y totalmente equipada. La finca dispone además de servicio de conserjería, aportando comodidad y tranquilidad a sus residentes.\n\nSu localización permite disfrutar de una de las zonas más dinámicas y reconocidas de la ciudad, rodeada de comercios, restaurantes, espacios culturales, servicios y excelentes conexiones mediante transporte público. Vivir en este entorno permite combinar la comodidad de disponer de todo lo necesario a pocos minutos con unas vistas privilegiadas al paisaje urbano.\n\nCédula de Habitabilidad: CHB0714862****\n\nEl precio no incluye impuestos ni gastos asociados a la compraventa, tales como notaría, registro de la propiedad, gestoría e impuestos (ITP, IVA y AJD, según corresponda).\n\nEn [agency] entendemos que encontrar el hogar ideal va más allá de una inversión: es encontrar ese lugar que encaja con tu estilo de vida.\n\nDescubre las propiedades que tenemos entrando a nuestro sitio web y conoce todos los inmuebles exclusivos que solo [agency] tiene para ti.\n\n¡Contáctanos para más información!",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 4,
+        "bathrooms": 3,
+        "priceEur": 1350000,
+        "lat": 41.4009654,
+        "lon": 2.1823263,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1737414DF3813H",
+        "number": "751"
+      }
+    },
+    {
+      "id": "habitaclia-i5612002809498",
+      "category": "no-energy",
+      "note": "Sant Martí; Diagonal Mar i el Front Marítim del Poblenou; https://www.habitaclia.com/comprar/planta-intermedia/avinguda-diagonal/sant-marti/barcelona-capital/22815da4-c5f6-46a8-a620-d35358e97d2d/d; portal pin",
+      "facts": {
+        "street": "Avinguda Diagonal",
+        "municipality": "Barcelona",
+        "areaM2": 450,
+        "floor": "10",
+        "description": "Piso de lujo con vistas al mar en Diagonal Mar, Barcelona\n\nExclusivo y luminoso piso de 386 m² construidos se ubica en la 19ª planta exterior de un edificio moderno con ascensor y destaca por sus espacios amplios, funcionales y perfectamente distribuidos. La vivienda ha sido concebida para brindar amplitud y comodidad en cada estancia, con un diseño contemporáneo que se adapta a las necesidades actuales. La doble orientación y su privilegiada altura permiten disfrutar de luz natural durante todo el día y de vistas panorámicas incomparables sobre el mar y la ciudad. Con dos terrazas privadas de 15,3 m² y 90,8 m² que amplían la experiencia residencial al aire libre.\n\nLa distribución interior destaca por su funcionalidad y elegancia. El piso dispone de cuatro habitaciones, cinco baños completos y un aseo de cortesía. La zona de estar principal reúne salón, comedor y cocina abierta con salida directa a una de las terrazas privadas, creando un espacio ideal para la vida social y familiar. La suite principal cuenta con vestidor, baño privado y acceso exclusivo a su propia terraza. Además, la vivienda incorpora armarios empotrados, trastero y plaza de garaje incluida en el precio, ofreciendo así practicidad y confort en el día a día.\n\nLa ubicación es inmejorable, frente al mar Mediterráneo y con conexión directa a las principales vías de acceso de la ciudad. Esta zona combina la tranquilidad del litoral con la cercanía a comercios, servicios y espacios de ocio de la Ciudad Condal. Además, el complejo residencial ofrece más de 1.000 m² de zonas comunes con piscina infinita en la azotea, gimnasio, cine privado, jardines y restaurante con estrella Michelin.\n\nEl precio no incluye impuestos ni gastos asociados a la compraventa, tales como notaría, registro de la propiedad, gestoría e impuestos (ITP, IVA y AJD, según corresponda).\n\nEn [agency] te ofrecemos propiedades exclusivas que se ajustan a tu estilo de vida.\n\nVisita nuestro sitio web para explorarlas y contáctanos hoy mismo para comenzar a hacer realidad tu sueño.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 4,
+        "bathrooms": 5,
+        "priceEur": 6550000,
+        "lat": 41.4093423946587,
+        "lon": 2.216585411594906,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "4647403DF3844H",
+        "number": "3"
+      }
+    },
+    {
+      "id": "habitaclia-i5612002809499",
+      "category": "no-energy",
+      "note": "Sant Martí; Diagonal Mar i el Front Marítim del Poblenou; https://www.habitaclia.com/comprar/planta-intermedia/avinguda-diagonal/sant-marti/barcelona-capital/48275a92-645b-47ed-9347-e6a605ef1e9e/d; portal pin",
+      "facts": {
+        "street": "Avinguda Diagonal",
+        "municipality": "Barcelona",
+        "areaM2": 129,
+        "floor": "3",
+        "description": "Piso de lujo con terrazas y vistas al mar en Diagonal Mar, Barcelona\n\nExclusivo y luminoso piso de 129 m² construidos se ubica en la tercera planta de un edificio moderno con ascensor y destaca por sus espacios amplios, funcionales y perfectamente distribuidos. La vivienda cuenta con una orientación exterior que permite disfrutar de abundante luz natural durante todo el día, convirtiéndola en una opción ideal tanto como residencia principal como inversión inmobiliaria.\n\nEn el interior, la propiedad dispone de un salón-comedor con cocina abierta, un espacio pensado para la comodidad y la integración de ambientes. La zona de noche ofrece una habitación en suite con baño privado y acceso a la terraza, además de un dormitorio adicional con salida exterior. Completa la distribución un baño completo, trastero y una plaza de garaje incluida en el precio. Los acabados de primera calidad, los armarios empotrados y el aire acondicionado aportan confort y eficiencia en el día a día. La finca ofrece además piscina comunitaria y zonas pensadas para el relax.\n\nLa ubicación es inmejorable, frente al mar Mediterráneo y con conexión directa a las principales vías de acceso de la ciudad. Esta zona combina la tranquilidad del litoral con la cercanía a comercios, servicios y espacios de ocio de la Ciudad Condal. Además, el complejo residencial ofrece más de 1.000 m² de zonas comunes con piscina infinita en la azotea, gimnasio, cine privado, jardines y restaurante con estrella Michelin.\n\nEl precio no incluye impuestos ni gastos asociados a la compraventa, tales como notaría, registro de la propiedad, gestoría e impuestos (ITP, IVA y AJD, según corresponda).\n\nEn [agency] te ofrecemos propiedades exclusivas que se ajustan a tu estilo de vida.\n\nVisita nuestro sitio web para explorarlas y contáctanos hoy mismo para comenzar a hacer realidad tu sueño.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 3,
+        "bathrooms": 3,
+        "priceEur": 1372500,
+        "lat": 41.40933197488922,
+        "lon": 2.2164049398990073,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "4647403DF3844H",
+        "number": "3"
+      }
+    },
+    {
+      "id": "habitaclia-i58991000003305",
+      "category": "second-hand",
+      "note": "Sant Martí; El Poblenou; https://www.habitaclia.com/comprar/planta-intermedia/sant-marti/barcelona-capital/d30a8ec0-0cb3-4ace-84cb-3822658641c6/d; portal pin",
+      "facts": {
+        "street": "Bilbao",
+        "municipality": "Barcelona",
+        "areaM2": 85,
+        "usableM2": 73,
+        "energyLetter": "D",
+        "energyKwhM2": 88,
+        "co2KgM2": 17,
+        "description": "Excelente piso de 2 dormitorios en venta en Poblenou, Barcelona\n\n[agency] presenta esta vivienda en el corazón de Poblenou, a tan solo 10 minutos a pie de la playa. Situada en una finca del año 2004 con ascensor, destaca por su extraordinaria luminosidad, la tranquilidad de su entorno y una distribución cómoda y funcional. \n\nLa zona de día consta de un amplio salón-comedor de 23 m² con cocina abierta, equipada con materiales y acabados de alta calidad. Sus vistas despejadas hacia la emblemática chimenea de Poblenou, junto con la entrada de luz natural, crean un espacio agradable y acogedor para disfrutar del día a día. \n\nLa zona de noche ofrece dos dormitorios dobles, ambos con baño privado en suite, lo que aporta un extra de comodidad y privacidad. La vivienda cuenta además con numerosos espacios de almacenaje integrados a lo largo del pasillo, aprovechando al máximo cada rincón y manteniendo una distribución ordenada y práctica. \n\nEn la parte superior del edificio encontramos una amplia cubierta comunitaria equipada con placas solares, desde donde se pueden disfrutar de magníficas vistas del entorno. \n\nLa propiedad incluye también una plaza de aparcamiento en la misma finca, un valor añadido especialmente práctico en esta zona de Barcelona. \n\nSe trata de una excelente oportunidad para quienes buscan una vivienda luminosa y tranquila en uno de los barrios con más personalidad de Barcelona, con todos los servicios, comercios y restaurantes de Poblenou a su alcance y la playa a pocos minutos. \n\nPóngase en contacto con nosotros para obtener más información. \n\nLa vivienda se encuentra en Poblenou, Barcelona, ​​con su ubicación indicada aproximadamente de acuerdo con la normativa vigente. Consta de 85 m² construidos y 73 m² útiles. La vivienda está en excelentes condiciones. El precio total de venta es de 550.000 €. El precio indicado no incluye impuestos ni gastos asociados a la venta, que, de acuerdo con la legislación vigente, corren a cargo del comprador; en este caso, se aplicará el impuesto de transmisiones vivienda . Tampoco incluye los gastos de notaría ni de registro de la propiedad. En cuanto al certificado de ocupación, disponemos del mismo, con el número CHB063430*****, que facilitaremos a solicitud del interesado. Estado de Gran Vivienda : No. Número de registro [registration removed] y [registration removed] \n\nComercializado por [agency] ([agency] con [registration removed]) actuando como intermediario inmobiliario. \n\nLa información publicada se basa en los datos facilitados por la propiedad y la documentación disponible al publicarse, pudiendo actualizarse sin perjuicio de los derechos legalmente reconocidos a los consumidores.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 2,
+        "priceEur": 550000,
+        "lat": 41.40085794724547,
+        "lon": 2.2061152327901254,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3638809DF3833H",
+        "number": "31"
+      }
+    },
+    {
+      "id": "habitaclia-i5903001749609",
+      "category": "second-hand",
+      "note": "Horta - Guinardó; El Guinardó; https://www.habitaclia.com/comprar/planta-intermedia/horta-guinardo/barcelona-capital/560c9b64-3065-4066-8e01-38811e371179/d; portal pin",
+      "facts": {
+        "street": "Carrer Telégraf",
+        "municipality": "Barcelona",
+        "areaM2": 80,
+        "floor": "7",
+        "yearBuilt": 1989,
+        "energyLetter": "E",
+        "energyKwhM2": 167,
+        "co2KgM2": 35,
+        "description": "Piso de 80m2 con Terraza y Vistas 180 en El Guinardó, Barcelona\n\nExclusiva séptima planta exterior de 80 m² con terraza y vistas panorámicas de 180° sobre Barcelona, situada en El Guinardó, junto al Parc del Guinardó y el Hospital de Sant Pau.\r\n\r\nLA VIVIENDA Y SU TERRAZA:\r\nEl elemento diferencial de la propiedad es su luminosidad y su amplia perspectiva despejada hacia los iconos de la ciudad: la Sagrada Família, la Torre Glòries y el mar. El salón-comedor conecta directamente con la terraza exterior, proporcionando luz natural continua durante todo el día.\r\n\r\nDISTRIBUCIÓN Y CARACTERÍSTICAS:\r\n• Superficie: 80 m² escriturados en finca con ascensor.\r\n• Zona de noche: 3 dormitorios (1 habitación doble exterior con vistas panorámicas frontales y 2 habitaciones individuales interiores a patio de luces).\r\n• Cocina independiente con lavadero anexo (con posibilidad técnica de integrarse al salón para crear un concepto de día abierto y diáfano).\r\n• 1 baño completo.\r\n• Trastero privado en la propia finca.\r\n• Equipamiento: suelos de parqué, carpintería de aluminio, calefacción individual por radiadores y aire acondicionado en salón.\r\n\r\nUBICACIÓN Y ENTORNO:\r\nUbicado en un enclave residencial tranquilo y elevado de El Guinardó, rodeado de áreas verdes y a pocos minutos del recinto modernista de Sant Pau. La altura y situación del edificio garantizan silencio, luz natural y privacidad frente al tráfico urbano.\r\n\r\nGastos contenidos: \r\nComunidad 175 €/trimestre\r\nIBI 125 €/trimestre\r\n \r\nInformación legal: El precio incluye los honorarios de intermediación inmobiliaria. El precio no incluye impuestos ni gastos asociados a la compraventa que, por ley, corresponden a la parte compradora tales como notaría, registro de la propiedad, gestoría e impuestos (ITP, IVA y AJD, según corresponda).\r\n\r\nCédula de habitabilidad:  CHB0676082*** la cual pondremos a disposición a solicitud de la persona interesada. \r\n\r\nCertificado de eficiencia energética V8GY9C***, el cual pondremos a disposición a solicitud de la persona interesada\r\n\r\nInmueble situado en zona de mercado residencial tensionado. El propietario NO TIENE condición de Gran Tenedor.\r\n\r\nComercializado por [agency] Real Estate Agency, actuando como intermediario inmobiliario.\r\n\r\nNúmero de Registro [registration removed]\r\n\r\nNúmero [registration removed] [IW]",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 380000,
+        "lat": 41.417878235991864,
+        "lon": 2.170302338886131,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0657703DF3805F",
+        "number": "91"
+      }
+    },
+    {
+      "id": "habitaclia-i60298000000025",
+      "category": "second-hand",
+      "note": "Sant Andreu; Sant Andreu de Palomar; https://www.habitaclia.com/comprar/planta-intermedia/passeig-de-torras-i-bages/sant-andreu/barcelona-capital/320302d7-0ad1-4f9b-918d-8ca9a33823fb/d; portal pin",
+      "facts": {
+        "street": "Passeig de Torras i Bages",
+        "municipality": "Barcelona",
+        "areaM2": 105,
+        "floor": "1",
+        "yearBuilt": 1972,
+        "energyLetter": "E",
+        "energyKwhM2": 230,
+        "co2KgM2": 54,
+        "description": "Oportunidad Única en Barcelona Amplio Piso en Passeig de Torras i Bages\n\nDescubre este magnífico piso en el corazón de Barcelona, ubicado en el prestigioso Passeig de Torras i Bages. Con una generosa superficie de 105 m², este espacio te ofrece la oportunidad de crear el hogar de tus sueños en una de las ciudades más vibrantes de Europa. Con un baño bien distribuido y una estancia que invita a la convivencia, este inmueble es perfecto para familias, parejas o profesionales que buscan un lugar acogedor y funcional. \r\n\r\nLa ubicación es inmejorable: rodeado de servicios, comercios, y con fácil acceso a transporte público, vivir aquí significa disfrutar de todo lo que Barcelona tiene para ofrecer. Imagina pasear por las encantadoras calles de tu vecindario, con restaurantes, cafeterías y tiendas a la vuelta de la esquina. Este piso no solo es un lugar para vivir, es un estilo de vida. Ven a conocerlo y déjate cautivar por el encanto y las posibilidades que este inmueble tiene para ofrecer.\r\n\r\nEs importante tener en cuenta que el precio de venta de la propiedad no incluye impuestos ni gastos de compraventa (como el ITP o el IVA, así como los gastos notariales o registrales), ni los honorarios de la agencia por intermediación inmobiliaria o gestión hipotecaria. Estamos aquí para guiarte en todos los aspectos del proceso de adquisición. ¡No dudes en contar con nosotros para hacer realidad tu próximo hogar!",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 384000,
+        "lat": 41.438582760244884,
+        "lon": 2.1910957672528184,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2380618DF3828A",
+        "number": "51"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003805409",
+      "category": "new-build",
+      "note": "Eixample; Dreta de l'Eixample; https://www.habitaclia.com/comprar/apartamento/obra-nueva/eixample/barcelona-capital/e47abf69-0665-44d7-a35a-4edf77ad7433/d; portal pin",
+      "facts": {
+        "street": "Carrer de Pau Claris",
+        "municipality": "Barcelona",
+        "areaM2": 164,
+        "energyLetter": "C",
+        "energyKwhM2": 65,
+        "co2KgM2": 11,
+        "description": "Estamos encantados de ofrecer 10 residencias inmaculadamente diseñadas en un edificio histórico completamente renovado ubicado justo al lado de la famosa avenida comercial de Passeig de Gracia de Barcelona. Cada hogar ha sido diseñado por expertos en estilo y funcionalidad. Además, las características arquitectónicas clásicas de Barcelona se han restaurado para impartir la esencia de la historia del edificio como una finca regia.\n\nLas características del diseño contemporáneo transmiten calma y tranquilidad al tiempo que coinciden con los aspectos arquitectónicos tradicionales. Un vestíbulo de cristal le da la bienvenida a la casa antes de entrar en la cocina de diseño contemporáneo. Los amplios pisos de tablones de madera de roble alargan el espacio. Las zonas separadas de día y de noche imparten amplitud y privacidad. Los armarios están inteligentemente integrados en todas partes. Los amplios baños están equipados con accesorios de primera calidad.\n\nLos detalles arquitectónicos restaurados incluyen las fachadas del edificio, los techos abovedados catalanes, la entrada y la escalera del edificio, además de integrar pisos hidráulicos originales en los baños.\n\nLos pisos que dan a la parte trasera de la propiedad son recibidos con el sol de la mañana y ofrecen vistas tanto de un jardín vecino como de edificios arquitectónicamente significativos. Los pisos en la parte delantera del edificio tienen la sensación de estar conectados con la ciudad y la acción.",
+        "operation": "sale",
+        "newBuild": true,
+        "hasElevator": true,
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 1400000,
+        "lat": 41.39348563391272,
+        "lon": 2.1679853988913464,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0429610DF3802G",
+        "number": "130"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003805614",
+      "category": "new-build",
+      "note": "Horta - Guinardó; Can Baró; https://www.habitaclia.com/comprar/bajo/obra-nueva/horta-guinardo/barcelona-capital/8b1a4088-9698-4bdc-bc7b-09db6cee1ef6/d; portal pin",
+      "facts": {
+        "street": "Carrer de Labèrnia",
+        "municipality": "Barcelona",
+        "areaM2": 90,
+        "floor": "Bajo",
+        "description": "Proyecto de 5 viviendas. Hay dos en planta baja, un primero y dos segundos, dúplex. Todos ellos cuentan con terrazas o balcones que hacen que los pisos tengan un atractivo añadido.\nEl estilo general se caracteriza por una distribución adecuada de espacios generando amplitud e iluminación en cada estancia. La distribución se compone de un área destinada al uso diurno, que comprende un único espacio abierto y funcional que goza de luz natural gracias a las terrazas o balcones de medidas generosas. En los pisos en planta baja y primero, atravesando el área de salón-comedor, pasamos a la zona noche donde se encuentran las habitaciones, una de ellas en suite y otro baño de cortesía completo. En el caso de los dúplex, la zona noche estaría en un piso con un baño y la de día en el otro con el segundo baño.\n\nLas viviendas se entregan con la cocina equipada ( sin nevera y sin lavaplatos), climatización ecológica (aerotermia) y eficiencia energética garantizada gracias a un buen aislamiento.\n\nLos pisos a partir de la primera planta ( incluida), cuentan con terrazas por ambos lados de la fachada, tanto en las habitaciones, como en el salón-comedor que van entre los 6 a 8 m². Ambos dúplex cuentan con terraza en la cubierta de, aproximadamente, 17m2 cada una de ellas.\nLa fachada es de ladrillo perforado gero de 13cm. Está recubierto en la cara exterior con aislamiento térmico SATE, atornillado a la lana de roca y rebozado por encima.\nLos cerramientos interiores en cada vivienda están formados por paredes de pladur con interior en lana de roca para generar un correcto aislamiento entre espacios.\nLos aluminios tienen rotura de puente térmico y vidrio cámara bajo emisivo. El color del aluminio es antracita.\nLas ventanas cuentan con screens guiados enrollables motorizados, del mismo gris que el aluminio.\nEn el interior de las viviendas, los suelos son porcelánico gris de la marca Venatto.",
+        "operation": "sale",
+        "newBuild": true,
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 2,
+        "priceEur": 380000,
+        "lat": 41.419027945544116,
+        "lon": 2.1634651613512688,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0157691DF3805G",
+        "number": "1"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003805898",
+      "category": "no-energy",
+      "note": "Ciutat Vella; Barri Gòtic; https://www.habitaclia.com/comprar/planta-intermedia/ciutat-vella/barcelona-capital/11d1579e-ae53-4e18-83a4-f61414c8888a/d; portal pin",
+      "facts": {
+        "street": "Carrer dels Escudellers",
+        "municipality": "Barcelona",
+        "areaM2": 92,
+        "floor": "3",
+        "description": "Excelente propiedad en el corazón del Gótico\n\nEl apartamento de unos 92 metros construidos distribuidos en un gran salón comedor, una cocina equipada con horno y placa inducción, una habitacion exterior doble, una individual interior y un baño completo.   \r\n\r\nCierres de aluminio, aire acondicionado, calefacción a gas por radiadores, suelos de parquet. Edificio sin ascensor.\nUbicación excepcional, al lado de Plaza Real y de las Ramblas . Su particular ubicación hace de este piso una inmejorable opción de invertir en la mejor localización del Gótico. Excelentes comunicaciones con transporte público con el resto de la ciudad.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 365000,
+        "lat": 41.37941280613005,
+        "lon": 2.177462848159621,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1215921DF3811E",
+        "number": "47"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003811139",
+      "category": "second-hand",
+      "note": "Gràcia; Vila de Gràcia; https://www.habitaclia.com/comprar/planta-intermedia/gracia/barcelona-capital/bbb73273-5691-4bdc-8d63-f13bbecdd335/d; portal pin",
+      "facts": {
+        "street": "Carrer de la Llibertat",
+        "municipality": "Barcelona",
+        "areaM2": 70,
+        "floor": "3",
+        "yearBuilt": 1980,
+        "energyLetter": "E",
+        "energyKwhM2": 125,
+        "co2KgM2": 35,
+        "orientation": "Sureste",
+        "description": "Piso luminoso con doble orientación, balcón y galería en Gràcia\n\nEn una de las calles más tranquilas y con más encanto del barrio de Gràcia, encontramos este acogedor piso situado en última planta (tercero real) sin ascensor de una finca de pocos vecinos. Una vivienda que sobresale por su luz natural, tranquilidad y versatilidad de espacios.\n\nLa vivienda destaca por su doble orientación lo que le aporta una excelente luz natural durante todo el día y ventilación cruzada. Los dormitorios están orientados a una calle tranquila, mientras que el salón-comedor se abre hacia un patio de manzana muy silencioso, donde se encuentra una agradable galería cubierta de unos 5 m² que amplía el espacio y aporta mucha luminosidad y posibilidades. Desde el dormitorio principal se accede además a un pequeño balcón con vistas a la calle.\n\nActualmente dispone de un amplio dormitorio principal, un segundo espacio tipo altillo con capacidad para cama, un pequeño cuarto de almacenaje independiente y una zona de despacho, además de los espacios principales de salón-comedor, cocina independiente y un baño completo con bañera y zona de aguas.\n\nLa distribución es versátil y permite fácilmente replantear la vivienda para obtener una configuración diferente, acorde a las necesidades y preferencias de cada uno. \n\nEn la zona central de la vivienda destacan los techos altos con vigas a la vista, que aportan carácter, sensación de amplitud y una agradable percepción de espacio abierto.\n\nEl piso cuenta con calefacción y aire acondicionado mediante Split, lo que garantiza confort durante todo el año. Es una vivienda con mucha luz, tranquilidad y múltiples posibilidades, situada en una de las zonas más demandadas de Gràcia, con todo el encanto de barrio y excelente conexión con el resto de la ciudad. Actualmente el edificio no tiene ascensor, aunque se podría plantear la posibilidad de instalarlo.\nEn el corazón de Gràcia, Barcelona, esta ubicación seduce a compradores exigentes que buscan un estilo de vida cosmopolita con alma de barrio: calles arboladas, plazas con encanto y un ambiente creativo, ideal para quienes valoran privacidad, diseño y vida urbana a pie.\n\nLa conectividad es sobresaliente: Passeig de Gràcia se alcanza en 10 min a pie, Plaça de Catalunya en 12 min en metro, y el Aeropuerto de Barcelona-El Prat en 35–40 min en taxi o 45–55 min en transporte público. Comercios selectos, mercados, colegios y servicios premium se integran con una oferta gastronómica de autor y cafés emblemáticos a pocos minutos.\n\nPara el ocio, el entorno invita a disfrutar de boutiques, galerías, teatros y la arquitectura modernista; el Park Güell está a 10 min en coche o 25 min en transporte público, y la playa queda a 20–25 min en taxi.\n\nLa gran virtud de Gràcia es su equilibrio: sofisticación discreta, vida cultural vibrante y acceso inmediato a lo mejor de Barcelona. Una dirección para vivir la ciudad con distinción.",
+        "operation": "sale",
+        "hasTerrace": true,
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 430000,
+        "lat": 41.39861619050916,
+        "lon": 2.161113830634804,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9837714DF2893F",
+        "number": "5"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003811962",
+      "category": "second-hand",
+      "note": "Eixample; Dreta de l'Eixample; https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/5ee95e88-9498-4603-952e-537c84216e80/d; portal pin",
+      "facts": {
+        "street": "Gran Via de les Corts Catalanes",
+        "municipality": "Barcelona",
+        "areaM2": 75,
+        "floor": "3",
+        "yearBuilt": 2007,
+        "energyLetter": "E",
+        "energyKwhM2": 148,
+        "co2KgM2": 25,
+        "orientation": "Noroeste",
+        "description": "Piso en la residencia Senior en Las Arcadias para personas mayores\n\nSi está buscando una vivienda convencional, este no es su inmueble. Les presentamos una oportunidad única en Las Arcadias de Gran Vía de les Corts Catalanes  junto a Passeig de Gràcia, el complejo residencial de excelencia en Barcelona diseñado específicamente para personas mayores que desean mantener su total independencia sin renunciar a la seguridad, el cuidado médico y la vida social de un entorno de primer nivel. Este piso combina lo mejor de dos mundos: la propiedad absoluta de un hogar amplio y privado junto con un paquete completo de servicios asistenciales y de confort las 24 horas del día.\n\nEl apartamento destaca por una distribución idónea, cómoda y totalmente accesible, contando  un espacio óptimo, acogedor y muy fácil de mantener. Uno de sus mayores atractivos es su amplio balcón terraza de 8,8 metros cuadrados con orientación a un tranquilo espacio comunitario rodeado de vegetación que da al patio manzana, lo que representa un auténtico oasis de paz  y luz natural en pleno centro de Barcelona. La vivienda consta de dos estancias amplias, una destinada a sala de estar comedor con cocina abierta y otra al dormitorio doble con un baño completo totalmente adaptado para movilidad reducida y acabados de primera calidad.\n\nEste inmueble lleva asociada una cuota mensual obligatoria de 1.434,55 euros. Lejos de ser un gasto de comunidad ordinario, este importe representa un paquete de servicios premium que garantiza la total tranquilidad del residente y de su familia. Incluye vigilancia y asistencia médica las 24 horas del día mediante un sistema de aviso inmediato atendido por personal de enfermería, así como recepción, control de accesos y seguridad permanente. Además, da acceso a espectaculares zonas comunes exclusivas dentro del complejo, como restaurante privado, salones de recepción, biblioteca, salas de juegos y áreas de mantenimiento físico adaptadas, sin olvidar un servicio técnico para el hogar que se encarga de cualquier reparación.\n\nEsta propiedad es una inversión inteligente para familias e inversores que buscan asegurar el bienestar y la calidad de vida de sus padres. Al adquirir un activo inmobiliario de alto standing en lugar de optar por el coste a fondo perdido de una residencia privada convencional, se obtiene una alternativa patrimonial excelente cuyo coste mensual es, además, la mitad de lo que exige el mercado residencial geriátrico tradicional. Propiedad sujeta al régimen residencial especial de Las Arcadias. Le invitamos a solicitar una visita para conocer las magníficas instalaciones que definen a este prestigioso complejo.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 360000,
+        "lat": 41.39043472659017,
+        "lon": 2.169572347119697,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0526610DF3802F",
+        "number": "615"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003812275",
+      "category": "ground",
+      "note": "Eixample; Dreta de l'Eixample; https://www.habitaclia.com/comprar/planta-intermedia/eixample/barcelona-capital/dc8e7eb8-de47-419a-ba36-44a964185e18/d; portal pin",
+      "facts": {
+        "street": "Carrer de Bailèn",
+        "municipality": "Barcelona",
+        "areaM2": 95,
+        "floor": "Bajo",
+        "yearBuilt": 1964,
+        "description": "Piso de diseño en Eixample Dreta\n\nEste exclusivo piso de 95 m² construidos ha sido concebido como una reforma integral donde el diseño, la funcionalidad y la calidez conviven en perfecta armonía. Cada detalle ha sido cuidadosamente estudiado para crear un hogar sofisticado y atemporal, destacando la presencia de mobiliario de madera realizado a medida que aporta continuidad, personalidad y una atmósfera acogedora a todos los espacios.\n\nLa vivienda se organiza alrededor de una amplia zona de día de concepto abierto, en la que el salón, el comedor y la cocina se integran de forma fluida, creando un espacio luminoso y elegante para disfrutar y recibir invitados. La cocina, equipada con una gran isla central y abundante capacidad de almacenamiento, se convierte en el auténtico corazón de la vivienda. Los acabados, las líneas depuradas y la carpintería artesanal reflejan un diseño contemporáneo de gran calidad.\n\nLa zona de noche ofrece dos dormitorios dobles. La suite principal dispone de un amplio vestidor y baño en suite, mientras que el segundo dormitorio también cuenta con armarios de gran capacidad y acceso a un segundo baño completo. La distribución se completa con un práctico lavadero independiente y soluciones de almacenaje perfectamente integradas. Una vivienda donde la nobleza de la madera, los materiales naturales y un diseño sereno crean un ambiente cálido, exclusivo y listo para entrar a vivir en una de las ubicaciones más deseadas de Barcelona.\n\nLa entrega se prevé en el primer trimestre 2027.\nUbicado en la calle Bailén, en pleno corazón del Eixample Dret de Barcelona, este inmueble disfruta de una de las zonas más valoradas de la ciudad. Un barrio que combina la elegancia de la arquitectura modernista con una amplia oferta de comercios, restaurantes, cafeterías, servicios y espacios culturales.\n\nA pocos minutos a pie del Passeig de Sant Joan, la Avinguda Diagonal y la Sagrada Família, esta ubicación ofrece un equilibrio perfecto entre la vida urbana y la tranquilidad de sus calles residenciales. El entorno destaca por sus amplias aceras, edificios señoriales y una excelente calidad de vida.\n\nLa zona cuenta con una magnífica conexión mediante transporte público, con varias líneas de metro, autobús y carriles bici que facilitan el acceso a cualquier punto de Barcelona. Además, dispone de colegios, centros médicos, supermercados, mercados tradicionales y zonas verdes, convirtiéndose en un lugar ideal tanto para familias como para profesionales y quienes buscan disfrutar del auténtico estilo de vida barcelonés.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 3,
+        "priceEur": 495000,
+        "lat": 41.400275028336694,
+        "lon": 2.166860995016691,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0437301DF3803G",
+        "number": "170"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003812356",
+      "category": "top-floor",
+      "note": "Ciutat Vella; El Raval; https://www.habitaclia.com/comprar/atico/ciutat-vella/barcelona-capital/72caca43-1b6b-449f-b6ec-831174232a40/d; portal pin",
+      "facts": {
+        "street": "Carrer dels Salvador",
+        "municipality": "Barcelona",
+        "areaM2": 75,
+        "floor": "ático",
+        "yearBuilt": 1848,
+        "energyLetter": "E",
+        "energyKwhM2": 202,
+        "co2KgM2": 42,
+        "description": "Ático con Terraza Privativa junto al Mercado de Sant Antoni\n\nEn una de las zonas con más personalidad y proyección de Barcelona, a escasos metros del Mercado de Sant Antoni, encontramos este encantador piso reformado de 50 m² que combina a la perfección el carácter del barrio con la comodidad de una vivienda lista para entrar a vivir.\n\nLa propiedad dispone de dos habitaciones, un baño completo y una cuidada reforma reciente, con acabados cálidos y aire acondicionado, que le aportan un ambiente acogedor y contemporáneo. Situado en una quinta planta, ofrece una agradable sensación de tranquilidad y privacidad.\n\nSin duda, uno de sus grandes atractivos es su espectacular terraza privativa de aproximadamente 50 m² ubicada en la planta superior: un auténtico oasis urbano ideal para disfrutar del clima mediterráneo, organizar cenas al aire libre, crear un espacio de trabajo exterior o simplemente relajarse bajo el sol de Barcelona.\n\nLa finca se encuentra en buen estado de conservación y está ubicada a pocos pasos de todos los servicios: Mercado de Sant Antoni, metro, comercios, cafeterías y algunos de los mejores restaurantes de la ciudad.\n\nAdemás, la vivienda se sitúa muy cerca de la emblemática calle Parlament, uno de los puntos de encuentro más vibrantes de Barcelona. Con la consolidación de la nueva superilla y la progresiva peatonalización de la zona, este entorno continuará transformándose en un espacio todavía más agradable, verde y dinámico, incrementando aún más el atractivo y el valor de la ubicación.\n\nUna oportunidad ideal tanto para quienes buscan una vivienda con encanto en el centro de Barcelona como para quienes desean disfrutar de una gran terraza privada en una ubicación excepcional.\n\n[agency] se reserva el derecho de cobrar comisión al cliente comprador\nLa vivienda disfruta de una ubicación privilegiada, a pocos minutos a pie del Mercado de Sant Antoni y de las estaciones de metro de Sant Antoni (L2) y Paral·lel (L2 y L3), ofreciendo una excelente conexión con el resto de la ciudad. El entorno cuenta con una amplia oferta de restaurantes, cafeterías, comercios de proximidad, colegios y todos los servicios necesarios para el día a día.\n\nAdemás, se encuentra muy próxima a algunos de los nuevos ejes verdes y zonas peatonales impulsados por la transformación urbana de Barcelona, que han convertido el barrio en un lugar más amable, sostenible y atractivo para vivir. La cercana calle Parlament, uno de los puntos de encuentro más populares de la ciudad, reúne algunas de las mejores propuestas gastronómicas y de ocio, consolidando la zona como uno de los enclaves con mayor personalidad y proyección de Barcelona.",
+        "operation": "sale",
+        "hasTerrace": true,
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 318000,
+        "lat": 41.37793264583238,
+        "lon": 2.1638436607044014,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0212306DF3801C",
+        "number": "10"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003812364",
+      "category": "second-hand",
+      "note": "Sant Andreu; El Congrés i els Indians; https://www.habitaclia.com/comprar/planta-intermedia/sant-andreu/barcelona-capital/14038e3f-62f2-4144-838c-cf7e9c923267/d; portal pin",
+      "facts": {
+        "street": "Pas de Sant Tarsici",
+        "municipality": "Barcelona",
+        "areaM2": 77,
+        "floor": "2",
+        "yearBuilt": 1963,
+        "energyLetter": "E",
+        "energyKwhM2": 153,
+        "co2KgM2": 30,
+        "orientation": "Noreste",
+        "description": "Excepcional propiedad con terraza y reforma integral, lista para entrar a vivir\n\n¡Piso listo para entrar a vivir! Reformado integralmente en 2020 con materiales de alta calidad, detalles de diseño y mobiliario a  medida, ideal para quienes buscan confort, eficiencia y una buena inversión en uno de los barrios de mayor plusvalía proyectada en Barcelona.\n\nConsta de 3 habitaciones exteriores con mucha luz, baño completo, amplia cocina y práctica galería orientada a Sur. El Salón Comedor, sofisticado espacio conectado directamente con la terraza, de mucha luz y tranquilidad, destaca por sus vistas verdes y despejadas, gracias a una urbanización consolidada y reconocida en la zona.  Gracias a su cuidada reforma integral, la vivienda se encuentra lista para su uso y disfrute.\n\nSituado en una finca bien cuidada, el piso es silencioso e íntimo, ideal para quienes valoran la tranquilidad sin alejarse de la vida urbana.\nUbicado en una zona muy bien comunicada, con transporte público a pocos pasos y rápido acceso a las principales vías.\n\nEl entorno es agradable y consolidado, con todo tipo de comercios, servicios, zonas verdes y espacios públicos a pocos minutos, lo cual hace de su localización un valor indiscutible.\nUna vivienda única, cómoda y lista para disfrutar desde el primer día. Perfecta como primera residencia o inversión rentable. ¡No pierdas esta oportunidad!\nEn el entorno residencial es ideal para compradores exigentes que buscan privacidad, calma y una vida de barrio auténtica sin renunciar al pulso cosmopolita de la ciudad. La zona combina elegancia discreta con un ambiente familiar y seguro, perfecto para quienes valoran el confort diario y la inversión a largo plazo.\n\nLa conectividad es sobresaliente: Situada a solo pasos del Metro (L5), con conexión directa a Renfe y múltiples líneas de buses permitiendo llegar a cualquier punto de la ciudad en pocos minutos. Áreas verdes, servicios, colegios y todo lo que necesitas lo tendrás a tu alcance, en un entorno seguro y atractivo que privilegiará sin lugar a dudas tu calidad de vida.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 450000,
+        "lat": 41.42543533066886,
+        "lon": 2.1788392519739546,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1565201DF3816F",
+        "number": "1"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003812370",
+      "category": "no-energy",
+      "note": "Ciutat Vella; Sant Pere, Sta. Caterina i la Ribera; https://www.habitaclia.com/comprar/planta-intermedia/ciutat-vella/barcelona-capital/347be092-87c0-411b-b621-4e31a1ea0510/d; portal pin",
+      "facts": {
+        "street": "Giriti",
+        "municipality": "Barcelona",
+        "areaM2": 62,
+        "description": "Luminos apartamento renovado en finca regia en el Borne\n\nEn una finca de 1890 totalmente reformada,  con ascensor, se encuentra este luminoso y tranquilo apartamento recién reformado con materiales de máxima calidad.\n\nSe trata de un apartamento de dos dormitorios dobles, un baño completo y una amplia zona de salón comedor con cocina integrada en el espacio. La cocina ha sido equipada con electrodomésticos BOSCH. \n\nLa reforma ha conservado y sacado partido de los techos con volta catalana y viga de madera tan característicos de las fincas regias del barrio del Borne. \n\nUn apartamento ideal como pied a terre, segunda residencia o para vivir todo el año, en uno de los barrios más vibrantes de la ciudad condal.\nCon una excelente ubicación en una de las zonas más privilegiadas del barrio del Born, la propiedad tiene fachada a dos calles de la parte más noble y antigua del Barrio. Se encuentra junto a conocidos y atractivos lugares como el Parque de la Ciutadella, un pulmón donde pasear en plena naturaleza, el Paseo Picasso con su porche de arcadas, la estación de Francia para trayectos fuera de Barcelona y fuera del país, el Mercado del Born y su centro cultural, la fantástica Lonja de Barcelona, la encantadora Iglesia de Santa María del Mar, el concurrido Paseo del Born y el bullicioso barrio de la Barceloneta.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 520000,
+        "lat": 41.384233030051526,
+        "lon": 2.1790327418218567,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1519104DF3811H",
+        "number": "5"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003812401",
+      "category": "top-floor",
+      "note": "Ciutat Vella; El Raval; https://www.habitaclia.com/comprar/atico/ciutat-vella/barcelona-capital/ee0454db-8ba1-49da-9b83-7e766872fd11/d; portal pin",
+      "facts": {
+        "street": "Carrer dels Salvador",
+        "municipality": "Barcelona",
+        "areaM2": 75,
+        "floor": "5",
+        "yearBuilt": 1848,
+        "energyLetter": "E",
+        "energyKwhM2": 141,
+        "co2KgM2": 27,
+        "orientation": "Este",
+        "description": "Ático con Terraza Privativa junto al Mercado de Sant Antoni\n\nEn una de las zonas con más personalidad y proyección de Barcelona, a escasos metros del Mercado de Sant Antoni, encontramos este encantador piso reformado de 50 m² que combina a la perfección el carácter del barrio con la comodidad de una vivienda lista para entrar a vivir.\n\nLa propiedad dispone de dos habitaciones, un baño completo , con acabados cálidos y aire acondicionado, que le aportan un ambiente acogedor y contemporáneo. Situado en una quinta planta, ofrece una agradable sensación de tranquilidad y privacidad.\n\nSin duda, uno de sus grandes atractivos es su espectacular terraza privativa de aproximadamente 50 m² ubicada en la planta superior: un auténtico oasis urbano ideal para disfrutar del clima mediterráneo, organizar cenas al aire libre, crear un espacio de trabajo exterior o simplemente relajarse bajo el sol de Barcelona.\n\nLa finca se encuentra en buen estado de conservación y está ubicada a pocos pasos de todos los servicios: Mercado de Sant Antoni, metro, comercios, cafeterías y algunos de los mejores restaurantes de la ciudad.\n\nAdemás, la vivienda se sitúa muy cerca de la emblemática calle Parlament, uno de los puntos de encuentro más vibrantes de Barcelona. Con la consolidación de la nueva superilla y la progresiva peatonalización de la zona, este entorno continuará transformándose en un espacio todavía más agradable, verde y dinámico, incrementando aún más el atractivo y el valor de la ubicación.\n\nUna oportunidad ideal tanto para quienes buscan una vivienda con encanto en el centro de Barcelona como para quienes desean disfrutar de una gran terraza privada en una ubicación excepcional.\n\n[agency] se reserva el derecho de cobrar comisión al cliente comprador\nLa vivienda disfruta de una ubicación privilegiada, a pocos minutos a pie del Mercado de Sant Antoni y de las estaciones de metro de Sant Antoni (L2) y Paral·lel (L2 y L3), ofreciendo una excelente conexión con el resto de la ciudad. El entorno cuenta con una amplia oferta de restaurantes, cafeterías, comercios de proximidad, colegios y todos los servicios necesarios para el día a día.\n\nAdemás, se encuentra muy próxima a algunos de los nuevos ejes verdes y zonas peatonales impulsados por la transformación urbana de Barcelona, que han convertido el barrio en un lugar más amable, sostenible y atractivo para vivir. La cercana calle Parlament, uno de los puntos de encuentro más populares de la ciudad, reúne algunas de las mejores propuestas gastronómicas y de ocio, consolidando la zona como uno de los enclaves con mayor personalidad y proyección de Barcelona.",
+        "operation": "sale",
+        "hasTerrace": true,
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 310000,
+        "lat": 41.37884842709551,
+        "lon": 2.1653189510369657,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0212306DF3801C",
+        "number": "10"
+      }
+    },
+    {
+      "id": "habitaclia-i8166003813778",
+      "category": "no-energy",
+      "note": "Les Corts; Barri de les Corts; https://www.habitaclia.com/comprar/planta-intermedia/les-corts/barcelona-capital/a8c93cbe-39d8-4260-8b29-50a7df09fb7c/d; portal pin",
+      "facts": {
+        "street": "Carrer de la Caravel·la la Niña",
+        "municipality": "Barcelona",
+        "areaM2": 161,
+        "floor": "7",
+        "yearBuilt": 1964,
+        "description": "Luminoso piso alto con dos grandes terrazas en  Caravella La Pinta\n\nSituado en una séptima planta real, esta amplia vivienda  destaca por su excepcional luminosidad, su planta cuadrada sin pérdida de metros y sus dos terrazas disfrutables. Una propiedad con un enorme potencial de reforma para diseñar una vivienda a medida en una ubicación tranquila, residencial y con vistas abiertas a zona verde. El piso cuenta con un amplio salón-comedor con salida directa a una espectacular terraza de aproximadamente 20 m², orientada al sur y con vistas despejadas al parque, lo que garantiza sol durante todo el día, silencio y privacidad. La cocina es independiente, dispone de lavadero y tiene anexa una habitación individual (originariamente de servicio), ideal como despacho, cuarto de invitados o cuarta habitación. El resto de la vivienda se distribuye en una espaciosa habitación principal en suite con baño incorporado y dos habitaciones dobles que comparten un segundo baño completo. Todas las habitaciones disponen de armarios empotrados, son exteriores y cuentan con salida a una segunda terraza de generosas dimensiones y también con vistas despejadas. Gracias a su planta cuadrada y a sus 156 m² de superficie, el inmueble ofrece múltiples posibilidades de redistribución para adaptarlo a cualquier necesidad.\n\nLa propiedad se encuentra en una finca cuidada que dispone de servicio de conserjería, dos ascensores y doble acceso a la vivienda (puerta principal y puerta de servicio). El precio incluye además una plaza de parking situada en la finca colindante.\nEl barrio de Tres Torres se distingue por ser una zona residencial muy tranquila y bien comunicada con la ciudad. El piso se encuentra en una ubicación privilegiada, en frente de jardines y zonas verdes, entre la zona Corachán y la Diagonal - L’Illa, pero en un entorno residencial, tranquillo y exclusivo. Cerca encontramos comercio de proximidad y una buena selección de colegios y centros médicos de reputado prestigio. Es una de las opciones preferidas por las familias y por aquellos que quieren estar bien conectados pero en una zona claramente residencial y exclusiva.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 1190000,
+        "lat": 41.39199176942192,
+        "lon": 2.131907265476457,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7627904DF2872H",
+        "number": "23"
+      }
+    },
+    {
+      "id": "habitaclia-i9354004270181",
+      "category": "second-hand",
+      "note": "Les Corts; Pedralbes; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-manuel-ballbe/les-corts/barcelona-capital/3752411d-0d7b-4fdd-bd2a-fa48a6e8b6dc/d; portal pin",
+      "facts": {
+        "street": "Carrer de Manuel Ballbè",
+        "municipality": "Barcelona",
+        "areaM2": 237,
+        "floor": "10",
+        "energyLetter": "D",
+        "energyKwhM2": 20,
+        "co2KgM2": 20,
+        "orientation": "Sur",
+        "description": "Pedralbes - Jto. Avenida Diagonal\n\nEn la zona del Parque Cervantes, encontramos esta finca que reúne todas las características ideales que se necesitan, altura, exterioridad, vistas, bien distribuido, zona comunitaria con piscina y parking en finca. \nPiso en decimoprimera planta, con vistas panorámicas de toda Barcelona que aportan gran luminosidad a todas las estancias. \nLa zona de día cuenta con un amplio salón-comedor con salida a terraza, perfecto para disfrutar del exterior y como comentamos de las maravillosas vistas de Barcelona. Tiene cocina independiente con lavadero y dormitorio de servicio con su aseo. La zona de noche dispone de tres dormitorios que comparten dos baños completos y un dormitorio principal en-suite con baño privado, vestidor y salida a balcón. \nLa vivienda incluye parking doble y acceso a piscina comunitaria y sala polivalente, ofreciendo comodidad y funcionalidad. Además, la finca cuenta con servicio de conserjería y vigilancia 24 h. Con una distribución práctica, todas las estancias exteriores y ubicación privilegiada, esta propiedad combina espacio, luz y servicios completos en muy buena zona próximo a importantes colegios de la Zona Alta.\n\nMuchas de nuestras propiedades no aparecen en portales inmobiliarios, consulta nuestra página web para ver más inmuebles exclusivos.  [web removed]",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 5,
+        "bathrooms": 4,
+        "priceEur": 2500000,
+        "lat": 41.384496928137125,
+        "lon": 2.108101371589896,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "5319405DF2851G",
+        "number": "3"
+      }
+    },
+    {
+      "id": "habitaclia-i9354004270182",
+      "category": "ground",
+      "note": "Sarrià - Sant Gervasi; Sant Gervasi- Galvany; https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-raset/sarria-sant-gervasi/barcelona-capital/bd51efb7-9e1e-4a80-90ff-2fbf365a09a8/d; portal pin",
+      "facts": {
+        "street": "Carrer de Raset",
+        "municipality": "Barcelona",
+        "areaM2": 330,
+        "floor": "Bajo",
+        "energyLetter": "B",
+        "energyKwhM2": 20,
+        "co2KgM2": 20,
+        "orientation": "Sureste",
+        "description": "TRES TORRES\n\nEn una de las zonas más exclusivas de Barcelona, Zona Alta, encontramos esta maravillosa planta baja a estrenar. \nUbicada en una finca de reconocido arquitecto que destaca por su elegancia y presencia. Con aproximadamente 330 m² construidos, la vivienda ofrece estancias amplias, luminosas y perfectamente distribuidas, con salida directa a terraza desde el salón y también desde los dormitorios, potenciando la sensación de amplitud y conexión con el exterior. La propiedad cuenta con unos 200 m² aproximados de zonas exteriores, repartidos en,  66 m² en la parte delantera y 120 m² en la trasera. El piso incluye además una plaza de aparcamiento en la misma finca, aportando comodidad y seguridad. Cabe destacar la gran reforma que se ha hecho. \nEste hogar combina diseño contemporáneo, calidades premium y ubicación privilegiada, ofreciendo una oportunidad única para quienes buscan un espacio moderno, funcional y lleno de luz, en el corazón de la zona alta. \n\nMuchas de nuestras propiedades no aparecen en portales inmobiliarios, consulta nuestra página web para ver más inmuebles exclusivos.  [web removed]",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 4,
+        "bathrooms": 5,
+        "priceEur": 3995000,
+        "lat": 41.398398720237445,
+        "lon": 2.1393242542504822,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8235303DF2883E",
+        "number": "45"
+      }
+    },
+    {
+      "id": "habitaclia-i9861003834956",
+      "category": "second-hand",
+      "note": "Ciutat Vella; El Raval; https://www.habitaclia.com/comprar/planta-intermedia/ciutat-vella/barcelona-capital/bd204f69-0fc0-467f-b03b-27e2be35d5e2/d; portal pin",
+      "facts": {
+        "street": "Calle de la Riereta",
+        "municipality": "Barcelona",
+        "areaM2": 105,
+        "usableM2": 97,
+        "floor": "1",
+        "yearBuilt": 1945,
+        "energyLetter": "E",
+        "energyKwhM2": 129,
+        "co2KgM2": 26,
+        "orientation": "Sur",
+        "description": "Amplia y luminosa vivienda en venta en el corazón de la ciudad.\n\nAmplia y luminosa vivienda en venta en el corazón de El Raval – Barcelona\n\nTe presentamos esta magnífica vivienda de 105 m2 construidos y 97 m2 útiles, situada en el emblemático barrio de El Raval, en pleno centro de Barcelona.\n\nUn piso que destaca por su amplitud, luminosidad y excelente distribución, ideal para quienes buscan disfrutar de la vida urbana sin renunciar al espacio y al confort de un verdadero hogar.\n\nLa vivienda se encuentra en buen estado de conservación y está lista para entrar a vivir. Su distribución ofrece un amplio y agradable espacio de vida, con tres habitaciones, una de ellas doble, y dos baños completos, proporcionando comodidad y funcionalidad tanto para familias como para quienes necesitan disponer de una habitación adicional como despacho o espacio polivalente.\n\nGracias a su orientación norte-sur y a su condición de vivienda totalmente exterior, disfruta de abundante luz natural durante gran parte del día, además de una agradable ventilación cruzada que aporta frescura y bienestar a todas las estancias.\n\nCuenta también con ascensor y un amplio balcón.  \n\nSe encuentra rodeada de todo tipo de servicios, comercios, colegios y equipamientos, con excelentes conexiones de transporte público y una estación de metro a pocos minutos.\n\nUna oportunidad para vivir en uno de los barrios con más personalidad de Barcelona, rodeado de historia, cultura, gastronomía y toda la vida que ofrece el centro de la ciudad.\n\nSomos [agency] de referencia del centro de Barcelona, con 25 años de experiencia en la venta de pisos en el Borne, entre otros barrios del Casco Antiguo. Acércate a nuestra oficina del Raval o del Born y te atenderemos con nuestro servicio cercano y amable tan apreciado por nuestros clientes.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 385000,
+        "lat": 41.37834993492201,
+        "lon": 2.16792571266069,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0512803DF3801B",
+        "number": "24"
+      }
+    },
+    {
+      "id": "habitaclia-i9863004320227",
+      "category": "second-hand",
+      "note": "Les Corts; Pedralbes; https://www.habitaclia.com/alquiler/planta-intermedia/carrer-del-capita-arenas-3/les-corts/barcelona-capital/014dca68-1aa8-4b49-b049-13b2a036824f/d; portal pin",
+      "facts": {
+        "street": "Carrer del Capità Arenas",
+        "municipality": "Barcelona",
+        "areaM2": 232,
+        "floor": "6",
+        "yearBuilt": 1983,
+        "energyLetter": "F",
+        "energyKwhM2": 133,
+        "co2KgM2": 33,
+        "orientation": "Sur",
+        "description": "¡Vive en el Corazón de Barcelona en este Exclusivo y Luminoso Piso con Terraza!\n\nUbicación Premium, Diseño Elegante y Comodidad Única\n\nImagina vivir en uno de los barrios más codiciados de Barcelona, en un piso que lo tiene todo: luz natural, vistas despejadas, espacios amplios y una reforma reciente que aporta estilo y funcionalidad. Este exclusivo piso en la Diagonal, ubicado en una finca con conserje y dos ascensores, ha sido diseñado para ofrecerte lo mejor en confort y calidad de vida. ¡Tu nuevo hogar te está esperando!\n\nDistribución Perfecta para Tu Comodidad\n\nEste hogar ocupa toda una planta, con dos accesos que permiten una distribución fluida y cómoda. Al entrar, serás recibido por un espacioso hall que te llevará a una cocina independiente y moderna, equipada con gran capacidad de almacenamiento y un práctico lavadero. Además, cuenta con un área extra que puedes adaptar a tus necesidades, ya sea como habitación de servicio o despensa.\n\nA tu izquierda, un salón de generosas dimensiones, con grandes ventanales que permiten que la luz inunde el espacio. Desde el salón, accedes a una terraza privada con impresionantes vistas a la Diagonal, perfecta para disfrutar de tus momentos de relax al aire libre.\n\nZonas de Noche para Toda la Familia\n\nLa zona de descanso de este espectacular piso te ofrece 4 habitaciones dobles, todas exteriores y llenas de luz. La suite principal, con vestidor y baño privado, tiene acceso directo a la terraza, convirtiéndola en tu pequeño refugio. Las otras habitaciones, amplias y confortables, ideal para disfrutar de tranquilidad y vistas a la zona norte de la ciudad.\n\nCalidad en Cada Detalle\n\nEste hogar está equipado con calefacción individual a gas y aire acondicionado por conductos, para garantizar tu bienestar todo el año. Los suelos de parquet de madera noble añaden calidez al espacio, mientras que la cocina y los baños cuentan con acabados en terrazo de alta gama, que aportan elegancia y durabilidad.\n\nZonas Comunes para Disfrutar en Familia\n\nImagina tener acceso a una zona comunitaria con espacios verdes, un parque infantil y una zona deportiva, todo a tu disposición. Además, la propiedad incluye una plaza de parking de gran tamaño y un trastero de 10 m², lo que te ofrece una comodidad extra y mucho espacio para almacenamiento.\n\nTodo lo que Necesitas a tu Alcance\n\nEste piso está en la ubicación perfecta: a pocos pasos de transporte público, tiendas, restaurantes y zonas de ocio. Vivir en la Diagonal te permite disfrutar de la calma y el lujo de una zona residencial, sin perderte la vibrante vida urbana de Barcelona.\n\nNo Dejes Pasar Esta Oportunidad Única\n\nEste es más que un piso, es tu nuevo hogar. No dejes pasar la oportunidad de vivir en una de las zonas más exclusivas de la ciudad. ¡Solicita tu visita hoy mismo y ven a descubrir todo lo que este espectacular piso tiene para ofrecer!\n\nZONA TENSIONADA\nPROPIEDAD NO GRAN TENEDORA\nEste inmueble cuenta con una superficie superior a 150 m², por lo que no dispone de índice de referencia de precios de alquiler publicado por el Ministerio de Vivienda.",
+        "operation": "rent",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 5,
+        "bathrooms": 3,
+        "lat": 41.3892013,
+        "lon": 2.1265986,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7025103DF2872E",
+        "number": "3"
+      }
+    },
+    {
+      "id": "habitaclia-i9912004382089",
+      "category": "second-hand",
+      "note": "Nou Barris; La Prosperitat; https://www.habitaclia.com/comprar/planta-intermedia/nou-barris/barcelona-capital/dc746dda-dbea-41d2-a1d7-e777e40d6c99/d; portal pin",
+      "facts": {
+        "street": "Carrer de l'Artesania",
+        "municipality": "Barcelona",
+        "areaM2": 65,
+        "floor": "1",
+        "yearBuilt": 1970,
+        "energyLetter": "E",
+        "energyKwhM2": 46,
+        "co2KgM2": 218,
+        "orientation": "Sur",
+        "description": "Piso en venta en Prosperitat\n\nJTO VALLDAURA. Vivienda en muy buena finca con ASCENSOR ubicada a pocos metros de Valldaura y muy cercano de Plaza de la República.\nEl piso consta de 3 habitaciones muy bien distribuidas, un cómodo y confortable salón comedor de más de 12m2, con salida a una AMPLIA TERRAZA de 8m2. Lo que aporta mucha LUMINOSIDAD gran parte del día. Cocina independiente con salida a patio interno, lo que hace tener una excelente corriente de aire.\nFinca emplazada en inmejorable ubicación, cerca del metro L4 Llucmajor y de todos los servicios, zona comercial, escuelas, supermercados, ambulatorio, buses, etc.\n\nConsultar condiciones y gastos de compraventa No están incluidos gastos de notaría, registro, ITP, gestoría, honorarios y gastos hipotecarios si procede.",
+        "operation": "sale",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 239800,
+        "lat": 41.43882689979751,
+        "lon": 2.1752779734005117,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1280817DF3818A",
+        "number": "12"
+      }
+    },
+    {
+      "id": "habitaclia-i9912004382093",
+      "category": "ground",
+      "note": "Nou Barris; La Prosperitat; https://www.habitaclia.com/comprar/planta-intermedia/nou-barris/barcelona-capital/b023072a-3614-470d-898b-f95720771094/d; portal pin",
+      "facts": {
+        "street": "Carrer d'Enric Casanovas",
+        "municipality": "Barcelona",
+        "areaM2": 66,
+        "floor": "Entresuelo",
+        "yearBuilt": 1970,
+        "energyLetter": "E",
+        "energyKwhM2": 204,
+        "co2KgM2": 41,
+        "orientation": "Este",
+        "description": "Piso en venta en Prosperitat\n\nPROSPERITAT. Vivienda en exclusiva en muy buena finca con ASCENSOR en perfectas condiciones para entrar a vivir, ubicada muy cerca de Pablo Iglesias y de calle Argullós, en el corazón del barrio de la Prosperitat.\nEl piso consta de 2 habitaciones dobles, un amplio y luminoso salón comedor con cocina americana, lo que aporta un ambiente cálido y acogedor, y baño muy bien cuidado y conservado. También dispone de un balcón interior en la habitación principal que brinda sol durante gran parte del día. El piso está en muy buenas condiciones, con reformas en cocina, calefacción con radiadores en cada uno de los ambientes, aire acondicionado, suelo de madera, carpintería de aluminio blanco, e instalación eléctrica actualizada.\nFinca emplazada en inmejorable ubicación con ASCENSOR y acceso adaptado para personas con movilidad reducida, cerca del metro L4 Vía Julia y de todos los servicios, zona comercial, escuelas, supermercados, ambulatorio, buses, etc.\n\n*Consultar condiciones y gastos de compraventa* No están incluidos gastos de notaría, registro, ITP, gestoría, honorarios y gastos hipotecarios si procede.",
+        "operation": "sale",
+        "hasElevator": true,
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 227000,
+        "lat": 41.44097765189996,
+        "lon": 2.180253589605968,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1683802DF3818D",
+        "number": "80"
+      }
+    }
+  ]
+}
