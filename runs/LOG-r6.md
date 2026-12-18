@@ -44,3 +44,9 @@ Cache mode: `HTTP_CACHE_DIR=/workspace/r5-http-cache HTTP_CACHE_MODE=mixed`.
 - **Habitaclia train (136):** examined 128, Top-1 77, Top-3 104, Top-5 111, Top-10 117, MRR 0.6731 → 0.6719 (0 better, 1 worse), wrong high 0. Cache: 5079 hits, 10 liveCadastre, 0 liveOther, 15 cacheMissErrors (13 overpass, 1 opendata, 1 icgc).
 - **pisos.com train (71):** examined 50, Top-1 **27 → 29 (+2)**, Top-3 38 → 37, Top-5 40, Top-10 42 → 41, MRR **0.4555 → 0.4670 (+0.0115)** (2 better, 2 worse), wrong high 0. Cache: 2769 hits, 0 liveCadastre, 0 liveOther, 3 cacheMissErrors (icgc).
 - **Decision:** **KEPT** — recovers +2 Top-1 and +0.0115 MRR on pisos.com with negligible (-0.0012, 1 case 2→3) change on Habitaclia and 0 wrong high.
+
+## R6-5: Orientation x street-façade azimuth
+- **Change:** Extracted street-facing orientation cues (`exterior a calle` + cardinal/mar/montaña/sol) and scored `cos(Δθ)` (±5 pts) against parcel-centroid → street-entrance azimuth at 0 extra subrequests.
+- **Habitaclia train (136):** examined 128, Top-1 77, Top-3 104, Top-5 111, Top-10 117, MRR 0.6719 → 0.6719 (0 better, 0 worse), wrong high 0.
+- **pisos.com train (71):** identical (no street).
+- **Decision:** **REVERTED** — strict no-op on both train splits.
