@@ -8,3 +8,6 @@ worker-build/
 .env.*
 *.env
 .DS_Store
+index-out/
+http-cache/
+runs/*.dump.json.tmp

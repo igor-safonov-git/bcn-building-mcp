@@ -60,6 +60,44 @@ function isTransient(e: Error, retryTimeouts: boolean): boolean {
 }
 
 /**
+ * Record / replay of outbound responses (benchmark runs: see replayCache.ts). The budget is charged for a replayed response
+ * exactly as for a live one, so a run behaves the same from the cache as from the network. Never set in the Worker.
+ */
+export interface ResponseStore {
+  /** Recorded body or HTTP error status, undefined = not recorded. May throw ReplayMissError (offline mode). */
+  get(url: string): { body: string } | { status: number } | undefined;
+  put(url: string, hit: { body: string } | { status: number }): void;
+}
+/** Offline replay was asked for a URL that was never recorded: final, never retried. */
+export class ReplayMissError extends Error {
+  constructor(url: string) {
+    super(`not in the replay cache: ${url}`);
+    this.name = "ReplayMissError";
+  }
+}
+let responseStore: ResponseStore | undefined;
+export const setResponseStore = (s: ResponseStore | undefined) => { responseStore = s; };
+/** Errors that are answers (the same next time), so they are recorded; 429, 5xx, timeouts and network failures are not. */
+const RECORDED_STATUS = new Set([400, 404]);
+
+async function getTextStored(url: string, timeoutMs: number): Promise<string> {
+  const hit = responseStore?.get(url);
+  if (hit) {
+    if ("body" in hit) return hit.body;
+    throw new Error(`HTTP ${hit.status} from ${new URL(url).host}`);
+  }
+  try {
+    const body = await getTextOnce(url, timeoutMs);
+    responseStore?.put(url, { body });
+    return body;
+  } catch (e) {
+    const status = Number(/^HTTP (\d{3}) from/.exec((e as Error).message)?.[1]);
+    if (RECORDED_STATUS.has(status)) responseStore?.put(url, { status });
+    throw e;
+  }
+}
+
+/**
  * Fetch text. Transient failures (HTTP 5xx including 520–527, network errors, timeouts) are retried up to `maxRetries`
  * times (default 2) with exponential back-off plus up to 50 % jitter (`backoffMs`, doubling: 250 ms, 500 ms).
  * Each retry is a new subrequest and is charged to the budget. Retries cannot fix a sustained outage: the last error is thrown.
@@ -69,9 +107,9 @@ export async function getText(url: string, timeoutMs = 15000, budget?: Budget, o
   for (let attempt = 0; ; attempt++) {
     try {
       budget?.take();
-      return await getTextOnce(url, timeoutMs);
+      return await getTextStored(url, timeoutMs);
     } catch (e) {
-      if (e instanceof BudgetExceededError) throw e;
+      if (e instanceof BudgetExceededError || e instanceof ReplayMissError) throw e;
       if (TOO_MANY.test((e as Error).message)) {
         if (budget) { budget.used = budget.cap; budget.refused++; }
         throw new BudgetExceededError(budget?.cap ?? SUBREQUEST_CAP);

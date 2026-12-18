@@ -22,6 +22,8 @@ import { initNodeData } from "../nodeData.js";
 import { geocode } from "../geocode.js";
 import { RealListing, normaliseListing, addListing } from "../groundTruth.js";
 import { existsSync } from "node:fs";
+import { clearMemoryCache } from "../cache.js";
+import { replayStats } from "../replayCache.js";
 export type { RealListing } from "../groundTruth.js";
 import { parcelFromCoords, coordsFromRef } from "../cadastre.js";
 
@@ -91,6 +93,8 @@ export const rankOf = (cands: CandidateBuilding[], truth: BenchCase["truth"]) =>
 export async function runBenchmark(cases: BenchCase[], find: Finder, top = 10, dump?: DumpCase[]): Promise<BenchReport> {
   const results: CaseResult[] = [];
   for (const c of cases) {
+    // every case is an independent search: nothing cached by an earlier case may widen what this one examines
+    clearMemoryCache();
     try {
       const r = await find(c.facts, top);
       const first = r.candidates[0];
@@ -275,6 +279,8 @@ async function main() {
   // The dump keeps a wide candidate list (30): the fitter needs the buildings the truth competes with, not only the top 10.
   const report = await runBenchmark(cases, (f, top) => findListing(f, dump ? Math.max(top, 30) : top, 5, undefined, { enrich: !v["no-enrich"], rankBy }), Number(v.top), dump);
   if (dump) { writeFileSync(v.dump!, JSON.stringify({ cases: dump })); console.error(`wrote the evidence of ${dump.length} cases to ${v.dump}`); }
+  const rs = replayStats();
+  if (rs) console.error(`replay cache: ${rs.replayed} replayed, ${rs.recorded} recorded live, ${rs.missed} missed (offline)`);
   console.log(v.json ? JSON.stringify(report, null, 2) : formatReport(report));
 }
 
