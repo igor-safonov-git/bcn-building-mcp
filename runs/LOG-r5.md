@@ -51,3 +51,19 @@ Fairly measured this time (fill pass fetched 484 Habitaclia + 99 pisos Cadastre 
 | pisos | 26→26 | 37→37 | 38→38 | 0.4445→0.4445 | 0 | 0 |
 1 case better (miss→2), 2 worse (1→2, 8→miss). MRR and top-1 drop on Habitaclia, so the keep rule fails. 5 unit tests also
 assert the old behaviour (not updated, change reverted).
+
+**Mistake, fixed:** commit 4241b25 (R5-3 log) said the code was reverted but still carried H17 (`git apply --3way` had staged
+it). Removed in the following commit. The H17 numbers above are valid (measured with H17 applied against R5-2). A first H13
+screen and measurement were run with H17 underneath; they were discarded and H13 re-measured on the clean base.
+
+## R5-4 H13 pin-distance prior — KEPT
+Penalty only: 0 up to 110 m (≈ 95th percentile of real Habitaclia train pin error, 106 m), linear to −25 at 180 m, off when
+`pin.snappedLikely`. Not used for examination order (added nothing in the screen).
+| split | top-1 | top-3 | top-5 | MRR | wrong high | refused |
+|---|---|---|---|---|---|---|
+| hab | 67→73 | 97→99 | 107→108 | 0.6143→0.6440 | 0 | 14→14 (Overpass) |
+| pisos | 26→29 | 37→38 | 38→39 | 0.4445→0.4703 | 0 | 0 |
+18 better / 1 worse on hab, 6 / 1 on pisos.
+Caveats: (1) threshold and size were picked from several variants on these same train sets; (2) pisos pins are synthetic,
+85–110 m from the truth, so a 110 m free zone never penalises a true pisos building by construction; (3) shapes that reward
+nearness helped Habitaclia and hurt pisos, and were not used.

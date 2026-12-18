@@ -87,7 +87,22 @@ export const STREET_POINTS = 40;
 /** Added on top when the text also gives this building's house number. */
 export const HOUSE_NUMBER_POINTS = 40;
 
+/** A portal pin is rarely further than this from the listed building (≈ 95th percentile of real pin errors). */
+export const PIN_FREE_M = 110;
+/** Distance from which the penalty stays at its full size. */
+export const PIN_FAR_M = 180;
+export const PIN_FAR_POINTS = 25;
+
 // ---------- pure helpers ----------
+/**
+ * Penalty for a building far from the listing's map pin: none up to PIN_FREE_M, then linear to PIN_FAR_POINTS at PIN_FAR_M.
+ * Nearness is deliberately not rewarded: within the usual pin error, a closer building is hardly more likely than the next one.
+ * Nothing when the pin looks snapped to a street / neighbourhood centre, rounded, or off any building. Pure.
+ */
+export function pinPenalty(distanceM: number | undefined, snappedPin = false): number {
+  if (snappedPin || distanceM === undefined || distanceM <= PIN_FREE_M) return 0;
+  return -Math.round((PIN_FAR_POINTS * Math.min(1, (distanceM - PIN_FREE_M) / (PIN_FAR_M - PIN_FREE_M))) * 10) / 10;
+}
 /**
  * Is the listing's certificate missing from this circle? True when the listing gives kWh/m² or CO₂ and not one certificate
  * agrees with both (±2 %, or under one unit of a whole-number figure: portals drop the decimals). Then another certificate's
@@ -290,6 +305,8 @@ interface RadiusCtx {
   dead: Set<string>;
   excludeSet: Set<string>;
   anomalies: Map<string, Anomaly>;
+  /** The pin looks snapped, so its distance to a building says nothing. */
+  snappedPin?: boolean;
 }
 interface OutsideRadius { parcelRef: string; address?: string; distanceM: number; nearestPointM: number }
 
@@ -469,6 +486,11 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     });
   const conf = confidenceFor(certSignals, parcelSig, f);
   const d = c.feat?.distanceM ?? c.b?.distanceM;
+  const far = pinPenalty(d, ctx.snappedPin);
+  if (far) {
+    score += far;
+    reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
+  }
   if (d !== undefined) parcelSig.distance = d <= radius / 3 ? "near" : d <= (2 * radius) / 3 ? "mid" : "far";
   const ref = c.parcelRef;
   const cand: CandidateBuilding = {
@@ -653,7 +675,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // Pagination: parcels earlier calls already examined (exclude_refs) are skipped by the request cap and the anomaly list.
   const excludeRefs = f.excludeRefs ?? [];
   const excludeSet = new Set(excludeRefs);
-  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map() };
+  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely };
   const { anomalies } = ctx;
   const { parcelsInRadius, roughDropped, outsideRadius } = filterParcels(ctx);
 
