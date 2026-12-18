@@ -1,12 +1,13 @@
 // R6-1: unit-list slots for the parcels closest to the pin, and the new-build / rehab retrieval bypass. All network stubbed.
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { install, restoreFetch, feature, gml, dnprc, flatsTo } from "./fixtures.js";
+import { install, restoreFetch, world, feature, gml, adGml, dnprc, flatsTo } from "./fixtures.js";
 import { findListing, CandidateBuilding, ListingFacts } from "../findListing.js";
 import { pickFresh, roughParcel, Anomaly, NEAR_PIN_SLOTS } from "../listingRadius.js";
 import { newOrRehab } from "../textClues.js";
+import { setTransitData } from "../poi.js";
 
-afterEach(restoreFetch);
+afterEach(() => { restoreFetch(); setTransitData([]); });
 
 const ref = (i: number) => `60000${String(i).padStart(2, "0")}DF3850A`;
 type C = Parameters<typeof pickFresh>[0][number];
@@ -74,4 +75,48 @@ test("new-build bypass: an other-use parcel is examined and ranked (and still li
   assert.ok(r.anomalies!.some((a) => a.parcelRef === ref(2) && a.kind === "non_residential"));
   world();
   assert.ok(!(await run({})).candidates.some((x) => x.parcelRef === ref(2)));
+});
+
+test("street frontage: comes before closer off-street parcels, nearest entrance first", () => {
+  const fresh = [...far(), ...near(20), parcel("streetB", 140), parcel("streetA", 200)];
+  const frontage = new Map([["streetB", 90], ["streetA", 30], ["notFresh", 1]]);
+  const picked = keys(pickFresh(fresh, 20, {}, order, false, frontage));
+  assert.deepEqual(picked.slice(0, 2), ["streetA", "streetB"]);
+  assert.deepEqual(picked.slice(2, 10), keys(near(8))); // 45 % of the 18 slots left
+  assert.equal(new Set(picked).size, 20);
+  assert.deepEqual(keys(pickFresh(fresh, 1, {}, order, false, frontage)), ["streetA"]);
+  assert.deepEqual(keys(pickFresh(fresh, 2, {}, order, true, frontage)), ["streetA", "streetB"]); // snapped pin
+  assert.deepEqual(pickFresh(fresh, 20, {}, order, false, new Map()), pickFresh(fresh, 20, {}, order));
+});
+
+test("street frontage + year: exact, then within 5 years, then unknown; far years only for new-build or an energy hit", () => {
+  const hit = { ...parcel("hit", 150, 0, 1900), b: { matches: [{ signals: { kwh: "exact" } }] } } as unknown as C;
+  const fresh = [...far(1965), parcel("unknown", 90), parcel("drift", 100, 0, 1968), parcel("exact", 110, 0, 1965), parcel("old", 5, 0, 1900), hit];
+  const frontage = new Map([["old", 1], ["unknown", 2], ["drift", 3], ["exact", 4], ["hit", 5]]);
+  assert.deepEqual(keys(pickFresh(fresh, 4, { yearBuilt: 1965 }, order, false, frontage)), ["exact", "drift", "hit", "unknown"]);
+  assert.ok(!keys(pickFresh(fresh, 30, { yearBuilt: 1965 }, order, false, frontage)).includes("old"));
+  assert.deepEqual(keys(pickFresh(fresh, 3, { yearBuilt: 1965, newBuild: true }, order, false, frontage)), ["old", "unknown", "drift"]);
+});
+
+test("soft narrowing: with a named street, unused slots go beyond the description's places; without one they do not", async () => {
+  const north = (m: number) => 41.4 + m / 111_320;
+  const metres = [-140, -100, -20, 20, 100, 140];
+  const unitCalls = () => world.calls.filter((u) => u.includes("Consulta_DNPRC")).map((u) => new URL(u).searchParams.get("RefCat")!);
+  const run = async (street?: string, entrances: number[] = []) => {
+    setTransitData({ v: 1, p: [["Verdaguer", "metro", north(150), 2.1]] });
+    install({
+      bu: gml(...metres.map((m, i) => feature(ref(i), north(m), 2.1, 1965))),
+      ad: adGml(entrances.map((i) => ({ ref: ref(i), portal: String(i + 1), street: "CL MALLORCA", lat: north(metres[i]), lon: 2.1 }))),
+      dnprc: Object.fromEntries(metres.map((_, i) => [ref(i), dnprc(ref(i), "MALLORCA", String(i + 1), flatsTo(6, 98))])),
+    });
+    return (await findListing({ lat: 41.4000001, lon: 2.1000001, description: "a 1 minuto del metro Verdaguer", street }, 10)) as unknown as
+      { searchNarrowing: { parcelsAfter: number; fallback: boolean }; warnings: string[] };
+  };
+  await run();
+  assert.deepEqual(unitCalls().sort(), [ref(3), ref(4), ref(5)]);
+  const r = await run("Carrer de Mallorca", [0]);
+  assert.equal(unitCalls()[0], ref(0)); // on the listed street, outside the anchor
+  assert.deepEqual(unitCalls().sort(), metres.map((_, i) => ref(i)));
+  assert.deepEqual([r.searchNarrowing.parcelsAfter, r.searchNarrowing.fallback], [3, false]);
+  assert.ok(r.warnings.some((w) => /^3 of the parcels inspected lie outside/.test(w)));
 });

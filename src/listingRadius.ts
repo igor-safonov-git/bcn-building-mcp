@@ -411,8 +411,13 @@ function filterParcels(ctx: RadiusCtx): { parcelsInRadius: number; roughDropped:
  * except that for an ordinary listing with a year the exact-year parcels and certificate energy hits stay ahead of them.
  * In that ordinary case a parcel known to be far from the listed year takes no near-pin slot.
  * With no such slot to give, the order is the plain tier queue.
+ * `frontage` (parcels with an entrance on the listed street) comes before all of that: nearest entrance first — for an ordinary
+ * listing with a year, within tier and exact year first, and a parcel known to be far from that year is not promoted.
+ * The slots left over are shared out as above.
  */
-export function pickFresh(fresh: Cand[], K: number, f: ListingFacts, order: (a: Cand, b: Cand) => number, snappedPin = false): Cand[] {
+export function pickFresh(
+  fresh: Cand[], K: number, f: ListingFacts, order: (a: Cand, b: Cand) => number, snappedPin = false, frontage?: Map<string, number>,
+): Cand[] {
   const tier = (c: Cand) => yearTier(f, candYear(c), energyHitOf(c));
   const dist = (c: Cand) => c.feat?.distanceM ?? c.b?.distanceM;
   const exact = (c: Cand) => !!f.yearBuilt && candYear(c) === f.yearBuilt;
@@ -429,16 +434,26 @@ export function pickFresh(fresh: Cand[], K: number, f: ListingFacts, order: (a: 
     // exact-year parcels are requested first, so they survive if retries eat into the budget
     return picked.sort((a, b) => tier(a) - tier(b) || Number(exact(b)) - Number(exact(a)));
   };
-  const quota = snappedPin ? 0 : Math.min(NEAR_PIN_SLOTS, Math.floor(K * NEAR_PIN_SHARE));
   const bypass = newOrRehab(f);
-  const close = fresh
-    .filter((c) => (dist(c) ?? Infinity) <= NEAR_PIN_M && (bypass || tier(c) < 2))
-    .sort((a, b) => dist(a)! - dist(b)! || b.rough - a.rough || a.key.localeCompare(b.key));
-  if (!quota || !close.length) return queue(fresh, K);
-  const ahead = bypass ? [] : queue(fresh.filter((c) => exact(c) || (!!f.yearBuilt && energyHitOf(c))), K - quota);
-  const near = close.filter((c) => !ahead.includes(c)).slice(0, quota);
-  const first = [...ahead, ...near];
-  return [...first, ...queue(fresh.filter((c) => !first.includes(c)), K - first.length)];
+  const byYear = !!f.yearBuilt && !bypass;
+  const entrance = (c: Cand) => (c.parcelRef ? frontage?.get(c.parcelRef) : undefined);
+  const onStreet = fresh
+    .filter((c) => entrance(c) !== undefined && (bypass || tier(c) < 2))
+    .sort((a, b) => (byYear ? tier(a) - tier(b) || Number(exact(b)) - Number(exact(a)) : 0) || entrance(a)! - entrance(b)! || b.rough - a.rough || a.key.localeCompare(b.key))
+    .slice(0, K);
+  // Near-pin quota + tier queue over whatever the street frontage left.
+  const rest = (pool: Cand[], n: number) => {
+    const quota = snappedPin ? 0 : Math.min(NEAR_PIN_SLOTS, Math.floor(n * NEAR_PIN_SHARE));
+    const close = pool
+      .filter((c) => (dist(c) ?? Infinity) <= NEAR_PIN_M && (bypass || tier(c) < 2))
+      .sort((a, b) => dist(a)! - dist(b)! || b.rough - a.rough || a.key.localeCompare(b.key));
+    if (!quota || !close.length) return queue(pool, n);
+    const ahead = bypass ? [] : queue(pool.filter((c) => exact(c) || (!!f.yearBuilt && energyHitOf(c))), n - quota);
+    const near = close.filter((c) => !ahead.includes(c)).slice(0, quota);
+    const first = [...ahead, ...near];
+    return [...first, ...queue(pool.filter((c) => !first.includes(c)), n - first.length)];
+  };
+  return [...onStreet, ...rest(fresh.filter((c) => !onStreet.includes(c)), K - onStreet.length)];
 }
 
 /** Stage 3: read the unit list of every shortlisted parcel (cached ones are free), with one late retry of the failures. */
@@ -789,6 +804,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   let fresh = live.filter((c) => !peek(unitListKey(c.parcelRef!)));
   // Places the description names shrink the circle before any unit list is requested.
   let searchNarrowing: SearchNarrowing | undefined;
+  let outsideAnchors: Cand[] = []; // only when the listing names a street: may take the slots the anchors leave unused
   if (f.description?.trim() || f.poiConstraints?.length) {
     const capacity = Math.min(MAX_PARCEL_DETAIL, Math.max(0, budget.remaining - RESERVE));
     // geocoder requests are only worth it when not every parcel can be inspected anyway
@@ -797,7 +813,10 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
       const inside = (c: Cand) => { const p = pos(c) as { lat?: number; lon?: number }; return withinAnchors(anchors, p.lat, p.lon); };
       const hits = live.filter(inside).length;
       const fallback = hits === 0;
-      if (!fallback) fresh = fresh.filter(inside); // unit lists already cached are free: those stay
+      if (!fallback) {
+        if (f.street) outsideAnchors = fresh.filter((c) => !inside(c));
+        fresh = fresh.filter(inside); // unit lists already cached are free: those stay
+      }
       searchNarrowing = {
         anchors: anchors.map((a) => ({ name: a.name, type: a.type, radiusM: a.radiusM, source: a.source })),
         parcelsBefore: live.length,
@@ -822,7 +841,14 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   }
   // Core examination comes first: only RESERVE (retries / per-unit fallback) and HUT_HOLD (tourist flats) are kept.
   const K = Math.max(0, Math.min(MAX_PARCEL_DETAIL, MAX_EXAMINED - (known.length - earlier.length), budget.remaining - RESERVE));
-  const picked = pickFresh(fresh, K, f, order, ctx.snappedPin);
+  // An entrance on the listed street outweighs the description's places.
+  const onStreet = outsideAnchors.filter((c) => ctx.frontage?.has(c.parcelRef!));
+  const picked = pickFresh([...fresh, ...onStreet], K, f, order, ctx.snappedPin, ctx.frontage);
+  if (outsideAnchors.length) {
+    picked.push(...pickFresh(outsideAnchors.filter((c) => !onStreet.includes(c)), K - picked.length, f, order, ctx.snappedPin));
+    const extra = picked.filter((c) => outsideAnchors.includes(c)).length;
+    if (extra) warnings.push(`${extra} of the parcels inspected lie outside the places the description names: they are on the listed street or took unused slots.`);
+  }
   const shortlist = [...known, ...picked];
 
   const { failed, skipped } = await examineShortlist(shortlist, ctx);
