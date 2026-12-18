@@ -61,6 +61,22 @@ test("2: the pre-filter keeps an undivided block and uses real floor counts when
   assert.equal(roughParcel({ yearBuilt: 2026, newBuild: true }, { parcelRef: ref(1), year: 1936 }).drop, undefined);
 });
 
+test("2: an undivided block stays a candidate, with or without an ICAEN certificate, and is also listed as an anomaly", async () => {
+  const unit = [{ floor: "00", m2: 1357 }];
+  install({
+    bu: gml(feature(ref(1), north(20), 2.1, 1965, 1), feature(ref(2), north(40), 2.1, 1965, 1)),
+    icaen: [icaenRow({ referencia_cadastral: `${ref(1)}0001AA`, numero: "10", latitud: north(20) })],
+    dnprc: { [ref(1)]: dnprc(ref(1), "HUELVA", "10", unit), [ref(2)]: dnprc(ref(2), "HUELVA", "12", unit) },
+  });
+  const r = (await findListing({ ...PIN, yearBuilt: 1965, areaM2: 98 }, 10)) as unknown as Radius & { candidates: CandidateBuilding[] };
+  const certified = r.candidates.find((c) => c.parcelRef === ref(1))!;
+  assert.equal(certified.source, "icaen+cadastre");
+  assert.equal(certified.matches.length, 1);
+  assert.ok(certified.reasons!.some((x) => /one undivided unit of 1357 m²/.test(x)));
+  assert.equal(r.candidates.find((c) => c.parcelRef === ref(2))!.source, "cadastre");
+  assert.deepEqual(r.anomalies!.filter((a) => a.kind === "undivided").map((a) => a.parcelRef), [ref(1), ref(2)]);
+});
+
 // ---------- 3. anomalies ----------
 test("3: parcels the scoring cannot judge are returned as anomalies instead of vanishing", async () => {
   install({

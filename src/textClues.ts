@@ -59,6 +59,24 @@ export function isNewBuildText(t: string): true | undefined {
   return /\b(obra nueva|obra nova|nueva construccion|nova construccio|nueva promocion|nova promocio|promocion de (viviendas|pisos)|promocio d['’]habitatges|sobre plano|sobre planol|new[- ]build|new development|newly built|rehabilitacion integral|rehabilitacio integral|edificio (totalmente|completamente|integramente) rehabilitado|finca (totalmente|completamente|integramente) rehabilitada|edifici totalment rehabilitat)\b/.test(t) ? true : undefined;
 }
 
+/** Refurbished-building wording, and "a estrenar", on de-accented lower-case text. Wider than isNewBuildText: retrieval only. */
+export function isRehabText(t: string): boolean {
+  return /\b(a estrenar|(edificio|finca) (recien |recientemente )?rehabilitad[oa]|(edifici|finca) (recentment )?rehabilitad?[ta])\b/.test(t);
+}
+
+/** Recent enough that the Cadastre may still describe the site as it was before the works. */
+export const RECENT_YEAR = 2023;
+
+/**
+ * Should retrieval keep parcels it would normally leave out (other use, far year, few dwellings)? New-build, rehabilitated,
+ * "a estrenar" or recent listings. An explicit newBuild wins. Scoring priors and the empty-plot lookup still need newBuild. Pure.
+ */
+export function newOrRehab(f: ListingFacts): boolean {
+  if (f.newBuild !== undefined) return f.newBuild;
+  const t = deaccent(f.description ?? "").toLowerCase();
+  return (f.yearBuilt ?? 0) >= RECENT_YEAR || isNewBuildText(t) === true || isRehabText(t);
+}
+
 export function withTextClues(f: ListingFacts): ListingFacts {
   const d = f.description?.trim();
   if (!d) return f;

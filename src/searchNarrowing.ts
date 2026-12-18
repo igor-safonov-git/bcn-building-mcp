@@ -1,7 +1,8 @@
 // Shrinks the set of parcels worth a unit-list request using places the listing names: metro / landmark / amenity
 // anchors (and explicit poi_constraints), plus streets, located from the ICAEN certificates already loaded for the
 // circle. The intersection of every anchor's radius with the pin circle is inspected first; when it holds no parcel
-// the caller falls back to the whole circle. Parcels outside it are not discarded — exclude_refs sweeps reach them.
+// the caller falls back to the whole circle. Parcels outside it are not discarded — exclude_refs sweeps reach them, and when the
+// listing names a street, its frontage parcels and any unused unit-list slots go to them at once.
 import type { Budget } from "./http.js";
 import { distanceM } from "./geo.js";
 import { deaccent, streetTokens, ListingFacts } from "./findListing.js";

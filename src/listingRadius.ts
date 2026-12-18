@@ -26,16 +26,22 @@ import {
   computeRarity, rarityScope, applyRarity, capSharedExactPair, roundScore, computeTf, tfScale, TF_ADJUST, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
-import { findBarri, metresOutside, type Barri } from "./barris.js";
+import { findBarri, metresOutside, barrisLoaded, insideBarcelona, type Barri } from "./barris.js";
+import { queryParcelsSummary } from "./parcelsSummary.js";
 import { fetchAddresses, type AddressPoint } from "./cadastreAddress.js";
 import { namesStreet } from "./streetMention.js";
-import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinSignals } from "./portalMetadata.js";
+import { newOrRehab } from "./textClues.js";
+import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinQualityKind, PinSignals } from "./portalMetadata.js";
 
 /** Max parcels that get a Consulta_DNPRC call (38 + ICAEN 1 + WFS 4 + HUT 1 stays < 45); the top DETAIL_TOP of them may also get per-unit fallback reads. */
 export const MAX_PARCEL_DETAIL = 38;
 export const DETAIL_TOP = 5;
 export const UNITS_PER_FALLBACK = 6;
 const RESERVE = 2; // requests kept free after the planned work
+/** Unit-list slots kept for the closest parcels: at most NEAR_PIN_SLOTS, and at most NEAR_PIN_SHARE of them all. */
+export const NEAR_PIN_M = 65;
+export const NEAR_PIN_SLOTS = 14;
+export const NEAR_PIN_SHARE = 0.45;
 /** Requests no earlier step may spend: the tourist-flat (HUT) lookup plus its two retries. */
 export const HUT_HOLD = 3;
 /** Cap on unit lists analysed per call (CPU); lists already cached cost no subrequest, so repeat calls reach further. */
@@ -89,10 +95,13 @@ export const STREET_POINTS = 40;
 /** Added on top when the text also gives this building's house number. */
 export const HOUSE_NUMBER_POINTS = 40;
 
-/** A portal pin is rarely further than this from the listed building (≈ 95th percentile of real pin errors). */
-export const PIN_FREE_M = 110;
-/** Distance from which the penalty stays at its full size. */
-export const PIN_FAR_M = 180;
+/** Exact pin on a listed street: no distance penalty up to here (real pin errors are mostly well inside it). */
+export const PIN_FREE_M = 105;
+/** Exact pin: distance from which the penalty stays at its full size. */
+export const PIN_FAR_M = 185;
+/** The same two distances for a coarse pin (no street, or a pin not judged exact), which can itself be ~100 m off. */
+export const PIN_COARSE_FREE_M = 115;
+export const PIN_COARSE_FAR_M = 195;
 export const PIN_FAR_POINTS = 25;
 
 /** Added when a building's entrance on the listed street is at the pin, fading with distance. */
@@ -110,14 +119,26 @@ export const ATTIC_POINTS = 8;
 export const NO_GROUND_FLAT_POINTS = 10;
 
 // ---------- pure helpers ----------
+/** How far the map pin can be trusted: "exact" (street listed, pin looks exact), "coarse" (anything else), "none" (snapped). */
+export type PinTier = "exact" | "coarse" | "none";
+
+export function pinTierOf(pin: { quality: PinQualityKind; snappedLikely: boolean }, street: string | undefined): PinTier {
+  if (pin.snappedLikely) return "none";
+  return street && pin.quality === "exact" ? "exact" : "coarse";
+}
+
 /**
- * Penalty for a building far from the listing's map pin: none up to PIN_FREE_M, then linear to PIN_FAR_POINTS at PIN_FAR_M.
+ * Penalty for a building far from the listing's map pin: an S-curve (smoothstep) from 0 to PIN_FAR_POINTS, flat at both ends,
+ * so a metre of centroid drift at the edge of the usual pin error hardly moves the score. A coarse pin's curve starts and ends later.
  * Nearness is deliberately not rewarded: within the usual pin error, a closer building is hardly more likely than the next one.
  * Nothing when the pin looks snapped to a street / neighbourhood centre, rounded, or off any building. Pure.
  */
-export function pinPenalty(distanceM: number | undefined, snappedPin = false): number {
-  if (snappedPin || distanceM === undefined || distanceM <= PIN_FREE_M) return 0;
-  return -Math.round((PIN_FAR_POINTS * Math.min(1, (distanceM - PIN_FREE_M) / (PIN_FAR_M - PIN_FREE_M))) * 10) / 10;
+export function pinPenalty(distanceM: number | undefined, snappedPin = false, pinTier: PinTier = "exact"): number {
+  if (snappedPin || pinTier === "none" || distanceM === undefined) return 0;
+  const [from, to] = pinTier === "coarse" ? [PIN_COARSE_FREE_M, PIN_COARSE_FAR_M] : [PIN_FREE_M, PIN_FAR_M];
+  const t = Math.min(1, Math.max(0, (distanceM - from) / (to - from)));
+  const pts = Math.round(PIN_FAR_POINTS * t * t * (3 - 2 * t) * 10) / 10;
+  return pts ? -pts : 0; // never -0
 }
 /**
  * Is the listing's certificate missing from this circle? True when the listing gives kWh/m² or CO₂ and not one certificate
@@ -256,19 +277,51 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
   };
 }
 
+/** The lowest numbered floor the listing may mean. */
+const listedFloor = (f: ListingFacts) => {
+  const nums = [f.floor, f.altFloor].map((x) => floorCode(x) ?? "").filter((c) => /^\d+$/.test(c)).map(Number);
+  return nums.length ? Math.min(...nums) : undefined;
+};
+const areaHint = (f: ListingFacts) => builtArea(f) ?? (usableArea(f) ? usableArea(f)! * 1.08 : undefined);
+
+export const CHEAP_BARRI_POINTS = 6;
+export const CHEAP_PIN_POINTS = 6;
+export const CHEAP_PIN_SIGMA_M = 90;
+export const CHEAP_FLOOR_POINTS = 3;
+export const CHEAP_AREA_POINTS = 3;
+
+/**
+ * Extra request-order points from data already in hand, on top of `rough` (which has the year within ±5 and a loose flat-size
+ * band). Only orders the unit-list requests; it never enters a candidate's score. Pure.
+ */
+export function cheapPoints(f: ListingFacts, p: ParcelFeature, opts: { barri?: Barri; snappedPin?: boolean } = {}): number {
+  let pts = 0;
+  if (opts.barri && p.lat !== undefined && p.lon !== undefined && metresOutside(opts.barri, p.lat, p.lon) <= BARRI_MARGIN_M) pts += CHEAP_BARRI_POINTS;
+  if (!opts.snappedPin && p.distanceM !== undefined) pts += CHEAP_PIN_POINTS * Math.exp(-(p.distanceM ** 2) / (2 * CHEAP_PIN_SIGMA_M ** 2));
+  const n = listedFloor(f);
+  if (n !== undefined && p.floorsAboveGround !== undefined && p.floorsAboveGround >= n) pts += CHEAP_FLOOR_POINTS;
+  const hint = areaHint(f);
+  // gross area per dwelling runs above a flat's built m² (common areas, shops): full points around 1.2×, none beyond 0.6× / 1.9×
+  if (hint && p.grossAreaM2 && p.dwellings) {
+    const r = p.grossAreaM2 / p.dwellings / hint;
+    pts += CHEAP_AREA_POINTS * Math.max(0, 1 - Math.abs(r - 1.2) / (r < 1.2 ? 0.6 : 0.7));
+  }
+  return pts;
+}
+
 /** Cheap pre-filter on the bulk WFS data. Returns points for ordering, or `drop` with the reason. Pure. */
 export function roughParcel(f: ListingFacts, p: ParcelFeature): { drop?: string; pts: number } {
   let pts = 0;
-  // A new-build / fully rehabilitated listing keeps every year: the Cadastre still shows the demolished or pre-works building.
-  if (f.yearBuilt && p.year && !f.newBuild) {
+  // A new-build / rehabilitated listing keeps every year: the Cadastre still shows the demolished or pre-works building.
+  const bypass = newOrRehab(f);
+  if (f.yearBuilt && p.year && !bypass) {
     const d = Math.abs(p.year - f.yearBuilt);
     if (d > 5) return { drop: `year ${p.year} vs ${f.yearBuilt}`, pts: -99 };
     pts += d === 0 ? 8 : 7 - d; // exact year is only a modest head start over 1–5 years off
   }
-  const nums = [f.floor, f.altFloor].map((x) => floorCode(x) ?? "").filter((c) => /^\d+$/.test(c)).map(Number);
-  const n = nums.length ? Math.min(...nums) : undefined;
-  const hint = builtArea(f) ?? (usableArea(f) ? usableArea(f)! * 1.08 : undefined);
-  if (n !== undefined && n >= 2 && !f.newBuild) {
+  const n = listedFloor(f);
+  const hint = areaHint(f);
+  if (n !== undefined && n >= 2 && !bypass) {
     if (p.floorsAboveGround !== undefined) {
       // Pre-indexed BuildingPart floors (levels incl. the ground floor): floor n needs n + 1 levels; one level of slack for attics.
       if (p.floorsAboveGround < n) return { drop: `${p.floorsAboveGround} floors above ground for floor ${n}`, pts: -99 };
@@ -348,6 +401,8 @@ interface RadiusCtx {
   anomalies: Map<string, Anomaly>;
   /** The pin looks snapped, so its distance to a building says nothing. */
   snappedPin?: boolean;
+  /** Which distance-penalty curve applies to this pin. */
+  pinTier?: PinTier;
   /** Parcel -> distance from the pin to its entrance on the listed street; only when the listing names one. */
   frontage?: Map<string, number>;
   /** The barri the listing states. */
@@ -360,6 +415,7 @@ function filterParcels(ctx: RadiusCtx): { parcelsInRadius: number; roughDropped:
   const { f, lat, lon, radius, feats, cands, dead, excludeSet, anomalies } = ctx;
   let parcelsInRadius = 0;
   let roughDropped = 0;
+  const bypass = newOrRehab(f);
   // Inside the radius = the reported distanceM (footprint centre; certificate point without a footprint) is <= radius.
   const outsideRadius: OutsideRadius[] = [];
   const flag = (p: ParcelFeature, kind: AnomalyKind, why: string) => {
@@ -375,16 +431,17 @@ function filterParcels(ctx: RadiusCtx): { parcelsInRadius: number; roughDropped:
     if (p.distanceM > radius) {
       const nearest = Math.round(distToBBox(lat, lon, p.envelope));
       const have = cands.get(p.parcelRef);
-      if (have || (nearest <= radius && (!p.use || p.use.startsWith("1_"))))
+      if (have || (nearest <= radius && (bypass || !p.use || p.use.startsWith("1_"))))
         outsideRadius.push({ parcelRef: p.parcelRef, ...(have?.b?.address ? { address: have.b.address } : {}), distanceM: p.distanceM, nearestPointM: nearest });
       cands.delete(p.parcelRef);
       continue;
     }
     if (p.use && !p.use.startsWith("1_")) {
       // flats only: industrial / office / retail / public-service parcels are not scored — but a conversion or a building under
-      // rehabilitation is filed exactly like this, so they are listed as anomalies instead of vanishing.
-      if (!cands.has(p.parcelRef)) flag(p, "non_residential", `Cadastre use is ${p.use.replace(/^\d+_/, "")}, not residential (conversion or works in progress?)`);
-      continue;
+      // rehabilitation is filed exactly like this, so they are listed as anomalies instead of vanishing. For a new-build /
+      // rehab listing they are candidates as well (and stay listed, in case they rank below the cut).
+      if (bypass || !cands.has(p.parcelRef)) flag(p, "non_residential", `Cadastre use is ${p.use.replace(/^\d+_/, "")}, not residential (conversion or works in progress?)`);
+      if (!bypass) continue;
     }
     parcelsInRadius++;
     if (dead.has(p.parcelRef)) continue;
@@ -398,23 +455,55 @@ function filterParcels(ctx: RadiusCtx): { parcelsInRadius: number; roughDropped:
 }
 
 /**
- * Which not-yet-read parcels get one of the `K` Consulta_DNPRC requests. Pure.
+ * Which not-yet-read parcels get one of the `K` Consulta_DNPRC requests, in request order. Pure.
+ * With a named street or for a new-build / rehab, part of the slots goes to the parcels closest to the pin (<= NEAR_PIN_M),
+ * unless the pin looks snapped. A coarse search (neither) reserves none: its pin is too vague. They come first,
+ * except that for an ordinary listing with a year the exact-year parcels and certificate energy hits stay ahead of them.
+ * In that ordinary case a parcel known to be far from the listed year takes no near-pin slot.
+ * With no such slot to give, the order is the plain tier queue.
+ * `frontage` (parcels with an entrance on the listed street) comes before all of that: nearest entrance first — for an ordinary
+ * listing with a year, within tier and exact year first, and a parcel known to be far from that year is not promoted.
+ * The slots left over are shared out as above.
  */
-export function pickFresh(fresh: Cand[], K: number, f: ListingFacts, order: (a: Cand, b: Cand) => number): Cand[] {
+export function pickFresh(
+  fresh: Cand[], K: number, f: ListingFacts, order: (a: Cand, b: Cand) => number, snappedPin = false, frontage?: Map<string, number>,
+): Cand[] {
   const tier = (c: Cand) => yearTier(f, candYear(c), energyHitOf(c));
+  const dist = (c: Cand) => c.feat?.distanceM ?? c.b?.distanceM;
+  const exact = (c: Cand) => !!f.yearBuilt && candYear(c) === f.yearBuilt;
   // Strictly tier by tier (within ±5 years, unknown, far). Within a tier, ICAEN-backed and parcel-only candidates share the slots.
-  const picked: Cand[] = [];
-  for (let t = 0; t <= 2 && picked.length < K; t++) {
-    const inTier = fresh.filter((c) => tier(c) === t).sort(order);
-    const icaen = inTier.filter((c) => c.b);
-    const parcel = inTier.filter((c) => !c.b);
-    const half = Math.ceil((K - picked.length) / 2);
-    picked.push(...[...icaen.slice(0, half), ...parcel, ...icaen.slice(half)].slice(0, K - picked.length));
-  }
-  // exact-year parcels are requested first, so they survive if retries eat into the budget
-  const notExact = (c: Cand) => (f.yearBuilt && candYear(c) === f.yearBuilt ? 0 : 1);
-  picked.sort((a, b) => tier(a) - tier(b) || notExact(a) - notExact(b));
-  return picked;
+  const queue = (pool: Cand[], n: number) => {
+    const picked: Cand[] = [];
+    for (let t = 0; t <= 2 && picked.length < n; t++) {
+      const inTier = pool.filter((c) => tier(c) === t).sort(order);
+      const icaen = inTier.filter((c) => c.b);
+      const parcel = inTier.filter((c) => !c.b);
+      const half = Math.ceil((n - picked.length) / 2);
+      picked.push(...[...icaen.slice(0, half), ...parcel, ...icaen.slice(half)].slice(0, n - picked.length));
+    }
+    // exact-year parcels are requested first, so they survive if retries eat into the budget
+    return picked.sort((a, b) => tier(a) - tier(b) || Number(exact(b)) - Number(exact(a)));
+  };
+  const bypass = newOrRehab(f);
+  const byYear = !!f.yearBuilt && !bypass;
+  const entrance = (c: Cand) => (c.parcelRef ? frontage?.get(c.parcelRef) : undefined);
+  const onStreet = fresh
+    .filter((c) => entrance(c) !== undefined && (bypass || tier(c) < 2))
+    .sort((a, b) => (byYear ? tier(a) - tier(b) || Number(exact(b)) - Number(exact(a)) : 0) || entrance(a)! - entrance(b)! || b.rough - a.rough || a.key.localeCompare(b.key))
+    .slice(0, K);
+  // Near-pin quota + tier queue over whatever the street frontage left.
+  const rest = (pool: Cand[], n: number) => {
+    const quota = snappedPin || !(f.street || bypass) ? 0 : Math.min(NEAR_PIN_SLOTS, Math.floor(n * NEAR_PIN_SHARE));
+    const close = pool
+      .filter((c) => (dist(c) ?? Infinity) <= NEAR_PIN_M && (bypass || tier(c) < 2))
+      .sort((a, b) => dist(a)! - dist(b)! || b.rough - a.rough || a.key.localeCompare(b.key));
+    if (!quota || !close.length) return queue(pool, n);
+    const ahead = bypass ? [] : queue(pool.filter((c) => exact(c) || (!!f.yearBuilt && energyHitOf(c))), n - quota);
+    const near = close.filter((c) => !ahead.includes(c)).slice(0, quota);
+    const first = [...ahead, ...near];
+    return [...first, ...queue(pool.filter((c) => !first.includes(c)), n - first.length)];
+  };
+  return [...onStreet, ...rest(fresh.filter((c) => !onStreet.includes(c)), K - onStreet.length)];
 }
 
 /** Stage 3: read the unit list of every shortlisted parcel (cached ones are free), with one late retry of the failures. */
@@ -531,7 +620,7 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     });
   const conf = confidenceFor(certSignals, parcelSig, f);
   const d = c.feat?.distanceM ?? c.b?.distanceM;
-  const far = pinPenalty(d, ctx.snappedPin);
+  const far = pinPenalty(d, ctx.snappedPin, ctx.pinTier);
   if (far) {
     score += far;
     reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
@@ -659,6 +748,12 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   const loadParcels = async () => {
     mapPartial = false;
     const addAll = (ps: ParcelFeature[]) => { for (const p of ps) feats.set(p.parcelRef, p); };
+    // The static Barcelona index answers without a subrequest. Only for a circle wholly inside the city: the neighbouring
+    // towns are not in it, so without the barri outlines (or across the border) the live map is asked.
+    if (!getPreIndex()?.buildingsInBBox && barrisLoaded() && insideBarcelona(lat, lon, radius)) {
+      const local = queryParcelsSummary(bboxAround(lat, lon, radius));
+      if (local?.length) return addAll(local);
+    }
     // All tiles of one circle share one edge-cache entry (1 read + 1 write instead of 2 per tile).
     const setKey = `wfsbu-set:${lat.toFixed(5)},${lon.toFixed(5)},${radius}`;
     const stored = await bundleGet<ParcelFeature[]>(setKey, budget);
@@ -732,7 +827,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // Pagination: parcels earlier calls already examined (exclude_refs) are skipped by the request cap and the anomaly list.
   const excludeRefs = f.excludeRefs ?? [];
   const excludeSet = new Set(excludeRefs);
-  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely, barri: findBarri(f.neighbourhood ?? meta.neighborhood) };
+  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely, pinTier: pinTierOf(pin, f.street), barri: findBarri(f.neighbourhood ?? meta.neighborhood) };
   const { anomalies } = ctx;
   const { parcelsInRadius, roughDropped, outsideRadius } = filterParcels(ctx);
 
@@ -744,8 +839,10 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // 3. Per-parcel detail for the shortlist
   const withRef = [...cands.values()].filter((c) => c.parcelRef);
   const tier = (c: Cand) => yearTier(f, candYear(c), energyHitOf(c));
-  // year proximity first (so Consulta_DNPRC subrequests are not spent on other decades), then rough score, then distance
-  const order = (a: Cand, b: Cand) => tier(a) - tier(b) || b.rough - a.rough || cmpDist(a.feat?.distanceM ?? a.b?.distanceM, b.feat?.distanceM ?? b.b?.distanceM) || a.key.localeCompare(b.key);
+  // year proximity first (so Consulta_DNPRC subrequests are not spent on other decades), then rough score plus the other cheap
+  // signals, then distance
+  const prio = (c: Cand) => c.rough + (c.feat ? cheapPoints(f, c.feat, { barri: ctx.barri, snappedPin: ctx.snappedPin }) : 0);
+  const order = (a: Cand, b: Cand) => tier(a) - tier(b) || prio(b) - prio(a) || cmpDist(a.feat?.distanceM ?? a.b?.distanceM, b.feat?.distanceM ?? b.b?.distanceM) || a.key.localeCompare(b.key);
   // Unit lists this pin has already been answered (this isolate, or another one via the edge cache) are free: examine those,
   // then spend the budget on new parcels in priority order — so a repeat call reaches parcels the first one could not.
   const setKey = `dnprc-set:${lat.toFixed(4)},${lon.toFixed(4)}`;
@@ -777,6 +874,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   }
   // Places the description names shrink the circle before any unit list is requested.
   let searchNarrowing: SearchNarrowing | undefined;
+  let outsideAnchors: Cand[] = []; // only when the listing names a street: may take the slots the anchors leave unused
   if (f.description?.trim() || f.poiConstraints?.length) {
     const capacity = Math.min(MAX_PARCEL_DETAIL, Math.max(0, budget.remaining - RESERVE));
     // geocoder requests are only worth it when not every parcel can be inspected anyway
@@ -785,7 +883,10 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
       const inside = (c: Cand) => { const p = pos(c) as { lat?: number; lon?: number }; return withinAnchors(anchors, p.lat, p.lon); };
       const hits = live.filter(inside).length;
       const fallback = hits === 0;
-      if (!fallback) fresh = fresh.filter(inside); // unit lists already cached are free: those stay
+      if (!fallback) {
+        if (f.street) outsideAnchors = fresh.filter((c) => !inside(c));
+        fresh = fresh.filter(inside); // unit lists already cached are free: those stay
+      }
       searchNarrowing = {
         anchors: anchors.map((a) => ({ name: a.name, type: a.type, radiusM: a.radiusM, source: a.source })),
         parcelsBefore: live.length,
@@ -813,7 +914,14 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   const flushReserve = store?.flushUnitLists && budget.remaining > RESERVE + 6 ? Math.min(4, Math.max(2, Math.floor((budget.remaining - RESERVE) / 8))) : 0;
   budget.hold(flushReserve);
   const K = Math.max(0, Math.min(MAX_PARCEL_DETAIL, MAX_EXAMINED - (known.length - earlier.length), budget.remaining - RESERVE));
-  const picked = pickFresh(fresh, K, f, order);
+  // An entrance on the listed street outweighs the description's places.
+  const onStreet = outsideAnchors.filter((c) => ctx.frontage?.has(c.parcelRef!));
+  const picked = pickFresh([...fresh, ...onStreet], K, f, order, ctx.snappedPin, ctx.frontage);
+  if (outsideAnchors.length) {
+    picked.push(...pickFresh(outsideAnchors.filter((c) => !onStreet.includes(c)), K - picked.length, f, order, ctx.snappedPin));
+    const extra = picked.filter((c) => outsideAnchors.includes(c)).length;
+    if (extra) warnings.push(`${extra} of the parcels inspected lie outside the places the description names: they are on the listed street or took unused slots.`);
+  }
   const shortlist = [...known, ...picked];
 
   const { failed, skipped } = await examineShortlist(shortlist, ctx);
@@ -895,7 +1003,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     parcelsInRadius: mapPartial ? null : parcelsInRadius,
     parcelsRoughFiltered: roughDropped,
     parcelsRoughFilteredMeaning: "Number of parcels REMOVED by the pre-filter (build year, dwellings) before any per-parcel check. coverage.filtered is the number that REMAINED.",
-    coverageMeaning: "coverage: totalInRadius = residential parcels of the Cadastre map inside the radius (null if unknown); filtered = still possible after the pre-filter and exclusions, plus icaenOnlyParcels (certificates with no residential footprint); examined + unexamined (= remaining) = filtered; excluded = parcels skipped through exclude_refs; failed = unit list errored after retries.",
+    coverageMeaning: "coverage: totalInRadius = residential parcels of the Cadastre map inside the radius (all uses for a new-build / rehab listing; null if unknown); filtered = still possible after the pre-filter and exclusions, plus icaenOnlyParcels (certificates with no residential footprint); examined + unexamined (= remaining) = filtered; excluded = parcels skipped through exclude_refs; failed = unit list errored after retries.",
     radiusRule: `A building is in range when its distanceM (footprint centre, else certificate point) is <= ${radius} m.`,
     ...(outsideRadius.length ? { outsideRadius: outsideRadius.sort((a, b) => a.distanceM - b.distanceM).slice(0, 10) } : {}),
     parcelsExamined: examined,
@@ -913,7 +1021,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     ...(anomalyList.length ? {
       anomalies: anomalyList.slice(0, MAX_ANOMALIES),
       anomaliesTotal: anomalyList.length,
-      anomaliesMeaning: "Parcels inside the radius that the scoring cannot judge and that are therefore NOT ranked: no_building = plot without a building (new-build site), undivided = the Cadastre lists one huge unit (no flats to compare), prefilter = dropped for year / size before any check, non_residential = filed under another use. Check them by façade photo when no candidate is convincing.",
+      anomaliesMeaning: "Parcels inside the radius that the scoring cannot judge on equal terms (for a new-build / rehab listing, other-use parcels are also scored): no_building = plot without a building (new-build site), undivided = the Cadastre lists one huge unit (no flats to compare), prefilter = dropped for year / size before any check, non_residential = filed under another use. Check them by façade photo when no candidate is convincing.",
     } : {}),
     candidates: out.slice(0, topBuildings),
     warnings,

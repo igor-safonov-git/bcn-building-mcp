@@ -9,7 +9,9 @@ import { findListing, rank, capSharedExactPair, roundScore, CandidateBuilding, L
 import { annotateAbsolute, annotateBayes } from "../bayes.js";
 import { sweepListing } from "../identify.js";
 import { setTransitData } from "../poi.js";
-import { setBarriData } from "../barris.js";
+import { setBarriData, barrisLoaded } from "../barris.js";
+import { setParcelsSummaryData, parcelsSummaryLoaded } from "../parcelsSummary.js";
+import { readFileSync } from "node:fs";
 import { Budget } from "../http.js";
 import { clearMemoryCache } from "../cache.js";
 import type { EnergyCert } from "../icaen.js";
@@ -17,7 +19,7 @@ import { geocode, normaliseCatalanAddress } from "../geocode.js";
 import worker from "../worker.js";
 import { install, restoreFetch, world, feature, gml, dnprc, flatsTo, callsTo, icaenRow } from "./fixtures.js";
 
-afterEach(() => { restoreFetch(); setPreIndex(undefined); setTransitData([]); setBarriData(undefined); clearMemoryCache(); });
+afterEach(() => { restoreFetch(); setPreIndex(undefined); setTransitData([]); setBarriData(undefined); setParcelsSummaryData(undefined); clearMemoryCache(); });
 
 // ---------- lazy assets ----------
 function recordingAssets() {
@@ -39,14 +41,14 @@ test("Worker: protocol calls and record_ground_truth load no asset", async () =>
   assert.deepEqual(paths, []);
 });
 
-test("Worker: listing searches load barris / transit only when the facts use them, never noise / heritage", async () => {
+test("Worker: pin searches load barris + the building index, transit only when the facts use it, never noise / heritage", async () => {
   install({});
   const pin = { lat: 41.4, lon: 2.1 };
   const cases: [Record<string, unknown>, Record<string, unknown>, string[]][] = [
-    [{}, {}, []],
-    [{ neighbourhood: "Gràcia" }, { neighbourhood: "Gràcia" }, ["barris"]],
-    [{ description: "2 min from Verdaguer" }, { description: "2 min from Verdaguer" }, ["transit"]],
-    [{ poi_constraints: [{ name: "Verdaguer" }] }, { poiConstraints: [{ name: "Verdaguer", maxDistanceM: 400, kind: "near" }] }, ["transit"]],
+    [{}, {}, ["barris", "parcels-summary"]],
+    [{ neighbourhood: "Gràcia" }, { neighbourhood: "Gràcia" }, ["barris", "parcels-summary"]],
+    [{ description: "2 min from Verdaguer" }, { description: "2 min from Verdaguer" }, ["barris", "parcels-summary", "transit"]],
+    [{ poi_constraints: [{ name: "Verdaguer" }] }, { poiConstraints: [{ name: "Verdaguer", maxDistanceM: 400, kind: "near" }] }, ["barris", "parcels-summary", "transit"]],
   ];
   for (const [args, facts, want] of cases)
     for (const name of ["find_listing_building", "identify_listing", "internal"]) {
@@ -58,6 +60,27 @@ test("Worker: listing searches load barris / transit only when the facts use the
       } else assert.doesNotMatch(await tool(env, name, { ...pin, ...args }), /"isError":true/);
       assert.deepEqual(files(paths), want, `${name} ${JSON.stringify(args)}`);
     }
+});
+
+test("Worker: a search without a pin never loads the building index", async () => {
+  install({});
+  const { paths, env } = recordingAssets();
+  await tool(env, "find_listing_building", { cert_number: "NOPE0000", neighbourhood: "Gràcia" });
+  assert.deepEqual(files(paths), ["barris"]);
+});
+
+test("Worker: a pin search loads the deployed .gz building index, one request per file, once per isolate", async () => {
+  install({});
+  const paths: string[] = [];
+  const env = { ASSETS: { fetch: async (r: Request) => {
+    const path = new URL(r.url).pathname;
+    paths.push(path);
+    return path.endsWith(".gz") ? new Response(new Uint8Array(readFileSync(`public-data${path}`))) : new Response("nf", { status: 404 });
+  } } };
+  assert.equal(barrisLoaded() || parcelsSummaryLoaded(), false);
+  for (let i = 0; i < 2; i++) assert.doesNotMatch(await tool(env, "find_listing_building", { lat: 41.4, lon: 2.17 }), /"isError":true/);
+  assert.equal(parcelsSummaryLoaded(), true);
+  assert.deepEqual(paths, ["/barris.json.gz", "/parcels-summary.json.gz"]);
 });
 
 test("Worker: asset requests are charged to the search's budget", async () => {

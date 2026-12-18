@@ -45,3 +45,13 @@ export function metresOutside(b: Barri, lat: number, lon: number): number {
     }
   return inside ? 0 : Math.round(best);
 }
+
+/** Slack for the simplified outlines, so that the border between two barris leaves no gap. */
+const EDGE_M = 10;
+/** Is the whole circle inside the city (the union of the barris)? Checked at the centre and 16 points of the rim. */
+export function insideBarcelona(lat: number, lon: number, radiusM: number): boolean {
+  const inCity = (y: number, x: number) => barris.some((b) => metresOutside(b, y, x) <= EDGE_M);
+  const dLat = radiusM / 111_320;
+  const dLon = dLat / Math.cos((lat * Math.PI) / 180);
+  return inCity(lat, lon) && Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8).every((a) => inCity(lat + dLat * Math.sin(a), lon + dLon * Math.cos(a)));
+}

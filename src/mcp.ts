@@ -184,19 +184,25 @@ export interface ServerOptions {
 }
 
 /** What one call needs from the prepared data files. */
-export interface AssetNeed { barris?: boolean; transit?: boolean; layers?: boolean }
+export interface AssetNeed { barris?: boolean; transit?: boolean; layers?: boolean; parcels?: boolean }
 
 /** Which data files a listing search reads (noise / heritage are only used by screen_building). Pure. */
-export const findAssetNeed = (f: ListingFacts): AssetNeed => ({
-  barris: !!(f.neighbourhood || f.portalMetadata),
-  transit: !!(f.description?.trim() || f.poiConstraints?.length),
-});
+export const findAssetNeed = (f: ListingFacts): AssetNeed => {
+  // Radius mode (a pin, no certificate number) reads the static building index, and needs the barri outlines to know the
+  // circle is inside the city.
+  const radius = f.lat !== undefined && f.lon !== undefined && !f.certNumber?.trim();
+  return {
+    barris: !!(radius || f.neighbourhood || f.portalMetadata),
+    transit: !!(f.description?.trim() || f.poiConstraints?.length),
+    parcels: radius,
+  };
+};
 
 export function buildServer(opts: ServerOptions = {}) {
   const newBudget = (spent = opts.preSpentSubrequests ?? 0) => new Budget(SUBREQUEST_CAP, spent);
   /** Load what a listing search reads; returns the subrequests this invocation has made before the search starts. */
-  const spentAfterAssets = async (f: ListingFacts) =>
-    (opts.preSpentSubrequests ?? 0) + ((await opts.ensureAssets?.(findAssetNeed(f))) ?? 0);
+  const spentAfterAssets = async (f: ListingFacts, need = findAssetNeed(f)) =>
+    (opts.preSpentSubrequests ?? 0) + ((await opts.ensureAssets?.(need)) ?? 0);
   const server = new McpServer({ name: "bcn-building", version: "0.2.0" });
 
   server.registerTool(
@@ -462,7 +468,9 @@ export function buildServer(opts: ServerOptions = {}) {
         return { content: [{ type: "text", text: "identify_listing needs `lat` + `lon` (the listing's approximate map pin). With a street or a certificate number, use find_listing_building." }], isError: true };
       try {
         const facts = toFacts(a as FindArgs);
-        const spent = await spentAfterAssets(facts);
+        // With remote passes this invocation searches nothing itself: each pass loads the building index in its own.
+        const need = findAssetNeed(facts);
+        const spent = await spentAfterAssets(facts, opts.remotePass ? { ...need, parcels: false } : need);
         const local: PassRunner = (f, top) => findListing(f, top, 5, newBudget(spent)) as unknown as Promise<PassResult>;
         // Where the passes run decides how many this invocation can afford.
         const passLimit = opts.remotePass || opts.platformSubrequestLimit === undefined ? undefined : passesAffordable(opts.platformSubrequestLimit, spent, SUBREQUEST_CAP);

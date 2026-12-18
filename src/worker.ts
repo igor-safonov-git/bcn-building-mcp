@@ -7,6 +7,7 @@ import { fetchLayerJson } from "./assetLoader.js";
 import { setLayerData, layersLoaded } from "./layers.js";
 import { setTransitData, transitLoaded } from "./poi.js";
 import { setBarriData, barrisLoaded } from "./barris.js";
+import { setParcelsSummaryData, parcelsSummaryLoaded } from "./parcelsSummary.js";
 import { indexFromEnv, D1Like, R2Like, KvLike } from "./preindex.js";
 import { lrTableWith } from "./bayes.js";
 import { withRequestContext, RequestContext } from "./context.js";
@@ -81,6 +82,8 @@ async function loadAssets(env: Env, origin: string, need: AssetNeed): Promise<nu
   // Compact metro/rail exits for "2 min from Verdaguer" (transit.json.gz).
   if (need.transit && !transitLoaded()) { const d = await get("transit.json"); if (d) setTransitData(d); }
   if (need.barris && !barrisLoaded()) { const d = await get("barris.json"); if (d) setBarriData(d); }
+  // Static building index: a pin search inside the city reads it instead of the live Cadastre map.
+  if (need.parcels && !parcelsSummaryLoaded()) { const d = await get("parcels-summary.json"); if (d) setParcelsSummaryData(d); }
   if (need.layers && !layersTried) {
     const have = layersLoaded();
     setLayerData({ noise: have.noise ? undefined : await get("noise.json"), heritage: have.heritage ? undefined : await get("heritage.json") });
