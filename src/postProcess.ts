@@ -1,7 +1,7 @@
 // Glue for the four location signals added on top of the core search: what to prepare before it (cross-portal address,
 // subrequests to hold back) and what to apply after the open-data enrichment (leaked address, named places, views, fee).
 import { Budget } from "./http.js";
-import { CandidateBuilding, ListingFacts, compareBuildings, setExtraEvidence, streetTokens, houseNumber } from "./findListing.js";
+import { CandidateBuilding, ListingFacts, compareBuildings, setExtraEvidence, streetTokens, houseNumber, roundScore } from "./findListing.js";
 import { annotateBayes, annotateAbsolute, ev, scoringNote, type RankBy, type Scope } from "./bayes.js";
 import { matchCrossPortal, CrossPortalResult, PortalListing, sameStreet, addressOf } from "./crossPortal.js";
 import { inspectMetadata, applyCommunityFee } from "./portalMetadata.js";
@@ -98,6 +98,15 @@ export function poiSkipList(description: string | undefined, places: NamedPlace[
   return parsePoiText(description).filter((c) => shadowedByAmenity(c, places));
 }
 
+/** Round every score of the candidates (mutates). */
+export function roundScores(cands: CandidateBuilding[]) {
+  for (const b of cands) {
+    b.bestScore = roundScore(b.bestScore);
+    if (b.score !== undefined) b.score = b.bestScore;
+    for (const m of b.matches) m.score = roundScore(m.score);
+  }
+}
+
 /** Two or more buildings sharing the top score: say so instead of letting the list order suggest a winner. Pure. */
 export function describeTie(cands: CandidateBuilding[]) {
   const top = cands.filter((b) => b.bestScore === cands[0]?.bestScore);
@@ -155,6 +164,8 @@ export async function finish<R extends { candidates: CandidateBuilding[]; warnin
     const visual = await applyVisual(r.candidates.slice(0, Math.max(top, MAX_VIEW_CANDIDATES)), parseViewCues(f.description, f.orientation), f.floor, budget, r.warnings);
     if (visual.candidatesElevationChecked || hasViewCues(visual.cues)) extra.visual = visual;
   }
+  // Every step above adds points: round once they are all in, before ties are judged on the figures.
+  roundScores(r.candidates);
   r.candidates.sort(compareBuildings);
   const byEvidence = opts.rankBy === "logodds";
   // Evidence ranking has to order the whole list before it is cut to `top`.
@@ -166,7 +177,7 @@ export async function finish<R extends { candidates: CandidateBuilding[]; warnin
     if (p.floorClues?.conflict && b.confidenceWhy && !b.confidenceWhy.includes("floor conflict")) b.confidenceWhy += "; floor conflict between the floor parameter and the description";
   }
   annotateBayes(r.candidates, { certNumber: opts.certNumber, rankBy: opts.rankBy });
-  const calibration = annotateAbsolute(r.candidates, scopeOf(r, f.newBuild));
+  const calibration = annotateAbsolute(r.candidates, scopeOf(r, f.newBuild), { rankBy: opts.rankBy });
   r.subrequestsUsed = budget.used;
   const coverage = (r as { coverage?: Parameters<typeof scoringNote>[0] }).coverage;
   return Object.assign(r, extra, {

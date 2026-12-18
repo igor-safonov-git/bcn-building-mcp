@@ -36,6 +36,17 @@ export interface PreIndex {
   rememberUnitList?(parcelRef: string, units: CadastreUnit[]): void;
   /** Store the remembered unit lists; stops while `keepFree` requests are still left in the budget. Returns blocks written. */
   flushUnitLists?(budget?: Budget, keepFree?: number): Promise<number>;
+  /** Read the stored unit lists of many parcels at once (most important first); returns every list found in the blocks read. */
+  prefetchUnitBlocks?(parcelRefs: string[], budget?: Budget, opts?: PrefetchOpts): Promise<Map<string, CadastreUnit[]>>;
+}
+
+export interface PrefetchOpts {
+  /** Stop while this many requests are still left in the budget. */
+  keepFree?: number;
+  /** Most blocks to read from the store. */
+  maxBlocks?: number;
+  /** A store that has shown nothing after this many empty blocks in a row is taken to be cold for the area. */
+  maxConsecutiveEmpty?: number;
 }
 
 /** Keep only what the finders read of a unit, so stored lists stay small. Pure. */
@@ -216,6 +227,8 @@ export const unitBlockKey = (parcelRef: string) => `units:${parcelRef.slice(0, 5
 export function kvUnitIndex(kv: KvLike, opts: { ttlS?: number } = {}): PreIndex {
   const blocks = new Map<string, Promise<Record<string, CadastreUnit[]>>>();
   const pending = new Map<string, CadastreUnit[]>();
+  /** Set once the store turned out to hold nothing around here: unitList then spends no request on unread blocks. */
+  let coldStopped = false;
   const load = (key: string, budget?: Budget) => {
     if (!blocks.has(key)) {
       budget?.take();
@@ -226,8 +239,31 @@ export function kvUnitIndex(kv: KvLike, opts: { ttlS?: number } = {}): PreIndex 
   return {
     async unitList(parcelRef, budget) {
       const ref = parcelRef.toUpperCase().slice(0, 14);
-      const units = (await load(unitBlockKey(ref), budget))[ref];
+      const key = unitBlockKey(ref);
+      if (coldStopped && !blocks.has(key)) return undefined;
+      const units = (await load(key, budget))[ref];
       return Array.isArray(units) && units.length ? { units, list: [], errors: [] } : undefined;
+    },
+    async prefetchUnitBlocks(parcelRefs, budget, { keepFree = 0, maxBlocks = Infinity, maxConsecutiveEmpty = 4 } = {}) {
+      const found = new Map<string, CadastreUnit[]>();
+      const wanted = new Set(parcelRefs.map((r) => r.toUpperCase().slice(0, 14)));
+      let read = 0, empty = 0, hits = 0;
+      for (const key of new Set([...wanted].map(unitBlockKey))) {
+        if (!blocks.has(key)) {
+          // a block this request already holds costs nothing; new ones stop at the limits
+          if (coldStopped || read >= maxBlocks || (budget && budget.remaining <= keepFree)) continue;
+          read++;
+        }
+        const entries = Object.entries(await load(key, budget));
+        empty = entries.length ? 0 : empty + 1;
+        for (const [ref, units] of entries) {
+          if (!Array.isArray(units) || !units.length) continue;
+          found.set(ref, units);
+          if (wanted.has(ref)) hits++;
+        }
+        if (!hits && empty >= maxConsecutiveEmpty) coldStopped = true;
+      }
+      return found;
     },
     rememberUnitList(parcelRef, units) {
       if (units.length && units.every((u) => u.use !== undefined)) pending.set(parcelRef.toUpperCase().slice(0, 14), units.map(slimUnit));
@@ -238,7 +274,7 @@ export function kvUnitIndex(kv: KvLike, opts: { ttlS?: number } = {}): PreIndex 
       let written = 0;
       for (const [key, refs] of byBlock) {
         // a block not read yet costs a read as well as the write
-        if (budget && budget.remaining - (blocks.has(key) ? 1 : 2) < keepFree) break;
+        if (budget && budget.remaining - (blocks.has(key) ? 1 : 2) < keepFree) continue; // a block already read may still fit
         const merged = { ...(await load(key, budget)) };
         for (const ref of refs) merged[ref] = pending.get(ref)!;
         try {
@@ -327,11 +363,25 @@ export function chainIndexes(...list: (PreIndex | undefined)[]): PreIndex | unde
     unitList: (ref, b) => first((i) => i.unitList, ref, b),
     vacantPlotsInBBox: (bb, b) => first((i) => i.vacantPlotsInBBox, bb, b),
     rememberUnitList: (ref, units) => { for (const i of xs) i.rememberUnitList?.(ref, units); },
-    flushUnitLists: async (b, keepFree) => {
-      let n = 0;
-      for (const i of xs) n += (await i.flushUnitLists?.(b, keepFree)) ?? 0;
-      return n;
-    },
+    // Offered only when a member has them: callers set requests aside for the write-back.
+    ...(xs.some((i) => i.flushUnitLists)
+      ? {
+          flushUnitLists: async (b?: Budget, keepFree?: number) => {
+            let n = 0;
+            for (const i of xs) n += (await i.flushUnitLists?.(b, keepFree)) ?? 0;
+            return n;
+          },
+        }
+      : {}),
+    ...(xs.some((i) => i.prefetchUnitBlocks)
+      ? {
+          prefetchUnitBlocks: async (refs: string[], b?: Budget, o?: PrefetchOpts) => {
+            const found = new Map<string, CadastreUnit[]>();
+            for (const i of xs) for (const [ref, units] of (await i.prefetchUnitBlocks?.(refs, b, o)) ?? []) if (!found.has(ref)) found.set(ref, units);
+            return found;
+          },
+        }
+      : {}),
   };
 }
 

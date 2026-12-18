@@ -10,13 +10,20 @@ const mk = (files: Record<string, Buffer | string>) => ({
   },
 });
 
-test("plain json preferred", async () => {
-  const a = mk({ "n.json": '{"a":1}', "n.json.gz": gzipSync('{"a":2}') });
-  assert.deepEqual(await fetchLayerJson(a, "http://x", "n.json"), { a: 1 });
-});
-test("falls back to .gz", async () => {
-  const a = mk({ "n.json.gz": gzipSync('{"a":2,"é":[1,2]}') });
+const counting = (a: ReturnType<typeof mk>) => {
+  const paths: string[] = [];
+  return { paths, fetch: (r: Request) => { paths.push(new URL(r.url).pathname); return a.fetch(r); } };
+};
+
+test(".gz preferred, in one request", async () => {
+  const a = counting(mk({ "n.json": '{"a":1}', "n.json.gz": gzipSync('{"a":2,"é":[1,2]}') }));
   assert.deepEqual(await fetchLayerJson(a, "http://x", "n.json"), { a: 2, é: [1, 2] });
+  assert.deepEqual(a.paths, ["/n.json.gz"]);
+});
+test("falls back to plain json", async () => {
+  const a = counting(mk({ "n.json": '{"a":1}' }));
+  assert.deepEqual(await fetchLayerJson(a, "http://x", "n.json"), { a: 1 });
+  assert.deepEqual(a.paths, ["/n.json.gz", "/n.json"]);
 });
 test("missing -> undefined", async () => {
   assert.equal(await fetchLayerJson(mk({}), "http://x", "n.json"), undefined);

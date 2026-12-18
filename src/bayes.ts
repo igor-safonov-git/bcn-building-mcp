@@ -189,9 +189,11 @@ export interface Calibration {
  * a returned candidate weighs exp(logOdds); a building that was not examined, or scored but not returned, weighs 1 (no evidence
  * either way — for the not-returned ones that is an upper bound, so the result errs towards "none of these"); and the
  * out-of-scope hypothesis gets the prior mass q, i.e. the weight q / (1 − q) × buildings in scope. Call after annotateBayes.
+ * When the list is ordered by points (annotateBayes ran and rankBy is not "logodds"), the mass of the returned candidates
+ * (1 − noneOfThese) is split like relativeShare instead, so that absoluteShare never increases down the list.
  * The figure is only as good as the likelihood ratios: with the unfitted defaults, read it as rough. Mutates the candidates.
  */
-export function annotateAbsolute(buildings: CandidateBuilding[], scope: Scope): Calibration {
+export function annotateAbsolute(buildings: CandidateBuilding[], scope: Scope, opts: { rankBy?: RankBy } = {}): Calibration {
   const q = Math.min(0.95, Math.max(0.001, scope.newBuild ? LR_TABLE.priorOutOfScopeNewBuild : LR_TABLE.priorOutOfScope));
   const inScope = Math.max(scope.inScope, buildings.length, 1);
   const unexamined = Math.min(Math.max(0, scope.unexamined), inScope);
@@ -201,11 +203,14 @@ export function annotateAbsolute(buildings: CandidateBuilding[], scope: Scope): 
   const w = buildings.map((b) => Math.exp((b.logOdds ?? 0) - top));
   const rest = (unexamined + notReturned + (q / (1 - q)) * inScope) * Math.exp(-top);
   const z = w.reduce((a, x) => a + x, 0) + rest;
-  buildings.forEach((b, i) => { b.absoluteShare = Math.round((w[i] / z) * 1000) / 1000; });
+  const sumW = w.reduce((a, x) => a + x, 0);
+  const byPoints = opts.rankBy !== "logodds" && buildings.some((b) => b.relativeShare !== undefined);
+  const p = byPoints ? softmax(buildings.map((b) => (b.bestScore ?? 0) / SHARE_TEMPERATURE)) : undefined;
+  buildings.forEach((b, i) => { b.absoluteShare = Math.round((p ? (sumW / z) * p[i] : w[i] / z) * 1000) / 1000; });
   return {
     noneOfThese: Math.round((rest / z) * 1000) / 1000,
     basis: { returned: buildings.length, inScope, unexamined, scoredNotReturned: notReturned, priorOutOfScope: q },
-    note: "absoluteShare = this building's probability of being the listing's, counting the buildings not examined or not returned and the chance that the true building cannot be scored at all (noneOfThese). It rests on the likelihood ratios in bayes.ts: expert defaults until fitted with `npm run fit:lr`, so treat it as rough. relativeShare only compares the returned candidates.",
+    note: "absoluteShare = this building's probability of being the listing's, counting the buildings not examined or not returned and the chance that the true building cannot be scored at all (noneOfThese). It rests on the likelihood ratios in bayes.ts: expert defaults until fitted with `npm run fit:lr`, so treat it as rough. When candidates are ranked by points, absoluteShare splits 1 − noneOfThese in proportion to relativeShare, so it never increases down the list. relativeShare only compares the returned candidates.",
   };
 }
 

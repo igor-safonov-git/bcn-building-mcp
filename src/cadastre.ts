@@ -171,13 +171,76 @@ export function parseDnprc(doc: unknown): { units: CadastreUnit[]; list: Cadastr
   return { units, list, errors };
 }
 
+// Consulta_DNPRC is read by a string scanner, not the DOM parser: a dense circle means ~35 large answers, which cost
+// fast-xml-parser ~0.5 s of CPU (the Worker's free plan allows 10 ms). parseDnprc stays for parsed documents.
+const elementRes = new Map<string, RegExp>();
+/** `<name>…</name>` with any namespace prefix, capturing the inside; self-closing elements do not match. */
+function elementRe(name: string): RegExp {
+  let re = elementRes.get(name);
+  if (!re) elementRes.set(name, (re = new RegExp(`<(?:[\\w.-]+:)?${name}(?:\\s[^<>]*)?(?<!/)>([\\s\\S]*?)</(?:[\\w.-]+:)?${name}\\s*>`, "g")));
+  return re;
+}
+const elements = (src: string, name: string) => [...src.matchAll(elementRe(name))].map((m) => m[1]);
+const element = (src: string | undefined, name: string): string | undefined => {
+  if (src === undefined) return undefined;
+  const re = elementRe(name);
+  re.lastIndex = 0;
+  const m = re.exec(src);
+  re.lastIndex = 0;
+  return m?.[1];
+};
+const NAMED_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+const unescapeXml = (s: string) =>
+  s.includes("&")
+    ? s.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (whole, e: string) => {
+        if (e[0] !== "#") return NAMED_ENTITIES[e];
+        const code = e[1] === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+        return code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+      })
+    : s;
+/** Text of the first `name` element inside `src`, unescaped and trimmed; undefined when missing or empty. */
+const textOf = (src: string | undefined, name: string) => {
+  const raw = element(src, name);
+  return raw === undefined ? undefined : unescapeXml(raw.trim()).trim() || undefined;
+};
+
+/** One `<bi>` or `<rcdnp>` block -> the unit's fields; undefined without a usable reference. */
+function unitFromBlock(block: string) {
+  const rc = element(block, "rc");
+  const ref = ["pc1", "pc2", "car", "cc1", "cc2"].map((k) => textOf(rc, k) ?? "").join("");
+  if (ref.length < 14) return undefined;
+  const loint = element(block, "loint"), dir = element(block, "dir"), debi = element(block, "debi");
+  const year = asNum(textOf(debi, "ant"));
+  return {
+    ref,
+    stair: textOf(loint, "es"), floor: textOf(loint, "pt"), door: textOf(loint, "pu"),
+    street: [textOf(dir, "tv"), textOf(dir, "nv")].filter(Boolean).join(" ") || undefined,
+    portal: textOf(dir, "pnp"),
+    use: textOf(debi, "luso"),
+    areaM2: asNum(textOf(debi, "sfc")),
+    yearBuilt: year && year > 1000 ? year : undefined,
+  };
+}
+
+/** The same result as parseDnprc, straight from the XML text. Pure. */
+export function parseDnprcXml(rawXml: string): { units: CadastreUnit[]; list: CadastreUnit[]; errors: string[] } {
+  const errors = elements(rawXml, "err").map((e) => `${textOf(e, "cod") ?? "?"}: ${textOf(e, "des") ?? "error"}`);
+  const units: CadastreUnit[] = [];
+  for (const bi of elements(rawXml, "bi")) {
+    const u = unitFromBlock(bi);
+    if (u) units.push({ ...u, address: textOf(bi, "ldt") });
+  }
+  const list = elements(rawXml, "rcdnp").map(unitFromBlock).filter((u): u is NonNullable<typeof u> => !!u);
+  return { units, list, errors };
+}
+
 export const unitListKey = (ref: string) => `dnprc:${ref}`;
 
 /** Consulta_DNPRC, live: every unit of a parcel. No cache, no pre-index. */
 export async function fetchUnitList(ref: string, budget?: Budget) {
   const url = `${BASE}/COVCCallejero.svc/rest/Consulta_DNPRC?` + new URLSearchParams({ RefCat: ref });
   // 523-unit buildings take ~20 s to list, so allow 35 s.
-  return parseDnprc(xml.parse(await getText(url, 35000, budget)));
+  return parseDnprcXml(await getText(url, 35000, budget));
 }
 
 export async function queryRef(ref: string, budget?: Budget) {
@@ -397,10 +460,11 @@ export interface VacantPlot {
   lon: number;
 }
 
-const tag = (block: string, name: string) => {
-  const m = new RegExp(`<${name}[^>]*>([^<]*)</${name}>`).exec(block);
-  return m ? m[1].trim() : undefined;
-};
+const tagRe = (name: string) => new RegExp(`<${name}[^>]*>([^<]*)</${name}>`);
+const DWELLINGS_RE = tagRe("bu-ext2d:numberOfDwellings");
+const BUILDING_UNITS_RE = tagRe("bu-ext2d:numberOfBuildingUnits");
+const CURRENT_USE_RE = tagRe("bu-ext2d:currentUse");
+const tag = (block: string, re: RegExp) => re.exec(block)?.[1].trim();
 const intOf = (v?: string) => {
   const n = v ? parseInt(v, 10) : NaN;
   return Number.isFinite(n) ? n : undefined;
@@ -420,10 +484,10 @@ export function parseBuildingsGml(gml: string): ParcelFeature[] {
     out.push({
       parcelRef: id,
       year: yr ? +yr : undefined,
-      dwellings: intOf(tag(block, "bu-ext2d:numberOfDwellings")),
-      buildingUnits: intOf(tag(block, "bu-ext2d:numberOfBuildingUnits")),
+      dwellings: intOf(tag(block, DWELLINGS_RE)),
+      buildingUnits: intOf(tag(block, BUILDING_UNITS_RE)),
       grossAreaM2: area ? Math.round(+area) : undefined,
-      use: tag(block, "bu-ext2d:currentUse"),
+      use: tag(block, CURRENT_USE_RE),
       envelope,
       lat: envelope ? (envelope.south + envelope.north) / 2 : undefined,
       lon: envelope ? (envelope.west + envelope.east) / 2 : undefined,
