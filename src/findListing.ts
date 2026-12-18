@@ -76,8 +76,8 @@ export interface ListingFacts {
 
 /** Which listing facts a certificate / parcel agreed or disagreed with (drives `confidence`). */
 export interface Signals {
-  kwh?: "exact" | "rounded" | "close" | "miss";
-  co2?: "exact" | "rounded" | "close" | "miss";
+  kwh?: "exact" | "close" | "miss";
+  co2?: "exact" | "close" | "miss";
   letter?: "match" | "miss";
   area?: "fits" | "close" | "miss";
   floor?: "match" | "near" | "miss";
@@ -225,12 +225,6 @@ export function floorPoints(listing?: string, cert?: string, opts: { duplex?: bo
 }
 
 // ---------- scoring (pure, deterministic) ----------
-/**
- * Portals print whole numbers; the register keeps two decimals. A certificate less than 1 away from a whole listing figure is
- * that figure rounded or cut off: far more specific than "within 2 %", but not the exact match "high" confidence asks for.
- */
-export const isRounding = (listing: number, cert: number) => Number.isInteger(listing) && Math.abs(cert - listing) < 1;
-
 export const yearPoints = (listing: number | undefined, year: number | undefined, src: string) => {
   if (!listing || !year) return { pts: 0 as number, reasons: [] as string[], sig: undefined as Signals["year"] };
   const d = Math.abs(year - listing);
@@ -331,14 +325,12 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
   if (f.energyKwhM2 !== undefined && c.energyKwhM2 !== undefined) {
     const d = Math.abs(c.energyKwhM2 - f.energyKwhM2);
     if (d <= 0.05) { score += 50; reasons.push(`kWh/m² exact (${c.energyKwhM2})`); signals.kwh = "exact"; }
-    else if (isRounding(f.energyKwhM2, c.energyKwhM2)) { score += 40; reasons.push(`kWh/m² ${c.energyKwhM2} is the listing's ${f.energyKwhM2} before rounding`); signals.kwh = "rounded"; }
     else if (d / f.energyKwhM2 <= 0.02) { score += 30; reasons.push(`kWh/m² ±2% (${c.energyKwhM2})`); signals.kwh = "close"; }
     else { score -= 10; signals.kwh = "miss"; }
   }
   if (f.co2KgM2 !== undefined && c.co2KgM2 !== undefined) {
     const d = Math.abs(c.co2KgM2 - f.co2KgM2);
     if (d <= 0.05) { score += 25; reasons.push(`CO₂ exact (${c.co2KgM2})`); signals.co2 = "exact"; }
-    else if (isRounding(f.co2KgM2, c.co2KgM2)) { score += 20; reasons.push(`CO₂ ${c.co2KgM2} is the listing's ${f.co2KgM2} before rounding`); signals.co2 = "rounded"; }
     else if (d / f.co2KgM2 <= 0.02) { score += 15; reasons.push(`CO₂ ±2%`); signals.co2 = "close"; }
     else { score -= 5; signals.co2 = "miss"; }
   }
@@ -378,7 +370,7 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
 }
 
 // ---------- confidence (pure) ----------
-const energyHit = (s?: Signals["kwh"]) => s !== undefined && s !== "miss";
+const energyHit = (s?: "exact" | "close" | "miss") => s === "exact" || s === "close";
 
 /**
  * Confidence rules (documented in the tool description):
@@ -594,7 +586,7 @@ export function applyRarity(buildings: CandidateBuilding[], rarity: Rarity | und
       b.bestScore += RARITY_UNIQUE_BONUS;
       reasons.push(`unique kWh+CO₂ fingerprint in ${rarity.scope}`);
       const floorGone = (b.cadastre as { claimedFloorExists?: string } | undefined)?.claimedFloorExists === "no";
-      // `high` needs an exact certificate match: being the only building with a near (rounded / ±2 %) pair is not one.
+      // `high` needs an exact certificate match: being the only building with a near (±2 %) pair is not one.
       const exact = ((b as CandidateBuilding & { _all?: CandidateCert[] })._all ?? b.matches).some((m) => m.signals?.kwh === "exact" && m.signals.co2 === "exact");
       if (!floorGone && exact) {
         b.confidence = "high";

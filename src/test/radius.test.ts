@@ -354,7 +354,7 @@ test("confidence: parcel-only needs year ±3 AND floor exists AND flat size fits
 });
 test("scoreCert exposes the signals confidence is built from", () => {
   const s = scoreCert({ energyKwhM2: 145, co2KgM2: 29.5, areaM2: 100, floor: "03", yearBuilt: 1964, energyLetter: "E" }, { ...f0, energyLetter: "E" });
-  assert.deepEqual(s.signals, { kwh: "exact", co2: "rounded", letter: "match", area: "fits", floor: "match", year: "close" });
+  assert.deepEqual(s.signals, { kwh: "exact", co2: "close", letter: "match", area: "fits", floor: "match", year: "close" });
 });
 
 // ---------- analyseParcel / roughParcel ----------
@@ -523,11 +523,4 @@ test("MCP tool: schema accepts pin-only input, rejects missing street/pin and lo
   assert.equal(body.radiusM, 150);
   assert.equal(typeof body.subrequestsUsed, "number");
   await client.close();
-});
-test("a whole-number listing figure within 1 of the certificate is \"rounded\", not \"exact\"", () => {
-  const near = scoreCert({ energyKwhM2: 167.35, co2KgM2: 12.4 }, { energyKwhM2: 167, co2KgM2: 12 });
-  assert.deepEqual([near.signals.kwh, near.signals.co2], ["rounded", "rounded"]);
-  assert.equal(confidenceFor(near.signals, undefined, { energyKwhM2: 167, co2KgM2: 12 }).confidence, "medium");
-  assert.equal(scoreCert({ energyKwhM2: 167.35 }, { energyKwhM2: 167.9 }).signals.kwh, "close", "a figure with decimals is not a rounded one");
-  assert.equal(scoreCert({ energyKwhM2: 168.2 }, { energyKwhM2: 167 }).signals.kwh, "close");
 });

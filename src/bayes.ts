@@ -17,8 +17,8 @@ export interface Evidence {
 }
 
 export const LR_DEFAULTS = {
-  kwhExact: 60, kwhRounded: 30, kwhClose: 12, kwhMiss: 0.2,
-  co2Exact: 12, co2Rounded: 8, co2Close: 5, co2Miss: 0.4,
+  kwhExact: 60, kwhClose: 12, kwhMiss: 0.2,
+  co2Exact: 12, co2Close: 5, co2Miss: 0.4,
   letterMatch: 2.2, letterMiss: 0.1,
   areaFits: 7, areaClose: 2.2, areaMiss: 0.15,
   floorMatch: 5, floorNear: 1.6, floorMiss: 0.15,
@@ -93,8 +93,8 @@ export function evidenceFromSignals(s: Signals | undefined): Evidence[] {
     const lr = v !== undefined ? map[v] : undefined;
     if (lr !== undefined && lr !== 1) out.push(ev(`${name} ${v}`, lr)); // a ratio of exactly 1 says nothing: not listed
   };
-  pick(s.kwh, "kWh/m²", { exact: T.kwhExact, rounded: T.kwhRounded, close: T.kwhClose, miss: T.kwhMiss });
-  pick(s.co2, "CO₂", { exact: T.co2Exact, rounded: T.co2Rounded, close: T.co2Close, miss: T.co2Miss });
+  pick(s.kwh, "kWh/m²", { exact: T.kwhExact, close: T.kwhClose, miss: T.kwhMiss });
+  pick(s.co2, "CO₂", { exact: T.co2Exact, close: T.co2Close, miss: T.co2Miss });
   pick(s.letter, "letter", { match: T.letterMatch, miss: T.letterMiss });
   pick(s.area, "area", { fits: T.areaFits, close: T.areaClose, miss: T.areaMiss });
   pick(s.floor, "floor", { match: T.floorMatch, near: T.floorNear, miss: T.floorMiss });
@@ -111,8 +111,8 @@ export function evidenceFromSignals(s: Signals | undefined): Evidence[] {
 
 /** Signal value -> LR_TABLE key, for every signal that enters logOdds. The fitter counts and tunes these keys. */
 export const SIGNAL_KEYS: { [K in keyof Signals]?: Record<string, LrKey> } = {
-  kwh: { exact: "kwhExact", rounded: "kwhRounded", close: "kwhClose", miss: "kwhMiss" },
-  co2: { exact: "co2Exact", rounded: "co2Rounded", close: "co2Close", miss: "co2Miss" },
+  kwh: { exact: "kwhExact", close: "kwhClose", miss: "kwhMiss" },
+  co2: { exact: "co2Exact", close: "co2Close", miss: "co2Miss" },
   letter: { match: "letterMatch", miss: "letterMiss" },
   area: { fits: "areaFits", close: "areaClose", miss: "areaMiss" },
   floor: { match: "floorMatch", near: "floorNear", miss: "floorMiss" },

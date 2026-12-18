@@ -29,3 +29,15 @@ Run with: `HTTP_CACHE_DIR=http-cache PREINDEX_DIR=index-out PREINDEX_FILL_UNITS=
 | 014 | some agencies type the built area twice as 'usable' (8 of 50 train) | ignore usable ≥ built | 26→26 | 30→30 | 0.4121→0.4120 | 0→0 | reverted |
 
 Stopped after 014: five consecutive iterations (010–014) with no kept change. Holdout not looked at before this point.
+
+## Round 2 (train only)
+
+Clean base: the fitted ratios (`runs/lr.fitted.json`) and the `rounded` energy level (78e3d0c) are removed; the harness, caches
+and the exact-match-only `high` rule (18cd028) stay. No weights are fitted in this round. Default settings throughout.
+
+Keep rule: top-1, top-3 or MRR up with none of the three down, 0 wrong `high`, `npm test` passes, and a mechanism that makes sense
+independently of the train cases.
+
+| # | hypothesis / cause | change | top-1 | top-3 | MRR | wrong high | kept |
+|---|---|---|---|---|---|---|---|
+| R2-000 | baseline (clean base) | none | 16 | 25 | 0.3172 | 0 (no high) | — |
