@@ -381,7 +381,7 @@ export function buildServer(opts: ServerOptions = {}) {
         "Also works WITHOUT street or pin: (a) cert_number = the ICAEN registration number (num_cas) — direct lookup, confidence 'high', with Cadastre " +
         "unit/year verification; (b) energy_kwh_m2 and/or co2_kg_m2 alone (±2% / ±0.05 min) searches the whole municipality (default Barcelona) " +
         "and optional postal_code(s), groups certificates by building and verifies the top candidates against the Cadastre. When kWh and CO₂ are both " +
-        "given, a pair matching only ONE building in the scope is a unique fingerprint (score boost, confidence 'high' unless the Cadastre shows the claimed floor " +
+        "given, a pair matching only ONE building in the scope is a unique fingerprint (score boost; confidence 'high' only if both match exactly, unless the Cadastre shows the claimed floor " +
         "does not exist); 2–3 buildings get a rarity note in reasons. " +
         "Optional richer clues: heating_fuel (compared with the ICAEN heating emission factor / biomass / geothermal / solar flags), has_elevator " +
         "(vs Cadastre floor count), is_duplex (accepts ±1 floor), has_terrace (recorded only), ground_floor_shop ('bakery', 'farmàcia'… checked in the Barcelona " +

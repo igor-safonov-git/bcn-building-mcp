@@ -32,11 +32,17 @@ test("1: value search — exact kWh+CO₂ is high, ±2% runners-up are medium an
   }
 });
 
-test("1: a ±2% pair matching only ONE building stays high", async () => {
+// changed on purpose: `high` needs an exact certificate match, a unique near pair is no longer enough
+test("1: a near pair matching only ONE building is ranked up but not high; an exact one is high", async () => {
   install({ icaen: [cert(B, "256", "143.14", "29.95")] });
   const r = await findListing(valueFacts, 10);
-  assert.equal(r.candidates[0].confidence, "high");
-  assert.match(r.candidates[0].confidenceWhy!, /only 1 building/);
+  assert.equal(r.candidates[0].confidence, "medium");
+  assert.equal(r.candidates[0].rarity?.count, 1);
+  clearMemoryCache();
+  install({ icaen: [cert(B, "256", String(valueFacts.energyKwhM2), String(valueFacts.co2KgM2))] });
+  const x = await findListing(valueFacts, 10);
+  assert.equal(x.candidates[0].confidence, "high");
+  assert.match(x.candidates[0].confidenceWhy!, /only 1 building/);
 });
 
 test("1: exact kWh with a ±2% CO₂ is a near-match, even with area and floor", () => {
