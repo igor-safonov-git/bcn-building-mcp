@@ -5,7 +5,7 @@ import { Budget, BudgetExceededError, getText, SUBREQUEST_CAP } from "../http.js
 import { distanceM, tileBBox, bboxAround } from "../geo.js";
 import { parseBuildingsGml } from "../cadastre.js";
 import { findListing, confidenceFor, scoreCert, numberAllowed, ListingFacts, CandidateBuilding } from "../findListing.js";
-import { analyseParcel, roughParcel, MAX_PARCEL_DETAIL } from "../listingRadius.js";
+import { analyseParcel, roughParcel, MAX_PARCEL_DETAIL, EXACT_M2_POINTS } from "../listingRadius.js";
 import { buildServer } from "../mcp.js";
 
 // ---------- fixtures ----------
@@ -523,4 +523,11 @@ test("MCP tool: schema accepts pin-only input, rejects missing street/pin and lo
   assert.equal(body.radiusM, 150);
   assert.equal(typeof body.subrequestsUsed, "number");
   await client.close();
+});
+test("a flat on the claimed floor with exactly the listed built m² scores above one that only fits the band", () => {
+  const unit = (areaM2: number) => [{ ref: "X", floor: "03", areaM2, use: "Residencial" }];
+  const exact = analyseParcel(unit(99), { floor: "3", areaM2: 100 });
+  const near = analyseParcel(unit(95), { floor: "3", areaM2: 100 });
+  assert.equal(exact.points - near.points, EXACT_M2_POINTS);
+  assert.equal(analyseParcel(unit(100), { floor: "3", usableM2: 100 }).reasons.some((r) => r.includes("listed")), false, "usable area is not the Cadastre's built figure");
 });

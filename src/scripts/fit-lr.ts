@@ -1,7 +1,7 @@
 // Fit the likelihood ratios of bayes.ts to benchmark results, offline.
 //
 //   node dist/scripts/benchmark.js fixtures/benchmark.real.json --dump bench.dump.json     (network: once)
-//   node dist/scripts/fit-lr.js bench.dump.json [more.dump.json] [--out lr.fitted.json] [--folds 5] [--min-hits 5] [--no-climb]
+//   node dist/scripts/fit-lr.js bench.dump.json [more.dump.json] [--out lr.fitted.json] [--folds 5] [--min-hits 5] [--no-climb] [--fix dist]
 //
 // Two steps, both deterministic:
 //  1. counts — for every signal, how often the TRUE building shows it vs. the other candidates of the same search
@@ -114,13 +114,17 @@ export function crossValidate(cases: DumpCase[], folds: number, fit: (train: Dum
 const line = (name: string, q: Quality) => `${name.padEnd(28)} top-1 ${q.top1}/${q.cases}   top-3 ${q.top3}/${q.cases}   MRR ${q.mrr.toFixed(3)}   (truth among the candidates in ${q.found}/${q.cases})`;
 
 async function main() {
-  const { values: v, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: "string", default: "lr.fitted.json" }, folds: { type: "string", default: "5" }, "min-hits": { type: "string", default: "5" }, "no-climb": { type: "boolean", default: false } } });
+  const { values: v, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: "string", default: "lr.fitted.json" }, folds: { type: "string", default: "5" }, "min-hits": { type: "string", default: "5" }, fix: { type: "string" }, "no-climb": { type: "boolean", default: false } } });
   if (!positionals.length) throw new Error("usage: fit-lr.js <bench.dump.json> [more…] [--out lr.fitted.json]");
   const cases = positionals.flatMap((f) => (JSON.parse(readFileSync(f, "utf8")) as { cases: DumpCase[] }).cases);
   const minHits = Number(v["min-hits"]);
+  // --fix dist,rarity: keys starting like this keep their defaults (e.g. distance when the benchmark's pins are synthetic)
+  const fixed = v.fix?.split(",").filter(Boolean) ?? [];
+  const keys = TUNABLE.filter((k) => !fixed.some((p) => k.startsWith(p)));
   const fit = (train: DumpCase[]) => {
     const counted = fitCounts(train, minHits).table;
-    return v["no-climb"] ? counted : hillClimb(train, counted).table;
+    for (const k of TUNABLE) if (!keys.includes(k)) counted[k] = LR_DEFAULTS[k];
+    return v["no-climb"] ? counted : hillClimb(train, counted, { keys }).table;
   };
   const before = evaluate(cases, { ...LR_DEFAULTS });
   const { counts } = fitCounts(cases, minHits);

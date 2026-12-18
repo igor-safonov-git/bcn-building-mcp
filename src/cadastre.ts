@@ -173,6 +173,13 @@ export function parseDnprc(doc: unknown): { units: CadastreUnit[]; list: Cadastr
 
 export const unitListKey = (ref: string) => `dnprc:${ref}`;
 
+/** Consulta_DNPRC, live: every unit of a parcel. No cache, no pre-index. */
+export async function fetchUnitList(ref: string, budget?: Budget) {
+  const url = `${BASE}/COVCCallejero.svc/rest/Consulta_DNPRC?` + new URLSearchParams({ RefCat: ref });
+  // 523-unit buildings take ~20 s to list, so allow 35 s.
+  return parseDnprc(xml.parse(await getText(url, 35000, budget)));
+}
+
 export async function queryRef(ref: string, budget?: Budget) {
   const out = await cached(unitListKey(ref), async () => {
     // Pre-indexed unit lists (R2 / assets / local directory) answer without touching the live Cadastre; a miss goes live.
@@ -182,9 +189,7 @@ export async function queryRef(ref: string, budget?: Budget) {
       if (hit) return hit;
     }
     await throttle();
-    const url = `${BASE}/COVCCallejero.svc/rest/Consulta_DNPRC?` + new URLSearchParams({ RefCat: ref });
-    // 523-unit buildings take ~20 s to list, so allow 35 s.
-    const live = parseDnprc(xml.parse(await getText(url, 35000, budget)));
+    const live = await fetchUnitList(ref, budget);
     // Write-through: a store that fills itself in (KV) remembers the list; it is written at the end of the search.
     if (ref.length <= 14 && !live.errors.length) idx?.rememberUnitList?.(ref, live.units.length ? live.units : live.list);
     return live;

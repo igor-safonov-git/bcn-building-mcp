@@ -77,6 +77,10 @@ export function sortAnomalies(list: Anomaly[], newBuild = false): Anomaly[] {
   return [...list].sort((a, b) => rank(a) - rank(b) || (a.distanceM ?? 1e9) - (b.distanceM ?? 1e9) || a.parcelRef.localeCompare(b.parcelRef));
 }
 
+/** Added when a Cadastre flat on the claimed floor has the listing's built m² to within EXACT_M2_TOLERANCE. */
+export const EXACT_M2_POINTS = 10;
+export const EXACT_M2_TOLERANCE = 1;
+
 // ---------- pure helpers ----------
 export interface ParcelAnalysis {
   year?: number;
@@ -159,6 +163,8 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
   if (floorExists === "yes") { points += 5; reasons.push(`Cadastre: floor ${fl} exists (residential floors ${floors.join(", ")})`); }
   if (floorExists === "no") { points -= 15; reasons.push(`Cadastre: no floor ${fl} — top residential floor is ${topFloor}`); }
   const lbl = built ? "m² built" : "m² usable";
+  // Agents often copy the built m² from the Cadastre: a flat on that floor with exactly the listed figure is far more specific than the ±12 % band.
+  if (built && claimedFlatsM2.some((m) => Math.abs(m - built) <= EXACT_M2_TOLERANCE)) { points += EXACT_M2_POINTS; reasons.push(`Cadastre: a flat on floor ${fl} has the listed ${built} m² built (±${EXACT_M2_TOLERANCE} m²)`); }
   if (m2OnFloor === "fits") { points += 10; reasons.push(`Cadastre: ${best.fit.n} of ${claimedFlatsM2.length} flats on floor ${fl} fit ${basis} ${lbl} (${claimedFlatsM2.join(", ")} m²)`); }
   else if (m2OnFloor === "close") { points += 4; reasons.push(`Cadastre: flats on floor ${fl} are close to ${basis} ${lbl} (${claimedFlatsM2.join(", ")} m²)`); }
   else if (m2OnFloor === "miss") points -= 6;

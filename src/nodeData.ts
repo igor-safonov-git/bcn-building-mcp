@@ -7,6 +7,8 @@ import { gunzipSync } from "node:zlib";
 import { setTransitData, transitLoaded } from "./poi.js";
 import { setPreIndex, shardIndex, ShardReader } from "./preindex.js";
 import { applyLrOverrides } from "./bayes.js";
+import { initReplayCache } from "./replayCache.js";
+import { fillingUnitList } from "./unitFill.js";
 
 function readJson(path: string): unknown | undefined {
   if (!existsSync(path)) return undefined;
@@ -35,10 +37,16 @@ export function initNodeData(env: Record<string, string | undefined> = process.e
 }
 
 function afterTransit(env: Record<string, string | undefined>) {
+  // HTTP_CACHE_DIR: record every outbound response there and replay it next time (HTTP_CACHE_OFFLINE=1: never go live).
+  initReplayCache(env);
   // Fitted likelihood ratios (`npm run fit:lr` writes the file): replace the expert defaults.
   if (env.LR_TABLE_FILE) {
     const fitted = readJson(env.LR_TABLE_FILE) as { lr?: Record<string, number> } | Record<string, number> | undefined;
     if (fitted) applyLrOverrides(((fitted as { lr?: Record<string, number> }).lr ?? fitted) as Record<string, number>);
   }
-  if (env.PREINDEX_DIR) setPreIndex(shardIndex(dirReader(env.PREINDEX_DIR), { municipality: env.PREINDEX_MUNICIPALITY, bu: true }));
+  if (env.PREINDEX_DIR) {
+    const index = shardIndex(dirReader(env.PREINDEX_DIR), { municipality: env.PREINDEX_MUNICIPALITY, bu: true });
+    // PREINDEX_FILL_UNITS=1: a unit list the index lacks is crawled on demand, written into it and served from it
+    setPreIndex(/^(1|true|yes)$/i.test(env.PREINDEX_FILL_UNITS ?? "") ? { ...index, unitList: fillingUnitList(env.PREINDEX_DIR) } : index);
+  }
 }

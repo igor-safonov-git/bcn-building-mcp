@@ -569,7 +569,7 @@ export function rarityScope(f: ListingFacts, mode: "value" | "street" | "radius"
 
 /**
  * Add the rarity bonus/note to buildings whose certificate matches kWh+CO₂. A unique fingerprint (1 building in scope) is
- * +30 and confidence "high" — unless the Cadastre shows the claimed floor does not exist. 2–3 buildings: +10 and a note.
+ * +30, and confidence "high" when a certificate matches both exactly — unless the Cadastre shows the claimed floor does not exist. 2–3 buildings: +10 and a note.
  * Mutates and re-sorts `buildings`. Call AFTER Cadastre re-scoring (which rebuilds scores/reasons).
  */
 export function applyRarity(buildings: CandidateBuilding[], rarity: Rarity | undefined): CandidateBuilding[] {
@@ -586,7 +586,9 @@ export function applyRarity(buildings: CandidateBuilding[], rarity: Rarity | und
       b.bestScore += RARITY_UNIQUE_BONUS;
       reasons.push(`unique kWh+CO₂ fingerprint in ${rarity.scope}`);
       const floorGone = (b.cadastre as { claimedFloorExists?: string } | undefined)?.claimedFloorExists === "no";
-      if (!floorGone) {
+      // `high` needs an exact certificate match: being the only building with a near (±2 %) pair is not one.
+      const exact = ((b as CandidateBuilding & { _all?: CandidateCert[] })._all ?? b.matches).some((m) => m.signals?.kwh === "exact" && m.signals.co2 === "exact");
+      if (!floorGone && exact) {
         b.confidence = "high";
         b.confidenceWhy = `unique kWh+CO₂ fingerprint: only 1 building in ${rarity.scope} matches both`;
       }

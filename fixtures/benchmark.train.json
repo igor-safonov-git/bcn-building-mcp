@@ -1,0 +1,1529 @@
+{
+  "description": "train part of fixtures/benchmark.real.json (split.js: stratified by category, ordered by id hash, 30 % held out)",
+  "cases": [
+    {
+      "id": "habitaclia-i10409003895609",
+      "category": "second-hand",
+      "note": "pin = truth moved 108 m",
+      "facts": {
+        "areaM2": 96,
+        "usableM2": 90,
+        "floor": "3",
+        "yearBuilt": 1973,
+        "energyLetter": "E",
+        "energyKwhM2": 240,
+        "co2KgM2": 42,
+        "orientation": "SW",
+        "lat": 41.386776,
+        "lon": 2.139254,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8022810DF2882A",
+        "number": "106"
+      }
+    },
+    {
+      "id": "habitaclia-i46073000000199",
+      "category": "second-hand",
+      "note": "no energy certificate; header says entresuelo, text says 1ª planta; pin = truth moved 101 m",
+      "facts": {
+        "areaM2": 83,
+        "floor": "entresuelo",
+        "yearBuilt": 1970,
+        "orientation": "east",
+        "description": "Piso en 1ª planta",
+        "lat": 41.415302,
+        "lon": 2.200082,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3254508DF3835C",
+        "number": "202"
+      }
+    },
+    {
+      "id": "idealista-112772859",
+      "category": "new-build",
+      "note": "Cadastre still lists the parcel as land (suelos sin edificar); pin = truth moved 89 m",
+      "facts": {
+        "areaM2": 47,
+        "usableM2": 43,
+        "floor": "1",
+        "newBuild": true,
+        "lat": 41.375403,
+        "lon": 2.143384,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8309815DF2880G",
+        "number": "111"
+      }
+    },
+    {
+      "id": "idealista-113329343",
+      "category": "second-hand",
+      "note": "Cadastre floor-3 units are 92 m² vs 63/57 m² listed; listing shows the placeholder pair 999/99; pin = truth moved 109 m",
+      "facts": {
+        "areaM2": 63,
+        "usableM2": 57,
+        "floor": "3",
+        "yearBuilt": 1965,
+        "energyKwhM2": 999,
+        "co2KgM2": 99,
+        "lat": 41.422097,
+        "lon": 2.207027,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3761302DF3836B",
+        "number": "154"
+      }
+    },
+    {
+      "id": "pisos-1725648412_500120",
+      "category": "no-energy",
+      "note": "Sant Antoni (Eixample); https://www.pisos.com/comprar/piso-eixample_sant_antoni08001-1725648412_500120/; pin = truth moved 91 m",
+      "facts": {
+        "areaM2": 55,
+        "usableM2": 55,
+        "floor": "1",
+        "orientation": "Este",
+        "description": "¡Hipoteca 100% asegurada! Sant gil - ronda de sant antoni: espectacular piso en venta totalmente reformado en la zona de sant antoni de 55m² aprox. Se compone de 2 habitaciones (una de ellas es doble), un amplio salón - comedor exterior con salida a balcón, una completa cocina americana, un acogedor recibidor, un baño completo y un balcón exterior a calle. Suelos de parquet, carpintería interior de madera y exterior de aluminio. Piso muy luminoso orientado a mar, equipado con calefacción y aire acondicionado. Altura real: 1º. Finca sin ascensor y con portero automático. Piso muy bien comunicado junto al metro l2 lila sant antoni y diferentes líneas de autobuses. Piso en zona espectacular junto al mercat de sant antoni. Numerosos restaurantes, comercios y centros deportivos en dicha zona. ¡Oportunidad!",
+        "operation": "sale",
+        "listedDate": "2026-12-10",
+        "lat": 41.381694,
+        "lon": 2.164679,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0215310DF3801E",
+        "number": "4"
+      }
+    },
+    {
+      "id": "pisos-42522441785_103600",
+      "category": "no-energy",
+      "note": "El Bon Pastor (Sant Andreu); https://www.pisos.com/comprar/piso-el_bon_pastor-42522441785_103600/; pin = truth moved 94 m",
+      "facts": {
+        "areaM2": 62,
+        "description": "- CESIÓN de REMATE- La adquisición del inmueble publicitado se llevará a cabo de forma exclusiva mediante cesión de remate, en el marco del proceso de Subasta Judicial en el que se encuentra actualmente, sin que exista la posibilidad de compraventa directa. Tiene una superficie de 62,38 m2.",
+        "operation": "sale",
+        "listedDate": "2026-08-17",
+        "lat": 41.43465,
+        "lon": 2.205521,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3874203DF3837D",
+        "number": "5"
+      }
+    },
+    {
+      "id": "pisos-46753021523_106700",
+      "category": "second-hand",
+      "note": "El Raval (Ciutat Vella); https://www.pisos.com/comprar/piso-el_raval08001-46753021523_106700/; pin = truth moved 108 m",
+      "facts": {
+        "areaM2": 240,
+        "usableM2": 224,
+        "energyLetter": "D",
+        "energyKwhM2": 94,
+        "co2KgM2": 19,
+        "description": "El piso tiene 240 m2 dividido en 8 habtiaciones, por lo que seria ideal para residencia de estudiantes, alquilarlo para gente que trabaje en barcelona, ideal para inversión. Las habitaciones la mayoría son dobles y algunas de ellas tienen baño propio. Tiene además un amplio salón de 21 m2 con cocina abierta y completamente equipada de 15 m2. Calefacción de gas. Suelo de parquet pero se podria recuperar el suelo original que es hidráulico, con techos altos y mucho espacio. Las ventanas son de PVC con estilo rústico de madera, calefacción electrica, agua caliente con gas. Piso con muchas posibilidades y muy centrico, cerca de la Rambla, monumento de colon, port de Barcelona, barrio gotico, plaça catalunya. Lineas de metro proximas: Liceu, Drassanes, Sant antoni, Universitat. Proximo a la biblioteca de Catalunya. Gran Teatre del Liceu, Palau Güell, CAP Gòtic, entre otros puntos de interés de la Ciudad. El Raval se encuentra junto al puerto y La Rambla, las rondas de Sant Pau y de Sant Antoni y la calle de Pelai. Cada día pasean por el barrio centenares de turistas, pero todavía conserva su esencia popular. Sus calles estrechas y llenas de vida esconden las historias más curiosas de la ciudad.",
+        "operation": "sale",
+        "listedDate": "2026-12-15",
+        "lat": 41.379842,
+        "lon": 2.172739,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0814416DF3801D",
+        "number": "13"
+      }
+    },
+    {
+      "id": "pisos-62514389971_101800",
+      "category": "ground",
+      "note": "El Guinardó (Horta-Guinardó); https://www.pisos.com/comprar/piso-el_guinardo-62514389971_101800/; pin = truth moved 86 m",
+      "facts": {
+        "areaM2": 152,
+        "floor": "Entresuelo",
+        "energyLetter": "E",
+        "energyKwhM2": 137,
+        "co2KgM2": 28,
+        "description": "Descubre este espectacular piso ubicado en el Guinardo, que redefine el concepto de hogar. Es el refugio ideal para quienes buscan comodidad y estilo. Con una superficie construida de aproximadamente 150 m², consta de un gran salón-comedor de 30 m² que cuenta con chimenea y acceso a un balcón de 10 m², disfrutarás de momentos inolvidables rodeado de luz natural y vistas impresionantes. El piso dispone de 4 amplios dormitorios dobles todos con armarios empotrados, cuenta con 2 baños, uno de ellos equipado con bañera y el otro con plato de ducha, lo que garantiza comodidad para todos. La cocina-office, amplia y luminosa, te permitirá preparar deliciosas comidas mientras disfrutas de las vistas. Además, el recibidor te da acceso a otro balcón de 10 m², ideal para tus momentos de tranquilidad. La finca, que alberga solo a tres vecinos, garantiza máxima privacidad y tranquilidad El exterior es un verdadero oasis: un jardín con piscina con césped natural, zona de barbacoa, zona para huerto y un espacio infantil para los más pequeños. También cuenta con un anexo comunitario que es una encantadora casita de unos 80 m² que puede ser utilizada como trastero, despacho o para celebraciones. La privacidad está asegurada en este oasis urbano, donde cada rincón invita a disfrutar del aire libre. Además, cuenta con la ventaja que el ascensor tiene acceso directo desde el parking. La ubicación es inmejorable, cerca de todos los servicios que puedas necesitar, este piso singular es una oportun",
+        "operation": "sale",
+        "listedDate": "2026-12-17",
+        "lat": 41.421165,
+        "lon": 2.171784,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0959356DF3805H",
+        "number": "16"
+      }
+    },
+    {
+      "id": "pisos-63363252277_528547",
+      "category": "second-hand",
+      "note": "La Nova Esquerra de l'Eixample (Eixample); https://www.pisos.com/comprar/piso-la_nova_esquerra_de_eixample08029-63363252277_528547/; pin = truth moved 106 m",
+      "facts": {
+        "areaM2": 66,
+        "usableM2": 58,
+        "floor": "1",
+        "energyLetter": "E",
+        "energyKwhM2": 167,
+        "co2KgM2": 35,
+        "description": "Piso reformado con balcón y mucha luz. Totalmente reformado en una de las calles más céntricas del Eixample. La vivienda dispone de 3 habitaciones, 2 cuartos de baño y una distribución aprovechada y funcional. Destaca su excelente luminosidad natural y el balcón, que aporta ventilación .El edificio cuenta con ascensor. La reforma es integral, por lo que se entrega en perfecto estado: listo para entrar a vivir sin obra ni inversión adicional. Situado en Provença, a pocos minutos a pie del Passeig de Gràcia, con transporte público, comercios y servicios a puerta de calle. Ideal para vivir o como inversión en una ubicación consolidada del Eixample. El precio no incluye gastos ni impuestos de transmisiones patrimoniales que correspondan según situación fiscal. También tendrá que pagar el arancel notarial y el registral.",
+        "operation": "sale",
+        "listedDate": "2026-10-16",
+        "lat": 41.385051,
+        "lon": 2.148029,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8720714DF2882B",
+        "number": "47"
+      }
+    },
+    {
+      "id": "pisos-64173063054_101800",
+      "category": "ground",
+      "note": "La Barceloneta (Ciutat Vella); https://www.pisos.com/comprar/piso-ciutat_vella_la_barceloneta-64173063054_101800/; pin = truth moved 107 m",
+      "facts": {
+        "areaM2": 37,
+        "floor": "Bajo",
+        "energyLetter": "G",
+        "energyKwhM2": 391,
+        "co2KgM2": 66,
+        "description": "Es vèn encantador pis de 37 m² a la Barceloneta, ideal per a una persona o parella que vulgui gaudir de l’essència del barri i del mar. L’habitatge disposa d’1 habitació, sala d’estar lluminosa, cuina equipada i bany complet. Té un agradable pati privat de 4 m² perfecte per relaxar-se o guardar bicicletes. Tot exterior, molt lluminós i ventilat. Situat en planta baixa amb fàcil accés. Ubicació immillorable: a pocs minuts caminant de la platja i molt ben comunicat amb transport públic, a prop del metro i de tots els serveis, comerços i restaurants de la zona. Perfecte per gaudir de l’estil de vida mediterrani al centre de Barcelona.",
+        "operation": "sale",
+        "listedDate": "2026-12-16",
+        "lat": 41.382687,
+        "lon": 2.190723,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2416907DF3821E",
+        "number": "11"
+      }
+    },
+    {
+      "id": "pisos-6425219623_109700",
+      "category": "no-energy",
+      "note": "La Marina del Prat Vermell-Zona Franca-Port (Sants-Montjuïc); https://www.pisos.com/comprar/piso-la_marina_del_prat_vermell_zona_franca_port08038-6425219623_109700/; pin = truth moved 96 m",
+      "facts": {
+        "areaM2": 64,
+        "usableM2": 52,
+        "floor": "5",
+        "operation": "sale",
+        "listedDate": "2026-11-16",
+        "lat": 41.350219,
+        "lon": 2.135128,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7982120DF2778B",
+        "number": "34"
+      }
+    },
+    {
+      "id": "pisos-6426154893_109700",
+      "category": "top-floor",
+      "note": "Hostafrancs (Sants-Montjuïc); https://www.pisos.com/comprar/atico-sants_montjuic_hostafrancs08014-6426154893_109700/; pin = truth moved 85 m",
+      "facts": {
+        "areaM2": 43,
+        "floor": "ático",
+        "energyLetter": "A",
+        "energyKwhM2": 26,
+        "co2KgM2": 4,
+        "operation": "sale",
+        "listedDate": "2026-12-02",
+        "lat": 41.376445,
+        "lon": 2.144968,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8510420DF2881B",
+        "number": "16"
+      }
+    },
+    {
+      "id": "pisos-64265368762_106700",
+      "category": "second-hand",
+      "note": "Sant Antoni (Eixample); https://www.pisos.com/comprar/piso-eixample_sant_antoni08011-64265368762_106700/; pin = truth moved 88 m",
+      "facts": {
+        "areaM2": 374,
+        "usableM2": 336,
+        "energyLetter": "B",
+        "energyKwhM2": 73,
+        "co2KgM2": 12,
+        "description": "Vivienda amplia y luminosa situada en Calle Urgell, en una de las zonas más consolidadas y demandadas de la ciudad, con todos los servicios a pie de calle. El piso cuenta con 134 m² construidos (117 m² útiles) y se ubica en una finca bien conservada con ascensor y servicio de portería. Distribución actual Amplio salón-comedor de más de 30 m², con espacios diferenciados Cocina independiente 3 habitaciones dobles 2 baños completos Recibidor espacioso Estancias amplias con múltiples posibilidades . Puntos destacados Gran superficie y excelente distribución Alto potencial de reforma Finca con ascensor y portero Ubicación prime en Eixample Ideal tanto para vivienda habitual como inversión Ubicación Eixample - Calle Urgell Excelente comunicación (metro, bus) Rodeado de comercios, colegios y restauración Zona con alta demanda residencial Ideal para Familias que buscan amplitud en una zona céntrica Compradores que quieren reformar a su gusto Inversores que buscan revalorización Precio de venta: 850.000 € Una vivienda con gran potencial en una de las mejores zonas de Barcelona.",
+        "operation": "sale",
+        "listedDate": "2026-12-18",
+        "lat": 41.381181,
+        "lon": 2.160408,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9817822DF2891F",
+        "number": "56"
+      }
+    },
+    {
+      "id": "pisos-65060177122_511717",
+      "category": "no-energy",
+      "note": "Sant Martí de Provençals (Sant Martí); https://www.pisos.com/comprar/piso-sant_marti_de_provencals08020-65060177122_511717/; pin = truth moved 103 m",
+      "facts": {
+        "areaM2": 125,
+        "usableM2": 100,
+        "floor": "1",
+        "orientation": "Sur",
+        "description": "¡Descubre tu nuevo hogar en el encantador Barrio de Sant Martí de Provençals! Imagina disfrutar de un acogedor salón comedor con salida a un balcón de 5 metros, ideal para relajarte al aire libre. La propiedad cuenta con dos habitaciones dobles, cada una con su propio balcón, y una habitación de matrimonio con baño en suite, perfecta para tu comodidad. Además, tendrás a tu disposición dos habitaciones individuales y un baño con plato de ducha, lo que hace que este piso sea perfecto para familias o para quienes buscan espacio extra. La distribución es práctica y funcional, con acceso a un balcón desde las habitaciones individuales que añade un toque especial a cada rincón. El edificio cuenta con dos porterías, una de ellas accesible para personas con movilidad reducida, y dos ascensores que facilitan el acceso. Con un solo piso por planta y una escalera separada por puerta cortafuegos, la privacidad y la seguridad están garantizadas. La ubicación es inmejorable, rodeada de servicios como metro, autobuses, tiendas, supermercados y colegios. ¡Tu nuevo hogar te está esperando!",
+        "operation": "sale",
+        "listedDate": "2026-07-03",
+        "lat": 41.417816,
+        "lon": 2.205373,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3555404DF3835F",
+        "number": "1"
+      }
+    },
+    {
+      "id": "pisos-65080340706_100500",
+      "category": "no-energy",
+      "note": "El Carmel (Horta-Guinardó); https://www.pisos.com/comprar/piso-el_carmel-65080340706_100500/; pin = truth moved 95 m",
+      "facts": {
+        "areaM2": 52,
+        "usableM2": 50,
+        "floor": "2",
+        "description": "Inmueble situado en calle queixans de barcelona (barcelona). 🏠 inmueble alquilado / sin posesión directa 🔒para inversores y particulares Dispone de una superficie construida de 52 m² (50 m² útiles), con una distribución funcional y espacios amplios: - 1 habitación doble, 2 habitaciones simples, 1 baño, comedor y cocina. Situada en una ubicación privilegiada, con excelentes comunicaciones y rodeada de todo tipo de servicios, comercios, restauración y oferta cultural. Identificación del oferente Domicilio profesional: av. Diagonal, 420, eixample, 08037 barcelona. Información energética • calificación energética: f • consumo: 235 kwh/m² año • emisiones: 49 kg co₂/m² año Documentación • la información registral del inmueble estará disponible para su consulta. La situación de cargas y titularidad deberá ser verificada mediante nota simple actualizada del registro de la propiedad. Precio y condiciones Precio de venta: 95.000€ El precio no incluye impuestos, ni gastos de compraventa (itp, notaría, registro y gestoría si procede) que serán asumidos por la parte compradora según la normativa vigente. Información legal El precio ha sido fijado por la propiedad y no mediante sistemas automatizados. La información del inmueble tiene carácter informativo, no contractual y puede estar sujeta a cambios o errores. La documentación legal está disponible para su consulta y la información urbanística podrá verificarse ante el ayuntamiento correspondiente.",
+        "operation": "sale",
+        "listedDate": "2026-06-17",
+        "lat": 41.419535,
+        "lon": 2.159039,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9759704DF2895H",
+        "number": "13"
+      }
+    },
+    {
+      "id": "pisos-65916794951_500120",
+      "category": "ground",
+      "note": "Sant Andreu (Sant Andreu); https://www.pisos.com/comprar/piso-sant_andreu_barrio08030-65916794951_500120/; pin = truth moved 88 m",
+      "facts": {
+        "areaM2": 100,
+        "usableM2": 100,
+        "floor": "Bajo",
+        "energyLetter": "B",
+        "energyKwhM2": 272,
+        "co2KgM2": 51,
+        "orientation": "Este",
+        "description": "¡Piso reformado a estrenar en el casco antiguo de Sant Andreu! Descubre esta magnífica vivienda de 95m² aprox completamente reformada a estrenar con un toque rústico, situada en una de las zonas con más encanto y personalidad del casco antiguo de Sant Andreu (Barcelona). Un hogar que combina el carácter del barrio con un diseño moderno, funcional y acabados de alta calidad. La vivienda dispone de un amplio y luminoso salón-comedor con cocina abierta totalmente equipada, creando un espacio diáfano ideal para el día a día y para disfrutar con familia y amigos. Destacan sus detalles de ladrillo visto, la iluminación LED integrada y una cuidada selección de materiales que aportan calidez y estilo. Cuenta con 3 habitaciones dobles de buenas dimensiones, perfectas tanto para familias como para quienes necesiten espacio para despacho o invitados. Características principales: - 3 habitaciones dobles - Reforma integral a estrenar - Salón-comedor amplio y muy luminoso - Cocina abierta tipo americana - Baño con plato de ducha de gran formato - Patio con zona de lavandería independiente - Split de aire acondicionado con bomba de calor - Iluminación LED y acabados de diseño - Detalles de ladrillo visto que aportan personalidad ¡Se entrega totalmente amueblada y con electrodomésticos! Ubicada en pleno casco antiguo de Sant Andreu, disfrutarás de un entorno tranquilo y familiar, con calles peatonales, comercios de proximidad, restaurantes, colegios, transporte público y todos los servicios ",
+        "operation": "sale",
+        "listedDate": "2026-12-15",
+        "lat": 41.437926,
+        "lon": 2.185796,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2178217DF3827G",
+        "number": "37"
+      }
+    },
+    {
+      "id": "pisos-65921798170_528547",
+      "category": "second-hand",
+      "note": "La Sagrada Família (Eixample); https://www.pisos.com/comprar/piso-la_sagrada_familia08025-65921798170_528547/; pin = truth moved 99 m",
+      "facts": {
+        "areaM2": 81,
+        "usableM2": 53,
+        "floor": "5",
+        "energyLetter": "E",
+        "energyKwhM2": 176,
+        "co2KgM2": 37,
+        "description": "La terraza se encuentra en la planta superior. Su gran atractivo es la terraza solárium privada de 47 m², un espacio excepcional para disfrutar al aire libre sin salir de casa, en pleno centro de la ciudad. Ubicación privilegiada, rodeada de todos los servicios: comercios de proximidad, restauración, escuelas y gimnasios. Muy bien comunicado gracias a las numerosas líneas de bus y al Metro L2-L5 (Sagrada Família). Una oportunidad para vivir en uno de los barrios más emblemáticos de Barcelona. El precio no incluye gastos ni impuestos de transmisiones patrimoniales que correspondan según situación fiscal. También tendrá que pagar el arancel notarial y el registral.",
+        "operation": "sale",
+        "listedDate": "2026-12-04",
+        "lat": 41.407741,
+        "lon": 2.175953,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1345860DF3814E",
+        "number": "284"
+      }
+    },
+    {
+      "id": "pisos-65924714011_101800",
+      "category": "second-hand",
+      "note": "Ciutat Meridiana (Nou Barris); https://www.pisos.com/comprar/piso-nou_barris_ciutat_meridiana-65924714011_101800/; pin = truth moved 103 m",
+      "facts": {
+        "areaM2": 55,
+        "floor": "1",
+        "energyLetter": "E",
+        "energyKwhM2": 192,
+        "co2KgM2": 34,
+        "description": "Está compuesta de 3 habitaciones una de ellas doble, un comedor muy luminoso, con acceso a un balcón con unas excelentes vistas, una cocina equipada con un lavadero y un baño completo. Está equipado con carp. de aluminio/madera, puertas de madera, suelo de terrazo y aire acondicionado/bomba de calor (split). Cerca de todo, comercios, transporte público (bus-tren), colegios, comercios, centro médico. 2º real con ascensor",
+        "operation": "sale",
+        "listedDate": "2026-12-16",
+        "lat": 41.463024,
+        "lon": 2.175956,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1207808DF3910E",
+        "number": "5"
+      }
+    },
+    {
+      "id": "pisos-6636300178_109700",
+      "category": "no-energy",
+      "note": "Horta (Horta-Guinardó); https://www.pisos.com/comprar/piso-horta_guinardo_horta08031-6636300178_109700/; pin = truth moved 90 m",
+      "facts": {
+        "areaM2": 54,
+        "usableM2": 46,
+        "floor": "1",
+        "description": "¿Tienes alguna duda? Chatea con . Estarán encantados de ayudarte. .",
+        "operation": "sale",
+        "listedDate": "2026-10-30",
+        "lat": 41.4373,
+        "lon": 2.157312,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9677416DF2897H",
+        "number": "97"
+      }
+    },
+    {
+      "id": "pisos-66671798811_104700",
+      "category": "second-hand",
+      "note": "La Vila Olímpica del Poblenou (Sant Martí); https://www.pisos.com/comprar/piso-la_vila_olimpica_del_poblenou08005-66671798811_104700/; pin = truth moved 92 m",
+      "facts": {
+        "areaM2": 120,
+        "usableM2": 108,
+        "floor": "2",
+        "energyLetter": "E",
+        "energyKwhM2": 157,
+        "co2KgM2": 29,
+        "description": "Una vivienda excepcional que combina amplitud, luminosidad, tranquilidad y el valor añadido de disponer de licencia turística, convirtiéndose en una oportunidad única tanto para vivir como para invertir. La vivienda, de 108 m², es completamente exterior y disfruta de orientación a tres vientos, lo que garantiza una excelente ventilación y una luminosidad extraordinaria durante todo el día. Se encuentra en una segunda planta de una cuidada finca con una de las mejores zonas comunitarias de La Vila Olímpica. El salón-comedor, amplio y esquinero, es el auténtico protagonista de la vivienda. Sus cuatro grandes ventanales de suelo a techo inundan el espacio de luz natural y crean una agradable sensación de amplitud y conexión con el exterior. Además, su orientación hacia la zona comunitaria y una calle de escaso tráfico garantiza tranquilidad y privacidad. La cocina semiabierta, totalmente equipada con electrodomésticos, se integra de forma elegante en la zona de día, ofreciendo funcionalidad sin renunciar al diseño. La zona de descanso dispone de tres dormitorios dobles, todos ellos exteriores y con armarios empotrados. La vivienda cuenta también con dos baños completos, ambos reformados con ducha, destacando uno de ellos por ser exterior y disfrutar de abundante luz natural. Amplio jardín comunitario. Zona de lectura y descanso. Solárium. Mesa de ping-pong. Área infantil. Vigilancia nocturna y durante los fines de semana. Espacio para aparcar bicicletas. El precio incluye un amp",
+        "operation": "sale",
+        "listedDate": "2026-11-26",
+        "lat": 41.389925,
+        "lon": 2.19562,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2925308DF3822F",
+        "number": "27"
+      }
+    },
+    {
+      "id": "pisos-67567806019_100500",
+      "category": "ground",
+      "note": "El Poble-sec (Sants-Montjuïc); https://www.pisos.com/comprar/duplex-el_poble_sec08004-67567806019_100500/; pin = truth moved 88 m",
+      "facts": {
+        "areaM2": 106,
+        "usableM2": 99,
+        "floor": "Bajo",
+        "description": "Inmueble situado en nou de la rambla de barcelona, barcelona. Inmueble sin posesion / vivienda okupada!! **solo para inversores** Dispone de una superficie construida de 106 m² (99 m² útiles), con una distribución funcional y espacios amplios: - 1 habitación doble, 1 habitación simple, 1 baño, comedor y cocina. Situada en una ubicación privilegiada, con excelentes comunicaciones y rodeada de todo tipo de servicios, comercios, restauración y oferta cultural. Identificación del oferente Domicilio profesional: av. Diagonal, 420, eixample, 08037 barcelona. Información energética • calificación energética: f/g • consumo: 281 g kwh/m² año • emisiones: 55 f kg co₂/m² año Documentación • la información registral del inmueble estará disponible para su consulta. La situación de cargas y titularidad deberá ser verificada mediante nota simple actualizada del registro de la propiedad. Precio y condiciones Precio de venta: 299.250€ El precio no incluye impuestos, ni gastos de compraventa (itp, notaría, registro y gestoría si procede) que serán asumidos por la parte compradora según la normativa vigente. Información legal El precio ha sido fijado por la propiedad y no mediante sistemas automatizados. La información del inmueble tiene carácter informativo, no contractual y puede estar sujeta a cambios o errores. La documentación legal está disponible para su consulta y la información urbanística podrá verificarse ante el ayuntamiento correspondiente.",
+        "operation": "sale",
+        "listedDate": "2026-11-04",
+        "lat": 41.374351,
+        "lon": 2.168294,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0507609DF3800H",
+        "number": "125"
+      }
+    },
+    {
+      "id": "pisos-67578903153_998670",
+      "category": "ground",
+      "note": "El Putxet-El Farró (Sarrià-Sant Gervasi); https://www.pisos.com/comprar/piso-el_putxet_el_farro08023-67578903153_998670/; pin = truth moved 109 m",
+      "facts": {
+        "areaM2": 125,
+        "usableM2": 110,
+        "floor": "Entresuelo",
+        "energyLetter": "F",
+        "energyKwhM2": 90,
+        "co2KgM2": 100,
+        "orientation": "Noreste",
+        "description": "La vivienda dispone de un gran salón-comedor exterior orientado a la Ronda del General Mitre, equipado con aire acondicionado y con espacio suficiente para diferenciar cómodamente las zonas de estar y comedor. La zona de noche cuenta con cuatro dormitorios con armarios empotrados: un dormitorio doble exterior a un amplio patio de manzana, otro dormitorio mediano también exterior y dos habitaciones individuales interiores con altillo, adecuadas como dormitorios infantiles, despacho o zona de estudio. Uno de los principales atractivos de la propiedad es su terraza de aproximadamente 10 m², orientada a un agradable y espacioso patio de manzana. También dispone de un segundo patio interior de unos 5 m², al que se accede desde el lavadero. Cuenta con dos baños independientes, uno completo con bañera y otro con plato de ducha. Dispone de suelos de parquet, calefacción individual de gas por radiadores, aire acondicionado en el salón-comedor, videoportero, electrodomésticos y suministros actualmente dados de alta. El edificio se encuentra en perfecto estado de conservación. Recientemente se han rehabilitado tanto la fachada exterior como la interior y ha superado la Inspección Técnica del Edificio (ITE). Además, se está habilitando una zona comunitaria destinada a crear un pequeño espacio de almacenaje o trastero para cada vivienda, una mejora que aportará mayor comodidad y valor añadido al inmueble. La propiedad se encuentra en una zona residencial consolidada, próxima a Ferrocarril",
+        "operation": "sale",
+        "listedDate": "2026-12-16",
+        "lat": 41.404238,
+        "lon": 2.141316,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8342309DF2884C",
+        "number": "193"
+      }
+    },
+    {
+      "id": "pisos-67580300012_100500",
+      "category": "ground",
+      "note": "La Trinitat Vella (Sant Andreu); https://www.pisos.com/comprar/piso-la_trinitat_vella-67580300012_100500/; pin = truth moved 93 m",
+      "facts": {
+        "areaM2": 80,
+        "usableM2": 75,
+        "floor": "Bajo",
+        "description": "Inmueble situado en Calle Mare De Deu De Lorda de Barcelona (Barcelona). 🏠 INMUEBLE ALQUILADO / SIN POSESIÓN DIRECTA 🔒PARA INVERSORES Y PARTICULARES No se admite financiación para la compra de este activo. Las fotografías publicadas pueden no corresponderse con el estado actual del inmueble. La compraventa se realizará mediante escritura pública, y el inmueble se transmite libre de cargas. 📌 La información contenida puede no estar actualizada. No dude en solicitar más detalles sobre el activo sin compromiso. Precio de venta: 109.500 € Información económica conforme a la normativa de protección de consumidores: El precio indicado no incluye impuestos ni gastos derivados de la compraventa, tales como notaría, registro de la propiedad y gestoría, que serán asumidos por la parte compradora conforme a la legislación vigente. No existen costes adicionales de intermediación a su cargo. Información conforme al art. 20 de la Ley General para la Defensa de los Consumidores y Usuarios, modificado por la Ley 10/2025 de transparencia en la información al consumidor. Este anuncio tiene carácter meramente informativo y no constituye oferta contractual, pudiendo contener errores.",
+        "operation": "sale",
+        "listedDate": "2026-11-27",
+        "lat": 41.451884,
+        "lon": 2.193276,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2694625DF3829D",
+        "number": "96"
+      }
+    },
+    {
+      "id": "pisos-67584148195_104700",
+      "category": "second-hand",
+      "note": "El Camp d'en Grassot-Gràcia Nova (Gràcia); https://www.pisos.com/comprar/piso-el_camp_en_grassot_gracia_nova08025-67584148195_104700/; pin = truth moved 101 m",
+      "facts": {
+        "areaM2": 72,
+        "usableM2": 63,
+        "floor": "2",
+        "energyLetter": "E",
+        "energyKwhM2": 142,
+        "co2KgM2": 39,
+        "description": "Descubre este acogedor duplex de 72 m², situado en el carrer de Ventalló, en una de las zonas más atractivas y consolidadas de Barcelona. La vivienda se distribuye en dos plantas no conectadas entre sí. En la primera encontramos el dormitorio, un baño, la cocina y un salón-comedor con acceso a un pequeño balcón. En la planta superior, la vivienda dispone de un amplio espacio diáfano con acceso a una agradable terraza, un espacio ideal para disfrutar del aire libre y desconectar del ritmo de la ciudad. Su ubicación es, sin duda, uno de sus grandes atractivos. Además, cuenta con excelentes conexiones mediante transporte público, facilitando los desplazamientos por Barcelona. Una oportunidad ideal para quienes buscan vivir en Barcelona, en un entorno consolidado y con todos los servicios al alcance, combinando la comodidad de una buena ubicación con el atractivo de disponer de una terraza privada. El precio de venta no incluye impuestos ni gastos derivados de la compraventa, como el ITP o IVA, gastos notariales, registrales u otros que puedan corresponder.",
+        "operation": "sale",
+        "listedDate": "2026-12-11",
+        "lat": 41.408623,
+        "lon": 2.165746,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0345515DF3804E",
+        "number": "24"
+      }
+    },
+    {
+      "id": "pisos-67590991994_104700",
+      "category": "ground",
+      "note": "El Congrés-Els Indians (Sant Andreu); https://www.pisos.com/comprar/piso-el_congres_els_indians08027-67590991994_104700/; pin = truth moved 103 m",
+      "facts": {
+        "areaM2": 84,
+        "usableM2": 77,
+        "floor": "Bajo",
+        "energyLetter": "E",
+        "energyKwhM2": 125,
+        "co2KgM2": 25,
+        "description": "Imagina poder diseñar el hogar de tus sueños en una de las ciudades más vibrantes y culturalmente ricas del mundo. La ubicación es uno de los puntos fuertes de este piso. Situado en un entorno que combina la tranquilidad de un barrio residencial con la cercanía a una amplia oferta de servicios, comercios y transporte público, podrás disfrutar de la comodidad de tener todo lo que necesitas a tu alcance. El inmueble también cuenta con alarma y está amueblado, lo que añade un nivel adicional de seguridad y comodidad. Este piso es ideal para aquellos que buscan un nuevo hogar donde puedan plasmar su propio estilo y disfrutar de la vida en una de las ciudades más deseadas de Europa. No dejes pasar esta oportunidad de adquirir un espacio con tanto potencial en una ubicación inmejorable. Estamos aquí para guiarte en todos los aspectos del proceso de adquisición. ¡No dudes en contar con nosotros para hacer realidad tu próximo hogar!",
+        "operation": "sale",
+        "listedDate": "2026-11-24",
+        "lat": 41.424486,
+        "lon": 2.177303,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1464421DF3816C",
+        "number": "34"
+      }
+    },
+    {
+      "id": "pisos-68355153927_109800",
+      "category": "second-hand",
+      "note": "La Nova Esquerra de l'Eixample (Eixample); https://www.pisos.com/alquilar/apartamento-la_nova_esquerra_de_eixample08015-68355153927_109800/; pin = truth moved 97 m",
+      "facts": {
+        "areaM2": 113,
+        "usableM2": 98,
+        "floor": "1",
+        "energyLetter": "C",
+        "energyKwhM2": 110,
+        "co2KgM2": 110,
+        "orientation": "Sur",
+        "description": "The apartment is available from 2nd november",
+        "operation": "rent",
+        "listedDate": "2026-10-31",
+        "lat": 41.381036,
+        "lon": 2.153019,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9217916DF2891E",
+        "number": "144"
+      }
+    },
+    {
+      "id": "pisos-68356787642_108900",
+      "category": "no-energy",
+      "note": "Provençals del Poblenou (Sant Martí); https://www.pisos.com/comprar/piso-provencals_del_poblenou08019-68356787642_108900/; pin = truth moved 100 m",
+      "facts": {
+        "areaM2": 88,
+        "usableM2": 64,
+        "floor": "5",
+        "description": "La vivienda se entrega lista para entrar a vivir ¿Te imaginas tu vivienda en propiedad en Barcelona? *La vivienda y fotos publicadas corresponden a una vivienda tipo, para más información consulte a su gestor comercial. Vivienda sin amueblar Cocina totalmente amueblada y equipada con electrodomésticos de primeras marcas. Baños con muebles y mamparas. Suelos de tarima y armarios empotrados. ¡Plaza de garaje incluida en el precio! La vivienda se encuentra en un edificio moderno con portero físico y un total de 60 viviendas de 1, 2 y 3 dormitorios. Forma parte del exclusivo distrito de Diagonal Mar, una de las zonas más cotizadas de Barcelona. Su ubicación es excelente: a solo 5 minutos del Centro Comercial Diagonal Mar y a 500 metros de las playas. Está perfectamente comunicada mediante transporte público, con autobuses en la Av. Diagonal y la línea 4 del metro a tan solo 100 metros del edificio. Consulte condiciones y disponibilidad. *Imágenes orientativas sin carácter vinculante. **Las imágenes corresponden a un apartamento tipo. **Viviendas sujetas a disponibilidad y viviendas no amueblada. *En relación a los suministros de luz y agua, será necesario que el nuevo comprador realice el cambio de titularidad a su nombre.",
+        "operation": "sale",
+        "listedDate": "2026-12-13",
+        "lat": 41.408843,
+        "lon": 2.208744,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3846528DF3834F",
+        "number": "84"
+      }
+    },
+    {
+      "id": "pisos-68363318314_526164",
+      "category": "no-energy",
+      "note": "Sants-Badal (Sants-Montjuïc); https://www.pisos.com/comprar/piso-sants_badal-68363318314_526164/; pin = truth moved 86 m",
+      "facts": {
+        "areaM2": 155,
+        "usableM2": 113,
+        "floor": "1",
+        "yearBuilt": 2001,
+        "orientation": "Norte",
+        "description": "PRECIO ● Precio: 469.000 € (3.026 € por m² construido). LA VIVIENDA ● 155 m² construidos según el Catastro, con la parte proporcional de elementos comunes. ● 112,74 m² útiles según la cédula de habitabilidad (vigente hasta el 27/07/2035). ● 4 dormitorios y 2 baños. ● Exterior, con balcón y dos patios. ● Edificio de 2001. ● Salón de unos 34,8 m². ● Cocina de unos 9,7 m². ● Suite de unos 16,7 m². ● Dormitorios de unos 10,8 m², 7,3 m² y 6,1 m². ● Baños de unos 4,8 m² y 4,0 m². ● Lavadero, recibidor y pasillos. ● Balcón de unos 6,1 m² y patios de unos 9,0 m² y 5,6 m² (aprox.). ● Plano de distribución incluido en las fotos. DOCUMENTACIÓN ● Certificado energético: en trámite. DÓNDE ESTÁ Sants-Badal es un barrio residencial del distrito de Sants-Montjuïc, atravesado por la calle de Sants, con comercios, supermercados, farmacias, colegios y centro de salud a pocos minutos a pie. Está muy bien comunicado por metro, autobús y tren. Distancias aproximadas en línea recta: ● Metro: estación Badal (L5), a unos 110 m. Estación Mercat Nou (L1), a unos 560 m. ● Tren: estación de Barcelona-Sants (Rodalies, regionales y alta velocidad), a unos 1,1 km. ● Autobús: parada Metro Badal (líneas 52 y D20), a unos 40 m. ● Escola Bressol Municipal Els Gats, a unos 220 m. Institut Escola Maria Miret, a unos 370 m, e Institut Lluís Vives, a unos 430 m. ● Supermercado Carrefour Market, a unos 50 m, y Caprabo, a unos 170 m. Mercat de Sants, a unos 490 m. ● Farmacia, a unos 50 m. CAP Roger, a unos 200 m. ● P",
+        "operation": "sale",
+        "listedDate": "2026-11-30",
+        "lat": 41.376155,
+        "lon": 2.127175,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7209148DF2870G",
+        "number": "323"
+      }
+    },
+    {
+      "id": "pisos-68363362109_500120",
+      "category": "ground",
+      "note": "Vilapicina-La Torre Llobeta (Nou Barris); https://www.pisos.com/comprar/piso-vilapicina_la_torre_llobeta-68363362109_500120/; pin = truth moved 94 m",
+      "facts": {
+        "areaM2": 65,
+        "usableM2": 65,
+        "floor": "Bajo",
+        "energyLetter": "D",
+        "energyKwhM2": 202,
+        "co2KgM2": 41,
+        "orientation": "Sur",
+        "description": "¡Oportunidad en venta! Dúplex reformado a estrenar en barcelona Se vende fantástico dúplex tipo estudio, a pocos metros del passeig de maragall. Destaca por su reforma integral, su diseño contemporáneo y el excelente aprovechamiento de sus espacios. ¡Listo para estrenar sin necesidad de realizar reformas! Con 65m² aprox distribuidos en dos plantas, este inmueble ha sido completamente reformado a estrenar, con acabados modernos, materiales de calidad y una distribución cómoda y funcional que permite diferenciar perfectamente la zona de día de la zona de descanso. Se compone de: - 2 habitaciones dobles independientes - amplio salón - comedor exterior a calle - cocina completa tipo americana - baño de diseño con plato de ducha - iluminación led directa e indirecta - aire acondicionado con bomba de calor - suelos de gres porcelánico imitación parquet - se entrega totalmente amueblado y con electrodomésticos Ideal tanto para uso propio como para inversores que busquen un inmueble moderno, funcional y con gran atractivo en el mercado del alquiler. Ubicado en un entorno residencial consolidado, el inmueble se encuentra rodeado de todos los servicios: comercios, supermercados, colegios, transporte público y zonas verdes, lo que lo convierte en una opción ideal para vivir o invertir. Zona muy bien comunicada cerca del metro vilapiscina y diferentes líneas de autobuses. Una oportunidad única con múltiples posibilidades y en una ubicación estratégica. ¡No deje escapar esta oportunidad!",
+        "operation": "sale",
+        "listedDate": "2026-12-15",
+        "lat": 41.428732,
+        "lon": 2.170894,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0768361DF3806H",
+        "number": "42"
+      }
+    },
+    {
+      "id": "pisos-68371603587_109800",
+      "category": "top-floor",
+      "note": "El Parc-La Llacuna del Poblenou (Sant Martí); https://www.pisos.com/alquilar/atico-el_parc_la_llacuna_del_poblenou08018-68371603587_109800/; pin = truth moved 96 m",
+      "facts": {
+        "areaM2": 130,
+        "usableM2": 120,
+        "floor": "10",
+        "energyLetter": "D",
+        "energyKwhM2": 130,
+        "co2KgM2": 25,
+        "description": "Concebido para profesionales que buscan combinar trabajo y comodidad en un entorno tranquilo y elegante. Dispone de dos despachos independientes, una luminosa zona office y estar, baño completo y un espacio versátil con posibilidad de descanso ocasional. Ideal para consultores, directivos, fundadores de startups, arquitectos, creativos o parejas que trabajan en remoto y valoran la privacidad, el diseño y una ubicación estratégica. Importante: debido a la naturaleza del espacio, las solicitudes se atenderán exclusivamente por correo electrónico. Contrato de uso distinto de vivienda (12 meses, prorrogable). Renta: 2.000 €/mes + 200 €/mes de suministros (agua y electricidad) + IVA. Se emite factura. El espacio se entrega amueblado como se muestra en las imágenes. Algunas son recreaciones ilustrativas y la ubicación es aproximada por motivos de privacidad.",
+        "operation": "rent",
+        "listedDate": "2026-10-16",
+        "lat": 41.39563,
+        "lon": 2.188558,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2332107DF3823A",
+        "number": "89"
+      }
+    },
+    {
+      "id": "pisos-68377133404_100500",
+      "category": "no-energy",
+      "note": "El Turó de la Peira-Can Peguera (Nou Barris); https://www.pisos.com/comprar/piso-el_turo_de_la_peira_can_peguera08031-68377133404_100500/; pin = truth moved 110 m",
+      "facts": {
+        "areaM2": 60,
+        "usableM2": 57,
+        "floor": "4",
+        "description": "Inmueble situado en cl mozart 75 es:1 pl:-1 pt:02 08917 badalona (barcelona). Oportunidad de inversión: inmueble okupado / sin posesión. **solo para inversores** Dispone de una superficie construida de 58 m², con una distribución funcional y espacios amplios Identificación del oferente Domicilio profesional: av. Diagonal, 420, eixample, 08037 barcelona. Documentación • la información registral del inmueble estará disponible para su consulta. La situación de cargas y titularidad deberá ser verificada mediante nota simple actualizada del registro de la propiedad. Precio y condiciones Precio de venta:149.000€ El precio no incluye impuestos, ni gastos de compraventa (itp/isp, notaría, registro y gestoría si procede) que serán asumidos por la parte compradora según la normativa vigente. Propietario gran tenedor Información legal El precio ha sido fijado por la propiedad y no mediante sistemas automatizados. La información del inmueble tiene carácter informativo, no contractual y puede estar sujeta a cambios o errores. La documentación legal está disponible para su consulta y la información urbanística podrá verificarse ante el ayuntamiento correspondiente.",
+        "operation": "sale",
+        "listedDate": "2026-12-14",
+        "lat": 41.431726,
+        "lon": 2.166921,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0571803DF3807B",
+        "number": "10"
+      }
+    },
+    {
+      "id": "pisos-68379790528_526164",
+      "category": "ground",
+      "note": "El Bon Pastor (Sant Andreu); https://www.pisos.com/comprar/piso-el_bon_pastor08030-68379790528_526164/; pin = truth moved 85 m",
+      "facts": {
+        "areaM2": 64,
+        "usableM2": 47,
+        "floor": "Entresuelo",
+        "yearBuilt": 1960,
+        "energyLetter": "G",
+        "energyKwhM2": 303,
+        "co2KgM2": 64,
+        "orientation": "Norte",
+        "description": "Inmueble tapiado por seguridad. Precio ● precio: 169.000 € (2.641 € por m² construido). La vivienda ● 64 m² construidos. ● planta entresuelo. ● edificio de 1960. Documentación ● tiene certificado energético, válido hasta el 22/05/2031. Dónde está Está en el bon pastor, en el distrito de sant andreu de barcelona, con metro, supermercados, colegio y farmacia a pocos minutos a pie. ● metro: estación bon pastor, a unos 190 m. ● autobús: parada a unos 120 m. ● escola bon pastor, a unos 170 m. ● supermercat cristina, a unos 20 m, y lidl, a unos 200 m. ● farmàcia camps arràez, a unos 20 m. ● cap santa rosa, a unos 1.020 m. ● jardins d'isabel domínguez paniagua, a unos 190 m. Internet ● fibra óptica de hasta 1.000 megas (4 compañías) y cobertura 5g. Estado ● se vende en el estado en que se encuentra. A reformar. ● inmueble tapiado por seguridad. ● los suministros se entregan dados de baja. Precios en barcelona ● media de la vivienda usada en el municipio de barcelona (abril-junio 2026): 5.158 € por m² construido, según la generalitat. Inmueble sujeto a derecho de tanteo de la administración (decreto ley). Datos sujetos a comprobación y a posibles errores.",
+        "operation": "sale",
+        "listedDate": "2026-11-30",
+        "lat": 41.435139,
+        "lon": 2.205129,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3674508DF3837D",
+        "number": "68"
+      }
+    },
+    {
+      "id": "pisos-68395663727_316200",
+      "category": "second-hand",
+      "note": "L'Antiga Esquerra de l'Eixample (Eixample); https://www.pisos.com/comprar/piso-antiga_esquerra_de_eixample08036-68395663727_316200/; pin = truth moved 86 m",
+      "facts": {
+        "areaM2": 105,
+        "usableM2": 101,
+        "floor": "3",
+        "energyLetter": "E",
+        "energyKwhM2": 194,
+        "co2KgM2": 40,
+        "description": "Este encantador piso de 105 m² se encuentra en la tercera planta de un edificio con ascensor en Barcelona. Con una distribución que incluye una habitación individual y dos habitaciones dobles, de las cuales dos son suites, este inmueble reformado destaca por su luminosidad y comodidad. Cuenta con un baño completo, cocina, comedor, balcón y lavadero. Además, dispone de aire acondicionado, calefacción a gas natural, suelos de parquet y ventanas de vidrio doble que garantizan un alto nivel de confort.",
+        "operation": "sale",
+        "listedDate": "2026-12-13",
+        "lat": 41.391554,
+        "lon": 2.157981,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9626432DF2892F",
+        "number": "228"
+      }
+    },
+    {
+      "id": "pisos-68398901230_100500",
+      "category": "second-hand",
+      "note": "La Dreta de l'Eixample (Eixample); https://www.pisos.com/comprar/piso-la_dreta_de_eixample-68398901230_100500/; pin = truth moved 94 m",
+      "facts": {
+        "areaM2": 141,
+        "usableM2": 140,
+        "floor": "3",
+        "energyLetter": "E",
+        "energyKwhM2": 142,
+        "co2KgM2": 29,
+        "orientation": "Norte",
+        "description": "Rodeada de una excelente oferta gastronómica, comercial y cultural, la vivienda se encuentra en una cuarta planta real de una finca regia rehabilitada y dispone de 140,14 m2 construidos interiores. Ha sido completamente reformada para incorporar todas las comodidades actuales, preservando al mismo tiempo la esencia de la arquitectura tradicional barcelonesa mediante materiales, acabados y equipamiento de alta calidad. La zona de día, orientada al sureste, se articula alrededor de un amplio y luminoso salón-comedor presidido por una espectacular volta catalana de más de tres metros de altura. Desde este espacio se accede a un balcón de 2,33 m2 con vistas a la peatonal calle Consell de Cent, creando una agradable conexión con el entorno urbano. La cocina ha sido diseñada y realizada íntegramente a medida, ofreciendo una estética contemporánea y funcional. Está equipada con electrodomésticos Bosch Serie 6 y se integra de manera armoniosa en el conjunto de la vivienda. La zona de descanso dispone de tres amplios dormitorios, todos ellos equipados con armarios empotrados o vestidor. Dos de las habitaciones son magníficas suites con el baño parcialmente integrado en el dormitorio, una solución arquitectónica que aporta amplitud y crea una elegante atmósfera inspirada en las mejores suites de hotel. Ambas disfrutan, además, de vistas hacia un tranquilo y cuidado patio de manzana del Eixample. La distribución se completa con un estudio independiente, ideal como despacho o espacio pol",
+        "operation": "sale",
+        "listedDate": "2026-10-27",
+        "lat": 41.396743,
+        "lon": 2.17146,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0833713DF3803D",
+        "number": "421"
+      }
+    },
+    {
+      "id": "pisos-68416080868_501025",
+      "category": "second-hand",
+      "note": "Sant Martí de Provençals (Sant Martí); https://www.pisos.com/comprar/piso-sant_marti_de_provencals08020-68416080868_501025/; pin = truth moved 92 m",
+      "facts": {
+        "areaM2": 82,
+        "usableM2": 76,
+        "floor": "1",
+        "yearBuilt": 1975,
+        "energyLetter": "E",
+        "energyKwhM2": 204,
+        "co2KgM2": 40,
+        "description": "Piso de 82 metros construidos y 76 metros útiles, con 4 habitaciones, 2 baños y balcón. Finca del año 1975 en buen estado con ascensor. Vivienda situada en la primera planta de una finca con ascensor, ubicada en la calle fluvià, en el distrito de sant martí de barcelona. El inmueble se encuentra en estado para entrar a vivir y dispone de suministros dados de alta. La vivienda cuenta con una distribución que comprende un salón-comedor de aproximadamente 20 m², con salida a balcón, cocina independiente con acceso a galería destinada a zona de lavado, cuatro habitaciones y dos baños. La zona de descanso está compuesta por una habitación doble y tres habitaciones individuales, que permiten distintos usos según las necesidades de sus ocupantes. La cocina es independiente y dispone de acceso directo a una galería, que proporciona un espacio adicional para las tareas domésticas. El salón-comedor dispone de luz natural y acceso al balcón exterior. La vivienda se encuentra en una zona residencial consolidada del barrio de sant martí, próxima a comercios de alimentación, supermercados, farmacias, centros educativos, instalaciones deportivas y otros servicios habituales. En cuanto a las comunicaciones, la zona dispone de transporte público mediante líneas de autobús y conexiones con la red de metro. Asimismo, cuenta con acceso a las principales vías de comunicación de la ciudad, como la gran via y la ronda litoral. Los muebles y enseres que aparecen en las fotografías no están incluidos",
+        "operation": "sale",
+        "listedDate": "2026-12-16",
+        "lat": 41.416243,
+        "lon": 2.195866,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2753504DF3825D",
+        "number": "247"
+      }
+    },
+    {
+      "id": "pisos-68424720751_101800",
+      "category": "no-energy",
+      "note": "La Marina del Port-Parc de Montjuïc (Sants-Montjuïc); https://www.pisos.com/comprar/piso-la_marina_del_port_parc_de_montjuic08038-68424720751_101800/; pin = truth moved 91 m",
+      "facts": {
+        "areaM2": 96,
+        "yearBuilt": 1979,
+        "description": "INMUEBLE OCUPADO Características principales: Superficie construida: 86,80 m². 4 dormitorios y 2 baños. Cocina independiente amueblada. Salón-comedor. Edificio con ascensor. Año de construcción: 1979. Cerca de comercios, servicios médicos y transporte público.",
+        "operation": "sale",
+        "listedDate": "2026-10-26",
+        "lat": 41.358507,
+        "lon": 2.139359,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8192614DF2789C",
+        "number": "146"
+      }
+    },
+    {
+      "id": "pisos-68427577653_501025",
+      "category": "second-hand",
+      "note": "La Sagrada Família (Eixample); https://www.pisos.com/comprar/piso-la_sagrada_familia08025-68427577653_501025/; pin = truth moved 108 m",
+      "facts": {
+        "areaM2": 65,
+        "usableM2": 58,
+        "floor": "2",
+        "yearBuilt": 1905,
+        "energyLetter": "G",
+        "energyKwhM2": 253,
+        "co2KgM2": 53,
+        "description": "Piso con balcones junto a sagrada família – calle sardenya, barcelona Segunda planta real sin ascensor Vivienda de 64,39 m² construidos y 57,88 m² útiles, según la información facilitada, distribuida en una habitación doble con vestidor, una sala auxiliar y un baño completo. Situada en una segunda planta real sin ascensor, en una finca construida en el año 1905, ubicada en la calle sardenya, junto al emblemático barrio de la sagrada família. Dispone de un luminoso salón-comedor exterior con acceso directo a un balcón, que aporta luz natural y una agradable conexión con el entorno urbano. Desde el salón se accede a una habitación doble con vestidor y salida a un segundo balcón, creando un espacio confortable y con personalidad. La distribución se completa con una estancia auxiliar, ideal como despacho, zona de teletrabajo o estudio, una cocina funcional y un baño completo equipado con plato de ducha. Una vivienda con muchas posibilidades, pensada para disfrutar de la comodidad de vivir en barcelona sin renunciar a la tranquilidad del propio hogar. Situada en una zona consolidada del eixample, junto a la sagrada família, la vivienda disfruta de una ubicación privilegiada, rodeada de comercios, servicios y excelentes conexiones de transporte público. A pocos minutos se encuentran las estaciones de metro de sagrada família (l2 y l5), verdaguer y monumental (l2), así como diferentes líneas de autobús y carriles bici. Una excelente oportunidad para quienes desean vivir en un barrio",
+        "operation": "sale",
+        "listedDate": "2026-12-18",
+        "lat": 41.403236,
+        "lon": 2.172371,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0942725DF3804B",
+        "number": "336"
+      }
+    },
+    {
+      "id": "pisos-68427951645_101800",
+      "category": "second-hand",
+      "note": "L'Antiga Esquerra de l'Eixample (Eixample); https://www.pisos.com/comprar/piso-antiga_esquerra_de_eixample-68427951645_101800/; pin = truth moved 86 m",
+      "facts": {
+        "areaM2": 151,
+        "floor": "6",
+        "energyLetter": "E",
+        "energyKwhM2": 47,
+        "co2KgM2": 224,
+        "description": "Descubre este amplio y versátil piso de 151 m² con una ubicación inmejorable a tan solo unos minutos del Clinico. En la emblemática calle Valencia, en pleno corazón de L'Antiga Esquerra de l'Eixample, una de las zonas más cotizadas y dinámicas de Barcelona. Esta estupenda vivienda destaca por su excelente doble orientación, una característica muy valorada que inunda los espacios de luz natural durante todo el día y garantiza una ventilación óptima. Además, la propiedad dispone de 1 baño y 1 aseo que dan servicio a toda la vivienda, un práctico trastero para maximizar el almacenaje y una fantástica terraza, el rincón perfecto para desconectar al aire libre y disfrutar de la ciudad. Es, sin duda, una oportunidad de mercado ideal por sus grandes dimensiones y el privilegio de vivir en una propiedad con tanto carácter, rodeada de los mejores comercios y servicios del centro de la capital.",
+        "operation": "sale",
+        "listedDate": "2026-12-15",
+        "lat": 41.386715,
+        "lon": 2.156326,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9422411DF2892C",
+        "number": "133"
+      }
+    },
+    {
+      "id": "pisos-6858707482_109700",
+      "category": "no-energy",
+      "note": "Horta (Horta-Guinardó); https://www.pisos.com/comprar/piso-horta_guinardo_horta08032-6858707482_109700/; pin = truth moved 94 m",
+      "facts": {
+        "areaM2": 46,
+        "operation": "sale",
+        "listedDate": "2026-11-19",
+        "lat": 41.42757,
+        "lon": 2.159034,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9867908DF2896H",
+        "number": "51"
+      }
+    },
+    {
+      "id": "pisos-69169666188_100500",
+      "category": "second-hand",
+      "note": "La Prosperitat (Nou Barris); https://www.pisos.com/comprar/piso-la_prosperitat-69169666188_100500/; pin = truth moved 103 m",
+      "facts": {
+        "areaM2": 62,
+        "usableM2": 61,
+        "floor": "4",
+        "energyLetter": "G",
+        "energyKwhM2": 308,
+        "co2KgM2": 65,
+        "description": "Con un diseño luminoso que maximiza la entrada natural de luz, cuenta con una habitación doble y otra sencilla, además de un baño completo y una cocina espaciosa y equipada. Su estado es excelente y destaca por su terraza acristalada con opción a recuperar el espacio original exterior del mismo tamaño (11m2), lo cual brinda oportunidades para disfrutar al aire libre. Rodeado por amplias zonas comerciales así como parques infantiles ideales para familias, esta propiedad se encuentra muy bien comunicada gracias a las cercanas paradas del metro y autobuses que facilitan el transporte hacia diferentes puntos clave de Barcelona. Una oportunidad única tanto para residir como inversión. COLETILLA PUBLICACIÓN Localización inmueble: Sant Francesc Xavier PVP: 226.000€ Estado inmueble: Buen estado Superfície construida: 62m2 Superfície útil: 61m2 ITP: Tipo vigente. 10% del precio final de venta. El importe final podría variar por su perfil personal o discapacidad. Gastos de notaría y registro según arancel. GRAN TENEDOR / NO GRAN TENEDOR Los muebles y enseres personales que puedan aparecer en las fotografías no se incluyen en la venta. La superficie indicada es orientativa y no tiene carácter contractual. El inmueble se vende como cuerpo cierto. —-------------------------------------------------------------------------- *En cumplimiento de la ley 3/2917 del 13 de febrero de 2018 del CÓDIGO CIVIL DE CATALUNYA, por el que se aprueba el Reglamento de Información al Consumidor en la comprav",
+        "operation": "sale",
+        "listedDate": "2026-12-17",
+        "lat": 41.440039,
+        "lon": 2.178722,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1580422DF3818B",
+        "number": "72"
+      }
+    },
+    {
+      "id": "pisos-69176288875_500120",
+      "category": "placeholder-energy",
+      "note": "La Trinitat Vella (Sant Andreu); https://www.pisos.com/comprar/piso-la_trinitat_vella08033-69176288875_500120/; pin = truth moved 104 m",
+      "facts": {
+        "areaM2": 35,
+        "usableM2": 35,
+        "floor": "Sótano",
+        "energyLetter": "A",
+        "energyKwhM2": 1,
+        "co2KgM2": 1,
+        "orientation": "Sur",
+        "description": "Sotano todo reformado nuevo a estrenar.",
+        "operation": "sale",
+        "listedDate": "2026-12-10",
+        "lat": 41.452497,
+        "lon": 2.191712,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2795301DF3829F",
+        "number": "121"
+      }
+    },
+    {
+      "id": "pisos-69179337333_500120",
+      "category": "placeholder-energy",
+      "note": "El Putxet-El Farró (Sarrià-Sant Gervasi); https://www.pisos.com/comprar/estudio-el_putxet_el_farro08023-69179337333_500120/; pin = truth moved 107 m",
+      "facts": {
+        "areaM2": 60,
+        "usableM2": 60,
+        "floor": "Sótano",
+        "energyLetter": "A",
+        "energyKwhM2": 1,
+        "co2KgM2": 1,
+        "description": "Estudio en planta sótano todo reformado nuevo a estrenar",
+        "operation": "sale",
+        "listedDate": "2026-12-10",
+        "lat": 41.413632,
+        "lon": 2.141239,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8351855DF2885A",
+        "number": "78"
+      }
+    },
+    {
+      "id": "pisos-69185633800_104700",
+      "category": "no-energy",
+      "note": "El Barri Gòtic (Ciutat Vella); https://www.pisos.com/alquilar/estudio-el_barri_gotic08002-69185633800_104700/; pin = truth moved 92 m",
+      "facts": {
+        "areaM2": 25,
+        "description": "ID: 243237 ALQUILER TEMPORAL DISPONIBLE DESDE: febrero 2027. Estancia mínima: 1 mes. Fianza: 300 €. Costes de apertura del contrato: NOT INCLUDED IN PRICE Electricity fee NOT OPTIONAL 4€ (FixedPerDay - a fixed value will be added for each day of stay) - Transfer fee OPTIONAL 42€ (VariableAmountByConsumption - the value of the fee depends on consumption) Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". [EN] Great interior studio located right in the Gothic area, just a few steps from Las Ramblas, Picasso Museum etc. The area has plenty of nice little restaurants, wine bars, tapas and trendy shops… great for shopping. Get lost and discover the city as everything is walking distance. The studio has a kitchenette & 1 bathroom. Building with lift. There is a laundry machine on a common area in the building for you to use with no extra cost. No views to the street. [ES] Bonito estudio situado en el corazón del Barrio Gótico, sólo a unos pasos de Las Ramblas o el museo Picasso. La zona está llena de pequeños restaurantes, taperias, bodegas y tiendas poco comunes y con encanto. Todo queda cerca y se puede caminar a todas partes. Tiene una cocina y un baño. Edificio con ascensor y zona común con lavadora que se puede usar sin coste extra. No hay vistas a la calle. Perfect for couples. The apartment has an elevator and a comun washing machine Best location ever in the Gothic Quarter. A few minutes away from the metro Jaume I and Barceloneta Los consumos (luz y",
+        "operation": "rent",
+        "listedDate": "2026-12-15",
+        "lat": 41.380258,
+        "lon": 2.179605,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1515604DF3811F",
+        "number": "42"
+      }
+    },
+    {
+      "id": "pisos-69190929286_104700",
+      "category": "second-hand",
+      "note": "La Prosperitat (Nou Barris); https://www.pisos.com/comprar/piso-la_prosperitat08016-69190929286_104700/; pin = truth moved 105 m",
+      "facts": {
+        "areaM2": 82,
+        "usableM2": 82,
+        "floor": "6",
+        "energyLetter": "F",
+        "energyKwhM2": 213,
+        "co2KgM2": 36,
+        "description": "Descubre este luminoso piso reformado de 82 m² situado en la codiciada Calle Via Julia, en Barcelona. Con un baño completo y un diseño moderno, cada rincón ha sido cuidadosamente pensado para maximizar el confort y la funcionalidad. La reforma reciente le otorga un estilo contemporáneo que se complementa perfectamente con la esencia de la ciudad. Imagina llegar a casa después de un largo día y relajarte en un entorno acogedor y elegante, donde cada detalle ha sido diseñado para tu bienestar. Este piso es más que una propiedad; es un estilo de vida. Estamos aquí para guiarte en todos los aspectos del proceso de adquisición. ¡No dudes en contar con nosotros para hacer realidad tu próximo hogar!",
+        "operation": "sale",
+        "listedDate": "2026-11-13",
+        "lat": 41.44402,
+        "lon": 2.178453,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1586619DF3818F",
+        "number": "154"
+      }
+    },
+    {
+      "id": "pisos-69192869337_104700",
+      "category": "second-hand",
+      "note": "La Vila de Gràcia (Gràcia); https://www.pisos.com/comprar/piso-la_vila_de_gracia08037-69192869337_104700/; pin = truth moved 101 m",
+      "facts": {
+        "areaM2": 90,
+        "usableM2": 79,
+        "floor": "2",
+        "energyLetter": "E",
+        "energyKwhM2": 210,
+        "co2KgM2": 33,
+        "description": "Fantástica vivienda completamente reformada junto al Passeig de Sant Joan, en el barrio de Camp d’en Grassot i Gràcia Nova. El piso ha sido completamente reformado, ofreciendo un espacio actual, acogedor y funcional, cuidado hasta el último detalle y listo para entrar a vivir. Su distribución aprovecha muy bien cada estancia, creando un ambiente cómodo y agradable tanto para el día a día como para disfrutar en familia. Cuenta además con un espacioso baño completo, diseñado para aportar funcionalidad y confort. Uno de sus grandes atractivos es su balcón exterior, un agradable espacio al aire libre que permite disfrutar de luz natural y aporta un valor añadido a la vivienda, creando una conexión con el exterior especialmente agradable. Situado en una tercera planta real de una finca con ascensor, este piso reúne características muy valoradas: reforma integral, estancias amplias, espacio exterior y una ubicación privilegiada junto al Passeig de Sant Joan. Una excelente oportunidad para quienes buscan una vivienda completamente reformada, con tres habitaciones amplias, balcón exterior y lista para entrar a vivir, en una de las ubicaciones más atractivas de Barcelona. Estamos aquí para guiarte en todos los aspectos del proceso de adquisición. ¡No dudes en contar con nosotros para hacer realidad tu próximo hogar!",
+        "operation": "sale",
+        "listedDate": "2026-12-16",
+        "lat": 41.402845,
+        "lon": 2.168055,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0440115DF3804A",
+        "number": "461"
+      }
+    },
+    {
+      "id": "pisos-69197248176_104700",
+      "category": "no-energy",
+      "note": "Sant Gervasi-La Bonanova (Sarrià-Sant Gervasi); https://www.pisos.com/alquilar/piso-sant_gervasi_la_bonanova08022-69197248176_104700/; pin = truth moved 101 m",
+      "facts": {
+        "areaM2": 63,
+        "floor": "6",
+        "description": "ID: 257817 ALQUILER TEMPORAL DISPONIBLE DESDE: enero 2027. Estancia mínima: 1 mes. Fianza: 2500 €. Suministros incluidos en el precio. Costes de apertura del contrato: Admin fee: 1250 euros Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". Alquiler de temporada exclusivamente para uso recreativo/vacacional. Vivienda amueblada con terraza en Carrer Josep Balari, en Sarrià-Sant Gervasi. Dispone de salón-comedor con salida a terraza, cocina equipada, dos dormitorios, un baño completo y un aseo de cortesía. El edificio cuenta con ascensor y servicio de portería. La vivienda se destina a estancias temporales superiores a 31 días, exclusivamente para ocio, vacaciones o uso recreativo, con una ocupación máxima admitida de 3 personas. No está destinada a vivienda habitual, traslado laboral, estancia por estudios ni a cubrir una necesidad residencial temporal o permanente. Precio: 2.500 €/mes. El precio incluye los suministros de la vivienda.",
+        "operation": "rent",
+        "listedDate": "2026-12-01",
+        "lat": 41.401346,
+        "lon": 2.135975,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7738505DF2873H",
+        "number": "14"
+      }
+    },
+    {
+      "id": "pisos-69197447430_100500",
+      "category": "no-energy",
+      "note": "El Bon Pastor (Sant Andreu); https://www.pisos.com/comprar/piso-el_bon_pastor-69197447430_100500/; pin = truth moved 91 m",
+      "facts": {
+        "areaM2": 53,
+        "usableM2": 46,
+        "floor": "1",
+        "description": "Inmueble situado en calle estadella 42 en el bon pastor (barcelona) planta 1 puerta 2. Inmueble situado en (direccion del inmueble). Oportunidad de inversión: inmueble okupado / sin posesión. **solo para inversores** Dispone de una superficie construida de 53 m² (46 m² útiles), con una distribución funcional y espacios amplios Identificación del oferente Domicilio profesional: av. Diagonal, 420, eixample, 08037 barcelona. · documento de exoneración de chb y de exoneración del cee hasta ejecutar las obras necesarias para cumplir los requisitos de habitabilidad. Precio y condiciones Precio de venta: 128.000 € El precio no incluye impuestos, ni gastos de compraventa (itp/isp, notaría, registro y gestoría si procede) que serán asumidos por la parte compradora según la normativa vigente. Propietario gran tenedor Información legal El precio ha sido fijado por la propiedad y no mediante sistemas automatizados. La información del inmueble tiene carácter informativo, no contractual y puede estar sujeta a cambios o errores. La documentación legal está disponible para su consulta y la información urbanística podrá verificarse ante el ayuntamiento correspondiente.",
+        "operation": "sale",
+        "listedDate": "2026-11-22",
+        "lat": 41.435716,
+        "lon": 2.204109,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3575204DF3837F",
+        "number": "42"
+      }
+    },
+    {
+      "id": "pisos-69203488192_104700",
+      "category": "second-hand",
+      "note": "Pedralbes (Les Corts); https://www.pisos.com/comprar/piso-pedralbes-69203488192_104700/; pin = truth moved 89 m",
+      "facts": {
+        "areaM2": 192,
+        "usableM2": 166,
+        "floor": "5",
+        "energyLetter": "E",
+        "energyKwhM2": 142,
+        "co2KgM2": 42,
+        "description": "En una de las ubicaciones más tranquilas y privilegiadas de Pedralbes, encontramos esta excepcional vivienda de 192 m², donde la amplitud de sus espacios, la luminosidad y el entorno se convierten en sus principales protagonistas. Su excelente altura permite disfrutar de una magnífica entrada de luz natural durante todo el día, así como de unas vistas panorámicas que abarcan el mar, Montjuïc y el Tibidabo, ofreciendo una perspectiva única de Barcelona. La distribución cuenta con cuatro dormitorios, todos exteriores, y tres baños, proporcionando espacios cómodos y funcionales, ideales para la vida familiar. Mención especial merece su generosa terraza, un auténtico privilegio donde disfrutar del aire libre, organizar comidas o simplemente relajarse contemplando las vistas despejadas sobre la ciudad. Completan la propiedad dos plazas de aparcamiento incluidas, un elemento especialmente valorado en esta zona. En definitiva, una magnífica oportunidad para quienes desean disfrutar de una vivienda espaciosa, luminosa y rodeada de tranquilidad, en uno de los enclaves residenciales más cotizados de Barcelona. Estamos aquí para guiarte en todos los aspectos del proceso de adquisición. ¡No dudes en contar con nosotros para hacer realidad tu próximo hogar!",
+        "operation": "sale",
+        "listedDate": "2026-11-30",
+        "lat": 41.387936,
+        "lon": 2.114451,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "5922501DF2852D",
+        "number": "15"
+      }
+    },
+    {
+      "id": "pisos-69211384786_104700",
+      "category": "no-energy",
+      "note": "La Teixonera (Horta-Guinardó); https://www.pisos.com/alquilar/piso-la_teixonera-69211384786_104700/; pin = truth moved 89 m",
+      "facts": {
+        "areaM2": 200,
+        "description": "ID: 124039 ALQUILER TEMPORAL DISPONIBLE DESDE: diciembre 2026. Estancia mínima: 1 mes. Edad aceptada: desde 23. Fianza: 3000 €. Suministros incluidos en el precio. Costes de apertura del contrato: Gastos de gestión 100€ Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". Lujosa casa de 3 habitaciones disponibles(2 dobles) y enorme terrazas, bbq y jacuzzi. Reformada, muy iluminado y totalmente equipada. Cerca de Hospitales Vall d'Hebron, Sant Rafael y Quiron. Línea L5 azul al lado y L3 verde a 5 min caminando. Autobuses al centro cada 10min. Zona familiar y tranquila con equipamientos deportivos, supermercados, gimnasios, grandes parques y tiendas cerca. Estacionamiento incluido para coche grande a 50m de la casa No se permiten fiestas.",
+        "operation": "rent",
+        "listedDate": "2026-12-03",
+        "lat": 41.423605,
+        "lon": 2.150634,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9064705DF2896C",
+        "number": "108"
+      }
+    },
+    {
+      "id": "pisos-69213818998_104700",
+      "category": "ground",
+      "note": "El Congrés-Els Indians (Sant Andreu); https://www.pisos.com/comprar/piso-el_congres_els_indians08027-69213818998_104700/; pin = truth moved 86 m",
+      "facts": {
+        "areaM2": 84,
+        "usableM2": 77,
+        "floor": "Bajo",
+        "energyLetter": "D",
+        "energyKwhM2": 125,
+        "co2KgM2": 25,
+        "description": "Imagina poder diseñar el hogar de tus sueños en una de las ciudades más vibrantes y culturalmente ricas del mundo. La ubicación es uno de los puntos fuertes de este piso. Situado en un entorno que combina la tranquilidad de un barrio residencial con la cercanía a una amplia oferta de servicios, comercios y transporte público, podrás disfrutar de la comodidad de tener todo lo que necesitas a tu alcance. El inmueble también cuenta con alarma y está amueblado, lo que añade un nivel adicional de seguridad y comodidad. Este piso es ideal para aquellos que buscan un nuevo hogar donde puedan plasmar su propio estilo y disfrutar de la vida en una de las ciudades más deseadas de Europa. No dejes pasar esta oportunidad de adquirir un espacio con tanto potencial en una ubicación inmejorable. Estamos aquí para guiarte en todos los aspectos del proceso de adquisición. ¡No dudes en contar con nosotros para hacer realidad tu próximo hogar!",
+        "operation": "sale",
+        "listedDate": "2026-11-17",
+        "lat": 41.425609,
+        "lon": 2.178922,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1464418DF3816C",
+        "number": "3"
+      }
+    },
+    {
+      "id": "pisos-69225046618_100500",
+      "category": "no-energy",
+      "note": "Verdun (Nou Barris); https://www.pisos.com/comprar/piso-verdun-69225046618_100500/; pin = truth moved 100 m",
+      "facts": {
+        "areaM2": 40,
+        "usableM2": 34,
+        "floor": "1",
+        "description": "Inmueble okupado situado en almansa 55 barcelona, (barcelona), planta 1, puerta 1. Oportunidad de inversión: inmueble okupado / sin posesión. **solo para inversores** Dispone de una superficie construida de 40 m² (34 m² útiles), con una distribución funcional y espacios amplios Identificación del oferente Domicilio profesional: av. Diagonal, 420, eixample, 08037 barcelona. · documento de exoneración de chb y de exoneración del cee hasta ejecutar las obras necesarias para cumplir los requisitos de habitabilidad. Precio y condiciones Precio de venta: 86.000 € El precio no incluye impuestos, ni gastos de compraventa (itp/isp, notaría, registro y gestoría si procede) que serán asumidos por la parte compradora según la normativa vigente. Propietario gran tenedor Información legal El precio ha sido fijado por la propiedad y no mediante sistemas automatizados. La información del inmueble tiene carácter informativo, no contractual y puede estar sujeta a cambios o errores. La documentación legal está disponible para su consulta y la información urbanística podrá verificarse ante el ayuntamiento correspondiente.",
+        "operation": "sale",
+        "listedDate": "2026-11-22",
+        "lat": 41.443554,
+        "lon": 2.173024,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1184305DF3818C",
+        "number": "55"
+      }
+    },
+    {
+      "id": "pisos-69226105966_109800",
+      "category": "second-hand",
+      "note": "Les Corts (Les Corts); https://www.pisos.com/comprar/piso-les_corts_barrio08028-69226105966_109800/; pin = truth moved 86 m",
+      "facts": {
+        "areaM2": 116,
+        "usableM2": 116,
+        "floor": "3",
+        "energyLetter": "E",
+        "energyKwhM2": 175,
+        "co2KgM2": 37,
+        "description": "Piso amplio,luminoso y muy bien comunicado,bus,metro y tramp.",
+        "operation": "sale",
+        "listedDate": "2026-12-02",
+        "lat": 41.383509,
+        "lon": 2.129142,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7219801DF2871G",
+        "number": "58"
+      }
+    },
+    {
+      "id": "pisos-69227186043_104700",
+      "category": "no-energy",
+      "note": "El Poble-sec (Sants-Montjuïc); https://www.pisos.com/alquilar/piso-el_poble_sec08004-69227186043_104700/; pin = truth moved 99 m",
+      "facts": {
+        "areaM2": 52,
+        "floor": "1",
+        "description": "ID: 257816 ALQUILER TEMPORAL DISPONIBLE DESDE: febrero 2027. Estancia mínima: 1 mes. Fianza: 1950 €. Suministros incluidos en el precio. Costes de apertura del contrato: Admin fee: 950 euros. Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". Alquiler de temporada exclusivamente para uso recreativo/vacacional Vivienda amueblada de dos dormitorios en Passeig de Montjuïc, junto al parque de Montjuïc y cerca del barrio de Poble-sec. Los dos dormitorios disponen de cama doble, armario, ducha y lavamanos privados. En la zona común hay un aseo independiente con inodoro y lavamanos, además de un armario de lavandería con lavadora. La vivienda cuenta con cocina americana integrada en el salón y acceso directo a un balcón. El edificio dispone de ascensor. Se destina a estancias de entre 32 y 90 días, exclusivamente para ocio, vacaciones o uso recreativo. No está destinada a vivienda habitual, traslado laboral, estancia por estudios ni a cubrir una necesidad residencial temporal o permanente. Antes de aceptar la reserva deberán acreditarse el motivo recreativo de la estancia y el domicilio habitual fuera de Barcelona. No se permite el empadronamiento. Precio total: 1.950 €/mes. El precio incluye la renta, los suministros, internet y la limpieza final después de un uso normal y cuidadoso. Los servicios profesionales de intermediación y gestión no están incluidos. Los suministros están incluidos dentro de los límites de consumo razonable establecidos en el contrat",
+        "operation": "rent",
+        "listedDate": "2026-12-07",
+        "lat": 41.371889,
+        "lon": 2.166403,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0505311DF3800F",
+        "number": "70"
+      }
+    },
+    {
+      "id": "pisos-69227358138_104700",
+      "category": "no-energy",
+      "note": "Les Corts (Les Corts); https://www.pisos.com/alquilar/piso-les_corts_barrio-69227358138_104700/; pin = truth moved 105 m",
+      "facts": {
+        "areaM2": 70,
+        "floor": "5",
+        "description": "ID: 170648 ALQUILER TEMPORAL DISPONIBLE DESDE: febrero 2027. Estancia mínima: 1 mes. Edad aceptada: desde 25. Fianza: 2500 €. Suministros incluidos en el precio. Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". MPORTANT INFORMATION TO TAKE INTO ACCOUNT: ---------------------------------------------------------------------- - Seasonal rental: Minimum stay is 32 days. - The purpose of the temporary rental must be stated in the contract and must be duly accredited (holidays, studies, medical treatment, work needs, job relocation, etc.). DESCRIPTION: ------------------- This beautiful and bright flat will make you feel at home. It has a particularly cosy atmosphere: the large windows in all the rooms provide the flat with natural light all year round and the combination of the furnishings and the careful design, characteristic of our flats, will give you a warm welcome to the city. The flat has space for up to 4 people in three spacious bedrooms, one with a double bed, TV and wardrobe, one double with two single beds and wardrobe, and one single room with a single bed and wardrobe. Perfect for a family trip or small groups on holidays or business trips. The living room is equipped with a comfortable sofa, Smart TV, coffee table and dining table. The kitchen is fully equipped with washer/dryer, dishwasher, oven, fridge, microwave, Nespresso coffee machine and all necessary crockery and cooking utensils. There is also an iron and ironing board. There is a ",
+        "operation": "rent",
+        "listedDate": "2026-12-17",
+        "lat": 41.385836,
+        "lon": 2.13042,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7521116DF2872B",
+        "number": "316"
+      }
+    },
+    {
+      "id": "pisos-69239309112_100500",
+      "category": "second-hand",
+      "note": "El Barri Gòtic (Ciutat Vella); https://www.pisos.com/comprar/piso-el_barri_gotic08002-69239309112_100500/; pin = truth moved 96 m",
+      "facts": {
+        "areaM2": 44,
+        "usableM2": 42,
+        "floor": "4",
+        "energyLetter": "G",
+        "energyKwhM2": 273,
+        "co2KgM2": 52,
+        "description": "Actualmente se encuentra en alquiler de temporada hasta Agosto 2027. Cuenta con acabados de alta calidad y una ubicación inmejorable, a tan solo unos pasos de Las Ramblas, la Plaza Real y el Port Vell. Con una superficie de 42 m2, la vivienda cuenta con una distribución cómoda y funcional: - Una habitación doble con vestidor. - Un baño con ducha. - Cocina totalmente equipada. - Aire acondicionado frío/calor. - Sistema de alarma. Todas las estancias disponen de grandes espacios y luz natural durante todo el día. Situado en una calle tranquila con todos los servicios (metro, autobuses, comercios.. ), Zona de compras y restauración alrededor. COLETILLA PUBLICACIÓN Localización inmueble: Rauric PVP: 420.000€ Estado inmueble: Reformado Superfície construida: 48m2 Superfície útil: 44 m2 ITP: Tipo vigente. 10% del precio final de venta. El importe final podría variar por su perfil personal o discapacidad. Gastos de notaría y registro según arancel. GRAN TENEDOR / NO GRAN TENEDOR Los muebles y enseres personales que puedan aparecer en las fotografías no se incluyen en la venta. La superficie indicada es orientativa y no tiene carácter contractual. El inmueble se vende como cuerpo cierto. —-------------------------------------------------------------------------- *En cumplimiento de la ley 3/2917 del 13 de febrero de 2018 del CÓDIGO CIVIL DE CATALUNYA, por el que se aprueba el Reglamento de Información al Consumidor en la compraventa y arrendamiento de viviendas en CATALUÑA, se inform",
+        "operation": "sale",
+        "listedDate": "2026-12-18",
+        "lat": 41.381109,
+        "lon": 2.176551,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1114409DF3811C",
+        "number": "20"
+      }
+    },
+    {
+      "id": "pisos-69241270160_104700",
+      "category": "no-energy",
+      "note": "El Barri Gòtic (Ciutat Vella); https://www.pisos.com/alquilar/piso-el_barri_gotic08002-69241270160_104700/; pin = truth moved 108 m",
+      "facts": {
+        "areaM2": 78,
+        "floor": "1",
+        "description": "Id: 244973 Alquiler temporal Disponible desde: mayo 2027. Estancia mínima: 2 meses. Edad aceptada: desde 18. Fianza: 2130 €. Gastos no incluidos (media estimada: 250 €/mes). Costes de apertura del contrato: Opening costs only once: €2,577.30 Contract costs only once: no hay Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". Seasonal rental for leisure or holiday purposes only – min. 32 days This apartment is exclusively available for temporary stays related to leisure, holidays, recreational or cultural activities such as congresses, fairs or festivals. Your usual place of residence must be outside barcelona. **important** you will need to provide id/passport, proof of solvency (contract, payslips, bank statement), and sign a document with the owner declaring that you are staying for leisure and tourism purposes. Your usual residence must be outside barcelona. About the apartment: Beautiful two-bedroom 78m² apartment with modern, high-quality finishes, recently renovated. It features an elevator with private access to the apartment, central air conditioning and heating, an oven, a microwave, a dishwasher, and all the necessary appliances to move right in. Energy certificate: -energy consumption: b: 41 kwh/m² year -emissions: b: 7 kg co2/m² year Rental conditions: -monthly rent: 2130€/month. -utilities: 200€/month -internet: 50€/month -agency fees: a single payment equivalent to one month's rent + 21% vat. -cleaning expenses: a single payment of 200€ (v",
+        "operation": "rent",
+        "listedDate": "2026-12-18",
+        "lat": 41.385174,
+        "lon": 2.173998,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0920209DF3802B",
+        "number": "37"
+      }
+    },
+    {
+      "id": "pisos-69246175756_100500",
+      "category": "second-hand",
+      "note": "El Poblenou (Sant Martí); https://www.pisos.com/comprar/piso-sant_marti_el_poblenou08019-69246175756_100500/; pin = truth moved 98 m",
+      "facts": {
+        "areaM2": 116,
+        "usableM2": 102,
+        "floor": "5",
+        "energyLetter": "E",
+        "energyKwhM2": 202,
+        "co2KgM2": 41,
+        "orientation": "Sureste",
+        "description": "Un hogar donde el sol nunca se esconde: amanece frente a tu ventana y se despide al atardecer. Déjate enamorar por este espectacular hogar ubicado en la quinta planta de este magnífico edificio diseñado por el prestigioso arquitecto RICARDO BOFILL, a solo 2 minutos a pie de la playa. PARKING y TRASTERO OPCIONALES, un valor diferencial muy poco habitual —especialmente por la alta demanda y escasez de trasteros en la zona. Distribución perfecta para el confort: · Espectacular salón-comedor con impresionantes ventanales de suelo a techo, que inundan el espacio de luz y te hacen sentir el mar como parte de tu hogar. · Suelos de mármol en toda la vivienda. · 4 habitaciones: 2 dobles (1 suite) y 2 individuales, ideales para familias o quienes necesitan espacio extra. · Balcón con vistas espectaculares, perfecto para disfrutar de los amaneceres más mágicos. · Persianas y cortinas técnicas motorizadas, diseñadas para aislar del ruido, regular la temperatura y controlar la entrada de luz. (cortinas motorizadas nuevas finalizadas en 2026) · Cocina espaciosa, con grandes ventanales y equipada con electrodomésticos Balay. · Lavadero independiente para mayor comodidad. · 2 baños completos de diseño tipo spa, reformados con elegantes duchas, espejo LED, WC suspendido, grifería BUADES, radiadores toalleros y revestimientos de gran formato que aportan amplitud y sofisticación. (baños renovados en 2026 por profesionales, con documentación y garantías) · 1 Aseo de cortesia para invitados. CLIM",
+        "operation": "sale",
+        "listedDate": "2026-12-02",
+        "lat": 41.404124,
+        "lon": 2.211289,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "4240608DF3844A",
+        "number": "57"
+      }
+    },
+    {
+      "id": "pisos-69254496491_104700",
+      "category": "no-energy",
+      "note": "Sants (Sants-Montjuïc); https://www.pisos.com/alquilar/estudio-sants_montjuic_sants-69254496491_104700/; pin = truth moved 85 m",
+      "facts": {
+        "areaM2": 25,
+        "description": "Id: 202694 Alquiler temporal Disponible desde: abril 2027. Estancia mínima: 1 mes. Fianza: 300 €. Costes de apertura del contrato: Not included in price Electricity fee not optional 4€ (fixedperday - a fixed value will be added for each day of stay) - transfer fee optional 42€ (variableamountbyconsumption - the value of the fee depends on consumption) Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". [en] Nice studio located in the area of ​​sants-montujic, the heart of the city. 5 minutes walk to the sants train station and minutes to the camp nou. Walking distance to plaza españa and fira de barcelona, ​​montjuic castle with excellent views of the city and the joan miró foundation. One room and one bathroom. Super well connected to all areas of the city. Ideal for leisure and business trips. Fully equipped, towels and sheets. Wifi incl Paid washing machine for common use in the building. [es] Bonito estudio situado en la zona de sants-montujic, el corazón de la ciudad. A 5 minutos andando de la estación de tren de sants y a pocos minutos del camp nou. A poca distancia de plaza españa y fira de barcelona, castillo de montjuic con excelentes vistas de la ciudad y la fundación joan miró. Una habitación y un baño. Super bien comunicado con todas las zonas de la ciudad. Ideal para viajes de ocio y negocios. Totalmente equipado, toallas y sabanas. Wifi incl. Lavadora de pago de uso común en el edificio.",
+        "operation": "rent",
+        "listedDate": "2026-12-17",
+        "lat": 41.374773,
+        "lon": 2.134541,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7809106DF2870H",
+        "number": "3"
+      }
+    },
+    {
+      "id": "pisos-69255543983_104700",
+      "category": "no-energy",
+      "note": "El Raval (Ciutat Vella); https://www.pisos.com/alquilar/estudio-el_raval-69255543983_104700/; pin = truth moved 105 m",
+      "facts": {
+        "areaM2": 29,
+        "floor": "1",
+        "description": "ID: 124849 ALQUILER TEMPORAL DISPONIBLE DESDE: diciembre 2026. Estancia mínima: 2 meses. Edad aceptada: desde 18. Fianza: 1800 €. Suministros incluidos en el precio. Costes de apertura del contrato: - Limpieza inicial 190€ Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". Alquiler de temporada disponible desde 32 noches Mínimo estancia alquiler 32 noches. Máximo estancia alquilar según temporalidad Maximo meses alquilar segun temporalidad justificada Se alquila apartamento, ideal para estancias temporales por motivos laborales, académicos o temas médicos debidamente justificados. 📌 Información legal: Contrato de alquiler de temporada (uso distinto de vivienda habitual). Es imprescindible justificar la temporalidad mediante documentación acreditativa. Vivienda ubicada en zona tensionada. No existe contrato de arrendamiento anterior como vivienda habitual. Arrendador no considerado gran tenedor. Certificado energético disponible en el anuncio. 💰 Fianza y garantías adicionales a determinar según perfil. Estudio con un atractivo diseño rústico y una práctica distribución, maximizando así el espacio disponible para estancias de temporada, justificando dicha temporalidad. El hermoso interior, con suelos de cerámica imitación a parquet y elegantes vigas vistas en el techo, está distribuido de forma eficiente. Cuenta con una acogedora zona de descanso equipada con una cómoda cama doble, situada frente a una moderna cocina en forma de L. Además, dispone de u",
+        "operation": "rent",
+        "listedDate": "2026-11-20",
+        "lat": 41.378234,
+        "lon": 2.167669,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0312628DF3801A",
+        "number": "2"
+      }
+    },
+    {
+      "id": "pisos-69256160739_100500",
+      "category": "second-hand",
+      "note": "Sant Gervasi-Galvany (Sarrià-Sant Gervasi); https://www.pisos.com/comprar/piso-sant_gervasi_galvany08021-69256160739_100500/; pin = truth moved 92 m",
+      "facts": {
+        "areaM2": 45,
+        "usableM2": 42,
+        "floor": "3",
+        "energyLetter": "E",
+        "energyKwhM2": 140,
+        "co2KgM2": 30,
+        "orientation": "Sur",
+        "description": "Exclusivo piso en venta en barcelona: exterior con terraza privada y encanto clásico en sant gervasi-galvany. Encantador y luminoso piso en venta, totalmente exterior y con terraza privada, situado junto a la emblemática plaza francesc macià, en el distinguido barrio de sant gervasi-galvany en barcelona. Una propiedad con un encanto especial que invita a disfrutar de la ciudad con calma y estilo. Al acceder, un agradable recibidor da la bienvenida al hogar, destacando un gran armario de puertas espejadas con un fascinante acabado artístico y colorido. Su acogedor salón-comedor, bañado de mucha luz natural, luce un hermoso suelo de parqué, aire acondicionado y una encantadora chimenea de ladrillo visto que aporta un carácter único a la estancia. Con salida directa a la terraza a través de amplias cristaleras correderas, este ambiente crea un rincón perfecto para desayunos tranquilos, tardes de lectura o veladas al aire libre. El paso a las demás estancias se realiza a través de unas elegantes puertas dobles de madera que conservan unos originales cristales texturizados en tonos ámbar. La zona de descanso dispone de un dormitorio doble con armarios empotrados. La propiedad dispone de una cocina independiente totalmente equipada, con mobiliario en color blanco de líneas limpias, encimeras oscuras y electrodomésticos integrados como horno, vitrocerámica y lavadora. Como gran valor añadido en el día a día, incluye un práctico anexo destinado a zona de lavado y despensa, provisto d",
+        "operation": "sale",
+        "listedDate": "2026-12-09",
+        "lat": 41.394737,
+        "lon": 2.145413,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8530611DF2883B",
+        "number": "13"
+      }
+    },
+    {
+      "id": "pisos-70000065619_104700",
+      "category": "no-energy",
+      "note": "La Font de la Guatlla (Sants-Montjuïc); https://www.pisos.com/alquilar/piso-la_font_de_la_guatlla-70000065619_104700/; pin = truth moved 89 m",
+      "facts": {
+        "areaM2": 70,
+        "description": "ID: 180162 ALQUILER TEMPORAL DISPONIBLE DESDE: mayo 2027. Estancia mínima: 1 mes. Edad aceptada: desde 18. Fianza: 1500 €. Gastos no incluidos (media estimada: 251 €/mes). Costes de apertura del contrato: - Limpieza inicial 290€ Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". Alquiler de temporada disponible desde 60 dias Mínimo estancia alquiler 60 dias. Máximo estancia alquilar según temporalidad Se alquila apartamento, ideal para estancias temporales por motivos laborales, académicos o temas médicos debidamente justificados. 📌 Información legal: Contrato de alquiler de temporada (uso distinto de vivienda habitual). Es imprescindible justificar la temporalidad mediante documentación acreditativa. Vivienda ubicada en zona tensionada. No existe contrato de arrendamiento anterior como vivienda habitual. Arrendador no considerado gran tenedor. Certificado energético disponible en el anuncio. 💰 Fianza y garantías adicionales a determinar según perfil. Este moderno y acogedor apartamento de 3 habitaciones se encuentra en una de las ubicaciones más privilegiadas de Barcelona, cerca de Plaza España/ Montjuïc, con fácil acceso a transporte público y servicios. Recientemente reformado, el inmueble se caracteriza por sus tonos cálidos y su combinación de blancos y maderas, que crean un ambiente relajante. El salón, con acabados de alta calidad, es perfecto para disfrutar de momentos en compañía. La distribución del apartamento es ideal para quienes buscan ",
+        "operation": "rent",
+        "listedDate": "2026-12-17",
+        "lat": 41.372139,
+        "lon": 2.14668,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8605512DF2880F",
+        "number": "34"
+      }
+    },
+    {
+      "id": "pisos-70016098439_998670",
+      "category": "second-hand",
+      "note": "La Sagrada Família (Eixample); https://www.pisos.com/comprar/piso-la_sagrada_familia08025-70016098439_998670/; pin = truth moved 100 m",
+      "facts": {
+        "areaM2": 97,
+        "usableM2": 75,
+        "floor": "4",
+        "energyLetter": "E",
+        "energyKwhM2": 90,
+        "co2KgM2": 80,
+        "orientation": "Noreste",
+        "description": "Piso de 97 m² con amplio balcón entre la Sagrada Família y el Hospital de Sant Pau Excelente oportunidad de adquirir una vivienda luminosa, en buen estado de conservación y situada en una de las zonas más atractivas y consolidadas de Barcelona. La vivienda dispone de 94 m² distribuidos en un amplio salón-comedor con salida directa a un generoso balcón exterior a calle, tres dormitorios ( uno de ellos suite), dos baños completos y cocina independiente. Cuenta con suelos de parquet, aire acondicionado y calefacción por radiadores, ofreciendo una distribución funcional y confortable, ideal tanto para familias como para quienes buscan amplitud y comodidad. Ubicada en una finca de grandes dimensiones y servicio de portería. Su excelente ubicación, entre la Sagrada Família y el Hospital de Sant Pau, permite disfrutar de un entorno residencial con una amplia oferta de comercios, supermercados, centros educativos, servicios sanitarios y excelentes comunicaciones mediante metro y autobús. Una vivienda con muchas posibilidades, lista para entrar a vivir y disfrutar de todas las ventajas de residir en Barcelona. Características principales: - 97 m² de superficie. - 3 dormitorios. - 2 baños completos. - Amplio salón-comedor. - Balcón exterior a calle. - Cocina independiente. - Suelos de parquet. - Aire acondicionado y calefacción. - Servicio de portería. - Buena luminosidad. - Excelente ubicación y comunicaciones. De lunes a jueves, de 9:30 a 14:00 y de 16:00 a 19:00. Viernes, de 9:30 a ",
+        "operation": "sale",
+        "listedDate": "2026-12-16",
+        "lat": 41.409299,
+        "lon": 2.175311,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1145407DF3814E",
+        "number": "590"
+      }
+    },
+    {
+      "id": "pisos-70041952671_500120",
+      "category": "ground",
+      "note": "Les Corts (Les Corts); https://www.pisos.com/comprar/estudio-les_corts_barrio08028-70041952671_500120/; pin = truth moved 106 m",
+      "facts": {
+        "areaM2": 35,
+        "usableM2": 35,
+        "floor": "Bajo",
+        "orientation": "Sureste",
+        "description": "Estudio. Se encuentra en planta baja, a nivel de calle, con acceso directo desde la calle. Ha sido completamente reformado y está nuevo a estrenar. Dispone de un salón-comedor con cocina americana integrada.",
+        "operation": "sale",
+        "listedDate": "2026-12-10",
+        "lat": 41.384535,
+        "lon": 2.130386,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7320111DF2872A",
+        "number": "10"
+      }
+    },
+    {
+      "id": "pisos-70043553767_104700",
+      "category": "second-hand",
+      "note": "El Camp d'en Grassot-Gràcia Nova (Gràcia); https://www.pisos.com/comprar/piso-el_camp_en_grassot_gracia_nova08024-70043553767_104700/; pin = truth moved 90 m",
+      "facts": {
+        "areaM2": 98,
+        "usableM2": 90,
+        "floor": "3",
+        "energyLetter": "E",
+        "energyKwhM2": 144,
+        "co2KgM2": 36,
+        "description": "Descubre este magnífico piso ubicado en la emblemática Travessera de Gràcia, una de las zonas más vibrantes y deseadas de Barcelona. Situado en una tercera planta, este hogar exterior se baña de luz natural, creando un ambiente acogedor y cálido. Con un diseño que combina funcionalidad y estilo, este piso cuenta con 2 baños que aseguran la comodidad y privacidad que buscas. El suelo de parquet añade un toque de elegancia y calidez a cada rincón de la vivienda, haciendo de este espacio el lugar ideal para relajarte después de un largo día. La ubicación es simplemente inmejorable. Rodeado de una amplia oferta cultural, gastronómica y comercial, vivir aquí significa disfrutar de la verdadera esencia de Barcelona. Pasea por sus encantadoras calles, descubre restaurantes de renombre y disfruta de la cercanía a lugares emblemáticos. Además, este inmueble incluye una plaza para coche y moto, facilitando tu día a día en esta ciudad. No pierdas la oportunidad de convertir este piso en tu nuevo hogar, donde cada día se convierte en una experiencia única. Estamos aquí para guiarte en todos los aspectos del proceso de adquisición. ¡No dudes en contar con nosotros para hacer realidad tu próximo hogar!",
+        "operation": "sale",
+        "listedDate": "2026-12-17",
+        "lat": 41.405079,
+        "lon": 2.16429,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0241301DF3804A",
+        "number": "234"
+      }
+    },
+    {
+      "id": "pisos-70046895184_104700",
+      "category": "ground",
+      "note": "Roquetes (Nou Barris); https://www.pisos.com/comprar/piso-nou_barris_roquetes-70046895184_104700/; pin = truth moved 88 m",
+      "facts": {
+        "areaM2": 70,
+        "usableM2": 66,
+        "floor": "Bajo",
+        "energyLetter": "E",
+        "energyKwhM2": 206,
+        "co2KgM2": 43,
+        "description": "La vivienda cuenta con una distribución práctica que permite aprovechar al máximo cada estancia. Dispone de tres habitaciones, ofreciendo diferentes posibilidades de uso, ya sea como dormitorios, habitación infantil, despacho o zona de trabajo. La vivienda también dispone de cocina independiente, un espacio funcional para organizar y preparar las comidas con comodidad. Además, cuenta con baño completo, una práctica galería, ideal como zona auxiliar de lavado y almacenamiento, y una terraza, un espacio exterior perfecto para disfrutar del aire libre, desconectar o crear un pequeño rincón de descanso. Ubicado en una planta entresuelo y en una finca con ascensor, este piso reúne características que lo convierten en una buena opción tanto para familias como para parejas que necesitan espacio adicional o para quienes buscan una vivienda con posibilidades. Una oportunidad para encontrar tu próximo hogar y adaptarlo a tu gusto y necesidades. Estamos aquí para guiarte en todos los aspectos del proceso de adquisición. ¡No dudes en contar con nosotros para hacer realidad tu próximo hogar!",
+        "operation": "sale",
+        "listedDate": "2026-12-15",
+        "lat": 41.446227,
+        "lon": 2.173677,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1087306DF3818G",
+        "number": "84"
+      }
+    },
+    {
+      "id": "pisos-70048270313_104700",
+      "category": "no-energy",
+      "note": "Sant Antoni (Eixample); https://www.pisos.com/alquilar/piso-eixample_sant_antoni-70048270313_104700/; pin = truth moved 109 m",
+      "facts": {
+        "areaM2": 149,
+        "description": "ID: 124847 ALQUILER TEMPORAL DISPONIBLE DESDE: mayo 2027. Estancia mínima: 2 meses. Edad aceptada: desde 20. Fianza: 3000 €. Suministros incluidos en el precio. Costes de apertura del contrato: - Limpieza inicial 350€ Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". Alquiler de temporada disponible desde 32 noches Mínimo estancia alquiler 32 noches. Máximo estancia alquilar según temporalidad Se alquila apartamento, ideal para estancias temporales por motivos laborales, académicos o temas médicos debidamente justificados. 📌 Información legal: Contrato de alquiler de temporada (uso distinto de vivienda habitual). Es imprescindible justificar la temporalidad mediante documentación acreditativa. Vivienda ubicada en zona tensionada. No existe contrato de arrendamiento anterior como vivienda habitual. Arrendador considerado gran tenedor. Certificado energético disponible en el anuncio. 💰 Fianza y garantías adicionales a determinar según perfil. Impresionante en el Barrio de Sant Antonio, uno de los barrios más de moda de Barcelona, por su cultura alternativa y gastronómica, con un sin fin de bares de tapas y restaurantes, como por ejemplo el Restaurante Tickets del prestigioso chef internacional, Ferran Adria. Este gran piso está ubicado en la conocida Avenida Mistral. De sus anchas aceras emergen árboles que filtran los rayos en esta avenida cosmopólita. Vivienda amplia , de 149 m2, perimetrada por 4 terrazas y un balcón que miran a tres calles. De est",
+        "operation": "rent",
+        "listedDate": "2026-12-18",
+        "lat": 41.377118,
+        "lon": 2.158169,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9611308DF2891B",
+        "number": "28"
+      }
+    },
+    {
+      "id": "pisos-70050623467_511311",
+      "category": "second-hand",
+      "note": "La Vila de Gràcia (Gràcia); https://www.pisos.com/comprar/piso-la_vila_de_gracia08012-70050623467_511311/; pin = truth moved 99 m",
+      "facts": {
+        "areaM2": 90,
+        "usableM2": 85,
+        "floor": "1",
+        "energyLetter": "E",
+        "energyKwhM2": 128,
+        "co2KgM2": 27,
+        "orientation": "Sureste",
+        "description": "¿Te imaginas una vivienda donde realmente puedas hacer TODO lo que siempre habías soñado? Este inmueble de 90 m² es justo eso: un espacio lleno de posibilidades para crear algo único. Aquí puedes dejar volar la imaginación y diseñar el hogar que siempre has tenido en mente. Además, cuenta con una terraza de 20 m², que te regala ese espacio exterior tan buscado. La vivienda tiene mucho carácter, con la opción de recuperar elementos originales como vigas de madera, paredes de ladrillo y techos altos que le dan un encanto especial. Su doble orientación garantiza luz natural durante todo el día y una ventilación cruzada que se nota. Y como extra, está en un edificio muy tranquilo de solo 3 vecinos. Y la ubicación es otro gran punto a favor: vivir en la *Plaça de la Vila de Gràcia es disfrutar de ese ambiente de “pueblo dentro de la ciudad”, con calles pequeñas, zonas para peatones y una vida de barrio muy cercana, donde siempre sucede algo y es fácil sentirse parte de la comunidad. Al mismo tiempo, estás en uno de los barrios más creativos y culturales de Barcelona, con teatros, cines independientes, galerías y una agenda cultural constante durante todo el año, además de eventos tan conocidos como la *Festa *Major de Gràcia. En definitiva, no solo compras una vivienda: eliges un estilo de vida, en un entorno con carácter, próximo, dinámico y lleno de vida. ¨“Las imágenes, renders y material publicitario tienen carácter meramente ilustrativo y se proporcionan únicamente con fines ",
+        "operation": "sale",
+        "listedDate": "2026-12-06",
+        "lat": 41.399924,
+        "lon": 2.156571,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9736301DF2893F",
+        "number": "1"
+      }
+    },
+    {
+      "id": "pisos-70068759550_104700",
+      "category": "second-hand",
+      "note": "El Parc-La Llacuna del Poblenou (Sant Martí); https://www.pisos.com/comprar/piso-el_parc_la_llacuna_del_poblenou08018-70068759550_104700/; pin = truth moved 108 m",
+      "facts": {
+        "areaM2": 74,
+        "usableM2": 68,
+        "floor": "3",
+        "energyLetter": "E",
+        "energyKwhM2": 170,
+        "co2KgM2": 32,
+        "description": "Descubre este acogedor piso de 74 m² situado en la calle Nàpols, en el consolidado y dinámico barrio de Fort Pienc, una de las zonas más agradables y bien comunicadas de Barcelona. Ubicado en una cuarta planta real de una finca con ascensor, la vivienda destaca por su distribución funcional, su luminosidad y, sobre todo, por su tranquilidad, ya que es interior a un amplio patio de manzana soleado. El piso dispone de tres habitaciones, dos de ellas dobles y una individual, ofreciendo diferentes posibilidades tanto para familias como para quienes necesitan un espacio adicional para trabajar desde casa. Cuenta además con dos baños: uno completo y un práctico aseo, que aportan comodidad y funcionalidad al día a día. Su orientación hacia el patio de manzana permite disfrutar de luz natural y de un ambiente especialmente tranquilo, alejado del ruido de la calle. Una característica muy valorada en una ciudad como Barcelona, ideal para quienes buscan combinar la vida urbana con la tranquilidad del hogar. Su ubicación es otro de sus grandes atractivos. En pleno Fort Pienc, estarás rodeado de comercios de proximidad, supermercados, restaurantes, cafeterías y todo tipo de servicios. Además, cuenta con excelentes conexiones de transporte público, que facilitan los desplazamientos por Barcelona y el acceso a los principales puntos de interés de la ciudad. En definitiva, una vivienda con una distribución muy práctica, luz natural y una ubicación privilegiada, perfecta para quienes desean d",
+        "operation": "sale",
+        "listedDate": "2026-12-09",
+        "lat": 41.39275,
+        "lon": 2.18368,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1827106DF3812F",
+        "number": "31"
+      }
+    },
+    {
+      "id": "pisos-70074065596_104700",
+      "category": "no-energy",
+      "note": "Hostafrancs (Sants-Montjuïc); https://www.pisos.com/alquilar/piso-sants_montjuic_hostafrancs-70074065596_104700/; pin = truth moved 93 m",
+      "facts": {
+        "areaM2": 119,
+        "description": "ID: 124846 ALQUILER TEMPORAL DISPONIBLE DESDE: mayo 2027. Estancia mínima: 2 meses. Edad aceptada: desde 20. Fianza: 4000 €. Suministros incluidos en el precio. Costes de apertura del contrato: - Limpieza inicial 350€ Para reservar, sigue el enlace del anuncio y haz clic en \"alquilar ahora\". Alquiler de temporada disponible desde 32 noches Mínimo estancia alquiler 32 noches. Máximo estancia alquilar según temporalidad Se alquila apartamento, ideal para estancias temporales por motivos laborales, académicos o temas médicos debidamente justificados. 📌 Información legal: Contrato de alquiler de temporada (uso distinto de vivienda habitual). Es imprescindible justificar la temporalidad mediante documentación acreditativa. Vivienda ubicada en zona tensionada. No existe contrato de arrendamiento anterior como vivienda habitual. Arrendador considerado gran tenedor. Certificado energético disponible en el anuncio. 💰 Fianza y garantías adicionales a determinar según perfil. En el barrio de Sants-Montjuïc, a pocos pasos de Plaza España, se encuentra esta lujosa vivienda que destaca por su diseño ecléctico de inspiración étnica, en perfecto contraste con los detalles originales del inmueble, como los altos techos con elaboradas molduras y los elegantes arcos de las puertas. La vivienda consta con ascensor y dispone de tres espectaculares habitaciones dobles decoradas con un estilo exquisito, además de una habitación individual más pequeña. Destaca la original transformación de los ant",
+        "operation": "rent",
+        "listedDate": "2026-12-18",
+        "lat": 41.375929,
+        "lon": 2.147665,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8810121DF2881B",
+        "number": "32"
+      }
+    },
+    {
+      "id": "pisos-70074671475_106700",
+      "category": "second-hand",
+      "note": "La Marina del Port-Parc de Montjuïc (Sants-Montjuïc); https://www.pisos.com/comprar/piso-la_marina_del_port_parc_de_montjuic08038-70074671475_106700/; pin = truth moved 105 m",
+      "facts": {
+        "areaM2": 66,
+        "energyLetter": "E",
+        "energyKwhM2": 135,
+        "co2KgM2": 27,
+        "description": "# Luminoso piso de 3 habitaciones con vistas al Parc de Can Sabaté y parking incluido - 329.000 € Se trata de un piso totalmente exterior que destaca por su luminosidad, sus vistas despejadas y una distribución pensada para aprovechar al máximo cada espacio. La vivienda cuenta con **tres dormitorios**, dos de ellos dobles y con acceso directo al balcón, y una tercera habitación individual. Dispone también de un acogedor salón-comedor de unos 20 m², una cocina independiente y exterior, y un baño completo. La zona de día y los dormitorios disfrutan de una agradable entrada de luz natural. Otro de los grandes atractivos de esta propiedad es que incluye una **amplia plaza de aparcamiento en la misma finca**, con acceso directo desde el edificio y espacio suficiente para estacionar un coche de grandes dimensiones y una moto. ### Distribución y características: - Aproximadamente 75 m² construidos. - 3 dormitorios: 2 dobles y 1 individual. - Dos dormitorios dobles con salida al balcón. - Salón-comedor de aproximadamente 20 m². - Cocina independiente y exterior. - 1 baño completo. - Balcón cerrado con vistas al Parc de Can Sabaté. - Vivienda completamente exterior y muy luminosa. - Situada en una planta alta. - Finca con ascensor. - Amplia plaza de parking incluida, con capacidad para coche grande y moto. - Acceso directo al aparcamiento desde la propia finca. ### Precio: 329.000 € (parking incluido). Una excelente oportunidad para quienes buscan una vivienda espaciosa, luminosa y bi",
+        "operation": "sale",
+        "listedDate": "2026-12-18",
+        "lat": 41.363535,
+        "lon": 2.137495,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8096840DF2789E",
+        "number": "22"
+      }
+    },
+    {
+      "id": "pisos-70074804206_109800",
+      "category": "second-hand",
+      "note": "El Congrés-Els Indians (Sant Andreu); https://www.pisos.com/alquilar/piso-el_congres_els_indians08027-70074804206_109800/; pin = truth moved 89 m",
+      "facts": {
+        "areaM2": 70,
+        "usableM2": 60,
+        "floor": "2",
+        "energyLetter": "D",
+        "energyKwhM2": 105,
+        "co2KgM2": 23,
+        "description": "Piso en alquiler en buen estado – 2 habitaciones y 70 m² Se alquila piso en buen estado, con una superficie construida de 70 m² y 60 m² útiles. La vivienda dispone de: * 2 habitaciones. * 1 baño. * 70 m² construidos. * 60 m² útiles. * Orientación norte y sur. * Certificado energético: D. * Calificación de emisiones: D. El piso se encuentra en buen estado de conservación y es una buena opción para quienes buscan una vivienda funcional y cómoda.",
+        "operation": "rent",
+        "listedDate": "2026-12-10",
+        "lat": 41.42525,
+        "lon": 2.178388,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1564302DF3816D",
+        "number": "25"
+      }
+    }
+  ]
+}
