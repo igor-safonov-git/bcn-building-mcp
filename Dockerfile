@@ -8,6 +8,8 @@ RUN npm run build
 RUN mkdir -p data && (node dist/scripts/prepare-data.js || echo "prepare-data failed; layers disabled")
 # Compact metro/rail exits for "2 min from Verdaguer" clues
 COPY public-data/transit.json.gz ./data/transit.json.gz
+# Barcelona barri polygons for the listing's neighbourhood
+COPY public-data/barris.json.gz ./data/barris.json.gz
 RUN npm prune --omit=dev
 
 FROM node:22-slim

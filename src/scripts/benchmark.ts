@@ -19,6 +19,7 @@ import { parseArgs } from "node:util";
 import { findListing, ListingFacts, CandidateBuilding, normNumber, streetTokens, deaccent } from "../findListing.js";
 import { brier, logLoss, lrKeysOf, type LrKey, type RankBy } from "../bayes.js";
 import { initNodeData } from "../nodeData.js";
+import { findBarri } from "../barris.js";
 import { geocode } from "../geocode.js";
 import { RealListing, normaliseListing, addListing } from "../groundTruth.js";
 import { existsSync } from "node:fs";
@@ -86,6 +87,15 @@ export function isHit(c: CandidateBuilding, truth: BenchCase["truth"]): boolean 
   return false;
 }
 
+/**
+ * The facts of a case, with the barri the portal stated: Habitaclia cases carry it as the second part of their note
+ * ("district; barri; url"). Anything that is not one of the official barris is ignored. Needs the barri data loaded.
+ */
+export function factsOf(c: BenchCase): ListingFacts {
+  const barri = c.note?.split("; ")[1];
+  return !c.facts.neighbourhood && findBarri(barri) ? { ...c.facts, neighbourhood: barri } : c.facts;
+}
+
 /** 1-based rank of the truth among the candidates, or undefined. Pure. */
 export const rankOf = (cands: CandidateBuilding[], truth: BenchCase["truth"]) => {
   const i = cands.findIndex((c) => isHit(c, truth));
@@ -98,7 +108,7 @@ export async function runBenchmark(cases: BenchCase[], find: Finder, top = 10, d
     // every case is an independent search: nothing cached by an earlier case may widen what this one examines
     clearMemoryCache();
     try {
-      const r = await find(c.facts, top);
+      const r = await find(factsOf(c), top);
       const first = r.candidates[0];
       const rank = rankOf(r.candidates, c.truth);
       const ref = c.truth.parcelRef?.slice(0, 14).toUpperCase();

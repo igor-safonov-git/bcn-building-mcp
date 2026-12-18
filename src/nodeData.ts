@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { setTransitData, transitLoaded } from "./poi.js";
+import { setBarriData, barrisLoaded } from "./barris.js";
 import { setPreIndex, shardIndex, ShardReader } from "./preindex.js";
 import { applyLrOverrides } from "./bayes.js";
 import { initReplayCache } from "./replayCache.js";
@@ -26,6 +27,8 @@ let done = false;
 export function initNodeData(env: Record<string, string | undefined> = process.env) {
   if (done) return;
   done = true;
+  for (const dir of [env.DATA_DIR ?? join(process.cwd(), "data"), join(process.cwd(), "public-data")])
+    if (!barrisLoaded()) setBarriData(readJson(join(dir, "barris.json")) ?? readJson(join(dir, "barris.json.gz")));
   if (!transitLoaded()) {
     for (const dir of [env.DATA_DIR ?? join(process.cwd(), "data"), join(process.cwd(), "public-data")])
       for (const name of ["transit.json", "transit.json.gz"]) {

@@ -28,6 +28,7 @@ export interface ListingFacts {
   certNumber?: string; // ICAEN registration number (num_cas): direct lookup, beats every other input
   street?: string; // "Carrer de Pallars" — optional when lat/lon, cert_number or a kWh/CO₂ value are given
   municipality?: string; // "Barcelona" (street-only lookups default to Barcelona)
+  neighbourhood?: string; // the barri the portal states ("el Putxet i el Farró"); radius mode, Barcelona
   lat?: number; // the portal's approximate map pin
   lon?: number;
   radiusM?: number; // default 150, max 300 (only with lat/lon)

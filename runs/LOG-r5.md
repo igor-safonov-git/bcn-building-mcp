@@ -79,3 +79,16 @@ distance from the pin to its nearest entrance on that street.
 Also screened (hab, unfilled): using the entrance distance only inside the H13 penalty (0.6442, no gain); the same bonus on the
 footprint-centre distance as a control (0.6512); σ 40 / 90, weight 5 / 14 (0.650–0.663). Middle setting taken, not the best.
 Only 24/126 pins lie within 10 m of an entrance on the listed street; median pin-to-street-entrance distance 27 m.
+
+## R5-6 H11 barri polygons — KEPT (very small)
+73 barris from Open Data BCN (CC BY 4.0) via the CKAN datastore API (the file download answered 403), simplified to ~5 m,
+20 KB gzipped in public-data/. New optional input `neighbourhood` (falls back to portalMetadata). −15 for a parcel > 30 m
+outside the stated barri; examination order unchanged.
+The barri is not a fixture fact: the benchmark reads it from the second part of a Habitaclia case's `note` when that is one
+of the official barris (`factsOf`), 135/136 train cases, 0/71 pisos. Fixtures untouched.
+On train, the stated barri contains the true building in 105 of 106 cases checked.
+| split | top-1 | top-3 | top-5 | MRR | wrong high | refused |
+|---|---|---|---|---|---|---|
+| hab | 75 | 102 | 110→111 | 0.6600→0.6606 | 0 | 14 (Overpass) |
+| pisos | 29 | 38 | 39 | 0.4703 | 0 | 0 |
+Screened penalty 15 / 30, margin 0 / 30 m, with and without examining out-of-barri parcels last: all 0.6618 (unfilled).

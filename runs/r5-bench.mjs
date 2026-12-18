@@ -18,7 +18,9 @@ if (process.env.R5_SHARD !== undefined) {
   const { clearMemoryCache } = await load("cache.js");
   const { fileStore, mixedHosts } = await load("replayCache.js");
   const { setResponseStore } = await load("http.js");
-  const { isHit } = await load("scripts/benchmark.js");
+  const bench = await load("scripts/benchmark.js");
+  const { isHit } = bench;
+  const factsOf = bench.factsOf ?? ((c) => c.facts); // absent in older builds
   initNodeData();
   // same store as initReplayCache builds, wrapped to remember which URLs were refused
   const store = fileStore(process.env.HTTP_CACHE_DIR, { mode: "mixed", allowLive: mixedHosts(process.env.HTTP_CACHE_MIXED_HOSTS) });
@@ -30,7 +32,7 @@ if (process.env.R5_SHARD !== undefined) {
     const c = cases[k];
     clearMemoryCache();
     try {
-      const r = await findListing(c.facts, top, 5, undefined, { enrich: true });
+      const r = await findListing(factsOf(c), top, 5, undefined, { enrich: true });
       const idx = r.candidates.findIndex((b) => isHit(b, c.truth));
       const ref = c.truth.parcelRef?.slice(0, 14).toUpperCase();
       results.push({

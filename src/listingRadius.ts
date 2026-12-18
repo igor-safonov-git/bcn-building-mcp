@@ -26,6 +26,7 @@ import {
   computeRarity, rarityScope, applyRarity, capSharedExactPair, computeTf, tfScale, TF_ADJUST, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
+import { findBarri, metresOutside, type Barri } from "./barris.js";
 import { fetchAddresses, type AddressPoint } from "./cadastreAddress.js";
 import { namesStreet } from "./streetMention.js";
 import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinSignals } from "./portalMetadata.js";
@@ -97,6 +98,10 @@ export const PIN_FAR_POINTS = 25;
 /** Added when a building's entrance on the listed street is at the pin, fading with distance. */
 export const FRONTAGE_POINTS = 8;
 export const FRONTAGE_SIGMA_M = 60;
+
+/** Taken off a building clearly outside the barri the listing states (the margin allows for border streets and footprint centres). */
+export const BARRI_POINTS = 15;
+export const BARRI_MARGIN_M = 30;
 
 // ---------- pure helpers ----------
 /**
@@ -329,6 +334,8 @@ interface RadiusCtx {
   snappedPin?: boolean;
   /** Parcel -> distance from the pin to its entrance on the listed street; only when the listing names one. */
   frontage?: Map<string, number>;
+  /** The barri the listing states. */
+  barri?: Barri;
 }
 interface OutsideRadius { parcelRef: string; address?: string; distanceM: number; nearestPointM: number }
 
@@ -519,6 +526,11 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     score += pts;
     if (pts >= 1) reasons.push(`its entrance on the listed street is ${entrance} m from the map pin`);
   }
+  const at = pos(c) as { lat?: number; lon?: number };
+  if (ctx.barri && at.lat !== undefined && metresOutside(ctx.barri, at.lat, at.lon!) > BARRI_MARGIN_M) {
+    score -= BARRI_POINTS;
+    reasons.push(`outside ${ctx.barri.name}, the barri the listing states`);
+  }
   if (d !== undefined) parcelSig.distance = d <= radius / 3 ? "near" : d <= (2 * radius) / 3 ? "mid" : "far";
   const ref = c.parcelRef;
   const cand: CandidateBuilding = {
@@ -703,7 +715,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // Pagination: parcels earlier calls already examined (exclude_refs) are skipped by the request cap and the anomaly list.
   const excludeRefs = f.excludeRefs ?? [];
   const excludeSet = new Set(excludeRefs);
-  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely };
+  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely, barri: findBarri(f.neighbourhood ?? meta.neighborhood) };
   const { anomalies } = ctx;
   const { parcelsInRadius, roughDropped, outsideRadius } = filterParcels(ctx);
 
