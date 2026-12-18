@@ -37,3 +37,10 @@ Cache mode: `HTTP_CACHE_DIR=/workspace/r5-http-cache HTTP_CACHE_MODE=mixed`.
 - **Habitaclia train (136):** examined **127 → 128 (+1, 94.1%; 97.0% of 132 built parcels!)**, reached 128, Top-1 77, Top-3 104, Top-5 111, Top-10 117, MRR 0.6738 → 0.6731 (0 better, 2 worse), wrong high 0. Cache: 5081 hits, 10 liveCadastre, 0 liveOther, 13 cacheMissErrors (overpass-api.de).
 - **pisos.com train (71):** examined **46 → 50 (+4, 70.4%)**, reached **47 → 50 (+3)**, Top-1 29 → 27 (two 0.4-pt ties at the 110 m cliff from 1 m ATOM-vs-WFS centroid delta), Top-3 38, Top-5 40, Top-10 42, MRR 0.4731 → 0.4555, wrong high 0. Cache: 2772 hits, 0 liveCadastre, 0 liveOther, 0 cacheMissErrors.
 - **Decision:** **KEPT** — lifts Recall@examined on BOTH portals (+1 Habitaclia to 94.1%, +4 pisos to 70.4%), eliminates live WFS subrequests in Barcelona, and cuts Worker CPU.
+
+## R6-4: Pin-precision-aware smooth distance curve
+- **Change:** Replaced linear `pinPenalty` ramp with smoothstep S-curve conditioned on `pinTierOf` (`none` = 0; `exact` [street + exact pin] = 105–185 m; `coarse` [no street / approximate] = 115–195 m, capped at -25).
+- **Tests:** 325/325 pass.
+- **Habitaclia train (136):** examined 128, Top-1 77, Top-3 104, Top-5 111, Top-10 117, MRR 0.6731 → 0.6719 (0 better, 1 worse), wrong high 0. Cache: 5079 hits, 10 liveCadastre, 0 liveOther, 15 cacheMissErrors (13 overpass, 1 opendata, 1 icgc).
+- **pisos.com train (71):** examined 50, Top-1 **27 → 29 (+2)**, Top-3 38 → 37, Top-5 40, Top-10 42 → 41, MRR **0.4555 → 0.4670 (+0.0115)** (2 better, 2 worse), wrong high 0. Cache: 2769 hits, 0 liveCadastre, 0 liveOther, 3 cacheMissErrors (icgc).
+- **Decision:** **KEPT** — recovers +2 Top-1 and +0.0115 MRR on pisos.com with negligible (-0.0012, 1 case 2→3) change on Habitaclia and 0 wrong high.

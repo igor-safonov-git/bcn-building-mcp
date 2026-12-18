@@ -31,7 +31,7 @@ import { queryParcelsSummary } from "./parcelsSummary.js";
 import { fetchAddresses, type AddressPoint } from "./cadastreAddress.js";
 import { namesStreet } from "./streetMention.js";
 import { newOrRehab } from "./textClues.js";
-import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinSignals } from "./portalMetadata.js";
+import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinQualityKind, PinSignals } from "./portalMetadata.js";
 
 /** Max parcels that get a Consulta_DNPRC call (38 + ICAEN 1 + WFS 4 + HUT 1 stays < 45); the top DETAIL_TOP of them may also get per-unit fallback reads. */
 export const MAX_PARCEL_DETAIL = 38;
@@ -95,10 +95,13 @@ export const STREET_POINTS = 40;
 /** Added on top when the text also gives this building's house number. */
 export const HOUSE_NUMBER_POINTS = 40;
 
-/** A portal pin is rarely further than this from the listed building (≈ 95th percentile of real pin errors). */
-export const PIN_FREE_M = 110;
-/** Distance from which the penalty stays at its full size. */
-export const PIN_FAR_M = 180;
+/** Exact pin on a listed street: no distance penalty up to here (real pin errors are mostly well inside it). */
+export const PIN_FREE_M = 105;
+/** Exact pin: distance from which the penalty stays at its full size. */
+export const PIN_FAR_M = 185;
+/** The same two distances for a coarse pin (no street, or a pin not judged exact), which can itself be ~100 m off. */
+export const PIN_COARSE_FREE_M = 115;
+export const PIN_COARSE_FAR_M = 195;
 export const PIN_FAR_POINTS = 25;
 
 /** Added when a building's entrance on the listed street is at the pin, fading with distance. */
@@ -116,14 +119,26 @@ export const ATTIC_POINTS = 8;
 export const NO_GROUND_FLAT_POINTS = 10;
 
 // ---------- pure helpers ----------
+/** How far the map pin can be trusted: "exact" (street listed, pin looks exact), "coarse" (anything else), "none" (snapped). */
+export type PinTier = "exact" | "coarse" | "none";
+
+export function pinTierOf(pin: { quality: PinQualityKind; snappedLikely: boolean }, street: string | undefined): PinTier {
+  if (pin.snappedLikely) return "none";
+  return street && pin.quality === "exact" ? "exact" : "coarse";
+}
+
 /**
- * Penalty for a building far from the listing's map pin: none up to PIN_FREE_M, then linear to PIN_FAR_POINTS at PIN_FAR_M.
+ * Penalty for a building far from the listing's map pin: an S-curve (smoothstep) from 0 to PIN_FAR_POINTS, flat at both ends,
+ * so a metre of centroid drift at the edge of the usual pin error hardly moves the score. A coarse pin's curve starts and ends later.
  * Nearness is deliberately not rewarded: within the usual pin error, a closer building is hardly more likely than the next one.
  * Nothing when the pin looks snapped to a street / neighbourhood centre, rounded, or off any building. Pure.
  */
-export function pinPenalty(distanceM: number | undefined, snappedPin = false): number {
-  if (snappedPin || distanceM === undefined || distanceM <= PIN_FREE_M) return 0;
-  return -Math.round((PIN_FAR_POINTS * Math.min(1, (distanceM - PIN_FREE_M) / (PIN_FAR_M - PIN_FREE_M))) * 10) / 10;
+export function pinPenalty(distanceM: number | undefined, snappedPin = false, pinTier: PinTier = "exact"): number {
+  if (snappedPin || pinTier === "none" || distanceM === undefined) return 0;
+  const [from, to] = pinTier === "coarse" ? [PIN_COARSE_FREE_M, PIN_COARSE_FAR_M] : [PIN_FREE_M, PIN_FAR_M];
+  const t = Math.min(1, Math.max(0, (distanceM - from) / (to - from)));
+  const pts = Math.round(PIN_FAR_POINTS * t * t * (3 - 2 * t) * 10) / 10;
+  return pts ? -pts : 0; // never -0
 }
 /**
  * Is the listing's certificate missing from this circle? True when the listing gives kWh/m² or CO₂ and not one certificate
@@ -386,6 +401,8 @@ interface RadiusCtx {
   anomalies: Map<string, Anomaly>;
   /** The pin looks snapped, so its distance to a building says nothing. */
   snappedPin?: boolean;
+  /** Which distance-penalty curve applies to this pin. */
+  pinTier?: PinTier;
   /** Parcel -> distance from the pin to its entrance on the listed street; only when the listing names one. */
   frontage?: Map<string, number>;
   /** The barri the listing states. */
@@ -603,7 +620,7 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     });
   const conf = confidenceFor(certSignals, parcelSig, f);
   const d = c.feat?.distanceM ?? c.b?.distanceM;
-  const far = pinPenalty(d, ctx.snappedPin);
+  const far = pinPenalty(d, ctx.snappedPin, ctx.pinTier);
   if (far) {
     score += far;
     reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
@@ -809,7 +826,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // Pagination: parcels earlier calls already examined (exclude_refs) are skipped by the request cap and the anomaly list.
   const excludeRefs = f.excludeRefs ?? [];
   const excludeSet = new Set(excludeRefs);
-  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely, barri: findBarri(f.neighbourhood ?? meta.neighborhood) };
+  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely, pinTier: pinTierOf(pin, f.street), barri: findBarri(f.neighbourhood ?? meta.neighborhood) };
   const { anomalies } = ctx;
   const { parcelsInRadius, roughDropped, outsideRadius } = filterParcels(ctx);
 
