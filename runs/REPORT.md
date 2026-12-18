@@ -150,3 +150,88 @@ LR_TABLE_FILE=runs/lr.fitted.json node dist/scripts/benchmark.js fixtures/benchm
 
 The first pass is live and takes a while; later passes replay from disk, offline (`HTTP_CACHE_OFFLINE=1`), and two of them
 give byte-identical output. The caches are not committed, so a fresh clone sees today's registers, not those of 2026-12-18.
+
+---
+
+# Round 2: structural changes only, from a clean base
+
+## Bottom line
+
+**One change was kept, and it moved train and holdout in the same direction.** The gain is small, and on 31 holdout cases it
+is not statistically established.
+
+| set | | n | top-1 | top-3 | top-5 | MRR | wrong `high` |
+|---|---|---|---|---|---|---|---|
+| train | clean base `d35bc1b` | 71 | 16 | 25 | 30 | 0.313 | 0 |
+| train | final | 71 | 18 | 29 | 32 | 0.338 | 0 |
+| holdout | clean base `d35bc1b` | 31 | 7 | 11 | 13 | 0.307 | 0 |
+| holdout | final | 31 | 8 | 12 | 15 | 0.340 | 0 |
+
+All four rows: default settings, `benchmark.js` without `--dump` (top 10), the way Round 1 ran holdout. The iteration table in
+[LOG.md](LOG.md) uses `--dump` runs, which keep 30 candidates, so its train MRR is slightly higher (0.317 → 0.343). Neither
+build gave any `high` answer, so "0 wrong" holds because nothing was claimed.
+
+**Holdout is not fresh.** It was already run once in Round 1 (baseline and final). In Round 2 it was not read or run until the
+iterations were over, then run once per build.
+
+| category (top-1 / top-3 / n) | train base | train final | holdout base | holdout final |
+|---|---|---|---|---|
+| second-hand | 11/15/30 | 11/18/30 | 5/6/13 | 5/6/13 |
+| no-energy | 4/7/24 | 6/7/24 | 2/4/10 | 3/5/10 |
+| ground | 1/3/12 | 1/4/12 | 0/1/5 | 0/1/5 |
+| top-floor | 0/0/2 | 0/0/2 | – | – |
+| placeholder-energy | 0/0/2 | 0/0/2 | 0/0/1 | 0/0/1 |
+| new-build | 0/0/1 | 0/0/1 | 0/0/1 | 0/0/1 |
+| undivided | – | – | 0/0/1 | 0/0/1 |
+
+## The clean base
+
+Removed: `runs/lr.fitted.json` and the `rounded` energy level (78e3d0c). Kept: harness, caches and the exact-match-only `high`
+rule. The base reproduces the Round 1 baseline numbers exactly. The Round 1 command that uses `lr.fitted.json` now needs the
+file from git history.
+
+## Kept
+
+**A flat on the claimed floor with exactly the listed built m² (±1 m²) scores +10** (`EXACT_M2_POINTS`, on top of the existing
+±12 % band). Mechanism: agencies often copy the built area from the Cadastre, so an exact figure identifies far better than a
+near one. The 10 was checked against 3, 6, 15 and 25: all raised train MRR. With the value chosen by 5-fold cross-validation,
+held-out MRR was 0.325 against 0.317 and top-3 29 against 25, but top-1 15 against 16. The direction is supported; the size is
+not.
+
+On holdout, five ranks changed: 7→1, 7→2 and 5→4 better; 2→3 and 3→4 worse. Most of the MRR gain is the single 7→1 case.
+
+## Reverted
+
+| # | idea | why it was not kept |
+|---|---|---|
+| 001, 007 | do not count other flats' certificates against a building | MRR down both times |
+| 002 | do not let those certificates push a parcel to the back of the 38-read queue | MRR down slightly |
+| 004 | keep mixed-use parcels that have registered dwellings | one case, rank 15→14: noise |
+| 005 | read attic levels (`+1`) as ático | MRR down slightly |
+| 006 | match "bajo" against flats coded EN / PR | top-3 and MRR down |
+| 008 | bonus when the listed usable area equals the certificate's | top-1, top-3 and MRR down |
+
+The climb stopped after 004–008, five iterations without a kept change (8 of the 15 allowed).
+
+## What the four failure modes turned out to be (train)
+
+- **Examined and outscored.** True buildings are often penalised by certificates of other flats, some below zero. Removing the
+  penalty alone did not help the ranking (001, 007).
+- **38-parcel cap.** Many of these true buildings have no certificate, or only other flats' certificates, so there is little to
+  rank them by before the unit list is read. Changing the queue order did not help (002). The cap comes from the Worker's
+  subrequest limit.
+- **Energy contradictions.** In most cases inspected, no certificate matching the listing's figures is registered on the true
+  parcel. Scoring cannot recover that.
+- **Non-residential parcels.** Of the seven true buildings that never became candidates: three parcels have no building on the
+  map, two are industrial or retail with no flats, one is office-coded with four residential units and 0 dwellings on the map
+  (still missed), and one is the new-build plot.
+
+## Known gap left open
+
+`analyseParcel` does not read the Cadastre's `+1` / `+2` attic levels as ático or as the floor above the last numbered one
+(`floorCode` returns the raw string). It is a real parsing fault, reverted only because fixing it did not improve train (005).
+It is worth fixing with a unit test if you accept a change on correctness grounds rather than benchmark gain.
+
+## Next
+
+More ground truth would help more than more tuning: with 31 holdout cases, one case is 3 points.
