@@ -30,6 +30,8 @@ export function fileStore(dir: string, opts: { offline?: boolean } = {}): Respon
       return undefined;
     },
     put(url, hit) {
+      // the Cadastre WFS reports its (often passing) failures with HTTP 200: an answer to ask again, not to keep
+      if ("body" in hit && hit.body.includes("<ExceptionReport")) return;
       const f = file(url);
       // write-then-rename: an interrupted run must not leave half a response behind
       writeFileSync(`${f}.tmp`, gzipSync(Buffer.from(JSON.stringify({ url: replayKey(url), ...hit }))));

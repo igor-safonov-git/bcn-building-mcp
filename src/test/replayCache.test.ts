@@ -56,6 +56,14 @@ test("a 404 is an answer and is replayed; a 520 is not recorded", async () => {
   assert.deepEqual(calls, ["https://example.test/flaky"]);
 });
 
+test("a WFS exception report sent with HTTP 200 is not recorded", async () => {
+  setResponseStore(fileStore(tmp()));
+  const calls = fake(200, "<ExceptionReport><x/></ExceptionReport>");
+  await getText("https://example.test/wfs");
+  await getText("https://example.test/wfs");
+  assert.equal(calls.length, 2);
+});
+
 test("the Socrata app token is not part of the key", () => {
   assert.equal(replayKey("https://x.test/r.json?%24%24app_token=abc&a=1"), "https://x.test/r.json?a=1");
   assert.equal(replayKey("https://x.test/r.json?a=1&%24%24app_token=abc"), "https://x.test/r.json?a=1");

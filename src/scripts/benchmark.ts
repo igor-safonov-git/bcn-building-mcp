@@ -16,16 +16,18 @@
 // address you verified (same JSON shape).
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { findListing, ListingFacts, CandidateBuilding, normNumber } from "../findListing.js";
+import { findListing, ListingFacts, CandidateBuilding, normNumber, streetTokens, deaccent } from "../findListing.js";
 import { brier, logLoss, lrKeysOf, type LrKey, type RankBy } from "../bayes.js";
 import { initNodeData } from "../nodeData.js";
 import { geocode } from "../geocode.js";
 import { RealListing, normaliseListing, addListing } from "../groundTruth.js";
 import { existsSync } from "node:fs";
 import { clearMemoryCache } from "../cache.js";
-import { replayStats } from "../replayCache.js";
+import { replayStats, initReplayCache } from "../replayCache.js";
+import { fetchAddresses, resolvePortal } from "../cadastreAddress.js";
+import { bboxAround } from "../geo.js";
 export type { RealListing } from "../groundTruth.js";
-import { parcelFromCoords, coordsFromRef } from "../cadastre.js";
+import { parcelFromCoords, coordsFromRef, queryRef } from "../cadastre.js";
 
 export interface BenchCase {
   id: string;
@@ -230,25 +232,69 @@ export function caseFromListing(l: RealListing, truth: { parcelRef: string; lat:
   };
 }
 
+/** Words the Cadastre often leaves out or abbreviates in a street name. */
+const WEAK_STREET_WORDS = new Set(["GRAN", "GENERAL", "DOCTOR", "MARQUES", "COMTE"]);
+const truthTokens = (address: string) => {
+  const toks = streetTokens(address.replace(/\s+\d+[A-Za-z]?\s*(,.*)?$/, "").replace(/·/g, " "));
+  const strong = toks.filter((t) => !WEAK_STREET_WORDS.has(t));
+  return strong.length ? strong : toks;
+};
+
+/**
+ * The parcel and position of a listing's known address. A wrong truth would silently corrupt the benchmark, so without an explicit
+ * parcel_ref the parcel must be confirmed: the Cadastre address layer has that portal on that street, or else the parcel at the
+ * geocoded point carries that street and number. Otherwise undefined.
+ */
+async function resolveTruth(l: RealListing, number: string | undefined): Promise<{ parcelRef: string; lat: number; lon: number } | undefined> {
+  const given = l.parcelRef?.slice(0, 14).toUpperCase();
+  if (given) {
+    const pos = await coordsFromRef(given);
+    if (pos.lat !== undefined && pos.lon !== undefined) return { parcelRef: given, lat: pos.lat, lon: pos.lon };
+  }
+  if (!l.address || !number) return undefined;
+  const g = await geocode(l.address);
+  if (!g) return undefined;
+  const toks = truthTokens(l.address);
+  // the address service fails for some boxes: the two other confirmations below still apply
+  const points = await fetchAddresses(bboxAround(g.lat, g.lon, 200)).catch(() => []);
+  const hit = resolvePortal(points, toks, number, g);
+  if (hit && (!given || given === hit.parcelRef)) return { parcelRef: hit.parcelRef, lat: hit.lat, lon: hit.lon };
+  const ref = given ?? (await parcelFromCoords(g.lat, g.lon)).ref;
+  if (!ref) return undefined;
+  const at = await coordsFromRef(ref);
+  if (at.lat === undefined || at.lon === undefined) return undefined;
+  const onStreet = (s: string | undefined) => { const text = deaccent(s ?? "").toUpperCase().replace(/[^A-Z0-9]+/g, " "); return toks.every((t) => text.includes(t)); };
+  const registered = Number(deaccent(at.address ?? "").match(/\s(\d+)[A-Z]?\s+BARCELONA/i)?.[1] ?? NaN);
+  const want = Number(number.replace(/\D/g, ""));
+  const ok = { parcelRef: ref, lat: at.lat, lon: at.lon };
+  if (onStreet(at.address) && (registered === want || portalInRange(g.label, registered, want))) return ok;
+  // a building with several entrances is filed under one of them: its unit list names them all
+  const dn = await queryRef(ref);
+  return [...dn.units, ...dn.list].some((u) => onStreet(u.street ?? u.address) && Number(u.portal) === want) ? ok : undefined;
+}
+
+/** Does the geocoder's label ("Carrer de Calàbria 142-144, Barcelona") give one building a number range holding both numbers? Pure. */
+export function portalInRange(label: string, a: number, b: number): boolean {
+  const m = label.match(/\s(\d+)-(\d+)[A-Za-z]?\s*(,|$)/);
+  return !!m && [a, b].every((n) => n >= Number(m[1]) && n <= Number(m[2]));
+}
+
 async function fromListings(file: string, out: string) {
   const parsed = JSON.parse(readFileSync(file, "utf8")) as { listings: RealListing[] } | RealListing[];
   const listings = Array.isArray(parsed) ? parsed : parsed.listings;
   const cases: BenchCase[] = [];
+  const skipped: string[] = [];
   for (const l of listings) {
     try {
-      let ref = l.parcelRef?.slice(0, 14).toUpperCase();
-      let pos: { lat?: number; lon?: number } = {};
-      if (ref) pos = await coordsFromRef(ref);
-      if ((pos.lat === undefined || !ref) && l.address) {
-        const g = await geocode(l.address);
-        if (g) { pos = { lat: g.lat, lon: g.lon }; ref ??= (await parcelFromCoords(g.lat, g.lon)).ref; }
-      }
-      if (!ref || pos.lat === undefined || pos.lon === undefined) { console.warn(`skipped ${l.id}: could not resolve ${l.address ?? l.parcelRef}`); continue; }
-      cases.push(caseFromListing(l, { parcelRef: ref, lat: pos.lat, lon: pos.lon, number: l.address?.match(/(\d+[A-Za-z]?)\s*(?:,|$)/)?.[1] }));
+      const number = l.address?.match(/(\d+[A-Za-z]?)\s*(?:,|$)/)?.[1];
+      const t = await resolveTruth(l, number);
+      if (!t) { skipped.push(`${l.id}: the Cadastre does not confirm ${l.address ?? l.parcelRef}`); continue; }
+      cases.push(caseFromListing(l, { ...t, number }));
     } catch (e) {
-      console.warn(`skipped ${l.id}: ${(e as Error).message}`);
+      skipped.push(`${l.id}: lookup failed: ${(e as Error).message}`);
     }
   }
+  for (const s of skipped) console.warn(`skipped ${s}`);
   writeFileSync(out, JSON.stringify({ description: `Blind cases from ${listings.length} real listings with a verified address (${file}): house number hidden, pin moved 85–110 m unless the portal pin was recorded.`, cases }, null, 2));
   console.log(`wrote ${cases.length} of ${listings.length} cases to ${out}`);
 }
@@ -269,6 +315,7 @@ async function main() {
     return console.log(`${entry.id} saved: ${next.listings.length} listings in ${v.file}`);
   }
   if (v.generate) return generate(Number(v.generate), v.out ?? "fixtures/benchmark.sample.json");
+  if (v["from-listings"]) initReplayCache(process.env);
   if (v["from-listings"]) return fromListings(v["from-listings"], v.out ?? "fixtures/benchmark.real.json");
   initNodeData();
   const file = positionals[0] ?? "fixtures/benchmark.sample.json";
