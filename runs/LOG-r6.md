@@ -75,3 +75,8 @@ Mixed cache; fill pass (all hosts) then clean pass. Clean-pass refused lookups: 
 | | final | 40 | 40 | 16 | 22 | 26 | 31 | 0.4274 | 0 |
 
 Idealista: retrieval up (+6 examined) but ranking down (1 better, 5 worse; two cases 1->miss and 3->miss, 4 of 6 movers new-build). Needs investigation before deploy.
+
+## Closing notes
+- Merged `origin/main` (PR #4, `b50cfb4`: worker reliability / geocoder fixes) into `hillclimb-r6`. One conflict in `src/worker.ts` was resolved so that `parcels-summary.json.gz` loads through PR #4's lazy, `.gz`-first asset loader, and pin searches also load `barris` (the parcel index is only used inside barri outlines). Caveat: the first pin search per isolate parses the 4.1 MB index (~50 ms in Node); measure CPU on Cloudflare before deploying.
+- Added the 47-case Idealista benchmark as `fixtures/idealista.cases.json` and its description as `fixtures/idealista.SUMMARY.md` (used only as an untouched holdout in Round 6).
+- Final kept code: R6-1, R6-2b, R6-3/3b, R6-4. Reverted: R6-2, R6-5, R6-6, R6-7.
