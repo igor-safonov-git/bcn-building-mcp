@@ -59,6 +59,8 @@ export const structureBonus = (yearDiff: number) => (yearDiff === 0 ? EXACT_STRU
 /** A lone residential unit this many times the listing's area (or ≥ UNDIVIDED_MIN_M2 when no area is given) = an undivided building. */
 export const UNDIVIDED_RATIO = 3;
 export const UNDIVIDED_MIN_M2 = 400;
+/** What an undivided building gets in place of the floor / flat-size checks it cannot take: about what a fitting building earns there. */
+export const UNDIVIDED_POINTS = 15;
 /** Most anomalies returned. */
 export const MAX_ANOMALIES = 12;
 /** Plots smaller than this are slivers / courtyards, not building sites. */
@@ -216,7 +218,7 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
     const m2 = Math.max(...flatAreas);
     return {
       year: mode ?? featureYear, residentialFlats: flats.length, excludedUnits: units.length - flats.length, usesRead, floors, topFloor,
-      claimedFloor: claimed, floorExists: "unknown", claimedFlatsM2: [], m2OnFloor: "unknown", points: 0, undivided: true, undividedM2: m2,
+      claimedFloor: claimed, floorExists: "unknown", claimedFlatsM2: [], m2OnFloor: "unknown", points: UNDIVIDED_POINTS, undivided: true, undividedM2: m2,
       reasons: [`Cadastre: ${flats.length === 1 ? "one undivided unit" : "two undivided units"} of ${flatAreas.join(" / ")} m² (no horizontal division) — floor and flat size cannot be checked`],
     };
   }
