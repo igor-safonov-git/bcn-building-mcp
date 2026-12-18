@@ -17,25 +17,34 @@ const keys = (cs: C[]) => cs.map((c) => c.key);
 // 40 parcels beyond 65 m with a better rough score than the near ones
 const far = (year?: number) => Array.from({ length: 40 }, (_, i) => parcel(`far${String(i).padStart(2, "0")}`, 100 + i, 10, year));
 const near = (n: number) => Array.from({ length: n }, (_, i) => parcel(`near${String(i).padStart(2, "0")}`, 5 + i * 3));
+const street = "Carrer de Mallorca";
 
-test("near-pin quota: the closest parcels within 65 m come first, at most 14 and at most 45 % of K", () => {
+test("near-pin quota: the closest parcels within 65 m come first, at most 14 and at most 45 % of K, with a street or new-build", () => {
   const fresh = [...far(), ...near(20).reverse(), parcel("edge", 65), parcel("out", 66)];
-  const picked = keys(pickFresh(fresh, 36, {}, order));
+  for (const f of [{ street }, { newBuild: true }]) {
+    const picked = keys(pickFresh(fresh, 36, f, order));
+    assert.equal(picked.length, 36);
+    assert.deepEqual(picked.slice(0, NEAR_PIN_SLOTS), keys(near(NEAR_PIN_SLOTS))); // by distance
+    assert.equal(picked.filter((k) => k.startsWith("near")).length, NEAR_PIN_SLOTS);
+  }
+  assert.equal(keys(pickFresh(fresh, 10, { street }, order)).filter((k) => k.startsWith("near")).length, 4);
+  assert.deepEqual(keys(pickFresh([...far(), parcel("out", 66), parcel("edge", 65)], 10, { street }, order)).slice(0, 1), ["edge"]);
+});
+
+test("near-pin quota: a coarse search (no street, not new-build / rehab) gets none", () => {
+  const picked = keys(pickFresh([...far(), ...near(20)], 36, {}, order));
   assert.equal(picked.length, 36);
-  assert.deepEqual(picked.slice(0, NEAR_PIN_SLOTS), keys(near(NEAR_PIN_SLOTS))); // by distance
-  assert.equal(picked.filter((k) => k.startsWith("near")).length, NEAR_PIN_SLOTS);
-  assert.equal(keys(pickFresh(fresh, 10, {}, order)).filter((k) => k.startsWith("near")).length, 4);
-  assert.deepEqual(keys(pickFresh([...far(), parcel("out", 66), parcel("edge", 65)], 10, {}, order)).slice(0, 1), ["edge"]);
+  assert.ok(picked.every((k) => k.startsWith("far")));
 });
 
 test("near-pin quota: a snapped pin gets none", () => {
-  const picked = keys(pickFresh([...far(), ...near(5)], 20, {}, order, true));
+  const picked = keys(pickFresh([...far(), ...near(5)], 20, { street }, order, true));
   assert.ok(picked.every((k) => k.startsWith("far")));
 });
 
 test("near-pin quota: exact-year parcels stay ahead for an ordinary listing, not for a new-build one", () => {
   const fresh = [...far(1965), ...near(20)];
-  const ordinary = keys(pickFresh(fresh, 20, { yearBuilt: 1965 }, order));
+  const ordinary = keys(pickFresh(fresh, 20, { yearBuilt: 1965, street }, order));
   assert.ok(ordinary.slice(0, 11).every((k) => k.startsWith("far")));
   assert.deepEqual(ordinary.slice(11), keys(near(9))); // the slots are reserved although exact-year parcels could fill all 20
   assert.deepEqual(keys(pickFresh(fresh, 20, { yearBuilt: 1965, newBuild: true }, order)).slice(0, 9), keys(near(9)));
@@ -43,7 +52,7 @@ test("near-pin quota: exact-year parcels stay ahead for an ordinary listing, not
 
 test("near-pin quota: a known far-year parcel takes no slot in an ordinary listing, but does in a new-build one", () => {
   const fresh = [...far(1965), parcel("old", 10, 0, 1900)];
-  assert.ok(!keys(pickFresh(fresh, 20, { yearBuilt: 1965 }, order)).includes("old"));
+  assert.ok(!keys(pickFresh(fresh, 20, { yearBuilt: 1965, street }, order)).includes("old"));
   assert.equal(keys(pickFresh(fresh, 20, { yearBuilt: 1965, newBuild: true }, order))[0], "old");
 });
 
@@ -80,13 +89,13 @@ test("new-build bypass: an other-use parcel is examined and ranked (and still li
 test("street frontage: comes before closer off-street parcels, nearest entrance first", () => {
   const fresh = [...far(), ...near(20), parcel("streetB", 140), parcel("streetA", 200)];
   const frontage = new Map([["streetB", 90], ["streetA", 30], ["notFresh", 1]]);
-  const picked = keys(pickFresh(fresh, 20, {}, order, false, frontage));
+  const picked = keys(pickFresh(fresh, 20, { street }, order, false, frontage));
   assert.deepEqual(picked.slice(0, 2), ["streetA", "streetB"]);
   assert.deepEqual(picked.slice(2, 10), keys(near(8))); // 45 % of the 18 slots left
   assert.equal(new Set(picked).size, 20);
-  assert.deepEqual(keys(pickFresh(fresh, 1, {}, order, false, frontage)), ["streetA"]);
-  assert.deepEqual(keys(pickFresh(fresh, 2, {}, order, true, frontage)), ["streetA", "streetB"]); // snapped pin
-  assert.deepEqual(pickFresh(fresh, 20, {}, order, false, new Map()), pickFresh(fresh, 20, {}, order));
+  assert.deepEqual(keys(pickFresh(fresh, 1, { street }, order, false, frontage)), ["streetA"]);
+  assert.deepEqual(keys(pickFresh(fresh, 2, { street }, order, true, frontage)), ["streetA", "streetB"]); // snapped pin
+  assert.deepEqual(pickFresh(fresh, 20, { street }, order, false, new Map()), pickFresh(fresh, 20, { street }, order));
 });
 
 test("street frontage + year: exact, then within 5 years, then unknown; far years only for new-build or an energy hit", () => {

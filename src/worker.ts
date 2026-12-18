@@ -7,6 +7,7 @@ import { fetchLayerJson } from "./assetLoader.js";
 import { setLayerData, layersLoaded } from "./layers.js";
 import { setTransitData, transitLoaded } from "./poi.js";
 import { setBarriData, barrisLoaded } from "./barris.js";
+import { setParcelsSummaryData, parcelsSummaryLoaded } from "./parcelsSummary.js";
 import { indexFromEnv, D1Like, R2Like, KvLike } from "./preindex.js";
 import { lrTableWith } from "./bayes.js";
 import { withRequestContext, RequestContext } from "./context.js";
@@ -80,6 +81,7 @@ async function loadLayerAssets(env: Env, origin: string): Promise<number> {
   // another one is still loading must not run without them (each loads for itself; no promise is shared between requests).
   if (!transitLoaded()) setTransitData(await get("transit.json"));
   if (!barrisLoaded()) setBarriData(await get("barris.json"));
+  if (!parcelsSummaryLoaded()) setParcelsSummaryData(await get("parcels-summary.json"));
   if (assetsTried) return requests;
   assetsTried = true;
   const have = layersLoaded();

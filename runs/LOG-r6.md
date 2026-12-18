@@ -27,3 +27,13 @@ Cache mode: `HTTP_CACHE_DIR=/workspace/r5-http-cache HTTP_CACHE_MODE=mixed`.
 - **Habitaclia train (136):** examined **122 → 127 (+5, 93.4%; 96.2% of built parcels!)**, reached **127 → 128 (+1, 94.1%)**, Top-1 **76 → 77 (+1)**, Top-3 **103 → 104 (+1)**, Top-5 112 → 111, Top-10 **116 → 117 (+1)**, MRR **0.6662 → 0.6738 (+0.0076)** (5 better, 4 worse), wrong high 0. Cache: 5288 hits, 12 liveCadastre, 0 liveOther, 12 cacheMissErrors (overpass-api.de).
 - **pisos.com train (71):** examined 46, reached 47, Top-1 29, Top-3 38, Top-5 40, Top-10 42, MRR 0.4731 (0 better, 0 worse), wrong high 0. Cache: 2861 hits, 0 liveCadastre, 0 liveOther, 0 cacheMissErrors.
 - **Decision:** **KEPT** — huge retrieval & MRR jump on Habitaclia (+10 examined over R6-0 baseline, +0.0076 MRR) with 0 regressions on pisos.com and 0 wrong high.
+
+## R6-3 / R6-3b: Static Barcelona parcel-level pre-index (`public-data/parcels-summary.json.gz`) + two-tier retrieval queue + street-aware near-pin quota
+- **Change:**
+  - Built `scripts/build-parcels-summary.mjs` from Catastro INSPIRE ATOM BU `08900` (Barcelona, CC BY 4.0) → `public-data/parcels-summary.json.gz` (1.29 MB gzipped, 69,911 parcels, 69,770 with `floorsAboveGround`, 1e6 coord precision, binary-search query < 0.4 ms).
+  - Created `src/parcelsSummary.ts` and wired into `src/nodeData.ts`, `src/worker.ts`, `Dockerfile`, `README.md`, and `src/listingRadius.ts` (`loadParcels` uses static summary inside Barcelona barri bounds at 0 WFS subrequests; falls back to live WFS outside Barcelona).
+  - Refined Tier-2 pre-fetch ranking (in-barri, distance decay, year ±5, `floorsAboveGround >= floor`, avg flat area fit) and set near-pin <= 65 m quota to 0 on coarse/no-street non-newOrRehab listings (keeping up to 14 slots when `f.street || newOrRehab(f)`).
+- **Tests:** 322/322 pass; `npm run build:worker` succeeds.
+- **Habitaclia train (136):** examined **127 → 128 (+1, 94.1%; 97.0% of 132 built parcels!)**, reached 128, Top-1 77, Top-3 104, Top-5 111, Top-10 117, MRR 0.6738 → 0.6731 (0 better, 2 worse), wrong high 0. Cache: 5081 hits, 10 liveCadastre, 0 liveOther, 13 cacheMissErrors (overpass-api.de).
+- **pisos.com train (71):** examined **46 → 50 (+4, 70.4%)**, reached **47 → 50 (+3)**, Top-1 29 → 27 (two 0.4-pt ties at the 110 m cliff from 1 m ATOM-vs-WFS centroid delta), Top-3 38, Top-5 40, Top-10 42, MRR 0.4731 → 0.4555, wrong high 0. Cache: 2772 hits, 0 liveCadastre, 0 liveOther, 0 cacheMissErrors.
+- **Decision:** **KEPT** — lifts Recall@examined on BOTH portals (+1 Habitaclia to 94.1%, +4 pisos to 70.4%), eliminates live WFS subrequests in Barcelona, and cuts Worker CPU.

@@ -1,11 +1,13 @@
 // Node-only data initialisation (Express server + CLI). NOT imported by the Worker, which loads the same data from its bindings.
 //  - transit.json[.gz] (metro/rail exits for walking-time clues) from DATA_DIR or ./public-data
+//  - barris.json[.gz] and parcels-summary.json[.gz] (static Barcelona building index) from the same places
 //  - PREINDEX_DIR: a directory holding the same shard layout as the R2 bucket (icaen/<postcode>.json.gz, bu/<tile>.json.gz)
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { setTransitData, transitLoaded } from "./poi.js";
 import { setBarriData, barrisLoaded } from "./barris.js";
+import { setParcelsSummaryData, parcelsSummaryLoaded } from "./parcelsSummary.js";
 import { setPreIndex, shardIndex, ShardReader } from "./preindex.js";
 import { applyLrOverrides } from "./bayes.js";
 import { initReplayCache } from "./replayCache.js";
@@ -29,6 +31,8 @@ export function initNodeData(env: Record<string, string | undefined> = process.e
   done = true;
   for (const dir of [env.DATA_DIR ?? join(process.cwd(), "data"), join(process.cwd(), "public-data")])
     if (!barrisLoaded()) setBarriData(readJson(join(dir, "barris.json")) ?? readJson(join(dir, "barris.json.gz")));
+  for (const dir of [env.DATA_DIR ?? join(process.cwd(), "data"), join(process.cwd(), "public-data")])
+    if (!parcelsSummaryLoaded()) setParcelsSummaryData(readJson(join(dir, "parcels-summary.json")) ?? readJson(join(dir, "parcels-summary.json.gz")));
   if (!transitLoaded()) {
     for (const dir of [env.DATA_DIR ?? join(process.cwd(), "data"), join(process.cwd(), "public-data")])
       for (const name of ["transit.json", "transit.json.gz"]) {

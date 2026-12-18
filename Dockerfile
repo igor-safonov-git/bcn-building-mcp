@@ -10,6 +10,8 @@ RUN mkdir -p data && (node dist/scripts/prepare-data.js || echo "prepare-data fa
 COPY public-data/transit.json.gz ./data/transit.json.gz
 # Barcelona barri polygons for the listing's neighbourhood
 COPY public-data/barris.json.gz ./data/barris.json.gz
+# Static Barcelona building index (radius mode without live Cadastre map requests)
+COPY public-data/parcels-summary.json.gz ./data/parcels-summary.json.gz
 RUN npm prune --omit=dev
 
 FROM node:22-slim
