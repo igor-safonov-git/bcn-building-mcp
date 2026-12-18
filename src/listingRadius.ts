@@ -23,7 +23,7 @@ import { bboxAround, tileBBox, distanceM, distToBBox } from "./geo.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, yearPoints, floorCode, usableArea, builtArea,
   numberAllowed, streetTokens, deaccent, buildWhere, houseNumber, DEFAULT_RADIUS_M, MAX_RADIUS_M,
-  computeRarity, rarityScope, applyRarity, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
+  computeRarity, rarityScope, applyRarity, capSharedExactPair, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
 import { namesStreet } from "./streetMention.js";
@@ -746,6 +746,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     if (cand) out.push(cand);
   }
   applyRarity(out, computeRarity(certs, { ...f, radiusM: radius }, rarityScope({ ...f, radiusM: radius }, "radius")));
+  capSharedExactPair(out, certs, f);
   out.sort((a, b) => b.bestScore - a.bestScore || (a.energyDeviation ?? 0) - (b.energyDeviation ?? 0) || cmpDist(a.distanceM, b.distanceM) || (a.parcelRef ?? a.number).localeCompare(b.parcelRef ?? b.number));
   await addVacantPlots(ctx);
   const anomalyList = sortAnomalies([...anomalies.values()], !!f.newBuild);

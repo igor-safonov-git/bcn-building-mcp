@@ -605,6 +605,27 @@ export function applyRarity(buildings: CandidateBuilding[], rarity: Rarity | und
   return sortBuildings(buildings);
 }
 
+/**
+ * An exact kWh/m² + CO₂ pair identifies a building only if no other building in the search scope registered the same pair —
+ * at the precision the listing shows it: portals drop decimals, so a whole-number figure stands for any certificate under one
+ * unit away, and which of those happens to lie within ±0.05 says nothing. When two or more buildings share the pair, none of
+ * them may stay `high`. Call after applyRarity. Mutates `buildings`.
+ */
+export function capSharedExactPair(buildings: CandidateBuilding[], certs: EnergyCert[], f: ListingFacts): CandidateBuilding[] {
+  const { energyKwhM2: kwh, co2KgM2: co2 } = f;
+  if (kwh === undefined || co2 === undefined) return buildings;
+  const same = (listed: number, cert?: number) =>
+    cert !== undefined && (Math.abs(cert - listed) <= 0.05 || (Number.isInteger(listed) && Math.abs(cert - listed) < 1));
+  const keys = new Set(certs.filter((c) => same(kwh, c.energyKwhM2) && same(co2, c.co2KgM2) && numberAllowed(houseNumber(c), f)).map(rarityKey));
+  if (keys.size < 2) return buildings;
+  for (const b of buildings) {
+    if (b.confidence !== "high" || !keys.has(b.parcelRef ?? `#${b.address ?? "?"}`)) continue;
+    b.confidence = "medium";
+    b.confidenceWhy = `${keys.size} buildings in the search scope have a certificate with these kWh/m² and CO₂ figures`;
+  }
+  return buildings;
+}
+
 // ---------- energy figures nobody has ----------
 /**
  * Listing figures that match no certificate anywhere in the town are wrong (rounded, estimated, made up): scoring them
@@ -844,6 +865,7 @@ async function findByStreet(f: ListingFacts, topBuildings: number, crossCheck: n
   ranked = applyCadastreYears(ranked, f, years);
   const rarity = computeRarity(certs, f, rarityScope(f, "street"));
   ranked = applyRarity(ranked, rarity);
+  capSharedExactPair(ranked, certs, f);
   await breakTies(ranked, f, budget, warnings);
   ranked = ranked.slice(0, topBuildings);
   ranked.forEach((b) => delete (b as { _all?: unknown })._all);

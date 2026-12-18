@@ -10,7 +10,7 @@ import { distanceM } from "./geo.js";
 import { cadastreAddressesOf } from "./addresses.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, houseNumber,
-  computeRarity, rarityScope, applyRarity, energyDeviation, compareBuildings,
+  computeRarity, rarityScope, applyRarity, capSharedExactPair, energyDeviation, compareBuildings,
 } from "./findListing.js";
 import { analyseParcel } from "./listingRadius.js";
 
@@ -175,6 +175,7 @@ export async function findByValue(f: ListingFacts, topBuildings: number, budget:
   if (budget.refused) warnings.push(`${budget.refused} request(s) were refused by the subrequest budget; results may be incomplete.`);
   // enrichWithCadastre rebuilt scores/reasons for verified buildings -> apply rarity again to those only (others still hold the first pass).
   applyRarity(toVerify.filter((b) => b.cadastre), rarity);
+  capSharedExactPair(ranked, certs, f);
   const final = ranked.sort(compareBuildings).slice(0, topBuildings);
   final.forEach((b) => { withLinks(b); pinDistance(f, b); delete b._all; });
   if (certs.length && !final.length)
