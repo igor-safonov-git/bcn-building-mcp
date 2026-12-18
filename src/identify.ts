@@ -6,9 +6,9 @@
 // cache — and returns one result. HOW a pass runs is injected, because that is what decides the subrequest budget:
 //   - in-process (Node, CLI, or a Worker whose plan allows more subrequests): every pass gets a fresh Budget;
 //   - through a service binding to the Worker itself: every pass is its own invocation with its own 50 subrequests.
-import { CandidateBuilding, ListingFacts, compareBuildings } from "./findListing.js";
+import { CandidateBuilding, ListingFacts, compareBuildings, roundScore } from "./findListing.js";
 import { annotateBayes, annotateAbsolute, rankByFromEnv, type RankBy } from "./bayes.js";
-import { scopeOf } from "./postProcess.js";
+import { scopeOf, roundScores } from "./postProcess.js";
 
 /** What a pass returns: a find_listing_building result (radius mode carries coverage + pagination). */
 export interface PassResult {
@@ -98,7 +98,7 @@ export async function sweepListing(facts: ListingFacts, run: PassRunner, opts: S
     const fresh = refs.filter((x) => !seen.has(x));
     for (const x of refs) seen.add(x);
     const leader = [...best.values()].sort(compareBuildings)[0];
-    perPass.push({ examined: r.coverage?.examined ?? refs.length, newlyExamined: fresh.length, subrequestsUsed: r.subrequestsUsed, topScore: leader?.bestScore });
+    perPass.push({ examined: r.coverage?.examined ?? refs.length, newlyExamined: fresh.length, subrequestsUsed: r.subrequestsUsed, topScore: leader && roundScore(leader.bestScore) });
     if (!r.pagination) { stoppedBecause = "not_paginated"; break; }
     if (opts.stopAtHigh !== false && leader?.confidence === "high") { stoppedBecause = "high_confidence"; break; }
     if (!r.pagination.hasMore) { stoppedBecause = "complete"; break; }
@@ -110,6 +110,7 @@ export async function sweepListing(facts: ListingFacts, run: PassRunner, opts: S
 
   // One ranking over everything seen. Partial-coverage warnings of the single passes are replaced by one statement.
   const rankBy = opts.rankBy ?? rankByFromEnv();
+  roundScores([...best.values()]); // passes may come from anywhere (another invocation)
   let candidates = [...best.values()].sort(compareBuildings);
   if (rankBy === "logodds") annotateBayes(candidates, { rankBy });
   candidates = candidates.slice(0, top);
@@ -121,7 +122,7 @@ export async function sweepListing(facts: ListingFacts, run: PassRunner, opts: S
     ? { ...last.coverage, filtered, excluded: 0, examined: Math.min(seen.size, filtered), unexamined: complete ? 0 : Math.max(0, filtered - seen.size), partial: !complete, complete, remaining: complete ? 0 : Math.max(0, filtered - seen.size) }
     : last.coverage;
   const merged = { ...last, candidates, coverage };
-  const calibration = annotateAbsolute(candidates, scopeOf(merged, facts.newBuild));
+  const calibration = annotateAbsolute(candidates, scopeOf(merged, facts.newBuild), { rankBy });
   const sweep: SweepSummary = { passes: perPass.length, stoppedBecause, perPass, parcelsExamined: examined, complete, how: opts.how ?? "in-process" };
   const kept = warnings.filter((w) => !/^Partial coverage: examined/.test(w));
   if (!complete && stoppedBecause !== "high_confidence" && last.pagination)

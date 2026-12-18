@@ -414,12 +414,12 @@ test("Worker: loads transit.json.gz from ASSETS and prefers bound D1, still answ
   const body = (m: unknown) => new Request("https://w.example/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify(m) });
   const init = await worker.fetch(body({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "t", version: "1" } } }), { ASSETS: assets, ICAEN_DB: db } as never);
   assert.equal(init.status, 200);
-  assert.equal(transitLoaded(), true);
-  assert.ok(resolvePoi("Verdaguer").length > 0);
+  assert.equal(transitLoaded(), false); // assets are loaded only by the tools that read them
   install({});
-  const call = await worker.fetch(body({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "find_listing_building", arguments: { cert_number: "IDX000001" } } }), { ASSETS: assets, ICAEN_DB: db } as never);
+  const call = await worker.fetch(body({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "find_listing_building", arguments: { cert_number: "IDX000001", description: "2 min from Verdaguer" } } }), { ASSETS: assets, ICAEN_DB: db } as never);
   assert.equal(call.status, 200);
   assert.doesNotMatch(await call.text(), /"isError":true/);
+  assert.ok(resolvePoi("Verdaguer").length > 0);
   assert.ok(log.some((l) => /num_cas = \?/.test(l.sql)));
   assert.equal(callsTo("analisi.transparenciacatalunya"), 0);
   assert.equal((await worker.fetch(new Request("https://w.example/health"), {} as never)).status, 200);
@@ -547,8 +547,9 @@ test("Worker: a request arriving while the assets are still loading also waits f
       },
     },
   };
+  install({});
   const call = () =>
-    worker.fetch(new Request("https://x.example/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) }), env);
+    worker.fetch(new Request("https://x.example/internal/find", { method: "POST", body: JSON.stringify({ facts: { certNumber: "NOPE0000", description: "2 min from Verdaguer" } }) }), env);
   const first = call();
   await call().then(() => assert.equal(transitLoaded(), true));
   await first;

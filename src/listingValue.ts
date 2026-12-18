@@ -10,7 +10,7 @@ import { distanceM } from "./geo.js";
 import { cadastreAddressesOf } from "./addresses.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, houseNumber,
-  computeRarity, rarityScope, applyRarity, capSharedExactPair, energyDeviation, compareBuildings,
+  computeRarity, rarityScope, applyRarity, capSharedExactPair, roundScore, energyDeviation, compareBuildings,
 } from "./findListing.js";
 import { analyseParcel } from "./listingRadius.js";
 
@@ -35,7 +35,7 @@ function enrichWithCadastre(b: Built, f: ListingFacts, units: Parameters<typeof 
   const parcelSig: Signals = { floorExists: an.floorExists, m2OnFloor: an.m2OnFloor };
   const conf = confidenceFor(all[0]?.signals, parcelSig, f);
   b.matches = all.slice(0, 3);
-  b.bestScore = (all[0]?.score ?? 0) + an.points;
+  b.bestScore = roundScore((all[0]?.score ?? 0) + an.points);
   b.score = b.bestScore;
   b.reasons = [...new Set([...(all[0]?.reasons ?? []), ...an.reasons])];
   b.confidence = conf.confidence;
