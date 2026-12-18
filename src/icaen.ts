@@ -13,6 +13,11 @@ export interface EnergyCert {
   address?: string;
   floor?: string;
   door?: string;
+  stair?: string;
+  /** Date the certificate entered the register (data_entrada), ISO yyyy-mm-dd. */
+  registeredAt?: string;
+  /** motiu_de_la_certificacio: why it was issued (sale, rental, new build, ...). */
+  reason?: string;
   municipality?: string;
   postalCode?: string;
   cadastralRef?: string;
@@ -57,6 +62,9 @@ export function mapRow(r: Record<string, unknown>): EnergyCert {
     address: [str(r.adre_a), str(r.numero)].filter(Boolean).join(" ") || undefined,
     floor: str(r.pis),
     door: str(r.porta),
+    stair: str(r.escala),
+    registeredAt: str(r.data_entrada)?.slice(0, 10),
+    reason: str(r.motiu_de_la_certificacio),
     municipality: str(r.poblacio),
     postalCode: str(r.codi_postal),
     cadastralRef: str(r.referencia_cadastral),
@@ -140,6 +148,7 @@ const SCORING_COLUMNS = [
   "emissions_de_co2", "latitud", "longitud",
   "energia_calefacci", "emissions_calefacci", "energia_acs", "emissions_acs", "solar_termica", "solar_fotovoltaica", "sistema_biomassa", "energia_geotermica",
   "informe_ins_tecnica_edifici",
+  "escala", "data_entrada", "motiu_de_la_certificacio",
 ].join(",");
 
 export interface RadiusCerts {
@@ -296,4 +305,37 @@ export async function certsByValue(q: ValueQuery, opts: { budget?: Budget; pageS
   }
   const { rows, truncated, requests } = await fetchPages(where, opts.budget, opts.pageSize ?? 5000, opts.maxPages ?? 2);
   return { certs: rows.map(mapRow).filter(isResidential), truncated, requests };
+}
+
+// ---------- certificate housekeeping ----------
+/**
+ * A certificate filed for the whole building (14-character parcel reference, no floor): its area is the building's, so it must
+ * not be compared with one flat's m² or floor. Its energy figures still count (new blocks are often advertised with them).
+ */
+export const isWholeBuildingCert = (c: EnergyCert) => !c.floor && !c.door && (c.cadastralRef?.replace(/\s/g, "").length ?? 20) <= 14;
+
+/**
+ * One certificate per unit: a flat re-certified (or entered twice, "7è 2a" and "7 2" two days apart) keeps only its newest row.
+ * Units are told apart by the 20-character cadastral reference; rows without one are all kept. Order is preserved. Pure.
+ */
+export function latestPerUnit<T extends { cert: EnergyCert }>(rows: T[]): T[] {
+  const best = new Map<string, T>();
+  for (const r of rows) {
+    const ref = r.cert.cadastralRef?.replace(/\s/g, "").toUpperCase();
+    if (!ref || ref.length < 18) continue;
+    const have = best.get(ref);
+    if (!have || (r.cert.registeredAt ?? "") > (have.cert.registeredAt ?? "")) best.set(ref, r);
+  }
+  return rows.filter((r) => {
+    const ref = r.cert.cadastralRef?.replace(/\s/g, "").toUpperCase();
+    return !ref || ref.length < 18 || best.get(ref) === r;
+  });
+}
+
+/** Days from the certificate's registration to the listing date (today when the listing date is unknown). Pure given `now`. */
+export function daysBeforeListing(registeredAt: string | undefined, listedDate: string | undefined, now = Date.now()): number | undefined {
+  const reg = registeredAt ? Date.parse(registeredAt) : NaN;
+  if (!Number.isFinite(reg)) return undefined;
+  const ref = listedDate ? Date.parse(listedDate) : now;
+  return Number.isFinite(ref) ? Math.round((ref - reg) / 86_400_000) : undefined;
 }

@@ -1,7 +1,7 @@
 {
   "name": "bcn-building-mcp",
   "version": "0.2.0",
-  "description": "MCP server: screen Catalan/Barcelona buildings by address — Cadastre build year, ICAEN energy certificates, build-era risk flags, asbestos-map link",
+  "description": "MCP server: screen Catalan/Barcelona buildings by address \u2014 Cadastre build year, ICAEN energy certificates, build-era risk flags, asbestos-map link",
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
@@ -15,7 +15,9 @@
     "build:transit": "tsc && node dist/scripts/build-transit.js",
     "index:icaen": "tsc && node dist/scripts/index-icaen.js",
     "index:cadastre": "tsc && node dist/scripts/index-cadastre.js",
-    "benchmark": "tsc && node dist/scripts/benchmark.js"
+    "benchmark": "tsc && node dist/scripts/benchmark.js",
+    "index:units": "tsc && node dist/scripts/index-units.js",
+    "fit:lr": "tsc && node dist/scripts/fit-lr.js"
   },
   "engines": {
     "node": ">=20"

@@ -51,6 +51,14 @@ export function floorClues(parameter: string | undefined, description: string | 
   };
 }
 
+/**
+ * "Obra nueva", "nueva construcción", "promoción de obra nueva", "rehabilitación integral", "new development"… on de-accented
+ * lower-case text. "A estrenar" alone is not enough: agencies also write it for a refurbished flat. Undefined when not stated.
+ */
+export function isNewBuildText(t: string): true | undefined {
+  return /\b(obra nueva|obra nova|nueva construccion|nova construccio|nueva promocion|nova promocio|promocion de (viviendas|pisos)|promocio d['’]habitatges|sobre plano|sobre planol|new[- ]build|new development|newly built|rehabilitacion integral|rehabilitacio integral|edificio (totalmente|completamente|integramente) rehabilitado|finca (totalmente|completamente|integramente) rehabilitada|edifici totalment rehabilitat)\b/.test(t) ? true : undefined;
+}
+
 export function withTextClues(f: ListingFacts): ListingFacts {
   const d = f.description?.trim();
   if (!d) return f;
@@ -60,6 +68,7 @@ export function withTextClues(f: ListingFacts): ListingFacts {
     hasElevator: f.hasElevator ?? flag(t, /\b(con ascensor|amb ascensor|ascensor|elevator|lift)\b/, /\b(sin ascensor|sense ascensor|ni ascensor|no (tiene|hay|dispone de|cuenta con|te|hi ha) ascensor|no disposa d['’]ascensor|no elevator|no lift|without (an )?(elevator|lift))\b/),
     hasTerrace: f.hasTerrace ?? flag(t, /\b(terraza|terrassa|terrace|balcon grande|azotea)\b/),
     isDuplex: f.isDuplex ?? flag(t, /\b(duplex|duplex)\b/),
+    newBuild: f.newBuild ?? isNewBuildText(t),
     floor: f.floor ?? floorFromText(d),
     ...(floorClues(f.floor, d)?.conflict ? { altFloor: floorClues(f.floor, d)!.description } : {}),
   };

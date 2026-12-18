@@ -110,6 +110,48 @@ Bind in `wrangler.toml` (see the commented block): `ICAEN_DB` (D1), `INDEX_BUCKE
 
 `npm run build:worker` (esbuild → `worker-build/index.js`, `index.min.js`, `meta.json`; Node builtins stay external for `nodejs_compat`; the `ASSETS` binding is preserved). `npx wrangler deploy --dry-run` validates it.
 
+## Blind-test improvements (v0.4)
+
+Nine changes after the blind address-identification test (2 of 5 found). Tests: `src/test/improvements.test.ts`.
+
+| # | Change | Where |
+|---|---|---|
+| 1 | The "year + floor + flat size" bonus is graded by year distance (15 / 12 / 8 for ±0 / ±2 / ±5) instead of exact-year only: agencies misstate the year by 2–5 years | `structureBonus` in `listingRadius.ts` |
+| 2 | A building the Cadastre lists as one huge residential unit (no horizontal division) is flagged `undivided`: no floor / size penalty, kept by the pre-filter | `analyseParcel`, `roughParcel` |
+| 3 | Parcels the scoring cannot judge are returned under `anomalies` (kinds `undivided`, `prefilter`, `non_residential`, `no_building`) instead of being dropped silently | `findByRadius` |
+| 4 | New-build listings (`new_build`, or "obra nueva" / "rehabilitación integral" in `description`): the year pre-filter is off and plots with no building are fetched from the INSPIRE parcel layer (`wfsCP`, or the `cp/` index) | `fetchVacantPlots` in `cadastre.ts` |
+| 5 | Paginated searches return one merged ranking: parcels in `exclude_refs` whose unit list is still cached are re-scored for free (`pagination.mergedFromEarlierPages`, `pagination.rankingScope`) | `findByRadius` |
+| 6 | Pre-index: unit lists per city block (`units/<block>.json.gz`, `npm run index:units`), real floor counts from the building parts, empty plots (`cp/`) | `preindex.ts`, `scripts/index-*.ts` |
+| 7 | ICAEN `data_entrada`: a certificate registered within a year before the listing (`listed_date`, default today) is weak support; a flat certified twice counts once; whole-building certificates are not compared with the flat's area / floor | `icaen.ts`, `scoreCert` |
+| 8 | Benchmark from real listings (`--from-listings`), per-category results, top-3, truths found under `anomalies`, evidence dump (`--dump`) | `scripts/benchmark.ts` |
+| 9 | Likelihood ratios can be fitted (`npm run fit:lr`: counts + hill climb, k-fold check) and the list can be ordered by the evidence (`RANK_BY=logodds`) — off by default | `scripts/fit-lr.ts`, `bayes.ts` |
+
+### Benchmark and fitting
+
+```bash
+# 1. listings with a known address -> blind cases (resolves the parcel, hides the number, moves the pin 85–110 m)
+node dist/scripts/benchmark.js --from-listings fixtures/listings.real.json --out fixtures/benchmark.real.json
+# 2. run it, recording every candidate's evidence (network; ≈ 45 requests per case)
+node dist/scripts/benchmark.js fixtures/benchmark.real.json --dump bench.dump.json
+# 3. fit offline (seconds, no network); prints defaults vs fitted vs held-out
+npm run fit:lr -- bench.dump.json --out lr.fitted.json
+# 4. compare, then deploy only if the held-out result beats the defaults
+LR_TABLE_FILE=lr.fitted.json node dist/scripts/benchmark.js fixtures/benchmark.real.json --rank logodds
+```
+
+`fixtures/listings.real.json` holds the five listings of the blind test; add your own in the same shape (`pin` = the portal's own pin when you recorded it). The fitter refuses to trust fewer than 30 cases with the true building among the candidates. In the Worker, set `LR_TABLE_JSON` (the `lr` object of the fitted file) and `RANK_BY=logodds`.
+
+### Unit-list index
+
+```bash
+npm run index:cadastre -- --out index-out          # buildings (+ floors), empty plots
+npm run index:units -- --index index-out --limit 2000   # resumable crawl of Consulta_DNPRC; ≈ 70 000 parcels for Barcelona
+```
+
+Upload `index-out/units/` and `index-out/cp/` next to `bu/` (R2, or `public-data/index/` with `INDEX_ASSETS=1`). A parcel missing from the index is still asked live. D1 users: `bu_parcels` gained `floors_above_ground` and `icaen_certs` gained `escala`, `data_entrada`, `motiu_de_la_certificacio` — recreate the tables from the new `schema.sql`.
+
+Not verified against the live services from the development sandbox (no network there): the `index:units` crawl and the ATOM file names inside the Cadastre zips (`*.buildingpart.gml`, `*.cadastralparcel.gml`). The `wfsCP` request and the three ICAEN columns were checked by hand on 2026-12-18.
+
 ## Cross-portal, spatial, view and pin-quality signals
 
 All optional inputs of `find_listing_building`; without them the ranking behaves as before. Each adds `evidence` with a likelihood ratio. The ratios and thresholds are expert priors, **not fitted on ground truth**.

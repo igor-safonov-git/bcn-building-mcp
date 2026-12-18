@@ -25,3 +25,5 @@ binding = "CF_VERSION_METADATA"
 #
 # [vars]
 # INDEX_ASSETS = "1"   # read index/ shards from the static assets as well
+# LR_TABLE_JSON = '{"floorMatch": 6.2}'   # fitted likelihood ratios (`npm run fit:lr`), replacing the defaults in bayes.ts
+# RANK_BY = "logodds"                     # order candidates by the evidence log-odds instead of the points score

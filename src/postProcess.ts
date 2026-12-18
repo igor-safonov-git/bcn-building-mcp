@@ -2,7 +2,7 @@
 // subrequests to hold back) and what to apply after the open-data enrichment (leaked address, named places, views, fee).
 import { Budget } from "./http.js";
 import { CandidateBuilding, ListingFacts, compareBuildings, setExtraEvidence, streetTokens, houseNumber } from "./findListing.js";
-import { annotateBayes, ev, scoringNote } from "./bayes.js";
+import { annotateBayes, ev, scoringNote, type RankBy } from "./bayes.js";
 import { matchCrossPortal, CrossPortalResult, PortalListing, sameStreet, addressOf } from "./crossPortal.js";
 import { inspectMetadata, applyCommunityFee } from "./portalMetadata.js";
 import { extractPlaces, applySpatial, shadowedByAmenity, coreName, NamedPlace, SpatialMap } from "./spatialLikelihood.js";
@@ -112,7 +112,7 @@ export function describeTie(cands: CandidateBuilding[]) {
 }
 
 export async function finish<R extends { candidates: CandidateBuilding[]; warnings: string[]; subrequestsUsed: number; enrichment?: { poiConstraints: PoiConstraint[] } }>(
-  r: R, p: Prepared, budget: Budget, top: number, opts: { certNumber?: boolean; enrich?: boolean },
+  r: R, p: Prepared, budget: Budget, top: number, opts: { certNumber?: boolean; enrich?: boolean; rankBy?: RankBy },
 ) {
   const f = p.facts;
   const extra: Extras = {};
@@ -143,18 +143,22 @@ export async function finish<R extends { candidates: CandidateBuilding[]; warnin
     if (visual.candidatesElevationChecked || hasViewCues(visual.cues)) extra.visual = visual;
   }
   r.candidates.sort(compareBuildings);
-  const tie = describeTie(r.candidates);
+  const byEvidence = opts.rankBy === "logodds";
+  // Evidence ranking has to order the whole list before it is cut to `top`.
+  if (byEvidence) annotateBayes(r.candidates, { certNumber: opts.certNumber, rankBy: "logodds" });
+  const tie = byEvidence ? undefined : describeTie(r.candidates);
   r.candidates = r.candidates.slice(0, top);
   for (const b of r.candidates) {
     b.addresses = mergeAddresses([b.address], b.cadastreAddresses, b.icaenAddresses);
     if (p.floorClues?.conflict && b.confidenceWhy && !b.confidenceWhy.includes("floor conflict")) b.confidenceWhy += "; floor conflict between the floor parameter and the description";
   }
-  annotateBayes(r.candidates, { certNumber: opts.certNumber });
+  annotateBayes(r.candidates, { certNumber: opts.certNumber, rankBy: opts.rankBy });
   r.subrequestsUsed = budget.used;
   const coverage = (r as { coverage?: Parameters<typeof scoringNote>[0] }).coverage;
   return Object.assign(r, extra, {
     ...(p.floorClues ? { floorClues: p.floorClues } : {}),
     ...(tie ? { tie } : {}),
     scoringNote: tie ? `${scoringNote(coverage)} ${tie.note}` : scoringNote(coverage),
+    ...(byEvidence ? { rankedBy: "logodds", rankedByNote: "RANK_BY=logodds: candidates are ordered by logOdds (Σ ln LR of the evidence) and relativeShare is its softmax; `score` is reported but does not decide the order." } : {}),
   });
 }

@@ -10,7 +10,7 @@
 // This module is runtime-agnostic: no Node-only globals, so it can ship in the Worker bundle.
 import type { Budget } from "./http.js";
 import type { BBox } from "./geo.js";
-import type { ParcelFeature } from "./cadastre.js";
+import type { ParcelFeature, VacantPlot, CadastreUnit } from "./cadastre.js";
 
 export type CertRow = Record<string, unknown>;
 export interface ValueRanges {
@@ -27,7 +27,23 @@ export interface PreIndex {
   certRowsByValue?(q: ValueRanges, budget?: Budget): Promise<{ rows: CertRow[]; truncated: boolean } | undefined>;
   /** Cadastre buildings whose envelope intersects the bbox; undefined = tiles not indexed (fall back to the live WFS). */
   buildingsInBBox?(b: BBox, budget?: Budget): Promise<ParcelFeature[] | undefined>;
+  /** Consulta_DNPRC answer (every unit with floor, use, m², year) of one 14-char parcel; undefined = not indexed (go live). */
+  unitList?(parcelRef: string, budget?: Budget): Promise<UnitList | undefined>;
+  /** Parcels with no building inside the bbox; undefined = not indexed here (fall back to the live WFS). */
+  vacantPlotsInBBox?(b: BBox, budget?: Budget): Promise<VacantPlot[] | undefined>;
 }
+
+/** Same shape as cadastre.parseDnprc returns. */
+export interface UnitList { units: CadastreUnit[]; list: CadastreUnit[]; errors: string[] }
+
+/**
+ * Unit lists are sharded by city block: the first 5 characters of a parcel reference are its block (manzana), so the ≈ 60 parcels
+ * of a 180 m circle live in ≈ 10–20 shards instead of 60 live requests. `units/<block>.json.gz` = { [parcelRef]: CadastreUnit[] }.
+ */
+export const unitShardKey = (parcelRef: string) => `units/${parcelRef.slice(0, 5).toUpperCase()}.json.gz`;
+/** `cp/<latIdx>_<lonIdx>.json.gz` = VacantPlot[] (plots with no building), same 0.01° tiles as the buildings. */
+export const plotTileKey = (lat: number, lon: number) => `cp/${Math.floor(lat * 100)}_${Math.floor(lon * 100)}.json.gz`;
+export const CP_MANIFEST = "cp/_manifest.json";
 
 let current: PreIndex | undefined;
 export const setPreIndex = (p: PreIndex | undefined) => { current = p; };
@@ -70,6 +86,9 @@ const intersects = (e: BBox | undefined, b: BBox) => !!e && e.south <= b.north &
 export function shardIndex(read: ShardReader, opts: { municipality?: string; bu?: boolean; remote?: boolean } = {}): PreIndex {
   const covered = normMunicipality(opts.municipality ?? "Barcelona");
   let manifest: Promise<BuManifest | undefined> | undefined;
+  let plotManifest: Promise<BuManifest | undefined> | undefined;
+  // block shards already read by this isolate: the parcels of one block are asked for one after another
+  const unitShards = new Map<string, Promise<Record<string, CadastreUnit[]> | undefined>>();
   // R2 / asset reads are subrequests too: charge them (a local directory is free)
   const get = (key: string, budget?: Budget) => {
     if (opts.remote) budget?.take();
@@ -107,6 +126,33 @@ export function shardIndex(read: ShardReader, opts: { municipality?: string; bu?
         for (const f of shard as ParcelFeature[]) if (intersects(f.envelope, b)) out.set(f.parcelRef, f);
       }
       return [...out.values()];
+    },
+    async unitList(parcelRef, budget) {
+      const ref = parcelRef.toUpperCase().slice(0, 14);
+      const key = unitShardKey(ref);
+      if (!unitShards.has(key)) {
+        unitShards.set(key, get(key, budget).then((s) => (s && typeof s === "object" && !Array.isArray(s) ? (s as Record<string, CadastreUnit[]>) : undefined)).catch(() => undefined));
+        if (unitShards.size > 400) unitShards.delete(unitShards.keys().next().value as string);
+      }
+      const units = (await unitShards.get(key))?.[ref];
+      return Array.isArray(units) && units.length ? { units, list: [], errors: [] } : undefined; // not indexed = ask the live Cadastre
+    },
+    async vacantPlotsInBBox(b, budget) {
+      plotManifest ??= get(CP_MANIFEST, budget).then((m) => (isManifest(m) ? m : undefined)).catch(() => undefined);
+      const man = await plotManifest;
+      // Without a manifest there is no telling an empty tile from an unindexed one.
+      if (!man || !(b.south >= man.bounds.south && b.north <= man.bounds.north && b.west >= man.bounds.west && b.east <= man.bounds.east)) return undefined;
+      const have = new Set(man.tiles);
+      const out: VacantPlot[] = [];
+      for (let la = Math.floor(b.south * 100); la <= Math.floor(b.north * 100); la++)
+        for (let lo = Math.floor(b.west * 100); lo <= Math.floor(b.east * 100); lo++) {
+          const key = `cp/${la}_${lo}.json.gz`;
+          if (!have.has(key)) continue;
+          const shard = await get(key, budget);
+          if (!Array.isArray(shard)) return undefined;
+          for (const p of shard as VacantPlot[]) if (p.lat >= b.south && p.lat <= b.north && p.lon >= b.west && p.lon <= b.east) out.push(p);
+        }
+      return out;
     },
   };
 }
@@ -178,6 +224,7 @@ export function d1Index(db: D1Like, opts: { municipality?: string } = {}): PreIn
         envelope: { south: Number(r.south), west: Number(r.west), north: Number(r.north), east: Number(r.east) },
         lat: Number(r.lat),
         lon: Number(r.lon),
+        ...(r.floors_above_ground == null ? {} : { floorsAboveGround: Number(r.floors_above_ground) }),
       }));
     },
   };
@@ -204,6 +251,8 @@ export function chainIndexes(...list: (PreIndex | undefined)[]): PreIndex | unde
     certRowsByNumber: (n, b) => first((i) => i.certRowsByNumber, n, b),
     certRowsByValue: (q, b) => first((i) => i.certRowsByValue, q, b),
     buildingsInBBox: (bb, b) => first((i) => i.buildingsInBBox, bb, b),
+    unitList: (ref, b) => first((i) => i.unitList, ref, b),
+    vacantPlotsInBBox: (bb, b) => first((i) => i.vacantPlotsInBBox, bb, b),
   };
 }
 

@@ -21,6 +21,7 @@ export const ICAEN_COLUMNS = [
   "cost_anual_aproximat_d_energia", "valor_aillaments", "valor_finestres", "informe_ins_tecnica_edifici", "normativa_construcci", "tipus_tramit",
   "energia_calefacci", "emissions_calefacci", "energia_acs", "emissions_acs", "solar_termica", "solar_fotovoltaica", "sistema_biomassa", "energia_geotermica",
   "latitud", "longitud",
+  "escala", "data_entrada", "motiu_de_la_certificacio",
 ] as const;
 
 const REAL = new Set(["energia_prim_ria_no_renovable", "emissions_de_co2", "latitud", "longitud", "metres_cadastre", "cost_anual_aproximat_d_energia", "valor_aillaments", "valor_finestres", "energia_calefacci", "emissions_calefacci", "energia_acs", "emissions_acs"]);
@@ -37,7 +38,8 @@ CREATE INDEX IF NOT EXISTS idx_icaen_parcel ON icaen_certs (referencia_cadastral
 CREATE TABLE IF NOT EXISTS bu_parcels (
   parcel_ref TEXT PRIMARY KEY,
   year INTEGER, dwellings INTEGER, building_units INTEGER, gross_area_m2 INTEGER, use TEXT,
-  south REAL, west REAL, north REAL, east REAL, lat REAL, lon REAL
+  south REAL, west REAL, north REAL, east REAL, lat REAL, lon REAL,
+  floors_above_ground INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_bu_lat_lon ON bu_parcels (lat, lon);
 `;

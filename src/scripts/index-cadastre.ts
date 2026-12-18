@@ -11,11 +11,50 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { parseArgs } from "node:util";
 import AdmZip from "adm-zip";
-import { parseBuildingsGml, ParcelFeature } from "../cadastre.js";
+import { parseBuildingsGml, parseParcelsGml, ParcelFeature, VacantPlot } from "../cadastre.js";
 import { fromUtm } from "../geo.js";
-import { tileKeyFor, BU_MANIFEST, BuManifest } from "../preindex.js";
+import { tileKeyFor, plotTileKey, BU_MANIFEST, CP_MANIFEST, BuManifest } from "../preindex.js";
 
 const FEED = "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/08/ES.SDGC.bu.atom_08.xml";
+const CP_FEED = "https://www.catastro.hacienda.gob.es/INSPIRE/CadastralParcels/08/ES.SDGC.CP.atom_08.xml";
+
+/**
+ * Highest numberOfFloorsAboveGround per parcel from an ATOM buildingpart.gml buffer (parts are "ES.SDGC.BU.<ref>_part<n>").
+ * The live WFS leaves this out of bu:Building, so the index is the only place the finders get real floor counts from. Pure.
+ */
+export function parseAtomFloors(buf: Buffer): Map<string, number> {
+  const floors = new Map<string, number>();
+  for (const chunk of gmlChunks(buf))
+    for (const block of chunk.split(/<bu-ext2d:BuildingPart[\s>]/).slice(1)) {
+      const ref = /ES\.SDGC\.BU\.([0-9A-Z]{14})_part/.exec(block)?.[1];
+      const n = Number(/<bu-ext2d:numberOfFloorsAboveGround[^>]*>\s*(\d+)\s*</.exec(block)?.[1]);
+      if (ref && Number.isFinite(n) && n > 0) floors.set(ref, Math.max(floors.get(ref) ?? 0, n));
+    }
+  return floors;
+}
+
+/** Parcels of an ATOM cadastralparcel.gml buffer that carry no building (`built` = refs of the buildings layer), in WGS84. Pure. */
+export function parseAtomVacantPlots(buf: Buffer, built: Set<string>, minM2 = 40): VacantPlot[] {
+  const out: VacantPlot[] = [];
+  for (const chunk of gmlChunks(buf))
+    for (const p of parseParcelsGml(chunk)) {
+      if (built.has(p.parcelRef) || p.x === undefined || p.y === undefined || (p.areaM2 !== undefined && p.areaM2 < minM2)) continue;
+      const utm = Math.abs(p.x) > 1000;
+      const [lat, lon] = utm ? fromUtm(p.x, p.y) : [p.x, p.y];
+      out.push({ parcelRef: p.parcelRef, areaM2: p.areaM2, lat: +lat.toFixed(6), lon: +lon.toFixed(6) });
+    }
+  return out.sort((a, b) => a.parcelRef.localeCompare(b.parcelRef));
+}
+
+/** Empty plots grouped by 0.01° tile, plus the coverage manifest (bounds = the buildings' bounds: the same municipality). Pure. */
+export function plotTiles(plots: VacantPlot[], bounds: BuManifest["bounds"]): { tiles: Map<string, VacantPlot[]>; manifest: BuManifest } {
+  const tiles = new Map<string, VacantPlot[]>();
+  for (const p of plots) {
+    const k = plotTileKey(p.lat, p.lon);
+    tiles.set(k, [...(tiles.get(k) ?? []), p]);
+  }
+  return { tiles, manifest: { v: 1, bounds, tiles: [...tiles.keys()].sort() } };
+}
 
 /** Convert an ATOM-GML ParcelFeature (UTM metres) to WGS84 in place-free fashion. Pure. WFS-style features (already degrees) pass through. */
 export function toWgs84(p: ParcelFeature): ParcelFeature {
@@ -88,28 +127,50 @@ const q = (v: unknown) => (v === undefined || v === null ? "NULL" : typeof v ===
 export function buInsertSql(features: ParcelFeature[], batch = 200): string {
   const out: string[] = [];
   for (let i = 0; i < features.length; i += batch) {
-    const vals = features.slice(i, i + batch).map((p) => `(${[p.parcelRef, p.year, p.dwellings, p.buildingUnits, p.grossAreaM2, p.use, p.envelope?.south, p.envelope?.west, p.envelope?.north, p.envelope?.east, p.lat, p.lon].map(q).join(",")})`);
-    out.push(`INSERT OR REPLACE INTO bu_parcels (parcel_ref,year,dwellings,building_units,gross_area_m2,use,south,west,north,east,lat,lon) VALUES\n${vals.join(",\n")};`);
+    const vals = features.slice(i, i + batch).map((p) => `(${[p.parcelRef, p.year, p.dwellings, p.buildingUnits, p.grossAreaM2, p.use, p.envelope?.south, p.envelope?.west, p.envelope?.north, p.envelope?.east, p.lat, p.lon, p.floorsAboveGround].map(q).join(",")})`);
+    out.push(`INSERT OR REPLACE INTO bu_parcels (parcel_ref,year,dwellings,building_units,gross_area_m2,use,south,west,north,east,lat,lon,floors_above_ground) VALUES\n${vals.join(",\n")};`);
   }
   return out.join("\n");
 }
 
-async function main() {
-  const { values: v } = parseArgs({ options: { out: { type: "string", default: "index-out" }, ine: { type: "string", default: "08900" } } });
-  const feed = await (await fetch(FEED)).text();
-  const href = new RegExp(`href="([^"]*A\\.ES\\.SDGC\\.BU\\.${v.ine}\\.zip)"`).exec(feed)?.[1];
-  if (!href) throw new Error(`municipality ${v.ine} not found in the Cadastre ATOM feed`);
+async function zipOf(feedUrl: string, layer: string, ine: string): Promise<AdmZip> {
+  const feed = await (await fetch(feedUrl)).text();
+  const href = new RegExp(`href="([^"]*A\\.ES\\.SDGC\\.${layer}\\.${ine}\\.zip)"`).exec(feed)?.[1];
+  if (!href) throw new Error(`municipality ${ine} not found in the Cadastre ATOM feed ${feedUrl}`);
   console.log(`downloading ${href}`);
-  const zipBuf = Buffer.from(await (await fetch(encodeURI(decodeURI(href)))).arrayBuffer());
-  const entry = new AdmZip(zipBuf).getEntries().find((e) => /\.building\.gml$/.test(e.entryName));
+  return new AdmZip(Buffer.from(await (await fetch(encodeURI(decodeURI(href)))).arrayBuffer()));
+}
+
+async function main() {
+  const { values: v } = parseArgs({ options: { out: { type: "string", default: "index-out" }, ine: { type: "string", default: "08900" }, "no-plots": { type: "boolean", default: false } } });
+  const zip = await zipOf(FEED, "BU", v.ine!);
+  const entry = zip.getEntries().find((e) => /\.building\.gml$/.test(e.entryName));
   if (!entry) throw new Error("building.gml not found in the zip");
   const features = parseAtomBuildings(entry.getData());
+  // Floor counts live on the building parts (a separate, heavier file): fold the highest one into each parcel.
+  const parts = zip.getEntries().find((e) => /\.buildingpart\.gml$/.test(e.entryName));
+  if (parts) {
+    const floors = parseAtomFloors(parts.getData());
+    for (const p of features) { const n = floors.get(p.parcelRef); if (n) p.floorsAboveGround = n; }
+    console.log(`floors above ground known for ${features.filter((p) => p.floorsAboveGround).length} of ${features.length} parcels`);
+  } else console.warn("buildingpart.gml not found in the zip: floorsAboveGround left out");
   mkdirSync(`${v.out}/bu`, { recursive: true });
   const tiles = tilesOf(features);
   for (const [key, list] of tiles) writeFileSync(`${v.out}/${key}`, gzipSync(Buffer.from(JSON.stringify(list)), { level: 9 }));
-  writeFileSync(`${v.out}/${BU_MANIFEST}`, JSON.stringify(manifestOf(features, tiles)));
+  const manifest = manifestOf(features, tiles);
+  writeFileSync(`${v.out}/${BU_MANIFEST}`, JSON.stringify(manifest));
   for (let i = 0, n = 1; i < features.length; i += 20000, n++) writeFileSync(`${v.out}/bu-${String(n).padStart(4, "0")}.sql`, buInsertSql(features.slice(i, i + 20000)));
   console.log(`done: ${features.length} buildings in ${tiles.size} tiles under ${v.out}/bu (+ bu-NNNN.sql for D1)`);
+  if (v["no-plots"]) return;
+  // Empty plots (new-build sites): cadastral parcels that carry no building.
+  const cp = (await zipOf(CP_FEED, "CP", v.ine!)).getEntries().find((e) => /\.cadastralparcel\.gml$/.test(e.entryName));
+  if (!cp) throw new Error("cadastralparcel.gml not found in the CP zip");
+  const plots = parseAtomVacantPlots(cp.getData(), new Set(features.map((p) => p.parcelRef)));
+  const pt = plotTiles(plots, manifest.bounds);
+  mkdirSync(`${v.out}/cp`, { recursive: true });
+  for (const [key, list] of pt.tiles) writeFileSync(`${v.out}/${key}`, gzipSync(Buffer.from(JSON.stringify(list)), { level: 9 }));
+  writeFileSync(`${v.out}/${CP_MANIFEST}`, JSON.stringify(pt.manifest));
+  console.log(`done: ${plots.length} empty plots in ${pt.tiles.size} tiles under ${v.out}/cp`);
 }
 
 if (process.argv[1]?.endsWith("index-cadastre.js")) main().catch((e) => { console.error(e); process.exit(1); });

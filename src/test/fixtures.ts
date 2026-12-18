@@ -19,6 +19,11 @@ export const feature = (ref: string, lat: number, lon: number, year: number, dwe
   `<bu-core2d:dateOfConstruction><bu-core2d:DateOfEvent><bu-core2d:beginning>${year}-01-01T00:00:00</bu-core2d:beginning><bu-core2d:end>${year}-01-01T00:00:00</bu-core2d:end></bu-core2d:DateOfEvent></bu-core2d:dateOfConstruction>` +
   `<bu-ext2d:currentUse>${use}</bu-ext2d:currentUse><bu-ext2d:numberOfBuildingUnits>${dwellings + 10}</bu-ext2d:numberOfBuildingUnits><bu-ext2d:numberOfDwellings>${dwellings}</bu-ext2d:numberOfDwellings>` +
   `<bu-ext2d:officialArea><bu-ext2d:OfficialArea><bu-ext2d:value uom="m2">${dwellings * 110}</bu-ext2d:value></bu-ext2d:OfficialArea></bu-ext2d:officialArea></bu-ext2d:Building></gml:featureMember>`;
+/** A cadastral parcel of the INSPIRE "CP" layer (EPSG:4326, lat lon). */
+export const plot = (ref: string, lat: number, lon: number, m2: number) =>
+  `<gml:featureMember><cp:CadastralParcel gml:id="ES.SDGC.CP.${ref}"><cp:areaValue uom="m2">${m2}</cp:areaValue>` +
+  `<cp:geometry><gml:MultiSurface><gml:surfaceMember><gml:Surface><gml:patches><gml:PolygonPatch><gml:exterior><gml:LinearRing><gml:posList srsDimension="2">${lat - 0.0001} ${lon - 0.0001} ${lat + 0.0001} ${lon - 0.0001} ${lat + 0.0001} ${lon + 0.0001} ${lat - 0.0001} ${lon - 0.0001}</gml:posList></gml:LinearRing></gml:exterior></gml:PolygonPatch></gml:patches></gml:Surface></gml:surfaceMember></gml:MultiSurface></cp:geometry>` +
+  `<cp:nationalCadastralReference>${ref}</cp:nationalCadastralReference><cp:referencePoint><gml:Point><gml:pos>${lat} ${lon}</gml:pos></gml:Point></cp:referencePoint></cp:CadastralParcel></gml:featureMember>`;
 export const gml = (...f: string[]) => `<?xml version="1.0"?><gml:FeatureCollection>${f.join("")}</gml:FeatureCollection>`;
 
 export interface U { floor: string; m2: number; use?: string }
@@ -40,20 +45,21 @@ export const adGml = (points: { ref: string; portal: string; street: string; lat
   `<gml:featureMember><ad:PostalDescriptor gml:id="ES.SDGC.PD.08.900.8020"><ad:postCode>8020</ad:postCode></ad:PostalDescriptor></gml:featureMember></gml:FeatureCollection>`;
 
 export interface World {
-  icaen: Row[]; bu: string; dnprc: Record<string, string>; ad: string; hut: Record<string, unknown>[]; locals: Record<string, unknown>[];
+  icaen: Row[]; bu: string; cp: string; dnprc: Record<string, string>; ad: string; hut: Record<string, unknown>[]; locals: Record<string, unknown>[];
   calls: string[]; icaenUrls: string[]; ckanFails: boolean;
 }
 export let world: World;
 const realFetch = globalThis.fetch;
 export function install(w: Partial<World> = {}) {
   clearMemoryCache();
-  world = { icaen: [], bu: gml(), dnprc: {}, ad: gml(), hut: [], locals: [], calls: [], icaenUrls: [], ckanFails: false, ...w };
+  world = { icaen: [], bu: gml(), cp: gml(), dnprc: {}, ad: gml(), hut: [], locals: [], calls: [], icaenUrls: [], ckanFails: false, ...w };
   globalThis.fetch = (async (input: string | URL | Request) => {
     const url = String(input);
     world.calls.push(url);
     const ok = (body: string) => new Response(body, { status: 200 });
     if (url.includes("analisi.transparenciacatalunya.cat")) { world.icaenUrls.push(decodeURIComponent(url.replace(/\+/g, " "))); return ok(JSON.stringify(world.icaen)); }
     if (url.includes("wfsBU.aspx")) return ok(world.bu);
+    if (url.includes("wfsCP.aspx")) return ok(world.cp);
     if (url.includes("wfsAD.aspx")) return ok(world.ad);
     if (url.includes("opendata-ajuntament.barcelona.cat")) {
       if (world.ckanFails) return new Response("down", { status: 503 });

@@ -1,0 +1,40 @@
+{
+  "description": "Real Barcelona listings whose exact address is known (from the 2026-12-18 verification report). Input of `node dist/scripts/benchmark.js --from-listings`: it resolves each address to its Cadastre parcel, hides the house number and moves the pin 85–110 m. Add your own listings in the same shape — 50 or more are needed before fitting the likelihood ratios means anything. `pin` (the portal's own approximate pin and circle) is optional and preferred when you recorded it.",
+  "listings": [
+    {
+      "id": "habitaclia-i10409003895609",
+      "category": "second-hand",
+      "address": "Carrer de Nicaragua 106, Barcelona",
+      "parcelRef": "8022810DF2882A",
+      "facts": { "areaM2": 96, "usableM2": 90, "floor": "3", "yearBuilt": 1973, "energyLetter": "E", "energyKwhM2": 240, "co2KgM2": 42, "orientation": "SW" }
+    },
+    {
+      "id": "idealista-113329343",
+      "category": "second-hand",
+      "note": "Cadastre floor-3 units are 92 m² vs 63/57 m² listed; listing shows the placeholder pair 999/99",
+      "address": "Rambla de Guipúscoa 154, Barcelona",
+      "facts": { "areaM2": 63, "usableM2": 57, "floor": "3", "yearBuilt": 1965, "energyKwhM2": 999, "co2KgM2": 99 }
+    },
+    {
+      "id": "habitaclia-i46073000000199",
+      "category": "second-hand",
+      "note": "no energy certificate; header says entresuelo, text says 1ª planta",
+      "address": "Carrer de la Selva de Mar 202, Barcelona",
+      "facts": { "areaM2": 83, "floor": "entresuelo", "yearBuilt": 1970, "orientation": "east", "description": "Piso en 1ª planta" }
+    },
+    {
+      "id": "idealista-112772859",
+      "category": "new-build",
+      "note": "Cadastre still lists the parcel as land (suelos sin edificar)",
+      "address": "Carrer de la Creu Coberta 111, Barcelona",
+      "facts": { "areaM2": 47, "usableM2": 43, "floor": "1", "newBuild": true }
+    },
+    {
+      "id": "idealista-112046883",
+      "category": "undivided",
+      "note": "Cadastre records one undivided unit of 1,357 m²",
+      "address": "Carrer del Consell de Cent 360, Barcelona",
+      "facts": { "areaM2": 51, "floor": "ático", "yearBuilt": 1975 }
+    }
+  ]
+}

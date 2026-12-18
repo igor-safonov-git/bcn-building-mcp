@@ -176,7 +176,9 @@ test("5: exact year + floor + flat size beats an off-year building, despite a ce
   assert.ok(r.candidates[0].reasons!.some((x) => /other flats: their floor \/ letter differences are not counted/.test(x)));
   assert.ok(!r.candidates[0].evidence!.some((e) => /^(floor|letter) miss/.test(e.signal)));
   // a building with no certificate at all gets the same structural credit
-  assert.ok(by(r.candidates, "570").bestScore > by(r.candidates, "619").bestScore);
+  assert.ok(by(r.candidates, "570").reasons!.some((x) => /exact year 1964 \+ floor 7 \+ flat size all match/.test(x)));
+  // …and a building two years off is no longer shut out of it (agencies misstate the year by 2–5 years): it gets the graded bonus
+  assert.ok(by(r.candidates, "619").reasons!.some((x) => /year 1966 \(listing says 1964, ±2\) \+ floor 7 \+ flat size/.test(x)));
 });
 
 // ---------- 6. transient 5xx ----------

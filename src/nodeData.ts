@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { setTransitData, transitLoaded } from "./poi.js";
 import { setPreIndex, shardIndex, ShardReader } from "./preindex.js";
+import { applyLrOverrides } from "./bayes.js";
 
 function readJson(path: string): unknown | undefined {
   if (!existsSync(path)) return undefined;
@@ -34,5 +35,10 @@ export function initNodeData(env: Record<string, string | undefined> = process.e
 }
 
 function afterTransit(env: Record<string, string | undefined>) {
+  // Fitted likelihood ratios (`npm run fit:lr` writes the file): replace the expert defaults.
+  if (env.LR_TABLE_FILE) {
+    const fitted = readJson(env.LR_TABLE_FILE) as { lr?: Record<string, number> } | Record<string, number> | undefined;
+    if (fitted) applyLrOverrides(((fitted as { lr?: Record<string, number> }).lr ?? fitted) as Record<string, number>);
+  }
   if (env.PREINDEX_DIR) setPreIndex(shardIndex(dirReader(env.PREINDEX_DIR), { municipality: env.PREINDEX_MUNICIPALITY, bu: true }));
 }

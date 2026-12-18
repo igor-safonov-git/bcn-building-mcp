@@ -7,11 +7,16 @@ import { fetchLayerJson } from "./assetLoader.js";
 import { setLayerData, layersLoaded } from "./layers.js";
 import { setTransitData, transitLoaded } from "./poi.js";
 import { indexFromEnv, setPreIndex, D1Like, R2Like } from "./preindex.js";
+import { applyLrOverrides } from "./bayes.js";
 
 interface Env {
   /** Optional: Cloudflare version metadata, echoed by /health. */
   CF_VERSION_METADATA?: VersionMetadata;
   MCP_PATH_SECRET?: string;
+  /** Optional: JSON object of fitted likelihood ratios (output of `npm run fit:lr`), replacing the defaults in bayes.ts. */
+  LR_TABLE_JSON?: string;
+  /** Optional: "logodds" orders candidates by the evidence log-odds instead of the points score. */
+  RANK_BY?: string;
   SOCRATA_APP_TOKEN?: string;
   /** Optional: street-level façade imagery from Mapillary API v4. */
   MAPILLARY_ACCESS_TOKEN?: string;
@@ -89,6 +94,9 @@ export default {
     const assetRequests = await loadLayerAssets(env, url.origin);
     // Pre-indexed data: used when D1 / R2 (or index/ assets) are bound; otherwise undefined => live Socrata / WFS as before.
     setPreIndex(indexFromEnv(env, url.origin));
+    // Optional fitted likelihood ratios / evidence ranking (see README "Benchmark and fitting").
+    if (env.LR_TABLE_JSON) { try { applyLrOverrides(JSON.parse(env.LR_TABLE_JSON)); } catch { /* malformed: keep the defaults */ } }
+    if (env.RANK_BY) process.env.RANK_BY = env.RANK_BY;
     const server = buildServer({ preSpentSubrequests: assetRequests });
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     try {

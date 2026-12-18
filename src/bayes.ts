@@ -15,7 +15,7 @@ export interface Evidence {
   logLr: number; // natural log, 2 decimals
 }
 
-export const LR_TABLE = {
+export const LR_DEFAULTS = {
   kwhExact: 60, kwhClose: 12, kwhMiss: 0.2,
   co2Exact: 12, co2Close: 5, co2Miss: 0.4,
   letterMatch: 2.2, letterMiss: 0.1,
@@ -30,8 +30,30 @@ export const LR_TABLE = {
   shopMatch: 6, shopOther: 0.7, shopNone: 0.5,
   hutHeavy: 0.4, hutSome: 0.8,
   elevatorUnlikely: 0.4, elevatorLikely: 1.2,
+  recencyFresh: 2.2, recencyRecent: 1.4,
+  structureExact: 4, structureNear: 3, structureLoose: 2,
   certNumber: 1e6,
 } as const;
+export type LrKey = keyof typeof LR_DEFAULTS;
+/** The likelihood ratios in use: the expert defaults, optionally replaced by fitted values (see applyLrOverrides, `npm run fit:lr`). */
+export const LR_TABLE: Record<LrKey, number> = { ...LR_DEFAULTS };
+
+/** Replace likelihood ratios with fitted ones (unknown keys and non-positive values are ignored; certNumber is never changed). */
+export function applyLrOverrides(over: Partial<Record<string, number>> | undefined): LrKey[] {
+  const changed: LrKey[] = [];
+  for (const [k, v] of Object.entries(over ?? {})) {
+    if (!(k in LR_DEFAULTS) || k === "certNumber" || typeof v !== "number" || !Number.isFinite(v) || v <= 0) continue;
+    LR_TABLE[k as LrKey] = v;
+    changed.push(k as LrKey);
+  }
+  return changed;
+}
+export const resetLrTable = () => void Object.assign(LR_TABLE, LR_DEFAULTS);
+
+/** What the candidate list is sorted by: the integer points score (default) or the naive-Bayes log-odds of the evidence. */
+export type RankBy = "score" | "logodds";
+export const rankByFromEnv = (): RankBy => (/^log-?odds$/i.test(process.env.RANK_BY ?? "") ? "logodds" : "score");
+
 
 export const ev = (signal: string, lr: number): Evidence => ({ signal, lr, logLr: Math.round(Math.log(lr) * 100) / 100 });
 
@@ -51,8 +73,33 @@ export function evidenceFromSignals(s: Signals | undefined): Evidence[] {
   pick(s.floor, "floor", { match: T.floorMatch, near: T.floorNear, miss: T.floorMiss });
   pick(s.year, "year", { exact: T.yearExact, close: T.yearClose, miss: T.yearMiss });
   pick(s.heating, "heating fuel", { match: T.heatingMatch, miss: T.heatingMiss });
+  pick(s.recency, "certificate date", { fresh: T.recencyFresh, recent: T.recencyRecent });
   pick(s.floorExists, "Cadastre floor exists", { yes: T.cadFloorYes, no: T.cadFloorNo });
   pick(s.m2OnFloor, "Cadastre m² on floor", { fits: T.cadM2Fits, close: T.cadM2Close, miss: T.cadM2Miss });
+  return out;
+}
+
+/** Signal value -> LR_TABLE key, for every signal that enters logOdds. The fitter counts and tunes these keys. */
+export const SIGNAL_KEYS: { [K in keyof Signals]?: Record<string, LrKey> } = {
+  kwh: { exact: "kwhExact", close: "kwhClose", miss: "kwhMiss" },
+  co2: { exact: "co2Exact", close: "co2Close", miss: "co2Miss" },
+  letter: { match: "letterMatch", miss: "letterMiss" },
+  area: { fits: "areaFits", close: "areaClose", miss: "areaMiss" },
+  floor: { match: "floorMatch", near: "floorNear", miss: "floorMiss" },
+  year: { exact: "yearExact", close: "yearClose", miss: "yearMiss" },
+  heating: { match: "heatingMatch", miss: "heatingMiss" },
+  recency: { fresh: "recencyFresh", recent: "recencyRecent" },
+  floorExists: { yes: "cadFloorYes", no: "cadFloorNo" },
+  m2OnFloor: { fits: "cadM2Fits", close: "cadM2Close", miss: "cadM2Miss" },
+};
+/** LR_TABLE keys a candidate's signals trigger. Pure. */
+export function lrKeysOf(s: Signals | undefined): LrKey[] {
+  const out: LrKey[] = [];
+  for (const [name, map] of Object.entries(SIGNAL_KEYS)) {
+    const v = (s as Record<string, string | undefined> | undefined)?.[name];
+    const k = v !== undefined ? map?.[v] : undefined;
+    if (k) out.push(k);
+  }
   return out;
 }
 
@@ -74,11 +121,19 @@ export const SHARE_TEMPERATURE = 10;
  * `evidence` / `logOdds` are diagnostics only. `extra` evidence (rarity, POI, HUT, shop, ...) is read from
  * `b.extraEvidence`. A direct certificate-number match is conclusive evidence.
  */
-export function annotateBayes(buildings: CandidateBuilding[], opts: { certNumber?: boolean } = {}): CandidateBuilding[] {
+export function annotateBayes(buildings: CandidateBuilding[], opts: { certNumber?: boolean; rankBy?: RankBy } = {}): CandidateBuilding[] {
   for (const b of buildings) {
     const evidence = [...(opts.certNumber ? [ev("ICAEN certificate number", LR_TABLE.certNumber)] : []), ...evidenceFromSignals(b.signals), ...(b.extraEvidence ?? [])];
     b.evidence = evidence;
     b.logOdds = Math.round(evidence.reduce((a, e) => a + e.logLr, 0) * 100) / 100;
+  }
+  if (opts.rankBy === "logodds") {
+    // Opt-in: the list is ordered by the evidence itself (ties keep the points order), and the share follows the same figure.
+    const order = new Map(buildings.map((b, i) => [b, i]));
+    buildings.sort((a, b) => (b.logOdds ?? 0) - (a.logOdds ?? 0) || order.get(a)! - order.get(b)!);
+    const q = softmax(buildings.map((b) => b.logOdds ?? 0));
+    buildings.forEach((b, i) => { b.relativeShare = b.probability = Math.round(q[i] * 1000) / 1000; });
+    return buildings;
   }
   const p = softmax(buildings.map((b) => (b.bestScore ?? 0) / SHARE_TEMPERATURE));
   buildings.forEach((b, i) => { b.relativeShare = b.probability = Math.round(p[i] * 1000) / 1000; });

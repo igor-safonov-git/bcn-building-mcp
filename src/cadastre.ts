@@ -175,6 +175,12 @@ export const unitListKey = (ref: string) => `dnprc:${ref}`;
 
 export async function queryRef(ref: string, budget?: Budget) {
   const out = await cached(unitListKey(ref), async () => {
+    // Pre-indexed unit lists (R2 / assets / local directory) answer without touching the live Cadastre; a miss goes live.
+    const idx = getPreIndex();
+    if (idx?.unitList && ref.length <= 14) {
+      const hit = await idx.unitList(ref, budget).catch((e) => { if (e instanceof BudgetExceededError) throw e; return undefined; });
+      if (hit) return hit;
+    }
     await throttle();
     const url = `${BASE}/COVCCallejero.svc/rest/Consulta_DNPRC?` + new URLSearchParams({ RefCat: ref });
     // 523-unit buildings take ~20 s to list, so allow 35 s.
@@ -371,6 +377,16 @@ export interface ParcelFeature {
   lat?: number; // envelope centre
   lon?: number;
   distanceM?: number; // set by the caller (pin -> envelope centre)
+  /** Highest numberOfFloorsAboveGround of the parcel's building parts. Only in the pre-index (the live WFS leaves it out). */
+  floorsAboveGround?: number;
+}
+
+/** A cadastral parcel with no building on it (INSPIRE "CP" layer minus the "BU" layer): where a new-build may be going up. */
+export interface VacantPlot {
+  parcelRef: string; // 14 chars
+  areaM2?: number;
+  lat: number;
+  lon: number;
 }
 
 const tag = (block: string, name: string) => {
@@ -431,4 +447,62 @@ export async function fetchBuildings(b: BBox, budget?: Budget, opts: { edge?: bo
     if (text.includes("<ExceptionReport")) throw new Error(`Cadastre WFS: ${/CDATA\[(.*?)\]\]/.exec(text)?.[1] ?? "exception"}`);
     return parseBuildingsGml(text);
   }, { budget: opts.edge === false ? undefined : budget });
+}
+
+// ---------- INSPIRE WFS: cadastral parcels by bounding box (new-build plots) ----------
+// https://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx  (GetFeature, typenames=cp:CadastralParcel). One feature per parcel with
+// its area and a reference point. Only requested for new-build listings: a plot under construction has no bu:Building yet.
+const WFS_CP = "https://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx";
+
+export interface PlotFeature { parcelRef: string; areaM2?: number; x?: number; y?: number }
+
+/**
+ * Parse a wfsCP GetFeature response / ATOM cadastralparcel.gml (regex scan). x, y are the reference point as written in the file
+ * (lat lon for EPSG:4326, easting northing for the UTM ATOM files); without a reference point, the mean of the outline. Pure.
+ */
+export function parseParcelsGml(gml: string): PlotFeature[] {
+  const out: PlotFeature[] = [];
+  for (const block of gml.split(/<cp:CadastralParcel[\s>]/).slice(1)) {
+    const id = /ES\.SDGC\.CP\.([0-9A-Z]{14})\b/.exec(block)?.[1] ?? /<cp:nationalCadastralReference>\s*([0-9A-Z]{14})\s*</.exec(block)?.[1];
+    if (!id) continue;
+    const area = /<cp:areaValue[^>]*>\s*([\d.]+)\s*</.exec(block)?.[1];
+    const ref = /<cp:referencePoint>[\s\S]*?<gml:pos[^>]*>\s*([\d.+-]+)\s+([\d.+-]+)/.exec(block);
+    let x = ref ? +ref[1] : undefined, y = ref ? +ref[2] : undefined;
+    if (x === undefined) {
+      const nums = (/<gml:posList[^>]*>([^<]+)</.exec(block)?.[1] ?? "").trim().split(/\s+/).map(Number).filter(Number.isFinite);
+      if (nums.length >= 6) {
+        const n = Math.floor(nums.length / 2);
+        x = nums.filter((_, i) => i % 2 === 0).slice(0, n).reduce((a, b) => a + b, 0) / n;
+        y = nums.filter((_, i) => i % 2 === 1).slice(0, n).reduce((a, b) => a + b, 0) / n;
+      }
+    }
+    out.push({ parcelRef: id, areaM2: area ? Math.round(+area) : undefined, x, y });
+  }
+  return out;
+}
+
+export function parcelsUrl(b: BBox): string {
+  const bbox = [b.south, b.west, b.north, b.east].map((x) => x.toFixed(6)).join(",");
+  return `${WFS_CP}?service=wfs&version=2.0.0&request=GetFeature&typenames=cp:CadastralParcel&srsName=EPSG:4326&bbox=${bbox}`;
+}
+
+/**
+ * Plots without a building inside the bbox: from the pre-index when it has them, else one live wfsCP request minus the parcels
+ * that `built` (refs from the buildings layer) already covers. Charged to the budget.
+ */
+export async function fetchVacantPlots(b: BBox, built: Set<string>, budget?: Budget): Promise<VacantPlot[]> {
+  const idx = getPreIndex();
+  if (idx?.vacantPlotsInBBox) {
+    const hit = await idx.vacantPlotsInBBox(b, budget).catch((e) => { if (e instanceof BudgetExceededError) throw e; return undefined; });
+    if (hit) return hit.filter((p) => !built.has(p.parcelRef));
+  }
+  const url = parcelsUrl(b);
+  const all = await cached(`wfscp:${url}`, async () => {
+    const text = await getText(url, 70000, budget, { maxRetries: 1, backoffMs: WFS_RETRY_BACKOFF_MS, retryTimeouts: false });
+    if (text.includes("<ExceptionReport")) throw new Error(`Cadastre WFS (parcels): ${/CDATA\[(.*?)\]\]/.exec(text)?.[1] ?? "exception"}`);
+    return parseParcelsGml(text);
+  });
+  return all
+    .filter((p) => !built.has(p.parcelRef) && p.x !== undefined && p.y !== undefined)
+    .map((p) => ({ parcelRef: p.parcelRef, areaM2: p.areaM2, lat: p.x!, lon: p.y! }));
 }

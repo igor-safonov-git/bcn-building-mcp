@@ -3,6 +3,10 @@
 //   npm run build
 //   node dist/scripts/benchmark.js [fixtures.json] [--top 10] [--no-enrich] [--json]      run (live Socrata / Cadastre, ≈ 45 requests per case)
 //   node dist/scripts/benchmark.js --generate 8 --out fixtures/benchmark.sample.json       sample real ICAEN certificates -> 3 cases each
+//   node dist/scripts/benchmark.js --from-listings fixtures/listings.real.json --out fixtures/benchmark.real.json
+//                                                                                          real listings with a known address -> blind radius cases
+//   node dist/scripts/benchmark.js fixtures/benchmark.real.json --dump bench.dump.json     also record every candidate's evidence (input of `npm run fit:lr`)
+//   node dist/scripts/benchmark.js fixtures/benchmark.real.json --rank logodds             rank by the evidence log-odds instead of the points score
 //
 // A case = listing facts WITHOUT the house number + the truth (parcel ref and/or house number). Reports top-1 / top-5 accuracy, MRR,
 // and calibration of `probability` (Brier score and log-loss of "the top candidate is right"), overall and per confidence level.
@@ -11,24 +15,52 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { findListing, ListingFacts, CandidateBuilding, normNumber } from "../findListing.js";
-import { brier, logLoss } from "../bayes.js";
+import { brier, logLoss, lrKeysOf, type LrKey, type RankBy } from "../bayes.js";
 import { initNodeData } from "../nodeData.js";
+import { geocode } from "../geocode.js";
+import { parcelFromCoords, coordsFromRef } from "../cadastre.js";
 
 export interface BenchCase {
   id: string;
   note?: string;
+  /** Listing type, for the per-category breakdown: "second-hand", "new-build", "undivided", "no-energy"… */
+  category?: string;
   facts: ListingFacts;
   truth: { parcelRef?: string; number?: string };
 }
 
-export interface CaseResult { id: string; rank?: number; confidence?: string; probability?: number; error?: string }
+export interface CaseResult { id: string; category?: string; rank?: number; confidence?: string; probability?: number; error?: string; inAnomalies?: boolean }
+
+/** What the fitter needs of one candidate: is it the truth, which LR keys its signals trigger, and the log-odds of everything else. */
+export interface DumpCandidate { hit: boolean; score: number; keys: LrKey[]; extra: number; address?: string }
+export interface DumpCase { id: string; category?: string; candidates: DumpCandidate[] }
+
+/** Evidence of every returned candidate, for offline fitting (no network needed afterwards). Pure. */
+export function dumpCase(c: BenchCase, cands: CandidateBuilding[]): DumpCase {
+  return {
+    id: c.id,
+    ...(c.category ? { category: c.category } : {}),
+    candidates: cands.map((b) => ({
+      hit: isHit(b, c.truth),
+      score: b.bestScore,
+      keys: lrKeysOf(b.signals),
+      extra: Math.round((b.extraEvidence ?? []).reduce((a, e) => a + e.logLr, 0) * 100) / 100,
+      ...(b.address ? { address: b.address } : {}),
+    })),
+  };
+}
 export interface BenchReport {
   cases: number;
   evaluated: number;
   top1: number;
   top5: number;
+  top3: number;
   top1Rate: number;
+  top3Rate: number;
   top5Rate: number;
+  /** Truth not ranked, but listed under `anomalies` (undivided building, empty plot, other use, pre-filtered). */
+  inAnomalies: number;
+  byCategory: Record<string, { n: number; top1: number; top3: number; inAnomalies: number }>;
   mrr: number;
   brier: number;
   logLoss: number;
@@ -36,7 +68,7 @@ export interface BenchReport {
   results: CaseResult[];
 }
 
-export type Finder = (facts: ListingFacts, top: number) => Promise<{ candidates: CandidateBuilding[] }>;
+export type Finder = (facts: ListingFacts, top: number) => Promise<{ candidates: CandidateBuilding[]; anomalies?: { parcelRef: string }[] }>;
 
 /** Is `c` the truth? Parcel ref (14 chars) when both known, else house number. Pure. */
 export function isHit(c: CandidateBuilding, truth: BenchCase["truth"]): boolean {
@@ -51,20 +83,34 @@ export const rankOf = (cands: CandidateBuilding[], truth: BenchCase["truth"]) =>
   return i < 0 ? undefined : i + 1;
 };
 
-export async function runBenchmark(cases: BenchCase[], find: Finder, top = 10): Promise<BenchReport> {
+export async function runBenchmark(cases: BenchCase[], find: Finder, top = 10, dump?: DumpCase[]): Promise<BenchReport> {
   const results: CaseResult[] = [];
   for (const c of cases) {
     try {
       const r = await find(c.facts, top);
       const first = r.candidates[0];
-      results.push({ id: c.id, rank: rankOf(r.candidates, c.truth), confidence: first?.confidence, probability: first?.probability });
+      const rank = rankOf(r.candidates, c.truth);
+      const ref = c.truth.parcelRef?.slice(0, 14).toUpperCase();
+      const inAnomalies = !rank && !!ref && !!r.anomalies?.some((a) => a.parcelRef.toUpperCase() === ref);
+      results.push({ id: c.id, ...(c.category ? { category: c.category } : {}), rank, confidence: first?.confidence, probability: first?.probability, ...(inAnomalies ? { inAnomalies } : {}) });
+      dump?.push(dumpCase(c, r.candidates));
     } catch (e) {
       results.push({ id: c.id, error: (e as Error).message });
     }
   }
   const ok = results.filter((r) => !r.error);
   const top1 = ok.filter((r) => r.rank === 1).length;
+  const top3 = ok.filter((r) => r.rank !== undefined && r.rank <= 3).length;
   const top5 = ok.filter((r) => r.rank !== undefined && r.rank <= 5).length;
+  const byCategory: BenchReport["byCategory"] = {};
+  for (const r of ok) {
+    const k = r.category ?? "uncategorised";
+    byCategory[k] ??= { n: 0, top1: 0, top3: 0, inAnomalies: 0 };
+    byCategory[k].n++;
+    if (r.rank === 1) byCategory[k].top1++;
+    if (r.rank !== undefined && r.rank <= 3) byCategory[k].top3++;
+    if (r.inAnomalies) byCategory[k].inAnomalies++;
+  }
   const preds = ok.filter((r) => r.probability !== undefined).map((r) => ({ p: r.probability!, hit: r.rank === 1 }));
   const byConfidence: BenchReport["byConfidence"] = {};
   for (const r of ok) {
@@ -77,7 +123,11 @@ export async function runBenchmark(cases: BenchCase[], find: Finder, top = 10): 
     cases: cases.length,
     evaluated: ok.length,
     top1,
+    top3,
     top5,
+    inAnomalies: ok.filter((r) => r.inAnomalies).length,
+    byCategory,
+    top3Rate: ok.length ? top3 / ok.length : NaN,
     top1Rate: ok.length ? top1 / ok.length : NaN,
     top5Rate: ok.length ? top5 / ok.length : NaN,
     mrr: ok.length ? ok.reduce((a, r) => a + (r.rank ? 1 / r.rank : 0), 0) / ok.length : NaN,
@@ -92,11 +142,13 @@ export function formatReport(r: BenchReport): string {
   const pct = (x: number) => (Number.isNaN(x) ? "n/a" : `${(x * 100).toFixed(1)}%`);
   const lines = [
     `cases: ${r.cases} (evaluated ${r.evaluated}, errors ${r.cases - r.evaluated})`,
-    `top-1: ${r.top1}/${r.evaluated} = ${pct(r.top1Rate)}    top-5: ${r.top5}/${r.evaluated} = ${pct(r.top5Rate)}    MRR: ${Number.isNaN(r.mrr) ? "n/a" : r.mrr.toFixed(3)}`,
+    `top-1: ${r.top1}/${r.evaluated} = ${pct(r.top1Rate)}    top-3: ${r.top3}/${r.evaluated} = ${pct(r.top3Rate)}    top-5: ${r.top5}/${r.evaluated} = ${pct(r.top5Rate)}    MRR: ${Number.isNaN(r.mrr) ? "n/a" : r.mrr.toFixed(3)}`,
+    ...(r.inAnomalies ? [`not ranked but listed under anomalies: ${r.inAnomalies}`] : []),
+    ...(Object.keys(r.byCategory).length > 1 || !r.byCategory.uncategorised ? Object.entries(r.byCategory).map(([k, v]) => `  ${k}: top-1 ${v.top1}/${v.n}, top-3 ${v.top3}/${v.n}${v.inAnomalies ? `, in anomalies ${v.inAnomalies}` : ""}`) : []),
     `calibration of P(top-1 correct): Brier ${Number.isNaN(r.brier) ? "n/a" : r.brier.toFixed(3)}   log-loss ${Number.isNaN(r.logLoss) ? "n/a" : r.logLoss.toFixed(3)}`,
     ...Object.entries(r.byConfidence).map(([k, v]) => `  confidence ${k}: ${v.top1}/${v.n} top-1 correct`),
   ];
-  for (const x of r.results) lines.push(`  ${x.error ? "ERR " : x.rank === 1 ? "ok  " : x.rank ? `#${x.rank}  ` : "miss"} ${x.id}${x.error ? `  ${x.error}` : ""}`);
+  for (const x of r.results) lines.push(`  ${x.error ? "ERR " : x.rank === 1 ? "ok  " : x.rank ? `#${x.rank}  ` : x.inAnomalies ? "anom" : "miss"} ${x.id}${x.error ? `  ${x.error}` : ""}`);
   return lines.join("\n");
 }
 
@@ -139,17 +191,89 @@ async function generate(n: number, out: string) {
   console.log(`wrote ${cases.length} cases (${picked.length} certificates) to ${out}`);
 }
 
+// ---------- cases from real listings whose address is known ----------
+/** A listing as collected by hand or by the digest: what the portal shows, plus the address it turned out to be. */
+export interface RealListing {
+  id: string;
+  category?: string;
+  note?: string;
+  /** The truth: "Carrer de Nicaragua 106, Barcelona" and / or the 14-char parcel reference. */
+  address?: string;
+  parcelRef?: string;
+  /** The portal's own (approximate) pin, when it was recorded. Otherwise a pin is derived from the true position (see offsetPin). */
+  pin?: { lat: number; lon: number; radiusM?: number };
+  /** Listing facts as find_listing_building takes them, WITHOUT street number, certificate number or exact coordinates. */
+  facts: ListingFacts;
+}
+
+/** Deterministic pseudo-random in [0, 1) from a string (FNV-1a), so the same listing always gets the same blind pin. Pure. */
+export function hash01(s: string, salt = ""): number {
+  let h = 0x811c9dc5;
+  for (const ch of salt + s) { h ^= ch.codePointAt(0)!; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h / 0x100000000;
+}
+
+/** The blind pin of a listing: its true position moved 85–110 m in a direction fixed by the listing id. Pure. */
+export function offsetPin(lat: number, lon: number, id: string): { lat: number; lon: number; offsetM: number } {
+  const bearing = hash01(id, "bearing") * 2 * Math.PI;
+  const offsetM = 85 + hash01(id, "distance") * 25;
+  const dLat = (offsetM * Math.cos(bearing)) / 111_320;
+  const dLon = (offsetM * Math.sin(bearing)) / (111_320 * Math.cos((lat * Math.PI) / 180));
+  return { lat: +(lat + dLat).toFixed(6), lon: +(lon + dLon).toFixed(6), offsetM: Math.round(offsetM) };
+}
+
+/** A blind benchmark case from a listing whose true parcel and position are known. Pure. */
+export function caseFromListing(l: RealListing, truth: { parcelRef: string; lat: number; lon: number; number?: string }): BenchCase {
+  const pin = l.pin ?? { ...offsetPin(truth.lat, truth.lon, l.id), radiusM: 180 };
+  const { certNumber, numberFrom, numberTo, ...facts } = l.facts;
+  return {
+    id: l.id,
+    ...(l.category ? { category: l.category } : {}),
+    note: [l.note, l.pin ? "portal pin" : `pin = truth moved ${(pin as { offsetM?: number }).offsetM} m`].filter(Boolean).join("; "),
+    facts: { ...facts, lat: pin.lat, lon: pin.lon, radiusM: facts.radiusM ?? pin.radiusM ?? 180 },
+    truth: { parcelRef: truth.parcelRef, ...(truth.number ? { number: truth.number } : {}) },
+  };
+}
+
+async function fromListings(file: string, out: string) {
+  const parsed = JSON.parse(readFileSync(file, "utf8")) as { listings: RealListing[] } | RealListing[];
+  const listings = Array.isArray(parsed) ? parsed : parsed.listings;
+  const cases: BenchCase[] = [];
+  for (const l of listings) {
+    try {
+      let ref = l.parcelRef?.slice(0, 14).toUpperCase();
+      let pos: { lat?: number; lon?: number } = {};
+      if (ref) pos = await coordsFromRef(ref);
+      if ((pos.lat === undefined || !ref) && l.address) {
+        const g = await geocode(l.address);
+        if (g) { pos = { lat: g.lat, lon: g.lon }; ref ??= (await parcelFromCoords(g.lat, g.lon)).ref; }
+      }
+      if (!ref || pos.lat === undefined || pos.lon === undefined) { console.warn(`skipped ${l.id}: could not resolve ${l.address ?? l.parcelRef}`); continue; }
+      cases.push(caseFromListing(l, { parcelRef: ref, lat: pos.lat, lon: pos.lon, number: l.address?.match(/(\d+[A-Za-z]?)\s*(?:,|$)/)?.[1] }));
+    } catch (e) {
+      console.warn(`skipped ${l.id}: ${(e as Error).message}`);
+    }
+  }
+  writeFileSync(out, JSON.stringify({ description: `Blind cases from ${listings.length} real listings with a verified address (${file}): house number hidden, pin moved 85–110 m unless the portal pin was recorded.`, cases }, null, 2));
+  console.log(`wrote ${cases.length} of ${listings.length} cases to ${out}`);
+}
+
 async function main() {
   const { values: v, positionals } = parseArgs({
     allowPositionals: true,
-    options: { top: { type: "string", default: "10" }, "no-enrich": { type: "boolean", default: false }, json: { type: "boolean", default: false }, generate: { type: "string" }, out: { type: "string", default: "fixtures/benchmark.sample.json" } },
+    options: { top: { type: "string", default: "10" }, "no-enrich": { type: "boolean", default: false }, json: { type: "boolean", default: false }, generate: { type: "string" }, out: { type: "string" }, "from-listings": { type: "string" }, dump: { type: "string" }, rank: { type: "string" } },
   });
-  if (v.generate) return generate(Number(v.generate), v.out!);
+  if (v.generate) return generate(Number(v.generate), v.out ?? "fixtures/benchmark.sample.json");
+  if (v["from-listings"]) return fromListings(v["from-listings"], v.out ?? "fixtures/benchmark.real.json");
   initNodeData();
   const file = positionals[0] ?? "fixtures/benchmark.sample.json";
   const parsed = JSON.parse(readFileSync(file, "utf8")) as { cases: BenchCase[] } | BenchCase[];
   const cases = Array.isArray(parsed) ? parsed : parsed.cases;
-  const report = await runBenchmark(cases, (f, top) => findListing(f, top, 5, undefined, { enrich: !v["no-enrich"] }), Number(v.top));
+  const rankBy: RankBy | undefined = v.rank ? (/^log-?odds$/i.test(v.rank) ? "logodds" : "score") : undefined;
+  const dump: DumpCase[] | undefined = v.dump ? [] : undefined;
+  // The dump keeps a wide candidate list (30): the fitter needs the buildings the truth competes with, not only the top 10.
+  const report = await runBenchmark(cases, (f, top) => findListing(f, dump ? Math.max(top, 30) : top, 5, undefined, { enrich: !v["no-enrich"], rankBy }), Number(v.top), dump);
+  if (dump) { writeFileSync(v.dump!, JSON.stringify({ cases: dump })); console.error(`wrote the evidence of ${dump.length} cases to ${v.dump}`); }
   console.log(v.json ? JSON.stringify(report, null, 2) : formatReport(report));
 }
 

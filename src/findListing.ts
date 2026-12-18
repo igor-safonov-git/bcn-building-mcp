@@ -6,7 +6,7 @@
 // (area, floor, year, letter, kWh, CO2) are matched against every certificate on
 // the street. Same inputs + same data = same ranking.
 import { getJson, Budget, SUBREQUEST_CAP, BudgetExceededError, mapLimit, CADASTRE_CONCURRENCY } from "./http.js";
-import { mapRow, EnergyCert, certsByValue, valueTolerance } from "./icaen.js";
+import { mapRow, EnergyCert, certsByValue, valueTolerance, isWholeBuildingCert, latestPerUnit, daysBeforeListing } from "./icaen.js";
 import { detectPlaceholderEnergy, describeEnergy, mergeIgnored, IgnoredEnergy } from "./energy.js";
 import { cadastreYear, fetchBuildings, facadePhotoUrl, sedeUrl, queryRef } from "./cadastre.js";
 import { mergeAddresses, cadastreAddressesOf } from "./addresses.js";
@@ -15,7 +15,7 @@ import { findByRadius, analyseParcel } from "./listingRadius.js";
 import { findByCertNumber, findByValue } from "./listingValue.js";
 import type { PoiConstraint } from "./poi.js";
 import { heatingPoints } from "./heating.js";
-import { ev, LR_TABLE, annotateBayes, type Evidence } from "./bayes.js";
+import { ev, LR_TABLE, annotateBayes, rankByFromEnv, type Evidence, type RankBy } from "./bayes.js";
 import { enrichListing, emptyEnrichment } from "./listingExtras.js";
 import { withTextClues } from "./textClues.js";
 import { prepare, finish, poiSkipList, WIDE_TOP } from "./postProcess.js";
@@ -66,6 +66,10 @@ export interface ListingFacts {
   communityFeeEur?: number; // monthly gastos de comunidad
   portalMetadata?: PortalMetadata;
   widenSnappedPin?: boolean; // radius mode: enlarge the default radius when the pin looks snapped (MCP / CLI: on)
+  /** New-build / full-rehabilitation listing ("obra nueva"): plots with no building and non-residential parcels are surfaced, the year pre-filter is off. */
+  newBuild?: boolean;
+  /** ISO date the listing was published (yyyy-mm-dd). A certificate registered shortly before it is weak support. Default: today. */
+  listedDate?: string;
 }
 
 /** Which listing facts a certificate / parcel agreed or disagreed with (drives `confidence`). */
@@ -77,6 +81,8 @@ export interface Signals {
   floor?: "match" | "near" | "miss";
   year?: "exact" | "close" | "miss";
   heating?: "match" | "miss";
+  /** Certificate registered ≤ 180 days ("fresh") or ≤ 365 days ("recent") before the listing date. */
+  recency?: "fresh" | "recent";
   // Cadastre-derived (parcel level)
   floorExists?: "yes" | "no" | "unknown";
   m2OnFloor?: "fits" | "close" | "miss" | "unknown";
@@ -260,6 +266,25 @@ export function energyDeviation(c: EnergyCert, f: ListingFacts): number {
   return Math.round((part(c.energyKwhM2, f.energyKwhM2) + part(c.co2KgM2, f.co2KgM2)) * 1000) / 1000;
 }
 
+export const RECENCY_FRESH_DAYS = 180;
+export const RECENCY_RECENT_DAYS = 365;
+/** Clock used when the listing date is unknown (replaceable in tests). */
+export const clock = { now: () => Date.now() };
+
+/**
+ * A flat put on sale needs a valid certificate, so one registered shortly before the listing is weak support (+4 within 180 days,
+ * +2 within a year). Never counted for a certificate of another floor or of a clearly different size. Pure given the clock.
+ */
+export function recencyPoints(c: EnergyCert, f: ListingFacts, s: Signals): { pts: number; sig?: Signals["recency"]; why?: string } {
+  if (s.floor === "miss" || s.area === "miss") return { pts: 0 };
+  const days = daysBeforeListing(c.registeredAt, f.listedDate, clock.now());
+  if (days === undefined || days < -30) return { pts: 0 };
+  const when = `certificate registered ${c.registeredAt}`;
+  if (days <= RECENCY_FRESH_DAYS) return { pts: 4, sig: "fresh", why: `${when} (${Math.max(0, days)} days before the ${f.listedDate ? "listing" : "search"})` };
+  if (days <= RECENCY_RECENT_DAYS) return { pts: 2, sig: "recent", why: `${when} (within a year of the ${f.listedDate ? "listing" : "search"})` };
+  return { pts: 0 };
+}
+
 export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number): { score: number; reasons: string[]; signals: Signals } {
   let score = 0;
   const reasons: string[] = [];
@@ -281,10 +306,13 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
     if (c.energyLetter.toUpperCase() === f.energyLetter.toUpperCase()) { score += 10; reasons.push(`letter ${c.energyLetter}`); signals.letter = "match"; }
     else { score -= 10; signals.letter = "miss"; }
   }
-  const ap = areaPoints(f, c.areaM2);
+  // A whole-building certificate carries the building's area and no floor: neither can be held against one flat.
+  const whole = isWholeBuildingCert(c);
+  if (whole) reasons.push("whole-building certificate (its area and floor are not compared with the flat)");
+  const ap = whole ? undefined : areaPoints(f, c.areaM2);
   if (ap) { score += ap.pts; reasons.push(ap.why); if (ap.sig) signals.area = ap.sig; }
-  let fp = floorPoints(f.floor, c.floor, { duplex: f.isDuplex });
-  if (f.altFloor) {
+  let fp = whole ? { pts: 0 } as ReturnType<typeof floorPoints> : floorPoints(f.floor, c.floor, { duplex: f.isDuplex });
+  if (f.altFloor && !whole) {
     // Listing text and floor parameter disagree: a certificate for the text's floor counts as a near (not exact) match.
     const alt = floorPoints(f.altFloor, c.floor, { duplex: f.isDuplex });
     if (alt.pts === 15 && fp.pts < 7) fp = { pts: 7, why: `floor ${c.floor} (the description's floor, not the floor parameter ${f.floor})` };
@@ -301,6 +329,8 @@ export function scoreCert(c: EnergyCert, f: ListingFacts, yearOverride?: number)
   if (yp.sig) signals.year = yp.sig;
   const hp = heatingPoints(f.heatingFuel, c);
   if (hp.pts) { score += hp.pts; signals.heating = hp.pts > 0 ? "match" : "miss"; if (hp.why) reasons.push(hp.why); }
+  const rp = recencyPoints(c, f, signals);
+  if (rp.pts) { score += rp.pts; signals.recency = rp.sig; reasons.push(rp.why!); }
   return { score, reasons, signals };
 }
 
@@ -378,9 +408,9 @@ function centroid(list: CandidateCert[]): { lat?: number; lon?: number } {
 }
 
 export function rank(certs: EnergyCert[], f: ListingFacts, topBuildings = 10): CandidateBuilding[] {
-  const scored: CandidateCert[] = certs
+  const scored: CandidateCert[] = latestPerUnit(certs
     .map((cert) => ({ cert, number: houseNumber(cert), ...scoreCert(cert, f) }))
-    .filter((c) => numberAllowed(c.number, f));
+    .filter((c) => numberAllowed(c.number, f)));
 
   const byBuilding = new Map<string, CandidateCert[]>();
   for (const c of scored) {
@@ -598,7 +628,8 @@ export const MAX_RADIUS_M = 300;
  * lat+lon (optionally with street) -> radius search over ICAEN certificates AND Cadastre parcels.
  * Every outbound request is charged to one Budget (default cap 45 < Cloudflare's 50 subrequests).
  */
-export async function findListing(f: ListingFacts, topBuildings = 10, crossCheck = 5, budget: Budget = new Budget(SUBREQUEST_CAP), opts: { enrich?: boolean } = {}) {
+export async function findListing(f: ListingFacts, topBuildings = 10, crossCheck = 5, budget: Budget = new Budget(SUBREQUEST_CAP), opts: { enrich?: boolean; rankBy?: RankBy } = {}) {
+  const rankBy = opts.rankBy ?? rankByFromEnv();
   // Placeholder energy figures (999/99 …) are dropped before anything spends a request or a score on them.
   const placeholder = detectPlaceholderEnergy(f.energyKwhM2, f.co2KgM2);
   const cleaned: ListingFacts = {
@@ -627,10 +658,10 @@ export async function findListing(f: ListingFacts, topBuildings = 10, crossCheck
   const certNumber = r.mode === "cert_number";
   if (opts.enrich === false) {
     annotateBayes(r.candidates, { certNumber });
-    return finish(Object.assign(r, { enrichment: emptyEnrichment() }), prep, budget, topBuildings, { certNumber, enrich: false });
+    return finish(Object.assign(r, { enrichment: emptyEnrichment() }), prep, budget, topBuildings, { certNumber, enrich: false, rankBy });
   }
   const enriched = await enrichListing(r, facts, budget, { certNumber, skipPoi: poiSkipList(facts.description, prep.places) });
-  return finish(enriched, prep, budget, topBuildings, { certNumber });
+  return finish(enriched, prep, budget, topBuildings, { certNumber, rankBy });
 }
 
 /** 14-character parcel refs from whatever the caller passed (14 or 20 characters, any case); others are dropped. */
