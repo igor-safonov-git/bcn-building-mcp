@@ -61,3 +61,17 @@ Cache mode: `HTTP_CACHE_DIR=/workspace/r5-http-cache HTTP_CACHE_MODE=mixed`.
 - **Change:** street-character cues (calle peatonal/tranquila vs gran avenida/rambla) scored ±4 against parcel Lden max; Node now loaded noise.json.
 - **Habitaclia train:** MRR 0.6719 → 0.6678, Top-1 77 → 76 (0 better, 2 worse). **pisos train:** no change. Wrong high 0.
 - **Decision:** **REVERTED** (regression).
+
+## Final untouched holdouts (run once; base = worktree of 64513f9, final = hillclimb-r6 07e409b code)
+Mixed cache; fill pass (all hosts) then clean pass. Clean-pass refused lookups: 3 Overpass per Habitaclia/Idealista split, same for both builds.
+
+| split | build | examined | reached | top-1 | top-3 | top-5 | top-10 | MRR | wrong high |
+|---|---|---|---|---|---|---|---|---|---|
+| Habitaclia holdout (59) | base | 53 | 53 | 30 | 44 | 46 | 48 | 0.6309 | 0 |
+| | final | 53 | 53 | 31 | 44 | 46 | 48 | 0.6394 | 0 |
+| pisos holdout (31) | base | 25 | 25 | 8 | 16 | 16 | 17 | 0.3796 | 0 |
+| | final | 25 | 25 | 8 | 16 | 16 | 17 | 0.3742 | 0 |
+| Idealista (47, new portal, exact pins) | base | 34 | 39 | 17 | 24 | 29 | 33 | 0.4561 | 0 |
+| | final | 40 | 40 | 16 | 22 | 26 | 31 | 0.4274 | 0 |
+
+Idealista: retrieval up (+6 examined) but ranking down (1 better, 5 worse; two cases 1->miss and 3->miss, 4 of 6 movers new-build). Needs investigation before deploy.

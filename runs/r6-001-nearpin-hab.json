@@ -1,0 +1,9034 @@
+{
+ "summary": {
+  "file": "fixtures/habitaclia.train.json",
+  "cases": 136,
+  "errors": 0,
+  "top1": 76,
+  "top3": 103,
+  "top5": 112,
+  "top10": 116,
+  "mrr": 0.6662,
+  "wrongHighRank1": 0,
+  "wrongHighAnyRank": 0,
+  "high": 1,
+  "examined": 122,
+  "reached": 127,
+  "mrrAmongReached": 0.7134,
+  "byCategory": {
+   "second-hand": {
+    "n": 59,
+    "top1": 39,
+    "top3": 50,
+    "reached": 56
+   },
+   "ground": {
+    "n": 17,
+    "top1": 10,
+    "top3": 13,
+    "reached": 17
+   },
+   "no-energy": {
+    "n": 31,
+    "top1": 15,
+    "top3": 22,
+    "reached": 30
+   },
+   "top-floor": {
+    "n": 11,
+    "top1": 7,
+    "top3": 10,
+    "reached": 11
+   },
+   "placeholder-energy": {
+    "n": 9,
+    "top1": 4,
+    "top3": 6,
+    "reached": 8
+   },
+   "new-build": {
+    "n": 9,
+    "top1": 1,
+    "top3": 2,
+    "reached": 5
+   }
+  }
+ },
+ "replayCache": {
+  "cacheHits": 5189,
+  "liveFetches": 5,
+  "liveCadastreFetches": 5,
+  "liveOtherFetches": 0,
+  "recorded": 0,
+  "cacheMissErrors": 14
+ },
+ "missedUrls": [
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22PLA%C3%87A+D.EIVISSA+Ubicada%22%2Ci%5D%2841.420133%2C2.147592%2C41.440850999999995%2C2.1742619999999997%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22parque+de+Montju%C3%AFc+Finca%22%2Ci%5D%2841.35168%2C2.123917%2C41.373560999999995%2C2.1515489999999997%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Parc+de+la+Ciutadella+Ubicada%22%2Ci%5D%2841.382740000000005%2C2.173484%2C41.403441%2C2.200802%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28node%5B%22highway%22%3D%22bus_stop%22%5D%5B%22route_ref%22%7E%22%28%5E%7C%3B%29+%3FV15%28%24%7C%3B%29%22%5D%2841.376644%2C2.159951%2C41.397523%2C2.18836%29%3Bnode%5B%22highway%22%3D%22bus_stop%22%5D%5B%22route_ref%22%7E%22%28%5E%7C%3B%29+%3FV17%28%24%7C%3B%29%22%5D%2841.376644%2C2.159951%2C41.397523%2C2.18836%29%3Bnode%5B%22highway%22%3D%22bus_stop%22%5D%5B%22route_ref%22%7E%22%28%5E%7C%3B%29+%3F47%28%24%7C%3B%29%22%5D%2841.376644%2C2.159951%2C41.397523%2C2.18836%29%3Bnode%5B%22highway%22%3D%22bus_stop%22%5D%5B%22route_ref%22%7E%22%28%5E%7C%3B%29+%3F120%28%24%7C%3B%29%22%5D%2841.376644%2C2.159951%2C41.397523%2C2.18836%29%3Bnwr%5B%22name%22%7E%22Mercado+de+la+Boqueria%22%2Ci%5D%2841.376644%2C2.159951%2C41.397523%2C2.18836%29%3Bnwr%5B%22name%22%7E%22Parque+de+la+Ciutadella%22%2Ci%5D%2841.376644%2C2.159951%2C41.397523%2C2.18836%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Bages+Piso%22%2Ci%5D%2841.430809%2C2.175617%2C41.450849%2C2.202204%29%3Bnwr%5B%22name%22%7E%22Bages+Te%22%2Ci%5D%2841.430809%2C2.175617%2C41.450849%2C2.202204%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Pla%C3%A7a+Espanya+y+Sants%22%2Ci%5D%2841.365971%2C2.128444%2C41.387254999999996%2C2.156293%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Mercat+de+la+Boqueria+y+Passeig+de+Gr%C3%A0cia%22%2Ci%5D%2841.374094%2C2.159281%2C41.394597%2C2.185718%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22AVE+La+Sagrera%22%2Ci%5D%2841.412716%2C2.190941%2C41.433507%2C2.217987%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Plaza+Lesseps%22%2Ci%5D%2841.395195%2C2.13319%2C41.417362%2C2.160745%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Parque+de+la+Espa%C3%B1a+Industrial%22%2Ci%5D%2841.362884%2C2.1217550000000003%2C41.384001999999995%2C2.149453%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Mercat+de+l.Albaceria%22%2Ci%5D%2841.391787%2C2.1456470000000003%2C41.412949%2C2.1735189999999998%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Mercat+de+l.Albaceria%22%2Ci%5D%2841.391728%2C2.145076%2C41.413199%2C2.174099%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22parque+de+la+Oreneta%22%2Ci%5D%2841.388695%2C2.105772%2C41.409861%2C2.1329409999999998%29%3B%29%3Bout+center+200%3B",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Plaza+Rovira%22%2Ci%5D%2841.39493%2C2.146161%2C41.416489999999996%2C2.173578%29%3B%29%3Bout+center+200%3B"
+ ],
+ "results": [
+  {
+   "k": 0,
+   "id": "habitaclia-i10636002656078",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8341502DF2884A",
+     "hit": false,
+     "conf": "medium",
+     "score": 155.2
+    },
+    {
+     "ref": "8442901DF2884A",
+     "hit": false,
+     "conf": "medium",
+     "score": 118.1
+    },
+    {
+     "ref": "8643101DF2884D",
+     "hit": true,
+     "conf": "medium",
+     "score": 108
+    },
+    {
+     "ref": "8242407DF2884C",
+     "hit": false,
+     "conf": "medium",
+     "score": 104.8
+    },
+    {
+     "ref": "8342311DF2884C",
+     "hit": false,
+     "conf": "low",
+     "score": 83.3
+    },
+    {
+     "ref": "8341503DF2884A",
+     "hit": false,
+     "conf": "medium",
+     "score": 81.3
+    },
+    {
+     "ref": "8442902DF2884A",
+     "hit": false,
+     "conf": "low",
+     "score": 68.3
+    },
+    {
+     "ref": "8342310DF2884C",
+     "hit": false,
+     "conf": "low",
+     "score": 65.2
+    },
+    {
+     "ref": "8643102DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 64
+    },
+    {
+     "ref": "8342312DF2884C",
+     "hit": false,
+     "conf": "low",
+     "score": 56
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 48 filtered parcels — 15 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 1,
+   "id": "habitaclia-i11613000032796",
+   "category": "ground",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2770607DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 42
+    },
+    {
+     "ref": "2769714DF3826H",
+     "hit": false,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "2769729DF3826H",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2670603DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2870402DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2770402DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2770411DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2770403DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2770410DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2770409DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 117 filtered parcels — 83 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 2,
+   "id": "habitaclia-i11955004443606",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9845421DF2894F",
+     "hit": true,
+     "conf": "medium",
+     "score": 80.3
+    },
+    {
+     "ref": "9845913DF2894F",
+     "hit": false,
+     "conf": "medium",
+     "score": 58.10000000000001
+    },
+    {
+     "ref": "9946617DF2894F",
+     "hit": false,
+     "conf": "medium",
+     "score": 48.8
+    },
+    {
+     "ref": "9845419DF2894F",
+     "hit": false,
+     "conf": "medium",
+     "score": 44.9
+    },
+    {
+     "ref": "9845426DF2894F",
+     "hit": false,
+     "conf": "low",
+     "score": 34.4
+    },
+    {
+     "ref": "9946619DF2894F",
+     "hit": false,
+     "conf": "medium",
+     "score": 22.800000000000004
+    },
+    {
+     "ref": "9845911DF2894F",
+     "hit": false,
+     "conf": "low",
+     "score": 19.5
+    },
+    {
+     "ref": "9845912DF2894F",
+     "hit": false,
+     "conf": "low",
+     "score": 13.3
+    },
+    {
+     "ref": "9845416DF2894F",
+     "hit": false,
+     "conf": "low",
+     "score": 12.200000000000003
+    },
+    {
+     "ref": "9845903DF2894F",
+     "hit": false,
+     "conf": "low",
+     "score": 11.600000000000001
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 39 filtered parcels — 6 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 3,
+   "id": "habitaclia-i12180002452033",
+   "category": "ground",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1465912DF3816E",
+     "hit": false,
+     "conf": "low",
+     "score": 112.5
+    },
+    {
+     "ref": "1465918DF3816E",
+     "hit": false,
+     "conf": "medium",
+     "score": 82.8
+    },
+    {
+     "ref": "1564302DF3816D",
+     "hit": true,
+     "conf": "medium",
+     "score": 81.2
+    },
+    {
+     "ref": "1565209DF3816F",
+     "hit": false,
+     "conf": "low",
+     "score": 71.1
+    },
+    {
+     "ref": "1565208DF3816F",
+     "hit": false,
+     "conf": "low",
+     "score": 70.3
+    },
+    {
+     "ref": "1565215DF3816F",
+     "hit": false,
+     "conf": "low",
+     "score": 59.4
+    },
+    {
+     "ref": "1564303DF3816D",
+     "hit": false,
+     "conf": "low",
+     "score": 48.8
+    },
+    {
+     "ref": "1564301DF3816D",
+     "hit": false,
+     "conf": "low",
+     "score": 48.7
+    },
+    {
+     "ref": "1365512DF3816E",
+     "hit": false,
+     "conf": "low",
+     "score": 47.2
+    },
+    {
+     "ref": "1563501DF3816D",
+     "hit": false,
+     "conf": "low",
+     "score": 42.400000000000006
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 205 filtered parcels — 172 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 4,
+   "id": "habitaclia-i12180002452042",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0919801DF3801H",
+     "hit": true,
+     "conf": "medium",
+     "score": 197.70000000000002
+    },
+    {
+     "ref": "0919802DF3801H",
+     "hit": false,
+     "conf": "medium",
+     "score": 119.3
+    },
+    {
+     "ref": "0919301DF3801H",
+     "hit": false,
+     "conf": "medium",
+     "score": 112
+    },
+    {
+     "ref": "0919803DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 106.5
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 5,
+   "id": "habitaclia-i12551004193915",
+   "category": "no-energy",
+   "examined": true,
+   "anomaly": "one undivided unit of 1129 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "7618202DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 71.9
+    },
+    {
+     "ref": "7817316DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 56.7
+    },
+    {
+     "ref": "7719803DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 55.800000000000004
+    },
+    {
+     "ref": "7618203DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 53.3
+    },
+    {
+     "ref": "7719805DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 52.5
+    },
+    {
+     "ref": "7619205DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 52.4
+    },
+    {
+     "ref": "7717104DF2871F",
+     "hit": false,
+     "conf": "low",
+     "score": 51.900000000000006
+    },
+    {
+     "ref": "7619207DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 47.800000000000004
+    },
+    {
+     "ref": "7719303DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 42.8
+    },
+    {
+     "ref": "7617512DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 36.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 167 filtered parcels — 133 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 6,
+   "id": "habitaclia-i12644004344182",
+   "category": "top-floor",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0513326DF3801D",
+     "hit": true,
+     "conf": "medium",
+     "score": 139.1
+    },
+    {
+     "ref": "0614934DF3801D",
+     "hit": false,
+     "conf": "medium",
+     "score": 67.8
+    },
+    {
+     "ref": "0614932DF3801D",
+     "hit": false,
+     "conf": "medium",
+     "score": 57.9
+    },
+    {
+     "ref": "0614935DF3801D",
+     "hit": false,
+     "conf": "low",
+     "score": 39
+    },
+    {
+     "ref": "0614937DF3801D",
+     "hit": false,
+     "conf": "low",
+     "score": 32.4
+    },
+    {
+     "ref": "0614933DF3801D",
+     "hit": false,
+     "conf": "low",
+     "score": 31.4
+    },
+    {
+     "ref": "0612808DF3801B",
+     "hit": false,
+     "conf": "medium",
+     "score": 29.200000000000003
+    },
+    {
+     "ref": "0513806DF3801D",
+     "hit": false,
+     "conf": "low",
+     "score": 15.9
+    },
+    {
+     "ref": "0612806DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 12.2
+    },
+    {
+     "ref": "0612807DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.500000000000001
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 21 of 22 filtered parcels — 1 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 7,
+   "id": "habitaclia-i12677002776569",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0974305DF3807D",
+     "hit": true,
+     "conf": "medium",
+     "score": 52.3
+    },
+    {
+     "ref": "0973701DF3807D",
+     "hit": false,
+     "conf": "low",
+     "score": 11.7
+    },
+    {
+     "ref": "0974304DF3807D",
+     "hit": false,
+     "conf": "low",
+     "score": 2.0999999999999996
+    },
+    {
+     "ref": "0974306DF3807D",
+     "hit": false,
+     "conf": "low",
+     "score": 1.5999999999999996
+    },
+    {
+     "ref": "0875126DF3807F",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0974314DF3807D",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0875124DF3807F",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0875159DF3807F",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0974303DF3807D",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0875151DF3807F",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 119 filtered parcels — 86 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 8,
+   "id": "habitaclia-i12792003591462",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9749606DF2894H",
+     "hit": false,
+     "conf": "medium",
+     "score": 105.5
+    },
+    {
+     "ref": "9749604DF2894H",
+     "hit": false,
+     "conf": "medium",
+     "score": 104.6
+    },
+    {
+     "ref": "9850803DF2895B",
+     "hit": true,
+     "conf": "low",
+     "score": 94.9
+    },
+    {
+     "ref": "9850804DF2895B",
+     "hit": false,
+     "conf": "low",
+     "score": 66.1
+    },
+    {
+     "ref": "9749605DF2894H",
+     "hit": false,
+     "conf": "medium",
+     "score": 42.699999999999996
+    },
+    {
+     "ref": "9750501DF2895B",
+     "hit": false,
+     "conf": "low",
+     "score": 39.900000000000006
+    },
+    {
+     "ref": "9850801DF2895B",
+     "hit": false,
+     "conf": "low",
+     "score": 37.5
+    },
+    {
+     "ref": "9750108DF2895B",
+     "hit": false,
+     "conf": "low",
+     "score": 36.7
+    },
+    {
+     "ref": "9750505DF2895B",
+     "hit": false,
+     "conf": "low",
+     "score": 28.5
+    },
+    {
+     "ref": "9850802DF2895B",
+     "hit": false,
+     "conf": "low",
+     "score": 14.8
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 35 filtered parcels — 1 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 9,
+   "id": "habitaclia-i12826004094986",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9050208DF2895A",
+     "hit": true,
+     "conf": "low",
+     "score": 103.7
+    },
+    {
+     "ref": "9050603DF2895A",
+     "hit": false,
+     "conf": "low",
+     "score": 94.5
+    },
+    {
+     "ref": "9050204DF2895A",
+     "hit": false,
+     "conf": "low",
+     "score": 87
+    },
+    {
+     "ref": "9050210DF2895A",
+     "hit": false,
+     "conf": "low",
+     "score": 78.9
+    },
+    {
+     "ref": "9051101DF2895A",
+     "hit": false,
+     "conf": "low",
+     "score": 66.8
+    },
+    {
+     "ref": "9050207DF2895A",
+     "hit": false,
+     "conf": "low",
+     "score": 57.6
+    },
+    {
+     "ref": "9149201DF2894G",
+     "hit": false,
+     "conf": "low",
+     "score": 50.4
+    },
+    {
+     "ref": "9050203DF2895A",
+     "hit": false,
+     "conf": "low",
+     "score": 48.4
+    },
+    {
+     "ref": "9050206DF2895A",
+     "hit": false,
+     "conf": "low",
+     "score": 43
+    },
+    {
+     "ref": "9050601DF2895A",
+     "hit": false,
+     "conf": "low",
+     "score": 41.8
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 143 filtered parcels — 109 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 10,
+   "id": "habitaclia-i12826004094990",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9341105DF2894A",
+     "hit": true,
+     "conf": "low",
+     "score": 50.5
+    },
+    {
+     "ref": "9241907DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": 17
+    },
+    {
+     "ref": "9341117DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": 16.1
+    },
+    {
+     "ref": "9341122DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": 15.3
+    },
+    {
+     "ref": "9341129DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": 5.5
+    },
+    {
+     "ref": "9341119DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": 1.0999999999999996
+    },
+    {
+     "ref": "9241917DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": 0.40000000000000036
+    },
+    {
+     "ref": "9241908DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": 0.2999999999999998
+    },
+    {
+     "ref": "9241904DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "9341101DF2894A",
+     "hit": false,
+     "conf": "low",
+     "score": -0.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 273 filtered parcels — 239 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 11,
+   "id": "habitaclia-i12826004094991",
+   "category": "no-energy",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9843621DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 57.7
+    },
+    {
+     "ref": "9843616DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 48.2
+    },
+    {
+     "ref": "9842609DF2894B",
+     "hit": false,
+     "conf": "low",
+     "score": 30.200000000000003
+    },
+    {
+     "ref": "9844813DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 21.2
+    },
+    {
+     "ref": "9843817DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 13.1
+    },
+    {
+     "ref": "9842610DF2894B",
+     "hit": false,
+     "conf": "low",
+     "score": 8.700000000000001
+    },
+    {
+     "ref": "9842614DF2894B",
+     "hit": false,
+     "conf": "low",
+     "score": 6.9
+    },
+    {
+     "ref": "9844812DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 6.9
+    },
+    {
+     "ref": "9743512DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 6.8
+    },
+    {
+     "ref": "9843620DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 6.4
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 319 filtered parcels — 286 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 12,
+   "id": "habitaclia-i12826004095000",
+   "category": "no-energy",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0146218DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 66.8
+    },
+    {
+     "ref": "0146217DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 64.1
+    },
+    {
+     "ref": "0146214DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 51.4
+    },
+    {
+     "ref": "0045301DF3804E",
+     "hit": true,
+     "conf": "low",
+     "score": 49.699999999999996
+    },
+    {
+     "ref": "0146216DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 31.9
+    },
+    {
+     "ref": "0145218DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 30.9
+    },
+    {
+     "ref": "0145220DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 26.8
+    },
+    {
+     "ref": "9946614DF2894F",
+     "hit": false,
+     "conf": "low",
+     "score": 17
+    },
+    {
+     "ref": "0047301DF3804G",
+     "hit": false,
+     "conf": "low",
+     "score": 15.899999999999999
+    },
+    {
+     "ref": "9947105DF2894F",
+     "hit": false,
+     "conf": "low",
+     "score": 10.600000000000001
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 151 filtered parcels — 117 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 13,
+   "id": "habitaclia-i12826004095007",
+   "category": "no-energy",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0947623DF3804H",
+     "hit": false,
+     "conf": "low",
+     "score": 122.2
+    },
+    {
+     "ref": "0947622DF3804H",
+     "hit": true,
+     "conf": "low",
+     "score": 109.3
+    },
+    {
+     "ref": "0946207DF3804F",
+     "hit": false,
+     "conf": "low",
+     "score": 109.3
+    },
+    {
+     "ref": "0946208DF3804F",
+     "hit": false,
+     "conf": "low",
+     "score": 104.7
+    },
+    {
+     "ref": "0945508DF3804F",
+     "hit": false,
+     "conf": "low",
+     "score": 101.3
+    },
+    {
+     "ref": "0947626DF3804H",
+     "hit": false,
+     "conf": "low",
+     "score": 98.3
+    },
+    {
+     "ref": "1046909DF3814E",
+     "hit": false,
+     "conf": "low",
+     "score": 79.8
+    },
+    {
+     "ref": "0946209DF3804F",
+     "hit": false,
+     "conf": "low",
+     "score": 68
+    },
+    {
+     "ref": "1046908DF3814E",
+     "hit": false,
+     "conf": "low",
+     "score": 66.7
+    },
+    {
+     "ref": "0945509DF3804F",
+     "hit": false,
+     "conf": "low",
+     "score": 62.6
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 128 filtered parcels — 94 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 14,
+   "id": "habitaclia-i12916004253785",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9805309DF2890F",
+     "hit": true,
+     "conf": "medium",
+     "score": 159.4
+    },
+    {
+     "ref": "9805311DF2890F",
+     "hit": false,
+     "conf": "medium",
+     "score": 82.1
+    },
+    {
+     "ref": "9805404DF2890F",
+     "hit": false,
+     "conf": "medium",
+     "score": 52.900000000000006
+    },
+    {
+     "ref": "9805310DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 46.6
+    },
+    {
+     "ref": "9805308DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 36.9
+    },
+    {
+     "ref": "9805403DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 13
+    },
+    {
+     "ref": "9805307DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 8.3
+    },
+    {
+     "ref": "9805418DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 7.100000000000001
+    },
+    {
+     "ref": "9705814DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": -4
+    },
+    {
+     "ref": "9804319DF2890D",
+     "hit": false,
+     "conf": "low",
+     "score": -4
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 46 filtered parcels — 13 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 15,
+   "id": "habitaclia-i13908004341444",
+   "category": "placeholder-energy",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "3239908DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 53.1
+    },
+    {
+     "ref": "3338608DF3833G",
+     "hit": true,
+     "conf": "low",
+     "score": 23.6
+    },
+    {
+     "ref": "3338607DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 23.1
+    },
+    {
+     "ref": "3439701DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 20.5
+    },
+    {
+     "ref": "3239909DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 19.3
+    },
+    {
+     "ref": "3239715DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 17.4
+    },
+    {
+     "ref": "3239706DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 17.4
+    },
+    {
+     "ref": "3239704DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 17.4
+    },
+    {
+     "ref": "3239705DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 17.4
+    },
+    {
+     "ref": "3239703DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 17.4
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 26 of 76 filtered parcels — 50 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 16,
+   "id": "habitaclia-i1507004169730",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "1533404DF3813D",
+     "hit": true,
+     "conf": "low",
+     "score": 52
+    },
+    {
+     "ref": "1334705DF3813C",
+     "hit": false,
+     "conf": "medium",
+     "score": 46.6
+    },
+    {
+     "ref": "1435814DF3813E",
+     "hit": false,
+     "conf": "medium",
+     "score": 39.1
+    },
+    {
+     "ref": "1432505DF3813C",
+     "hit": false,
+     "conf": "medium",
+     "score": 34.6
+    },
+    {
+     "ref": "1634403DF3813D",
+     "hit": false,
+     "conf": "low",
+     "score": 12
+    },
+    {
+     "ref": "1533401DF3813D",
+     "hit": false,
+     "conf": "low",
+     "score": 5.2
+    },
+    {
+     "ref": "1533403DF3813D",
+     "hit": false,
+     "conf": "low",
+     "score": 1.8999999999999986
+    },
+    {
+     "ref": "1533406DF3813D",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    },
+    {
+     "ref": "1533407DF3813D",
+     "hit": false,
+     "conf": "low",
+     "score": -3
+    },
+    {
+     "ref": "1634401DF3813D",
+     "hit": false,
+     "conf": "low",
+     "score": -3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 99 filtered parcels — 65 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 17,
+   "id": "habitaclia-i15464004266578",
+   "category": "second-hand",
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "8743517DF2884D",
+     "hit": false,
+     "conf": "medium",
+     "score": 102.5
+    },
+    {
+     "ref": "8745201DF2884F",
+     "hit": false,
+     "conf": "low",
+     "score": 39.6
+    },
+    {
+     "ref": "8743808DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 21.200000000000003
+    },
+    {
+     "ref": "8743809DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 20.9
+    },
+    {
+     "ref": "8743521DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 17
+    },
+    {
+     "ref": "8743807DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 16.8
+    },
+    {
+     "ref": "8743810DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 14.9
+    },
+    {
+     "ref": "8844407DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 13.4
+    },
+    {
+     "ref": "8744209DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 12.4
+    },
+    {
+     "ref": "8844422DF2884D",
+     "hit": false,
+     "conf": "medium",
+     "score": 7.800000000000001
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 20 of 40 filtered parcels — 20 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 18,
+   "id": "habitaclia-i15516004282525",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2044118DF3824C",
+     "hit": true,
+     "conf": "medium",
+     "score": 127.1
+    },
+    {
+     "ref": "2044129DF3824C",
+     "hit": false,
+     "conf": "low",
+     "score": 77.60000000000001
+    },
+    {
+     "ref": "2044119DF3824C",
+     "hit": false,
+     "conf": "low",
+     "score": 32
+    },
+    {
+     "ref": "1943937DF3814D",
+     "hit": false,
+     "conf": "low",
+     "score": 31.3
+    },
+    {
+     "ref": "1943910DF3814D",
+     "hit": false,
+     "conf": "medium",
+     "score": 22.9
+    },
+    {
+     "ref": "2044123DF3824C",
+     "hit": false,
+     "conf": "low",
+     "score": 22.7
+    },
+    {
+     "ref": "1844208DF3814D",
+     "hit": false,
+     "conf": "medium",
+     "score": 22.5
+    },
+    {
+     "ref": "2044120DF3824C",
+     "hit": false,
+     "conf": "medium",
+     "score": 21.5
+    },
+    {
+     "ref": "2043602DF3824C",
+     "hit": false,
+     "conf": "low",
+     "score": 16
+    },
+    {
+     "ref": "1943915DF3814D",
+     "hit": false,
+     "conf": "low",
+     "score": 11.9
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 54 filtered parcels — 21 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 19,
+   "id": "habitaclia-i15516004282683",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8370610DF2887A",
+     "hit": true,
+     "conf": "low",
+     "score": 18.4
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 20,
+   "id": "habitaclia-i1554004011456",
+   "category": "second-hand",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9733306DF2893D",
+     "hit": false,
+     "conf": "low",
+     "score": 52.699999999999996
+    },
+    {
+     "ref": "9834801DF2893D",
+     "hit": false,
+     "conf": "low",
+     "score": 47.4
+    },
+    {
+     "ref": "9635612DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": 44.599999999999994
+    },
+    {
+     "ref": "9834818DF2893D",
+     "hit": true,
+     "conf": "low",
+     "score": 35.3
+    },
+    {
+     "ref": "9733310DF2893D",
+     "hit": false,
+     "conf": "low",
+     "score": 27
+    },
+    {
+     "ref": "9635616DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": 17.9
+    },
+    {
+     "ref": "9734406DF2839D",
+     "hit": false,
+     "conf": "low",
+     "score": 15.799999999999997
+    },
+    {
+     "ref": "9733309DF2893D",
+     "hit": false,
+     "conf": "low",
+     "score": 14.5
+    },
+    {
+     "ref": "9734403DF2839D",
+     "hit": false,
+     "conf": "low",
+     "score": 0.8999999999999986
+    },
+    {
+     "ref": "9733302DF2893D",
+     "hit": false,
+     "conf": "low",
+     "score": -1.2000000000000002
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 21,
+   "id": "habitaclia-i19820004376568",
+   "category": "placeholder-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1539405DF3813H",
+     "hit": true,
+     "conf": "medium",
+     "score": 80.6
+    },
+    {
+     "ref": "1541425DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 62.9
+    },
+    {
+     "ref": "1541427DF3814B",
+     "hit": false,
+     "conf": "medium",
+     "score": 22.6
+    },
+    {
+     "ref": "1640615DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 22
+    },
+    {
+     "ref": "1440408DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 20.099999999999998
+    },
+    {
+     "ref": "1640616DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 17.8
+    },
+    {
+     "ref": "1440410DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 7.8999999999999995
+    },
+    {
+     "ref": "1641107DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 1.299999999999999
+    },
+    {
+     "ref": "1541424DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": -0.5
+    },
+    {
+     "ref": "1440411DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": -9.7
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 22,
+   "id": "habitaclia-i21311004317273",
+   "category": "top-floor",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0840520DF3804B",
+     "hit": true,
+     "conf": "medium",
+     "score": 143.9
+    },
+    {
+     "ref": "0838506DF3803H",
+     "hit": false,
+     "conf": "medium",
+     "score": 105.5
+    },
+    {
+     "ref": "1038401DF3813G",
+     "hit": false,
+     "conf": "low",
+     "score": 58.9
+    },
+    {
+     "ref": "0840519DF3804B",
+     "hit": false,
+     "conf": "low",
+     "score": 55.599999999999994
+    },
+    {
+     "ref": "1139103DF3813G",
+     "hit": false,
+     "conf": "low",
+     "score": 54.900000000000006
+    },
+    {
+     "ref": "1038406DF3813G",
+     "hit": false,
+     "conf": "low",
+     "score": 54
+    },
+    {
+     "ref": "0840522DF3804B",
+     "hit": false,
+     "conf": "medium",
+     "score": 48.4
+    },
+    {
+     "ref": "0838505DF3803H",
+     "hit": false,
+     "conf": "low",
+     "score": 45.4
+    },
+    {
+     "ref": "0838508DF3803H",
+     "hit": false,
+     "conf": "low",
+     "score": 37.1
+    },
+    {
+     "ref": "1038402DF3813G",
+     "hit": false,
+     "conf": "low",
+     "score": 37
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 51 filtered parcels — 17 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 23,
+   "id": "habitaclia-i21311004317284",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9737206DF2893H",
+     "hit": true,
+     "conf": "medium",
+     "score": 142.9
+    },
+    {
+     "ref": "9836939DF2893F",
+     "hit": false,
+     "conf": "low",
+     "score": 133.10000000000002
+    },
+    {
+     "ref": "9836211DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": 78.5
+    },
+    {
+     "ref": "9836948DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": 66.4
+    },
+    {
+     "ref": "9836210DF2893F",
+     "hit": false,
+     "conf": "low",
+     "score": 63.4
+    },
+    {
+     "ref": "9836212DF2893F",
+     "hit": false,
+     "conf": "low",
+     "score": 61.1
+    },
+    {
+     "ref": "9836947DF2893F",
+     "hit": false,
+     "conf": "low",
+     "score": 53.6
+    },
+    {
+     "ref": "9836204DF2893F",
+     "hit": false,
+     "conf": "low",
+     "score": 45.5
+    },
+    {
+     "ref": "9637505DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 42.5
+    },
+    {
+     "ref": "9836943DF2893F",
+     "hit": false,
+     "conf": "low",
+     "score": 41.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 75 filtered parcels — 43 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 24,
+   "id": "habitaclia-i21311004317291",
+   "category": "top-floor",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1642914DF3814D",
+     "hit": true,
+     "conf": "medium",
+     "score": 101.3
+    },
+    {
+     "ref": "1642913DF3814D",
+     "hit": false,
+     "conf": "medium",
+     "score": 66.2
+    },
+    {
+     "ref": "1842203DF3814D",
+     "hit": false,
+     "conf": "medium",
+     "score": 65.6
+    },
+    {
+     "ref": "1642916DF3814D",
+     "hit": false,
+     "conf": "medium",
+     "score": 49.7
+    },
+    {
+     "ref": "1842205DF3814D",
+     "hit": false,
+     "conf": "medium",
+     "score": 49.400000000000006
+    },
+    {
+     "ref": "1842204DF3814D",
+     "hit": false,
+     "conf": "low",
+     "score": 47.4
+    },
+    {
+     "ref": "1641102DF3814B",
+     "hit": false,
+     "conf": "medium",
+     "score": 37.7
+    },
+    {
+     "ref": "1842202DF3814D",
+     "hit": false,
+     "conf": "medium",
+     "score": 32.2
+    },
+    {
+     "ref": "1642915DF3814D",
+     "hit": false,
+     "conf": "low",
+     "score": 31.7
+    },
+    {
+     "ref": "1541428DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 21.5
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 25,
+   "id": "habitaclia-i21311004317292",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "1022344DF3812C",
+     "hit": false,
+     "conf": "medium",
+     "score": 97.7
+    },
+    {
+     "ref": "1122711DF3812A",
+     "hit": false,
+     "conf": "medium",
+     "score": 90.20000000000002
+    },
+    {
+     "ref": "1022314DF3812C",
+     "hit": true,
+     "conf": "low",
+     "score": 81
+    },
+    {
+     "ref": "1022311DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 74.2
+    },
+    {
+     "ref": "1122701DF3812A",
+     "hit": false,
+     "conf": "low",
+     "score": 74
+    },
+    {
+     "ref": "1022701DF3812A",
+     "hit": false,
+     "conf": "low",
+     "score": 66.5
+    },
+    {
+     "ref": "1122301DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 36.7
+    },
+    {
+     "ref": "1022328DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 35.5
+    },
+    {
+     "ref": "1022327DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 35.5
+    },
+    {
+     "ref": "1022319DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 35.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 14 of 48 filtered parcels — 34 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 26,
+   "id": "habitaclia-i21311004317293",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1539405DF3813H",
+     "hit": true,
+     "conf": "medium",
+     "score": 139.2
+    },
+    {
+     "ref": "1440410DF3814A",
+     "hit": false,
+     "conf": "medium",
+     "score": 94
+    },
+    {
+     "ref": "1541401DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 84.4
+    },
+    {
+     "ref": "1541427DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 60.4
+    },
+    {
+     "ref": "1640616DF3814B",
+     "hit": false,
+     "conf": "medium",
+     "score": 57.5
+    },
+    {
+     "ref": "1341627DF3814A",
+     "hit": false,
+     "conf": "medium",
+     "score": 54.6
+    },
+    {
+     "ref": "1440406DF3814A",
+     "hit": false,
+     "conf": "medium",
+     "score": 49.9
+    },
+    {
+     "ref": "1640615DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 45.8
+    },
+    {
+     "ref": "1541425DF3814B",
+     "hit": false,
+     "conf": "low",
+     "score": 42.7
+    },
+    {
+     "ref": "1440408DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 36.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 27 of 29 filtered parcels — 2 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 27,
+   "id": "habitaclia-i2188004037541",
+   "category": "top-floor",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0108901DF3800G",
+     "hit": true,
+     "conf": "medium",
+     "score": 154.1
+    },
+    {
+     "ref": "0208211DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 49.8
+    },
+    {
+     "ref": "0107307DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 15
+    },
+    {
+     "ref": "0108904DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 12.200000000000001
+    },
+    {
+     "ref": "0108902DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 10.399999999999999
+    },
+    {
+     "ref": "0208616DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 5.8
+    },
+    {
+     "ref": "0107321DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 5.8
+    },
+    {
+     "ref": "0208212DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 4.3999999999999995
+    },
+    {
+     "ref": "0008804DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "0008812DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 3.6999999999999997
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 34 of 262 filtered parcels — 228 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 28,
+   "id": "habitaclia-i23591004311202",
+   "category": "placeholder-energy",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "3562616DF3836D",
+     "hit": false,
+     "conf": "medium",
+     "score": 89.4
+    },
+    {
+     "ref": "3562617DF3836D",
+     "hit": true,
+     "conf": "medium",
+     "score": 87.3
+    },
+    {
+     "ref": "3562620DF3836D",
+     "hit": false,
+     "conf": "medium",
+     "score": 87
+    },
+    {
+     "ref": "3562619DF3836D",
+     "hit": false,
+     "conf": "medium",
+     "score": 79
+    },
+    {
+     "ref": "3562618DF3836D",
+     "hit": false,
+     "conf": "medium",
+     "score": 68.7
+    },
+    {
+     "ref": "3562614DF3836D",
+     "hit": false,
+     "conf": "low",
+     "score": 63.5
+    },
+    {
+     "ref": "3562613DF3836D",
+     "hit": false,
+     "conf": "low",
+     "score": 50.5
+    },
+    {
+     "ref": "3562608DF3836D",
+     "hit": false,
+     "conf": "low",
+     "score": 49
+    },
+    {
+     "ref": "3562611DF3836D",
+     "hit": false,
+     "conf": "medium",
+     "score": 39.5
+    },
+    {
+     "ref": "3562610DF3836D",
+     "hit": false,
+     "conf": "medium",
+     "score": 35
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 63 filtered parcels — 29 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 29,
+   "id": "habitaclia-i23591004311318",
+   "category": "placeholder-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "4062507DF3846C",
+     "hit": true,
+     "conf": "medium",
+     "score": 97.7
+    },
+    {
+     "ref": "4161302DF3846A",
+     "hit": false,
+     "conf": "medium",
+     "score": 80
+    },
+    {
+     "ref": "4062508DF3846C",
+     "hit": false,
+     "conf": "medium",
+     "score": 74.3
+    },
+    {
+     "ref": "4161304DF3846A",
+     "hit": false,
+     "conf": "medium",
+     "score": 54.4
+    },
+    {
+     "ref": "4161303DF3846A",
+     "hit": false,
+     "conf": "low",
+     "score": 36.8
+    },
+    {
+     "ref": "4062505DF3846C",
+     "hit": false,
+     "conf": "low",
+     "score": 33.1
+    },
+    {
+     "ref": "4062506DF3846C",
+     "hit": false,
+     "conf": "low",
+     "score": 33.099999999999994
+    },
+    {
+     "ref": "4062503DF3846C",
+     "hit": false,
+     "conf": "low",
+     "score": 32.8
+    },
+    {
+     "ref": "4062504DF3846C",
+     "hit": false,
+     "conf": "low",
+     "score": 30.2
+    },
+    {
+     "ref": "4062502DF3846C",
+     "hit": false,
+     "conf": "low",
+     "score": 21.900000000000002
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 55 filtered parcels — 21 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 30,
+   "id": "habitaclia-i23591004311334",
+   "category": "placeholder-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "3757909DF3835F",
+     "hit": true,
+     "conf": "medium",
+     "score": 109.9
+    },
+    {
+     "ref": "3757907DF3835F",
+     "hit": false,
+     "conf": "medium",
+     "score": 104.6
+    },
+    {
+     "ref": "3757908DF3835F",
+     "hit": false,
+     "conf": "low",
+     "score": 99.6
+    },
+    {
+     "ref": "3656408DF3835F",
+     "hit": false,
+     "conf": "low",
+     "score": 99
+    },
+    {
+     "ref": "3858206DF3835H",
+     "hit": false,
+     "conf": "low",
+     "score": 77
+    },
+    {
+     "ref": "3656409DF3835F",
+     "hit": false,
+     "conf": "low",
+     "score": 53.4
+    },
+    {
+     "ref": "3855312DF3835F",
+     "hit": false,
+     "conf": "low",
+     "score": 45.699999999999996
+    },
+    {
+     "ref": "3855305DF3835F",
+     "hit": false,
+     "conf": "low",
+     "score": 35.300000000000004
+    },
+    {
+     "ref": "3858204DF3835H",
+     "hit": false,
+     "conf": "low",
+     "score": 28.9
+    },
+    {
+     "ref": "3855304DF3835F",
+     "hit": false,
+     "conf": "low",
+     "score": 28.200000000000003
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 31,
+   "id": "habitaclia-i23591004311361",
+   "category": "no-energy",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "4061103DF3846A",
+     "hit": false,
+     "conf": "medium",
+     "score": 62.8
+    },
+    {
+     "ref": "4061102DF3846A",
+     "hit": true,
+     "conf": "medium",
+     "score": 52
+    },
+    {
+     "ref": "4062904DF3846A",
+     "hit": false,
+     "conf": "medium",
+     "score": 51.9
+    },
+    {
+     "ref": "4061105DF3846A",
+     "hit": false,
+     "conf": "low",
+     "score": 47.8
+    },
+    {
+     "ref": "4061106DF3846A",
+     "hit": false,
+     "conf": "low",
+     "score": 44.4
+    },
+    {
+     "ref": "4061104DF3846A",
+     "hit": false,
+     "conf": "low",
+     "score": 36.4
+    },
+    {
+     "ref": "3761707DF3836B",
+     "hit": false,
+     "conf": "low",
+     "score": 30.4
+    },
+    {
+     "ref": "3761708DF3836B",
+     "hit": false,
+     "conf": "low",
+     "score": 28.799999999999997
+    },
+    {
+     "ref": "3862914DF3836B",
+     "hit": false,
+     "conf": "low",
+     "score": 5
+    },
+    {
+     "ref": "3959504DF3835H",
+     "hit": false,
+     "conf": "low",
+     "score": 1.8000000000000007
+    }
+   ],
+   "warnings": [
+    "Cadastre address lookup failed: Cadastre WFS-AD returned an exception",
+    "Partial coverage: examined 34 of 75 filtered parcels — 41 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 32,
+   "id": "habitaclia-i2415004301797",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9609415DF2890H",
+     "hit": false,
+     "conf": "medium",
+     "score": 115
+    },
+    {
+     "ref": "9609414DF2890H",
+     "hit": false,
+     "conf": "low",
+     "score": 94
+    },
+    {
+     "ref": "9609413DF2890H",
+     "hit": true,
+     "conf": "medium",
+     "score": 92
+    },
+    {
+     "ref": "9508508DF2890H",
+     "hit": false,
+     "conf": "medium",
+     "score": 69
+    },
+    {
+     "ref": "9609411DF2890H",
+     "hit": false,
+     "conf": "medium",
+     "score": 69
+    },
+    {
+     "ref": "9408305DF2890G",
+     "hit": false,
+     "conf": "low",
+     "score": 63.3
+    },
+    {
+     "ref": "9708901DF2890H",
+     "hit": false,
+     "conf": "medium",
+     "score": 56.900000000000006
+    },
+    {
+     "ref": "9609408DF2890H",
+     "hit": false,
+     "conf": "low",
+     "score": 53.5
+    },
+    {
+     "ref": "9608603DF2890H",
+     "hit": false,
+     "conf": "low",
+     "score": 39
+    },
+    {
+     "ref": "9508509DF2890H",
+     "hit": false,
+     "conf": "low",
+     "score": 38
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 33,
+   "id": "habitaclia-i24335000000828",
+   "category": "placeholder-energy",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2592667DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 69
+    },
+    {
+     "ref": "2592613DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 59.5
+    },
+    {
+     "ref": "2694680DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 56.3
+    },
+    {
+     "ref": "2592617DF3829D",
+     "hit": true,
+     "conf": "low",
+     "score": 50.8
+    },
+    {
+     "ref": "2694682DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 26.4
+    },
+    {
+     "ref": "2694681DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 25.7
+    },
+    {
+     "ref": "2592614DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 19.700000000000003
+    },
+    {
+     "ref": "2592615DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 18.9
+    },
+    {
+     "ref": "2694684DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 18.8
+    },
+    {
+     "ref": "2694677DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 10.700000000000001
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 203 filtered parcels — 170 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 34,
+   "id": "habitaclia-i29169000003074",
+   "category": "second-hand",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0620208DF3802B",
+     "hit": false,
+     "conf": "low",
+     "score": 101.4
+    },
+    {
+     "ref": "0620218DF3802B",
+     "hit": false,
+     "conf": "low",
+     "score": 81.60000000000001
+    },
+    {
+     "ref": "0519213DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 81.60000000000001
+    },
+    {
+     "ref": "0420909DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 78.5
+    },
+    {
+     "ref": "0519216DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 75.8
+    },
+    {
+     "ref": "0420916DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 72.29999999999998
+    },
+    {
+     "ref": "0420915DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 67.2
+    },
+    {
+     "ref": "0619503DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 62.599999999999994
+    },
+    {
+     "ref": "0619308DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 60.800000000000004
+    },
+    {
+     "ref": "0620217DF3802B",
+     "hit": false,
+     "conf": "low",
+     "score": 58.7
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 154 filtered parcels — 122 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 35,
+   "id": "habitaclia-i3008003787762",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9927321DF2892H",
+     "hit": true,
+     "conf": "low",
+     "score": 87.19999999999999
+    },
+    {
+     "ref": "0026431DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": 78.10000000000001
+    },
+    {
+     "ref": "9925302DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 59.199999999999996
+    },
+    {
+     "ref": "9826305DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 56.5
+    },
+    {
+     "ref": "9828216DF2892H",
+     "hit": false,
+     "conf": "low",
+     "score": 51.00000000000001
+    },
+    {
+     "ref": "9925306DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 50.900000000000006
+    },
+    {
+     "ref": "9927301DF2892H",
+     "hit": false,
+     "conf": "low",
+     "score": 48.3
+    },
+    {
+     "ref": "9925305DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 48.1
+    },
+    {
+     "ref": "9927318DF2892H",
+     "hit": false,
+     "conf": "low",
+     "score": 43.4
+    },
+    {
+     "ref": "9826304DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 42.9
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 116 filtered parcels — 83 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 36,
+   "id": "habitaclia-i3050004446577",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "5922503DF2852D",
+     "hit": true,
+     "conf": "medium",
+     "score": 72.4
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 37,
+   "id": "habitaclia-i31390000000119",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "anomaly": "one undivided unit of 1055 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "9710907DF2891B",
+     "hit": true,
+     "conf": "medium",
+     "score": 91
+    },
+    {
+     "ref": "9710906DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 33.8
+    },
+    {
+     "ref": "9710901DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 27.5
+    },
+    {
+     "ref": "9811206DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 25.9
+    },
+    {
+     "ref": "9811203DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 23.8
+    },
+    {
+     "ref": "9611805DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 23.8
+    },
+    {
+     "ref": "9710902DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 23.8
+    },
+    {
+     "ref": "9510909DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 20.9
+    },
+    {
+     "ref": "9611807DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 12.899999999999999
+    },
+    {
+     "ref": "9912203DF2891B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.800000000000001
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 35 of 133 filtered parcels — 98 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 38,
+   "id": "habitaclia-i31390000000556",
+   "category": "top-floor",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1240512DF3814A",
+     "hit": true,
+     "conf": "medium",
+     "score": 66
+    },
+    {
+     "ref": "1242511DF3814C",
+     "hit": false,
+     "conf": "medium",
+     "score": 61.400000000000006
+    },
+    {
+     "ref": "1341639DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 31.2
+    },
+    {
+     "ref": "1240510DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 27
+    },
+    {
+     "ref": "1240505DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 18.2
+    },
+    {
+     "ref": "1440421DF3814A",
+     "hit": false,
+     "conf": "medium",
+     "score": 12.8
+    },
+    {
+     "ref": "1240514DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "1341631DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "1340816DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "1341630DF3814A",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 148 filtered parcels — 114 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 39,
+   "id": "habitaclia-i31390000000871",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8346644DF2884E",
+     "hit": true,
+     "conf": "medium",
+     "score": 130.8
+    },
+    {
+     "ref": "8342310DF2884C",
+     "hit": false,
+     "conf": "medium",
+     "score": 62
+    },
+    {
+     "ref": "8242407DF2884C",
+     "hit": false,
+     "conf": "low",
+     "score": 49.8
+    },
+    {
+     "ref": "8443604DF2884C",
+     "hit": false,
+     "conf": "medium",
+     "score": 48.8
+    },
+    {
+     "ref": "8443601DF2884C",
+     "hit": false,
+     "conf": "low",
+     "score": 43.5
+    },
+    {
+     "ref": "8342601DF2884A",
+     "hit": false,
+     "conf": "low",
+     "score": 39.8
+    },
+    {
+     "ref": "8342309DF2884C",
+     "hit": false,
+     "conf": "medium",
+     "score": 34.7
+    },
+    {
+     "ref": "8342312DF2884C",
+     "hit": false,
+     "conf": "medium",
+     "score": 28
+    },
+    {
+     "ref": "8346642DF2884E",
+     "hit": false,
+     "conf": "low",
+     "score": 21.700000000000003
+    },
+    {
+     "ref": "8644123DF2884D",
+     "hit": false,
+     "conf": "low",
+     "score": 15
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 35 of 114 filtered parcels — 79 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 40,
+   "id": "habitaclia-i31390000000975",
+   "category": "second-hand",
+   "rank": 4,
+   "examined": true,
+   "anomaly": "one undivided unit of 543 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "9607201DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 73.5
+    },
+    {
+     "ref": "9507108DF2890F",
+     "hit": false,
+     "conf": "medium",
+     "score": 33.9
+    },
+    {
+     "ref": "9607213DF2890F",
+     "hit": false,
+     "conf": "medium",
+     "score": 25.3
+    },
+    {
+     "ref": "9507109DF2890F",
+     "hit": true,
+     "conf": "low",
+     "score": 16.9
+    },
+    {
+     "ref": "9607216DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 5.8
+    },
+    {
+     "ref": "9606306DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 2.7
+    },
+    {
+     "ref": "9506919DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 1.9
+    },
+    {
+     "ref": "9506907DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "9507105DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "9506906DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 201 filtered parcels — 167 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 41,
+   "id": "habitaclia-i31390000001209",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0625601DF3802F",
+     "hit": true,
+     "conf": "medium",
+     "score": 62.800000000000004
+    },
+    {
+     "ref": "0425204DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    },
+    {
+     "ref": "0526620DF3802F",
+     "hit": false,
+     "conf": "low",
+     "score": 9.3
+    },
+    {
+     "ref": "0526618DF3802F",
+     "hit": false,
+     "conf": "low",
+     "score": -1.9000000000000004
+    },
+    {
+     "ref": "0625619DF3802F",
+     "hit": false,
+     "conf": "low",
+     "score": -15.1
+    },
+    {
+     "ref": "0625618DF3802F",
+     "hit": false,
+     "conf": "low",
+     "score": -16.6
+    },
+    {
+     "ref": "0625617DF3802F",
+     "hit": false,
+     "conf": "low",
+     "score": -17.3
+    },
+    {
+     "ref": "0427618DF3802G",
+     "hit": false,
+     "conf": "low",
+     "score": -24.9
+    },
+    {
+     "ref": "0427619DF3802G",
+     "hit": false,
+     "conf": "low",
+     "score": -25.8
+    },
+    {
+     "ref": "0526615DF3802F",
+     "hit": false,
+     "conf": "low",
+     "score": -26.1
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 42,
+   "id": "habitaclia-i32937000000971",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1175209DF3817E",
+     "hit": true,
+     "conf": "medium",
+     "score": 181.8
+    },
+    {
+     "ref": "1077802DF3817E",
+     "hit": false,
+     "conf": "medium",
+     "score": 107.8
+    },
+    {
+     "ref": "1175206DF3817E",
+     "hit": false,
+     "conf": "medium",
+     "score": 95.4
+    },
+    {
+     "ref": "1276222DF3817E",
+     "hit": false,
+     "conf": "medium",
+     "score": 90
+    },
+    {
+     "ref": "1175208DF3817E",
+     "hit": false,
+     "conf": "medium",
+     "score": 87
+    },
+    {
+     "ref": "1175210DF3817E",
+     "hit": false,
+     "conf": "medium",
+     "score": 83.2
+    },
+    {
+     "ref": "1175207DF3817E",
+     "hit": false,
+     "conf": "medium",
+     "score": 67.7
+    },
+    {
+     "ref": "1175205DF3817E",
+     "hit": false,
+     "conf": "medium",
+     "score": 44.9
+    },
+    {
+     "ref": "1276223DF3817E",
+     "hit": false,
+     "conf": "low",
+     "score": 37.1
+    },
+    {
+     "ref": "1276227DF3817E",
+     "hit": false,
+     "conf": "low",
+     "score": 28.3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 56 filtered parcels — 22 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 43,
+   "id": "habitaclia-i3318004273764",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1848606DF3814H",
+     "hit": true,
+     "conf": "medium",
+     "score": 109.8
+    },
+    {
+     "ref": "1848605DF3814H",
+     "hit": false,
+     "conf": "medium",
+     "score": 82.5
+    },
+    {
+     "ref": "1949801DF3814H",
+     "hit": false,
+     "conf": "medium",
+     "score": 81.39999999999999
+    },
+    {
+     "ref": "1848607DF3814H",
+     "hit": false,
+     "conf": "medium",
+     "score": 76
+    },
+    {
+     "ref": "1949824DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 13.1
+    },
+    {
+     "ref": "1748317DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 8.6
+    },
+    {
+     "ref": "1849201DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 6
+    },
+    {
+     "ref": "1947507DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 6
+    },
+    {
+     "ref": "1949823DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 3
+    },
+    {
+     "ref": "1947510DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 1.7000000000000002
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 48 filtered parcels — 15 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 44,
+   "id": "habitaclia-i33470004427219",
+   "category": "second-hand",
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "9563716DF2896D",
+     "hit": false,
+     "conf": "medium",
+     "score": 203.4
+    },
+    {
+     "ref": "9662303DF2896D",
+     "hit": false,
+     "conf": "medium",
+     "score": 84.39999999999999
+    },
+    {
+     "ref": "9562804DF2896B",
+     "hit": false,
+     "conf": "medium",
+     "score": 83.4
+    },
+    {
+     "ref": "9662302DF2896D",
+     "hit": false,
+     "conf": "low",
+     "score": 83.39999999999999
+    },
+    {
+     "ref": "9662832DF2896B",
+     "hit": false,
+     "conf": "medium",
+     "score": 80.6
+    },
+    {
+     "ref": "9562308DF2896D",
+     "hit": false,
+     "conf": "medium",
+     "score": 80.1
+    },
+    {
+     "ref": "9563717DF2896D",
+     "hit": false,
+     "conf": "low",
+     "score": 74.4
+    },
+    {
+     "ref": "9662304DF2896D",
+     "hit": false,
+     "conf": "low",
+     "score": 73.89999999999999
+    },
+    {
+     "ref": "9561708DF2896B",
+     "hit": false,
+     "conf": "low",
+     "score": 70.4
+    },
+    {
+     "ref": "9562306DF2896D",
+     "hit": false,
+     "conf": "low",
+     "score": 66.6
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 178 filtered parcels — 145 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 45,
+   "id": "habitaclia-i3371004289028",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1213615DF3811C",
+     "hit": true,
+     "conf": "medium",
+     "score": 132.3
+    },
+    {
+     "ref": "1213614DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 27.6
+    },
+    {
+     "ref": "1213603DF3811C",
+     "hit": false,
+     "conf": "medium",
+     "score": 21.9
+    },
+    {
+     "ref": "1313522DF3811C",
+     "hit": false,
+     "conf": "medium",
+     "score": 7.1
+    },
+    {
+     "ref": "1213613DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 0.7000000000000002
+    },
+    {
+     "ref": "1213616DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": -8
+    },
+    {
+     "ref": "1214712DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": -11.4
+    },
+    {
+     "ref": "1313527DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": -17.8
+    },
+    {
+     "ref": "1214713DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": -19
+    },
+    {
+     "ref": "1213612DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": -22.3
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 46,
+   "id": "habitaclia-i3371004289036",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9970502DF2897B",
+     "hit": true,
+     "conf": "medium",
+     "score": 169.3
+    },
+    {
+     "ref": "9970101DF2897B",
+     "hit": false,
+     "conf": "medium",
+     "score": 135.8
+    },
+    {
+     "ref": "9971115DF2897B",
+     "hit": false,
+     "conf": "medium",
+     "score": 85.5
+    },
+    {
+     "ref": "0070430DF3807A",
+     "hit": false,
+     "conf": "low",
+     "score": 62.900000000000006
+    },
+    {
+     "ref": "9971114DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 12.7
+    },
+    {
+     "ref": "9971113DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 12.3
+    },
+    {
+     "ref": "9970501DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": -3.2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 47,
+   "id": "habitaclia-i3371004289040",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9970502DF2897B",
+     "hit": true,
+     "conf": "medium",
+     "score": 248.6
+    },
+    {
+     "ref": "9970101DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 75.69999999999999
+    },
+    {
+     "ref": "0070430DF3807A",
+     "hit": false,
+     "conf": "medium",
+     "score": 44.1
+    },
+    {
+     "ref": "9971113DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 30.9
+    },
+    {
+     "ref": "9971115DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 24
+    },
+    {
+     "ref": "9970501DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 15.7
+    },
+    {
+     "ref": "9971114DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 14.3
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 48,
+   "id": "habitaclia-i3371004289061",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9970502DF2897B",
+     "hit": true,
+     "conf": "medium",
+     "score": 178.9
+    },
+    {
+     "ref": "0070430DF3807A",
+     "hit": false,
+     "conf": "medium",
+     "score": 122.5
+    },
+    {
+     "ref": "9970101DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 73
+    },
+    {
+     "ref": "9971113DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 36.5
+    },
+    {
+     "ref": "9971115DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 29.8
+    },
+    {
+     "ref": "9970501DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 20.1
+    },
+    {
+     "ref": "9971114DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 20
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 49,
+   "id": "habitaclia-i33881004275120",
+   "category": "no-energy",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "4454104DF3845C",
+     "hit": false,
+     "conf": "medium",
+     "score": 158.8
+    },
+    {
+     "ref": "4355201DF3845E",
+     "hit": false,
+     "conf": "low",
+     "score": 112
+    },
+    {
+     "ref": "4454102DF3845C",
+     "hit": true,
+     "conf": "medium",
+     "score": 91
+    },
+    {
+     "ref": "4454903DF3845C",
+     "hit": false,
+     "conf": "medium",
+     "score": 75.19999999999999
+    },
+    {
+     "ref": "4454901DF3845C",
+     "hit": false,
+     "conf": "medium",
+     "score": 74
+    },
+    {
+     "ref": "4256103DF3845E",
+     "hit": false,
+     "conf": "low",
+     "score": 72.19999999999999
+    },
+    {
+     "ref": "4355801DF3845E",
+     "hit": false,
+     "conf": "low",
+     "score": 27
+    },
+    {
+     "ref": "4254214DF3845C",
+     "hit": false,
+     "conf": "low",
+     "score": 15.1
+    },
+    {
+     "ref": "4456801DF3845E",
+     "hit": false,
+     "conf": "low",
+     "score": 6.6
+    },
+    {
+     "ref": "4256104DF3845E",
+     "hit": false,
+     "conf": "low",
+     "score": 2.5
+    }
+   ],
+   "warnings": [
+    "Cadastre address lookup failed: Cadastre WFS-AD returned an exception",
+    "Partial coverage: examined 21 of 25 filtered parcels — 4 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 50,
+   "id": "habitaclia-i3741004269611",
+   "category": "second-hand",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8425307DF2882E",
+     "hit": false,
+     "conf": "medium",
+     "score": 89.2
+    },
+    {
+     "ref": "8425302DF2882E",
+     "hit": true,
+     "conf": "medium",
+     "score": 66.69999999999999
+    },
+    {
+     "ref": "8425301DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": 46.6
+    },
+    {
+     "ref": "8324515DF2882C",
+     "hit": false,
+     "conf": "low",
+     "score": 14.600000000000003
+    },
+    {
+     "ref": "8225611DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": 6.9
+    },
+    {
+     "ref": "8225613DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": 0.40000000000000036
+    },
+    {
+     "ref": "8225619DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": -4.399999999999998
+    },
+    {
+     "ref": "8425306DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": -9.5
+    },
+    {
+     "ref": "8425303DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": -12.999999999999998
+    },
+    {
+     "ref": "8225615DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": -14.299999999999997
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 51,
+   "id": "habitaclia-i3780004407624",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9806313DF2890F",
+     "hit": true,
+     "conf": "medium",
+     "score": 131
+    },
+    {
+     "ref": "9806914DF2890F",
+     "hit": false,
+     "conf": "medium",
+     "score": 50.4
+    },
+    {
+     "ref": "9806303DF2890F",
+     "hit": false,
+     "conf": "medium",
+     "score": 39.4
+    },
+    {
+     "ref": "9705215DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 23.7
+    },
+    {
+     "ref": "9806908DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 22.6
+    },
+    {
+     "ref": "9806307DF2890F",
+     "hit": false,
+     "conf": "medium",
+     "score": 20.5
+    },
+    {
+     "ref": "9806315DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 19
+    },
+    {
+     "ref": "9806309DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 17.3
+    },
+    {
+     "ref": "9705208DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 13.5
+    },
+    {
+     "ref": "9505419DF2890F",
+     "hit": false,
+     "conf": "low",
+     "score": 11.7
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 225 filtered parcels — 193 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 52,
+   "id": "habitaclia-i3787004406901",
+   "category": "ground",
+   "examined": true,
+   "anomaly": "one undivided unit of 579 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "6339525DF2863G",
+     "hit": false,
+     "conf": "medium",
+     "score": 45.3
+    },
+    {
+     "ref": "6438508DF2863G",
+     "hit": false,
+     "conf": "low",
+     "score": 17.5
+    },
+    {
+     "ref": "6539305DF2863H",
+     "hit": false,
+     "conf": "medium",
+     "score": 14.7
+    },
+    {
+     "ref": "6537411DF2863H",
+     "hit": false,
+     "conf": "low",
+     "score": 3.4
+    },
+    {
+     "ref": "6638101DF2863H",
+     "hit": false,
+     "conf": "low",
+     "score": 3.1
+    },
+    {
+     "ref": "6537415DF2863H",
+     "hit": false,
+     "conf": "low",
+     "score": 2.9000000000000004
+    },
+    {
+     "ref": "6639118DF2863H",
+     "hit": false,
+     "conf": "low",
+     "score": 2.6
+    },
+    {
+     "ref": "6638112DF2863H",
+     "hit": false,
+     "conf": "low",
+     "score": 2.5
+    },
+    {
+     "ref": "6438507DF2863G",
+     "hit": false,
+     "conf": "low",
+     "score": 2.2
+    },
+    {
+     "ref": "6537602DF2863F",
+     "hit": false,
+     "conf": "low",
+     "score": -0.39999999999999947
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 173 filtered parcels — 139 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 53,
+   "id": "habitaclia-i3787004406923",
+   "category": "no-energy",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7836114DF2873F",
+     "hit": false,
+     "conf": "low",
+     "score": 39.6
+    },
+    {
+     "ref": "7936801DF2873F",
+     "hit": true,
+     "conf": "low",
+     "score": 29.799999999999997
+    },
+    {
+     "ref": "7836112DF2873F",
+     "hit": false,
+     "conf": "low",
+     "score": 6.5
+    },
+    {
+     "ref": "8036802DF2883E",
+     "hit": false,
+     "conf": "low",
+     "score": 2.5
+    },
+    {
+     "ref": "8036406DF2883E",
+     "hit": false,
+     "conf": "low",
+     "score": -1.3
+    },
+    {
+     "ref": "7836307DF2873F",
+     "hit": false,
+     "conf": "low",
+     "score": -5.199999999999999
+    },
+    {
+     "ref": "8036408DF2883E",
+     "hit": false,
+     "conf": "low",
+     "score": -10.9
+    },
+    {
+     "ref": "8036803DF2883E",
+     "hit": false,
+     "conf": "low",
+     "score": -13.7
+    },
+    {
+     "ref": "8036801DF2883E",
+     "hit": false,
+     "conf": "low",
+     "score": -15
+    },
+    {
+     "ref": "7836308DF2873F",
+     "hit": false,
+     "conf": "low",
+     "score": -19.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 38 filtered parcels — 4 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 54,
+   "id": "habitaclia-i3787004406938",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7731501DF2873B",
+     "hit": true,
+     "conf": "low",
+     "score": 48.2
+    },
+    {
+     "ref": "7732302DF2873D",
+     "hit": false,
+     "conf": "low",
+     "score": -3.0999999999999996
+    },
+    {
+     "ref": "7732301DF2873D",
+     "hit": false,
+     "conf": "low",
+     "score": -9.3
+    },
+    {
+     "ref": "7932108DF2873B",
+     "hit": false,
+     "conf": "low",
+     "score": -10
+    },
+    {
+     "ref": "7932101DF2873B",
+     "hit": false,
+     "conf": "low",
+     "score": -11.8
+    },
+    {
+     "ref": "7631404DF2873B",
+     "hit": false,
+     "conf": "low",
+     "score": -15
+    },
+    {
+     "ref": "7632902DF2873D",
+     "hit": false,
+     "conf": "low",
+     "score": -16.1
+    },
+    {
+     "ref": "7631402DF2873B",
+     "hit": false,
+     "conf": "low",
+     "score": -16.4
+    },
+    {
+     "ref": "7931911DF2873B",
+     "hit": false,
+     "conf": "low",
+     "score": -17.3
+    },
+    {
+     "ref": "7632104DF2873B",
+     "hit": false,
+     "conf": "low",
+     "score": -18.2
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 33 of 59 filtered parcels — 26 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 55,
+   "id": "habitaclia-i38188000001889",
+   "category": "no-energy",
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "0241311DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 69.2
+    },
+    {
+     "ref": "0341803DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 64.2
+    },
+    {
+     "ref": "0239304DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 60.5
+    },
+    {
+     "ref": "0341524DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 50.6
+    },
+    {
+     "ref": "0340311DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 48.2
+    },
+    {
+     "ref": "0342215DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 42.800000000000004
+    },
+    {
+     "ref": "0239325DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 40.900000000000006
+    },
+    {
+     "ref": "0239324DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 39.2
+    },
+    {
+     "ref": "0239305DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 39.1
+    },
+    {
+     "ref": "0341822DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 31.900000000000002
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 206 filtered parcels — 172 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 56,
+   "id": "habitaclia-i38188000001893",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8222807DF2882A",
+     "hit": true,
+     "conf": "medium",
+     "score": 143.8
+    },
+    {
+     "ref": "8222809DF2882A",
+     "hit": false,
+     "conf": "low",
+     "score": 101.1
+    },
+    {
+     "ref": "8321203DF2882A",
+     "hit": false,
+     "conf": "medium",
+     "score": 97.69999999999999
+    },
+    {
+     "ref": "8321205DF2882A",
+     "hit": false,
+     "conf": "low",
+     "score": 77.39999999999999
+    },
+    {
+     "ref": "8222808DF2882A",
+     "hit": false,
+     "conf": "low",
+     "score": 69.2
+    },
+    {
+     "ref": "8321237DF2882A",
+     "hit": false,
+     "conf": "low",
+     "score": 61.7
+    },
+    {
+     "ref": "8321207DF2882A",
+     "hit": false,
+     "conf": "low",
+     "score": 53.5
+    },
+    {
+     "ref": "8321236DF2882A",
+     "hit": false,
+     "conf": "low",
+     "score": 39.9
+    },
+    {
+     "ref": "8220915DF2882A",
+     "hit": false,
+     "conf": "low",
+     "score": -12.600000000000001
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 19 of 20 filtered parcels — 1 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 57,
+   "id": "habitaclia-i38188000001895",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0442616DF3804C",
+     "hit": true,
+     "conf": "medium",
+     "score": 164
+    },
+    {
+     "ref": "0343804DF3804C",
+     "hit": false,
+     "conf": "low",
+     "score": 57
+    },
+    {
+     "ref": "0442618DF3804C",
+     "hit": false,
+     "conf": "medium",
+     "score": 54.800000000000004
+    },
+    {
+     "ref": "0442104DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 52.6
+    },
+    {
+     "ref": "0442111DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 39.2
+    },
+    {
+     "ref": "0343806DF3804C",
+     "hit": false,
+     "conf": "medium",
+     "score": 34.7
+    },
+    {
+     "ref": "0641320DF3804B",
+     "hit": false,
+     "conf": "low",
+     "score": 32.300000000000004
+    },
+    {
+     "ref": "0442614DF3804C",
+     "hit": false,
+     "conf": "medium",
+     "score": 29.9
+    },
+    {
+     "ref": "0641319DF3804B",
+     "hit": false,
+     "conf": "medium",
+     "score": 27.4
+    },
+    {
+     "ref": "0541110DF3804B",
+     "hit": false,
+     "conf": "low",
+     "score": 27.000000000000004
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 211 filtered parcels — 177 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 58,
+   "id": "habitaclia-i38188000001899",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0139114DF3803G",
+     "hit": true,
+     "conf": "low",
+     "score": 83.2
+    },
+    {
+     "ref": "0138210DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 60.7
+    },
+    {
+     "ref": "0139103DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 60.6
+    },
+    {
+     "ref": "0139113DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 47.2
+    },
+    {
+     "ref": "0139111DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 46.1
+    },
+    {
+     "ref": "0138202DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 40.9
+    },
+    {
+     "ref": "0138203DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 40.5
+    },
+    {
+     "ref": "0139110DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 39
+    },
+    {
+     "ref": "0139112DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 39
+    },
+    {
+     "ref": "0139106DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 34.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 238 filtered parcels — 204 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 59,
+   "id": "habitaclia-i38188000001901",
+   "category": "top-floor",
+   "rank": 9,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0544203DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 42.3
+    },
+    {
+     "ref": "0443202DF3804C",
+     "hit": false,
+     "conf": "low",
+     "score": 38.1
+    },
+    {
+     "ref": "0445107DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 24.4
+    },
+    {
+     "ref": "0443203DF3804C",
+     "hit": false,
+     "conf": "low",
+     "score": 20.400000000000002
+    },
+    {
+     "ref": "0544205DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 16.6
+    },
+    {
+     "ref": "0544202DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 14.200000000000003
+    },
+    {
+     "ref": "0445608DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 9.499999999999998
+    },
+    {
+     "ref": "0344609DF3804C",
+     "hit": false,
+     "conf": "low",
+     "score": 6.399999999999999
+    },
+    {
+     "ref": "0344509DF3804C",
+     "hit": true,
+     "conf": "low",
+     "score": 5
+    },
+    {
+     "ref": "0445611DF3804E",
+     "hit": false,
+     "conf": "low",
+     "score": 1.2000000000000002
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 130 filtered parcels — 96 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 60,
+   "id": "habitaclia-i38188000001905",
+   "category": "no-energy",
+   "rank": 6,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1343606DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 48.3
+    },
+    {
+     "ref": "1244525DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 45.1
+    },
+    {
+     "ref": "1244526DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 37.7
+    },
+    {
+     "ref": "1244524DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 33.7
+    },
+    {
+     "ref": "1244522DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 29.1
+    },
+    {
+     "ref": "1345836DF3814E",
+     "hit": true,
+     "conf": "low",
+     "score": 26.5
+    },
+    {
+     "ref": "1343605DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 19.3
+    },
+    {
+     "ref": "1244523DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 18.5
+    },
+    {
+     "ref": "1343604DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 17
+    },
+    {
+     "ref": "1343603DF3814C",
+     "hit": false,
+     "conf": "low",
+     "score": 15.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 189 filtered parcels — 155 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 61,
+   "id": "habitaclia-i38865000001014",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0241323DF3804A",
+     "hit": true,
+     "conf": "low",
+     "score": 102.8
+    },
+    {
+     "ref": "0241324DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 95.8
+    },
+    {
+     "ref": "0241321DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 69.3
+    },
+    {
+     "ref": "0340324DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 58.6
+    },
+    {
+     "ref": "0140414DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 44.8
+    },
+    {
+     "ref": "0340327DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 43.89999999999999
+    },
+    {
+     "ref": "0241322DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 40.9
+    },
+    {
+     "ref": "0241319DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 36.9
+    },
+    {
+     "ref": "0241318DF3804A",
+     "hit": false,
+     "conf": "low",
+     "score": 35.8
+    },
+    {
+     "ref": "0239308DF3803G",
+     "hit": false,
+     "conf": "low",
+     "score": 34.8
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 34 of 209 filtered parcels — 175 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 62,
+   "id": "habitaclia-i38865000001024",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9725316DF2892F",
+     "hit": true,
+     "conf": "medium",
+     "score": 89.7
+    },
+    {
+     "ref": "9624407DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 57.5
+    },
+    {
+     "ref": "9624411DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 49.7
+    },
+    {
+     "ref": "9725321DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 41.2
+    },
+    {
+     "ref": "9824310DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 39.3
+    },
+    {
+     "ref": "9626419DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 38.6
+    },
+    {
+     "ref": "9723408DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 37.1
+    },
+    {
+     "ref": "9624403DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 37.1
+    },
+    {
+     "ref": "9824314DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 34.3
+    },
+    {
+     "ref": "9824309DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 26.700000000000003
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 35 of 161 filtered parcels — 126 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 63,
+   "id": "habitaclia-i38865000001058",
+   "category": "top-floor",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0579105DF3807H",
+     "hit": false,
+     "conf": "medium",
+     "score": 132.89999999999998
+    },
+    {
+     "ref": "0579103DF3807H",
+     "hit": true,
+     "conf": "medium",
+     "score": 115.1
+    },
+    {
+     "ref": "0579110DF3807H",
+     "hit": false,
+     "conf": "medium",
+     "score": 99.8
+    },
+    {
+     "ref": "0579107DF3807H",
+     "hit": false,
+     "conf": "medium",
+     "score": 95.5
+    },
+    {
+     "ref": "0579108DF3807H",
+     "hit": false,
+     "conf": "medium",
+     "score": 88.3
+    },
+    {
+     "ref": "0579109DF3807H",
+     "hit": false,
+     "conf": "medium",
+     "score": 84
+    },
+    {
+     "ref": "0678502DF3807H",
+     "hit": false,
+     "conf": "low",
+     "score": 81.19999999999999
+    },
+    {
+     "ref": "0579104DF3807H",
+     "hit": false,
+     "conf": "low",
+     "score": 64.69999999999999
+    },
+    {
+     "ref": "0581215DF3808B",
+     "hit": false,
+     "conf": "low",
+     "score": 63.6
+    },
+    {
+     "ref": "0579106DF3807H",
+     "hit": false,
+     "conf": "low",
+     "score": 51.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 26 of 27 filtered parcels — 1 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 64,
+   "id": "habitaclia-i3901004274312",
+   "category": "ground",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2771610DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 78
+    },
+    {
+     "ref": "2772108DF3827B",
+     "hit": true,
+     "conf": "low",
+     "score": 64
+    },
+    {
+     "ref": "2871312DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 46.4
+    },
+    {
+     "ref": "2771317DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 44.4
+    },
+    {
+     "ref": "2771316DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 42.3
+    },
+    {
+     "ref": "2771318DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 41.1
+    },
+    {
+     "ref": "2871304DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 39.4
+    },
+    {
+     "ref": "2770414DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 33.2
+    },
+    {
+     "ref": "2772513DF3827D",
+     "hit": false,
+     "conf": "low",
+     "score": 31.599999999999998
+    },
+    {
+     "ref": "2871306DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 26.2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 65,
+   "id": "habitaclia-i3901004274328",
+   "category": "second-hand",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8530223DF2883B",
+     "hit": false,
+     "conf": "medium",
+     "score": 109.4
+    },
+    {
+     "ref": "8431107DF2883A",
+     "hit": true,
+     "conf": "medium",
+     "score": 99.4
+    },
+    {
+     "ref": "8429203DF2882G",
+     "hit": false,
+     "conf": "medium",
+     "score": 81.10000000000001
+    },
+    {
+     "ref": "8431106DF2883A",
+     "hit": false,
+     "conf": "low",
+     "score": 46.7
+    },
+    {
+     "ref": "8530222DF2883B",
+     "hit": false,
+     "conf": "medium",
+     "score": 39.9
+    },
+    {
+     "ref": "8429202DF2882G",
+     "hit": false,
+     "conf": "medium",
+     "score": 32.3
+    },
+    {
+     "ref": "8329312DF2882G",
+     "hit": false,
+     "conf": "medium",
+     "score": 22.6
+    },
+    {
+     "ref": "8431104DF2883A",
+     "hit": false,
+     "conf": "low",
+     "score": -2.0999999999999996
+    },
+    {
+     "ref": "8329309DF2882G",
+     "hit": false,
+     "conf": "low",
+     "score": -10.3
+    },
+    {
+     "ref": "8429204DF2882G",
+     "hit": false,
+     "conf": "low",
+     "score": -10.4
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 66,
+   "id": "habitaclia-i3901004274363",
+   "category": "no-energy",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "6825317DF2862F",
+     "hit": false,
+     "conf": "medium",
+     "score": 40.199999999999996
+    },
+    {
+     "ref": "6825205DF2862F",
+     "hit": true,
+     "conf": "medium",
+     "score": 39.3
+    },
+    {
+     "ref": "6926422DF2862F",
+     "hit": false,
+     "conf": "low",
+     "score": 26.8
+    },
+    {
+     "ref": "6926423DF2862F",
+     "hit": false,
+     "conf": "low",
+     "score": 25.6
+    },
+    {
+     "ref": "6926424DF2862F",
+     "hit": false,
+     "conf": "low",
+     "score": 25.4
+    },
+    {
+     "ref": "6825207DF2862F",
+     "hit": false,
+     "conf": "low",
+     "score": 15.9
+    },
+    {
+     "ref": "7025101DF2872E",
+     "hit": false,
+     "conf": "low",
+     "score": 9.6
+    },
+    {
+     "ref": "6825206DF2862F",
+     "hit": false,
+     "conf": "low",
+     "score": 8.100000000000001
+    },
+    {
+     "ref": "6825312DF2862F",
+     "hit": false,
+     "conf": "low",
+     "score": 7.5
+    },
+    {
+     "ref": "6825204DF2862F",
+     "hit": false,
+     "conf": "low",
+     "score": 5.2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 67,
+   "id": "habitaclia-i3901004274374",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8130211DF2883A",
+     "hit": true,
+     "conf": "medium",
+     "score": 117.3
+    },
+    {
+     "ref": "8130214DF2883A",
+     "hit": false,
+     "conf": "medium",
+     "score": 57.8
+    },
+    {
+     "ref": "8130216DF2883A",
+     "hit": false,
+     "conf": "medium",
+     "score": 55.1
+    },
+    {
+     "ref": "8128504DF2882G",
+     "hit": false,
+     "conf": "low",
+     "score": 38.699999999999996
+    },
+    {
+     "ref": "8130212DF2883A",
+     "hit": false,
+     "conf": "low",
+     "score": 35.4
+    },
+    {
+     "ref": "8128503DF2882G",
+     "hit": false,
+     "conf": "low",
+     "score": 30.900000000000002
+    },
+    {
+     "ref": "8130217DF2883A",
+     "hit": false,
+     "conf": "low",
+     "score": 29.799999999999997
+    },
+    {
+     "ref": "8130209DF2883A",
+     "hit": false,
+     "conf": "medium",
+     "score": 28.8
+    },
+    {
+     "ref": "8329305DF2882G",
+     "hit": false,
+     "conf": "medium",
+     "score": 19.599999999999998
+    },
+    {
+     "ref": "8329304DF2882G",
+     "hit": false,
+     "conf": "low",
+     "score": 16.200000000000003
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 68,
+   "id": "habitaclia-i3901004274385",
+   "category": "top-floor",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9133608DF2893C",
+     "hit": false,
+     "conf": "medium",
+     "score": 127.6
+    },
+    {
+     "ref": "9132203DF2893A",
+     "hit": true,
+     "conf": "medium",
+     "score": 100.30000000000001
+    },
+    {
+     "ref": "9232620DF2893C",
+     "hit": false,
+     "conf": "medium",
+     "score": 74.5
+    },
+    {
+     "ref": "9133601DF2893C",
+     "hit": false,
+     "conf": "low",
+     "score": 46.6
+    },
+    {
+     "ref": "9132206DF2893A",
+     "hit": false,
+     "conf": "low",
+     "score": 36.800000000000004
+    },
+    {
+     "ref": "9232619DF2893C",
+     "hit": false,
+     "conf": "low",
+     "score": 30.1
+    },
+    {
+     "ref": "9133610DF2893C",
+     "hit": false,
+     "conf": "low",
+     "score": 27.8
+    },
+    {
+     "ref": "9133609DF2893C",
+     "hit": false,
+     "conf": "low",
+     "score": 26.2
+    },
+    {
+     "ref": "9132204DF2893A",
+     "hit": false,
+     "conf": "low",
+     "score": 21.099999999999998
+    },
+    {
+     "ref": "9132208DF2893A",
+     "hit": false,
+     "conf": "low",
+     "score": 21
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 20 of 24 filtered parcels — 4 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 69,
+   "id": "habitaclia-i39032000001124",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7209148DF2870G",
+     "hit": true,
+     "conf": "medium",
+     "score": 144.9
+    },
+    {
+     "ref": "7110425DF2871A",
+     "hit": false,
+     "conf": "low",
+     "score": 105.8
+    },
+    {
+     "ref": "7209135DF2870G",
+     "hit": false,
+     "conf": "low",
+     "score": 95
+    },
+    {
+     "ref": "7010542DF2871A",
+     "hit": false,
+     "conf": "medium",
+     "score": 94.6
+    },
+    {
+     "ref": "7310209DF2871A",
+     "hit": false,
+     "conf": "low",
+     "score": 93.39999999999999
+    },
+    {
+     "ref": "6910524DF2861B",
+     "hit": false,
+     "conf": "low",
+     "score": 92.10000000000001
+    },
+    {
+     "ref": "7110421DF2871A",
+     "hit": false,
+     "conf": "low",
+     "score": 84.8
+    },
+    {
+     "ref": "7209132DF2870G",
+     "hit": false,
+     "conf": "low",
+     "score": 84.4
+    },
+    {
+     "ref": "7110408DF2871A",
+     "hit": false,
+     "conf": "low",
+     "score": 79.5
+    },
+    {
+     "ref": "7110446DF2871A",
+     "hit": false,
+     "conf": "low",
+     "score": 59.2
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 53 filtered parcels — 19 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 70,
+   "id": "habitaclia-i40092000000712",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7515127DF2871F",
+     "hit": false,
+     "conf": "medium",
+     "score": 194.2
+    },
+    {
+     "ref": "7314819DF2871C",
+     "hit": false,
+     "conf": "medium",
+     "score": 183.60000000000002
+    },
+    {
+     "ref": "7314801DF2871C",
+     "hit": true,
+     "conf": "medium",
+     "score": 116
+    },
+    {
+     "ref": "7314820DF2871C",
+     "hit": false,
+     "conf": "low",
+     "score": 97.6
+    },
+    {
+     "ref": "7314817DF2871C",
+     "hit": false,
+     "conf": "low",
+     "score": 81.2
+    },
+    {
+     "ref": "7515129DF2871F",
+     "hit": false,
+     "conf": "low",
+     "score": 70
+    },
+    {
+     "ref": "7416106DF2871E",
+     "hit": false,
+     "conf": "low",
+     "score": 63.699999999999996
+    },
+    {
+     "ref": "7515126DF2871F",
+     "hit": false,
+     "conf": "low",
+     "score": 48.2
+    },
+    {
+     "ref": "7213209DF2871C",
+     "hit": false,
+     "conf": "medium",
+     "score": 44.8
+    },
+    {
+     "ref": "7515130DF2871F",
+     "hit": false,
+     "conf": "low",
+     "score": 44.2
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 80 filtered parcels — 47 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 71,
+   "id": "habitaclia-i40096000001568",
+   "category": "ground",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2770607DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 50.8
+    },
+    {
+     "ref": "2770601DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": 1
+    },
+    {
+     "ref": "2670603DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": -0.7000000000000002
+    },
+    {
+     "ref": "2769735DF3826H",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "2769729DF3826H",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "2770605DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "2670602DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "2770419DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "2770418DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "2770420DF3827B",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 108 filtered parcels — 74 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 72,
+   "id": "habitaclia-i40624000001172",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8096831DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 155
+    },
+    {
+     "ref": "8096830DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 135.5
+    },
+    {
+     "ref": "8096832DF2789E",
+     "hit": true,
+     "conf": "medium",
+     "score": 134.9
+    },
+    {
+     "ref": "8096829DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 126.6
+    },
+    {
+     "ref": "8096828DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 123.5
+    },
+    {
+     "ref": "8096834DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 114.6
+    },
+    {
+     "ref": "8096836DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 108.60000000000001
+    },
+    {
+     "ref": "8096801DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 107.80000000000001
+    },
+    {
+     "ref": "8096835DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 107.30000000000001
+    },
+    {
+     "ref": "8096833DF2789E",
+     "hit": false,
+     "conf": "medium",
+     "score": 107.1
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 73,
+   "id": "habitaclia-i41246000004940",
+   "category": "placeholder-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2382809DF3828A",
+     "hit": true,
+     "conf": "medium",
+     "score": 92.7
+    },
+    {
+     "ref": "2382810DF3828A",
+     "hit": false,
+     "conf": "low",
+     "score": 39.8
+    },
+    {
+     "ref": "2382811DF3828A",
+     "hit": false,
+     "conf": "low",
+     "score": 31
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 74,
+   "id": "habitaclia-i4190004382347",
+   "category": "new-build",
+   "examined": false,
+   "anomaly": "plot of 1444 m² with no building in the Cadastre (land / under construction)",
+   "candidates": [
+    {
+     "ref": "2680608DF3828B",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 75,
+   "id": "habitaclia-i4190004382349",
+   "category": "new-build",
+   "examined": false,
+   "anomaly": "plot of 1444 m² with no building in the Cadastre (land / under construction)",
+   "candidates": [
+    {
+     "ref": "2680608DF3828B",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 76,
+   "id": "habitaclia-i4190004382350",
+   "category": "new-build",
+   "examined": false,
+   "anomaly": "plot of 1444 m² with no building in the Cadastre (land / under construction)",
+   "candidates": [
+    {
+     "ref": "2680608DF3828B",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 77,
+   "id": "habitaclia-i4190004382351",
+   "category": "new-build",
+   "examined": false,
+   "anomaly": "plot of 1444 m² with no building in the Cadastre (land / under construction)",
+   "candidates": [
+    {
+     "ref": "2680608DF3828B",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 78,
+   "id": "habitaclia-i4190004382359",
+   "category": "new-build",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9739515DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 98
+    },
+    {
+     "ref": "9940906DF2894B",
+     "hit": false,
+     "conf": "low",
+     "score": 76.6
+    },
+    {
+     "ref": "9939305DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 69.6
+    },
+    {
+     "ref": "9739519DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 48
+    },
+    {
+     "ref": "9739514DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 46.7
+    },
+    {
+     "ref": "9939304DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 44.9
+    },
+    {
+     "ref": "9840605DF2894B",
+     "hit": false,
+     "conf": "low",
+     "score": 44.199999999999996
+    },
+    {
+     "ref": "9939306DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 43.4
+    },
+    {
+     "ref": "9739517DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 43
+    },
+    {
+     "ref": "9840808DF2894B",
+     "hit": false,
+     "conf": "low",
+     "score": 43
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 33 of 312 filtered parcels — 279 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 79,
+   "id": "habitaclia-i4190004382360",
+   "category": "new-build",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9739112DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 100.89999999999999
+    },
+    {
+     "ref": "9739110DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 99.1
+    },
+    {
+     "ref": "9840605DF2894B",
+     "hit": false,
+     "conf": "low",
+     "score": 96.7
+    },
+    {
+     "ref": "9939305DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 85.1
+    },
+    {
+     "ref": "9739113DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 83.1
+    },
+    {
+     "ref": "9939306DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 80.7
+    },
+    {
+     "ref": "9739114DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 78.10000000000001
+    },
+    {
+     "ref": "9939304DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 76.9
+    },
+    {
+     "ref": "9739517DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 67
+    },
+    {
+     "ref": "9739105DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 63.699999999999996
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 33 of 312 filtered parcels — 279 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 80,
+   "id": "habitaclia-i42743000000068",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1551610DF3815B",
+     "hit": true,
+     "conf": "medium",
+     "score": 149.1
+    },
+    {
+     "ref": "1652110DF3815B",
+     "hit": false,
+     "conf": "medium",
+     "score": 39
+    },
+    {
+     "ref": "1551603DF3815B",
+     "hit": false,
+     "conf": "medium",
+     "score": 37.9
+    },
+    {
+     "ref": "1551608DF3815B",
+     "hit": false,
+     "conf": "medium",
+     "score": 36.8
+    },
+    {
+     "ref": "1551612DF3815B",
+     "hit": false,
+     "conf": "low",
+     "score": 8.599999999999998
+    },
+    {
+     "ref": "1551609DF3815B",
+     "hit": false,
+     "conf": "low",
+     "score": 6
+    },
+    {
+     "ref": "1652122DF3815B",
+     "hit": false,
+     "conf": "low",
+     "score": -1.5
+    },
+    {
+     "ref": "1652117DF3815B",
+     "hit": false,
+     "conf": "low",
+     "score": -4.5
+    },
+    {
+     "ref": "1551606DF3815B",
+     "hit": false,
+     "conf": "low",
+     "score": -5.3
+    },
+    {
+     "ref": "1652101DF3815B",
+     "hit": false,
+     "conf": "low",
+     "score": -6.3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 255 filtered parcels — 223 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 81,
+   "id": "habitaclia-i42743000000073",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1748317DF3814H",
+     "hit": true,
+     "conf": "low",
+     "score": 41.1
+    },
+    {
+     "ref": "1648822DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 12
+    },
+    {
+     "ref": "1847303DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 6.300000000000001
+    },
+    {
+     "ref": "1747807DF3814F",
+     "hit": false,
+     "conf": "low",
+     "score": 6.1
+    },
+    {
+     "ref": "1648824DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 5.9
+    },
+    {
+     "ref": "1747806DF3814F",
+     "hit": false,
+     "conf": "low",
+     "score": 5.5
+    },
+    {
+     "ref": "1648825DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 5.2
+    },
+    {
+     "ref": "1747805DF3814F",
+     "hit": false,
+     "conf": "low",
+     "score": 5.1
+    },
+    {
+     "ref": "1648841DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 4.7
+    },
+    {
+     "ref": "1747804DF3814F",
+     "hit": false,
+     "conf": "low",
+     "score": 4.7
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 194 filtered parcels — 161 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 82,
+   "id": "habitaclia-i4376004413892",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7018608DF2871G",
+     "hit": true,
+     "conf": "medium",
+     "score": 158.1
+    },
+    {
+     "ref": "7018607DF2871G",
+     "hit": false,
+     "conf": "medium",
+     "score": 126.7
+    },
+    {
+     "ref": "7018601DF2871G",
+     "hit": false,
+     "conf": "medium",
+     "score": 113
+    },
+    {
+     "ref": "7018605DF2871G",
+     "hit": false,
+     "conf": "medium",
+     "score": 98.5
+    },
+    {
+     "ref": "7018609DF2871G",
+     "hit": false,
+     "conf": "medium",
+     "score": 83
+    },
+    {
+     "ref": "7018604DF2871G",
+     "hit": false,
+     "conf": "medium",
+     "score": 71.7
+    },
+    {
+     "ref": "7220102DF2872A",
+     "hit": false,
+     "conf": "medium",
+     "score": 70.5
+    },
+    {
+     "ref": "7018603DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 66.9
+    },
+    {
+     "ref": "7018606DF2871G",
+     "hit": false,
+     "conf": "medium",
+     "score": 57.4
+    },
+    {
+     "ref": "7219809DF2871G",
+     "hit": false,
+     "conf": "medium",
+     "score": 57
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 36 filtered parcels — 2 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 83,
+   "id": "habitaclia-i4552003907643",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8837403DF2883H",
+     "hit": true,
+     "conf": "medium",
+     "score": 174.1
+    },
+    {
+     "ref": "8738407DF2883H",
+     "hit": false,
+     "conf": "low",
+     "score": 52.6
+    },
+    {
+     "ref": "8738408DF2883H",
+     "hit": false,
+     "conf": "low",
+     "score": 30.6
+    },
+    {
+     "ref": "8837404DF2883H",
+     "hit": false,
+     "conf": "low",
+     "score": 19
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 84,
+   "id": "habitaclia-i47595000001041",
+   "category": "second-hand",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2329307DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 111.9
+    },
+    {
+     "ref": "2229105DF3822G",
+     "hit": true,
+     "conf": "low",
+     "score": 105.39999999999999
+    },
+    {
+     "ref": "2228704DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 100.6
+    },
+    {
+     "ref": "2229107DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 90.2
+    },
+    {
+     "ref": "2229108DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 88.6
+    },
+    {
+     "ref": "2229106DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 77.6
+    },
+    {
+     "ref": "2329306DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 75.10000000000001
+    },
+    {
+     "ref": "2329301DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 74.8
+    },
+    {
+     "ref": "2228705DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 70.2
+    },
+    {
+     "ref": "2228706DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 64.3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 80 filtered parcels — 47 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 85,
+   "id": "habitaclia-i48138000000052",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1284320DF3818C",
+     "hit": true,
+     "conf": "medium",
+     "score": 120
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 86,
+   "id": "habitaclia-i48138000000054",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0282305DF3808C",
+     "hit": true,
+     "conf": "medium",
+     "score": 163.5
+    },
+    {
+     "ref": "0282301DF3808C",
+     "hit": false,
+     "conf": "medium",
+     "score": 160.7
+    },
+    {
+     "ref": "0282304DF3808C",
+     "hit": false,
+     "conf": "medium",
+     "score": 117.1
+    },
+    {
+     "ref": "0282302DF3808C",
+     "hit": false,
+     "conf": "medium",
+     "score": 97.7
+    },
+    {
+     "ref": "0282303DF3808C",
+     "hit": false,
+     "conf": "medium",
+     "score": 97.3
+    },
+    {
+     "ref": "0481101DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 70.69999999999999
+    },
+    {
+     "ref": "0281703DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 61.7
+    },
+    {
+     "ref": "0481103DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 49.00000000000001
+    },
+    {
+     "ref": "0281704DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 18.4
+    },
+    {
+     "ref": "0281702DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 14.2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 87,
+   "id": "habitaclia-i48138000000055",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1583312DF3818D",
+     "hit": true,
+     "conf": "medium",
+     "score": 222
+    },
+    {
+     "ref": "1484712DF3818C",
+     "hit": false,
+     "conf": "medium",
+     "score": 91.3
+    },
+    {
+     "ref": "1583313DF3818D",
+     "hit": false,
+     "conf": "low",
+     "score": 68.7
+    },
+    {
+     "ref": "1585117DF3818F",
+     "hit": false,
+     "conf": "medium",
+     "score": 63.8
+    },
+    {
+     "ref": "1484713DF3818C",
+     "hit": false,
+     "conf": "low",
+     "score": 55.1
+    },
+    {
+     "ref": "1583411DF3818D",
+     "hit": false,
+     "conf": "low",
+     "score": 48.5
+    },
+    {
+     "ref": "1583311DF3818D",
+     "hit": false,
+     "conf": "low",
+     "score": 45.1
+    },
+    {
+     "ref": "1584913DF3818D",
+     "hit": false,
+     "conf": "low",
+     "score": 29.3
+    },
+    {
+     "ref": "1585113DF3818F",
+     "hit": false,
+     "conf": "low",
+     "score": 24
+    },
+    {
+     "ref": "1584906DF3818D",
+     "hit": false,
+     "conf": "low",
+     "score": 24
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 93 filtered parcels — 60 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 88,
+   "id": "habitaclia-i4840004297554",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9916820DF2891F",
+     "hit": true,
+     "conf": "medium",
+     "score": 143.70000000000002
+    },
+    {
+     "ref": "9916824DF2891F",
+     "hit": false,
+     "conf": "medium",
+     "score": 59.900000000000006
+    },
+    {
+     "ref": "9815802DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 50.3
+    },
+    {
+     "ref": "0015830DF3801E",
+     "hit": false,
+     "conf": "low",
+     "score": 32.9
+    },
+    {
+     "ref": "9815803DF2891F",
+     "hit": false,
+     "conf": "medium",
+     "score": 27.299999999999997
+    },
+    {
+     "ref": "0015801DF3801E",
+     "hit": false,
+     "conf": "low",
+     "score": 7.199999999999999
+    },
+    {
+     "ref": "0015828DF3801E",
+     "hit": false,
+     "conf": "medium",
+     "score": 6.800000000000001
+    },
+    {
+     "ref": "9815805DF2891F",
+     "hit": false,
+     "conf": "medium",
+     "score": 6.4
+    },
+    {
+     "ref": "9914217DF2891D",
+     "hit": false,
+     "conf": "medium",
+     "score": 6.100000000000001
+    },
+    {
+     "ref": "9815804DF2891F",
+     "hit": false,
+     "conf": "medium",
+     "score": 5.9
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 33 of 184 filtered parcels — 151 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 89,
+   "id": "habitaclia-i4840004297589",
+   "category": "no-energy",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1414309DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 13.6
+    },
+    {
+     "ref": "1414203DF3811C",
+     "hit": true,
+     "conf": "low",
+     "score": 11.600000000000001
+    },
+    {
+     "ref": "1414104DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    },
+    {
+     "ref": "1414213DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    },
+    {
+     "ref": "1414103DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    },
+    {
+     "ref": "1414214DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    },
+    {
+     "ref": "1414307DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    },
+    {
+     "ref": "1514109DF3811D",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    },
+    {
+     "ref": "1414102DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    },
+    {
+     "ref": "1414101DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 11.6
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 34 of 207 filtered parcels — 173 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 90,
+   "id": "habitaclia-i4840004297673",
+   "category": "no-energy",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9920202DF2892B",
+     "hit": false,
+     "conf": "low",
+     "score": 29.599999999999998
+    },
+    {
+     "ref": "9921326DF2892B",
+     "hit": false,
+     "conf": "low",
+     "score": 22.999999999999996
+    },
+    {
+     "ref": "0019112DF3801G",
+     "hit": false,
+     "conf": "low",
+     "score": 21.900000000000006
+    },
+    {
+     "ref": "9921325DF2892B",
+     "hit": false,
+     "conf": "low",
+     "score": 9.1
+    },
+    {
+     "ref": "9920203DF2892B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.1
+    },
+    {
+     "ref": "9920201DF2892B",
+     "hit": false,
+     "conf": "low",
+     "score": 4.6
+    },
+    {
+     "ref": "0021124DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 3.7
+    },
+    {
+     "ref": "0021130DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 3.0999999999999996
+    },
+    {
+     "ref": "0021127DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 2.7
+    },
+    {
+     "ref": "0021131DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 1.7000000000000002
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 33 of 138 filtered parcels — 105 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 91,
+   "id": "habitaclia-i48435000000255",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0117307DF3801G",
+     "hit": true,
+     "conf": "medium",
+     "score": 60
+    },
+    {
+     "ref": "0017829DF3801E",
+     "hit": false,
+     "conf": "low",
+     "score": 44.1
+    },
+    {
+     "ref": "0019120DF3801G",
+     "hit": false,
+     "conf": "medium",
+     "score": 33.1
+    },
+    {
+     "ref": "0017804DF3801E",
+     "hit": false,
+     "conf": "medium",
+     "score": 30.700000000000003
+    },
+    {
+     "ref": "0019118DF3801G",
+     "hit": false,
+     "conf": "low",
+     "score": 29.1
+    },
+    {
+     "ref": "0019116DF3801G",
+     "hit": false,
+     "conf": "low",
+     "score": 14.000000000000002
+    },
+    {
+     "ref": "0019119DF3801G",
+     "hit": false,
+     "conf": "low",
+     "score": 13.499999999999996
+    },
+    {
+     "ref": "0019117DF3801G",
+     "hit": false,
+     "conf": "medium",
+     "score": 13.1
+    },
+    {
+     "ref": "0117304DF3801G",
+     "hit": false,
+     "conf": "low",
+     "score": 10.2
+    },
+    {
+     "ref": "0019121DF3801G",
+     "hit": false,
+     "conf": "low",
+     "score": 2.5999999999999996
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 41 filtered parcels — 9 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 92,
+   "id": "habitaclia-i48435000000277",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7322603DF2872A",
+     "hit": true,
+     "conf": "medium",
+     "score": 147.89999999999998
+    },
+    {
+     "ref": "7521410DF2872B",
+     "hit": false,
+     "conf": "medium",
+     "score": 133.9
+    },
+    {
+     "ref": "7322604DF2872A",
+     "hit": false,
+     "conf": "medium",
+     "score": 76.69999999999999
+    },
+    {
+     "ref": "7322601DF2872A",
+     "hit": false,
+     "conf": "medium",
+     "score": 66.8
+    },
+    {
+     "ref": "7422409DF2872C",
+     "hit": false,
+     "conf": "low",
+     "score": 43.3
+    },
+    {
+     "ref": "7322602DF2872A",
+     "hit": false,
+     "conf": "low",
+     "score": 20.1
+    },
+    {
+     "ref": "7521115DF2872B",
+     "hit": false,
+     "conf": "medium",
+     "score": 18.6
+    },
+    {
+     "ref": "7422711DF2872A",
+     "hit": false,
+     "conf": "medium",
+     "score": 17
+    },
+    {
+     "ref": "7421112DF2872A",
+     "hit": false,
+     "conf": "medium",
+     "score": 13.3
+    },
+    {
+     "ref": "7420401DF2872A",
+     "hit": false,
+     "conf": "low",
+     "score": 13.2
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 35 filtered parcels — 1 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 93,
+   "id": "habitaclia-i48435000000283",
+   "category": "second-hand",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "6436510DF2863E",
+     "hit": false,
+     "conf": "medium",
+     "score": 36.2
+    },
+    {
+     "ref": "6437911DF2863E",
+     "hit": true,
+     "conf": "low",
+     "score": 23.1
+    },
+    {
+     "ref": "6437910DF2863E",
+     "hit": false,
+     "conf": "low",
+     "score": 3.5999999999999996
+    },
+    {
+     "ref": "6536811DF2863F",
+     "hit": false,
+     "conf": "low",
+     "score": -4.3
+    },
+    {
+     "ref": "6536810DF2863F",
+     "hit": false,
+     "conf": "low",
+     "score": -14.6
+    },
+    {
+     "ref": "6536814DF2863F",
+     "hit": false,
+     "conf": "low",
+     "score": -17.1
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 94,
+   "id": "habitaclia-i49951000008327",
+   "category": "top-floor",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8126105DF2882E",
+     "hit": true,
+     "conf": "high",
+     "score": 145
+    },
+    {
+     "ref": "7925701DF2872F",
+     "hit": false,
+     "conf": "medium",
+     "score": 83.4
+    },
+    {
+     "ref": "8126107DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": 68.6
+    },
+    {
+     "ref": "8126504DF2882E",
+     "hit": false,
+     "conf": "medium",
+     "score": 65.5
+    },
+    {
+     "ref": "7925706DF2872F",
+     "hit": false,
+     "conf": "medium",
+     "score": 63.900000000000006
+    },
+    {
+     "ref": "8126503DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": 57.2
+    },
+    {
+     "ref": "8126502DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": 46.3
+    },
+    {
+     "ref": "7925703DF2872F",
+     "hit": false,
+     "conf": "medium",
+     "score": 45.9
+    },
+    {
+     "ref": "8126106DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": 44.9
+    },
+    {
+     "ref": "8026410DF2882E",
+     "hit": false,
+     "conf": "low",
+     "score": 43
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 95,
+   "id": "habitaclia-i5078004423523",
+   "category": "no-energy",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "6922610DF2862B",
+     "hit": false,
+     "conf": "medium",
+     "score": 120.9
+    },
+    {
+     "ref": "6922626DF2862B",
+     "hit": false,
+     "conf": "low",
+     "score": 61.699999999999996
+    },
+    {
+     "ref": "6922625DF2862B",
+     "hit": true,
+     "conf": "low",
+     "score": 55.6
+    },
+    {
+     "ref": "6922608DF2862B",
+     "hit": false,
+     "conf": "low",
+     "score": 39.800000000000004
+    },
+    {
+     "ref": "6922613DF2862B",
+     "hit": false,
+     "conf": "low",
+     "score": 38.1
+    },
+    {
+     "ref": "6922612DF2862B",
+     "hit": false,
+     "conf": "low",
+     "score": 27.800000000000004
+    },
+    {
+     "ref": "6922611DF2862B",
+     "hit": false,
+     "conf": "low",
+     "score": 26.6
+    },
+    {
+     "ref": "6922609DF2862B",
+     "hit": false,
+     "conf": "low",
+     "score": 19.7
+    },
+    {
+     "ref": "6922607DF2862B",
+     "hit": false,
+     "conf": "low",
+     "score": 8.4
+    },
+    {
+     "ref": "6922606DF2862B",
+     "hit": false,
+     "conf": "low",
+     "score": 1.100000000000001
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 96,
+   "id": "habitaclia-i531205772341",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0227809DF3802E",
+     "hit": true,
+     "conf": "medium",
+     "score": 106.5
+    },
+    {
+     "ref": "0326702DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": 23.1
+    },
+    {
+     "ref": "0328605DF3802G",
+     "hit": false,
+     "conf": "low",
+     "score": 18.1
+    },
+    {
+     "ref": "0326705DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": 14.700000000000001
+    },
+    {
+     "ref": "0326706DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": 4.6
+    },
+    {
+     "ref": "0227815DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0227817DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0326707DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0227818DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "0227819DF3802E",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 91 filtered parcels — 57 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 97,
+   "id": "habitaclia-i5329004360642",
+   "category": "top-floor",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9462923DF2896A",
+     "hit": true,
+     "conf": "low",
+     "score": 49.4
+    },
+    {
+     "ref": "9462920DF2896A",
+     "hit": false,
+     "conf": "low",
+     "score": 28.599999999999998
+    },
+    {
+     "ref": "9560208DF2896B",
+     "hit": false,
+     "conf": "low",
+     "score": 26.3
+    },
+    {
+     "ref": "9561765DF2896B",
+     "hit": false,
+     "conf": "low",
+     "score": 25.700000000000003
+    },
+    {
+     "ref": "9462922DF2896A",
+     "hit": false,
+     "conf": "low",
+     "score": 24.9
+    },
+    {
+     "ref": "9561763DF2896B",
+     "hit": false,
+     "conf": "low",
+     "score": 24.3
+    },
+    {
+     "ref": "9561764DF2896B",
+     "hit": false,
+     "conf": "low",
+     "score": 24.1
+    },
+    {
+     "ref": "9362709DF2896A",
+     "hit": false,
+     "conf": "low",
+     "score": 24
+    },
+    {
+     "ref": "9362708DF2896A",
+     "hit": false,
+     "conf": "low",
+     "score": 24
+    },
+    {
+     "ref": "9462929DF2896A",
+     "hit": false,
+     "conf": "low",
+     "score": 24
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 131 filtered parcels — 98 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 98,
+   "id": "habitaclia-i5612002809440",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8706516DF2880F",
+     "hit": true,
+     "conf": "low",
+     "score": 34.2
+    },
+    {
+     "ref": "8605502DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 14
+    },
+    {
+     "ref": "8605524DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 14
+    },
+    {
+     "ref": "8605521DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 12
+    },
+    {
+     "ref": "8605520DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 12
+    },
+    {
+     "ref": "8706513DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 11
+    },
+    {
+     "ref": "8706514DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 11
+    },
+    {
+     "ref": "8605511DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 11
+    },
+    {
+     "ref": "8605518DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 11
+    },
+    {
+     "ref": "8605512DF2880F",
+     "hit": false,
+     "conf": "low",
+     "score": 10.6
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 138 filtered parcels — 106 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 99,
+   "id": "habitaclia-i5612002809502",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9725316DF2892F",
+     "hit": true,
+     "conf": "low",
+     "score": 57.8
+    },
+    {
+     "ref": "9725321DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 22.4
+    },
+    {
+     "ref": "9624411DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 16.1
+    },
+    {
+     "ref": "9725322DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 15.600000000000001
+    },
+    {
+     "ref": "9624405DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 3.4000000000000004
+    },
+    {
+     "ref": "9725332DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": 3.3
+    },
+    {
+     "ref": "9824314DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": 0.8999999999999999
+    },
+    {
+     "ref": "9624404DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": -0.19999999999999973
+    },
+    {
+     "ref": "9725303DF2892F",
+     "hit": false,
+     "conf": "low",
+     "score": -3
+    },
+    {
+     "ref": "9824320DF2892D",
+     "hit": false,
+     "conf": "low",
+     "score": -3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 150 filtered parcels — 117 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 100,
+   "id": "habitaclia-i5612002809503",
+   "category": "second-hand",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9430630DF2893A",
+     "hit": false,
+     "conf": "medium",
+     "score": 112.9
+    },
+    {
+     "ref": "9329906DF2892G",
+     "hit": false,
+     "conf": "medium",
+     "score": 77.7
+    },
+    {
+     "ref": "9329905DF2892G",
+     "hit": false,
+     "conf": "medium",
+     "score": 77.4
+    },
+    {
+     "ref": "9430629DF2893A",
+     "hit": false,
+     "conf": "medium",
+     "score": 75.4
+    },
+    {
+     "ref": "9428907DF2892G",
+     "hit": false,
+     "conf": "medium",
+     "score": 74.6
+    },
+    {
+     "ref": "9329907DF2892G",
+     "hit": false,
+     "conf": "low",
+     "score": 66.5
+    },
+    {
+     "ref": "9230908DF2893A",
+     "hit": false,
+     "conf": "medium",
+     "score": 59.800000000000004
+    },
+    {
+     "ref": "9428906DF2892G",
+     "hit": false,
+     "conf": "low",
+     "score": 49.5
+    },
+    {
+     "ref": "9428908DF2892G",
+     "hit": false,
+     "conf": "low",
+     "score": 44.8
+    },
+    {
+     "ref": "9329908DF2892G",
+     "hit": false,
+     "conf": "medium",
+     "score": 42.8
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 153 filtered parcels — 119 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 101,
+   "id": "habitaclia-i5612002809515",
+   "category": "second-hand",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0222701DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 52.6
+    },
+    {
+     "ref": "0222710DF3802A",
+     "hit": false,
+     "conf": "medium",
+     "score": 39
+    },
+    {
+     "ref": "0422323DF3802C",
+     "hit": false,
+     "conf": "low",
+     "score": 37.5
+    },
+    {
+     "ref": "0321603DF3802A",
+     "hit": true,
+     "conf": "low",
+     "score": 29.9
+    },
+    {
+     "ref": "0220523DF3802A",
+     "hit": false,
+     "conf": "medium",
+     "score": 23.799999999999997
+    },
+    {
+     "ref": "0222716DF3802A",
+     "hit": false,
+     "conf": "medium",
+     "score": 23.5
+    },
+    {
+     "ref": "0422326DF3802C",
+     "hit": false,
+     "conf": "medium",
+     "score": 16.7
+    },
+    {
+     "ref": "0220504DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 16.1
+    },
+    {
+     "ref": "0422325DF3802C",
+     "hit": false,
+     "conf": "low",
+     "score": 14
+    },
+    {
+     "ref": "0521304DF3802B",
+     "hit": false,
+     "conf": "low",
+     "score": 12
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 69 filtered parcels — 37 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 102,
+   "id": "habitaclia-i5612002809521",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8134805DF2883C",
+     "hit": true,
+     "conf": "low",
+     "score": 23
+    },
+    {
+     "ref": "8234907DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 13
+    },
+    {
+     "ref": "8232501DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 2.3
+    },
+    {
+     "ref": "8234902DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "8134807DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "8134802DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "8232531DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "8134809DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": -0.4
+    },
+    {
+     "ref": "8232529DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": -0.4
+    },
+    {
+     "ref": "8232530DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": -0.7
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 62 filtered parcels — 29 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 103,
+   "id": "habitaclia-i5612002809532",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1425603DF3812E",
+     "hit": true,
+     "conf": "medium",
+     "score": 91.89999999999999
+    },
+    {
+     "ref": "1324907DF3812C",
+     "hit": false,
+     "conf": "medium",
+     "score": 76.5
+    },
+    {
+     "ref": "1424116DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 61.1
+    },
+    {
+     "ref": "1524210DF3812D",
+     "hit": false,
+     "conf": "low",
+     "score": 40.300000000000004
+    },
+    {
+     "ref": "1524201DF3812D",
+     "hit": false,
+     "conf": "low",
+     "score": 33.5
+    },
+    {
+     "ref": "1426205DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 30.299999999999997
+    },
+    {
+     "ref": "1426203DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 17.299999999999997
+    },
+    {
+     "ref": "1426211DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 16.9
+    },
+    {
+     "ref": "1424302DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 14.100000000000001
+    },
+    {
+     "ref": "1425610DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 13.1
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 209 filtered parcels — 175 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 104,
+   "id": "habitaclia-i5612002809535",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1212712DF3811A",
+     "hit": true,
+     "conf": "low",
+     "score": 65.3
+    },
+    {
+     "ref": "1212713DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 47.6
+    },
+    {
+     "ref": "1212703DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 43.5
+    },
+    {
+     "ref": "1212711DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 32.4
+    },
+    {
+     "ref": "1212705DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 18.5
+    },
+    {
+     "ref": "1212704DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 12.5
+    },
+    {
+     "ref": "1412110DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 7.3
+    },
+    {
+     "ref": "1212709DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 7.199999999999999
+    },
+    {
+     "ref": "1212737DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "1212740DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 63 filtered parcels — 30 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 105,
+   "id": "habitaclia-i57744000000082",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7106903DF2870E",
+     "hit": true,
+     "conf": "medium",
+     "score": 110.5
+    },
+    {
+     "ref": "7106904DF2870E",
+     "hit": false,
+     "conf": "medium",
+     "score": 92.1
+    },
+    {
+     "ref": "7106908DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": 32.5
+    },
+    {
+     "ref": "7106906DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": -2.4
+    },
+    {
+     "ref": "7106907DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "7106905DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": -15
+    },
+    {
+     "ref": "7206606DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": -20.500000000000004
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 106,
+   "id": "habitaclia-i58991000001525",
+   "category": "second-hand",
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "0422323DF3802C",
+     "hit": false,
+     "conf": "low",
+     "score": 15.200000000000003
+    },
+    {
+     "ref": "0321603DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 4.599999999999998
+    },
+    {
+     "ref": "0224314DF3802C",
+     "hit": false,
+     "conf": "low",
+     "score": -13.6
+    },
+    {
+     "ref": "0222710DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": -14.600000000000001
+    },
+    {
+     "ref": "0022309DF3802C",
+     "hit": false,
+     "conf": "low",
+     "score": -19.6
+    },
+    {
+     "ref": "0222701DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": -22.4
+    },
+    {
+     "ref": "0222712DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": -23.5
+    },
+    {
+     "ref": "0222711DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": -23.9
+    },
+    {
+     "ref": "0223505DF3802C",
+     "hit": false,
+     "conf": "low",
+     "score": -27.9
+    },
+    {
+     "ref": "0222716DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": -28
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 38 filtered parcels — 5 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 107,
+   "id": "habitaclia-i58991000002630",
+   "category": "second-hand",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2533305DF3823D",
+     "hit": false,
+     "conf": "medium",
+     "score": 140.7
+    },
+    {
+     "ref": "2432708DF3823A",
+     "hit": false,
+     "conf": "low",
+     "score": 70.9
+    },
+    {
+     "ref": "2332506DF3823C",
+     "hit": false,
+     "conf": "low",
+     "score": 57.6
+    },
+    {
+     "ref": "2533307DF3823D",
+     "hit": true,
+     "conf": "low",
+     "score": 45.3
+    },
+    {
+     "ref": "2432707DF3823A",
+     "hit": false,
+     "conf": "low",
+     "score": 38.5
+    },
+    {
+     "ref": "2533709DF3823D",
+     "hit": false,
+     "conf": "low",
+     "score": 21.599999999999998
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 108,
+   "id": "habitaclia-i59258000000005",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2229102DF3822G",
+     "hit": true,
+     "conf": "medium",
+     "score": 45.5
+    },
+    {
+     "ref": "2229103DF3822G",
+     "hit": false,
+     "conf": "medium",
+     "score": 38.8
+    },
+    {
+     "ref": "2229104DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": 3.8000000000000007
+    },
+    {
+     "ref": "2028704DF3822G",
+     "hit": false,
+     "conf": "low",
+     "score": -20.9
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 109,
+   "id": "habitaclia-i8166003801151",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0017829DF3801E",
+     "hit": true,
+     "conf": "medium",
+     "score": 134.3
+    },
+    {
+     "ref": "9817814DF2891F",
+     "hit": false,
+     "conf": "medium",
+     "score": 79.4
+    },
+    {
+     "ref": "9916804DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 36.7
+    },
+    {
+     "ref": "9918820DF2891H",
+     "hit": false,
+     "conf": "low",
+     "score": 33.7
+    },
+    {
+     "ref": "9918823DF2891H",
+     "hit": false,
+     "conf": "low",
+     "score": 32.8
+    },
+    {
+     "ref": "9916802DF2891F",
+     "hit": false,
+     "conf": "medium",
+     "score": 32.1
+    },
+    {
+     "ref": "9918819DF2891H",
+     "hit": false,
+     "conf": "low",
+     "score": 30.7
+    },
+    {
+     "ref": "9817816DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 27.5
+    },
+    {
+     "ref": "9918817DF2891H",
+     "hit": false,
+     "conf": "low",
+     "score": 24.6
+    },
+    {
+     "ref": "9817817DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 23.4
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 110,
+   "id": "habitaclia-i8166003805418",
+   "category": "new-build",
+   "rank": 8,
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "0513811DF3801D",
+     "hit": false,
+     "conf": "low",
+     "score": 19.400000000000002
+    },
+    {
+     "ref": "0412417DF3801C",
+     "hit": false,
+     "conf": "low",
+     "score": 14.8
+    },
+    {
+     "ref": "0412434DF3801C",
+     "hit": false,
+     "conf": "low",
+     "score": 13.700000000000001
+    },
+    {
+     "ref": "0512801DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 12.600000000000001
+    },
+    {
+     "ref": "0512803DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 12.3
+    },
+    {
+     "ref": "0512837DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.400000000000002
+    },
+    {
+     "ref": "0513328DF3801D",
+     "hit": false,
+     "conf": "low",
+     "score": 6.200000000000001
+    },
+    {
+     "ref": "0612801DF3801B",
+     "hit": true,
+     "conf": "low",
+     "score": 5.2
+    },
+    {
+     "ref": "0512838DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 4.6
+    },
+    {
+     "ref": "0513317DF3801D",
+     "hit": false,
+     "conf": "low",
+     "score": 1.9
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 34 of 241 filtered parcels — 207 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 111,
+   "id": "habitaclia-i8166003805718",
+   "category": "new-build",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1214702DF3811C",
+     "hit": true,
+     "conf": "low",
+     "score": 28
+    },
+    {
+     "ref": "1215928DF3811E",
+     "hit": false,
+     "conf": "low",
+     "score": 27.799999999999997
+    },
+    {
+     "ref": "1215921DF3811E",
+     "hit": false,
+     "conf": "low",
+     "score": 25
+    },
+    {
+     "ref": "1214705DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 20.9
+    },
+    {
+     "ref": "1114414DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 18.8
+    },
+    {
+     "ref": "1215930DF3811E",
+     "hit": false,
+     "conf": "low",
+     "score": 18.099999999999998
+    },
+    {
+     "ref": "1213626DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 14.899999999999999
+    },
+    {
+     "ref": "1215929DF3811E",
+     "hit": false,
+     "conf": "low",
+     "score": 13.799999999999997
+    },
+    {
+     "ref": "1114420DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 12
+    },
+    {
+     "ref": "1214703DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 10
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 32 of 236 filtered parcels — 204 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 112,
+   "id": "habitaclia-i8166003808546",
+   "category": "top-floor",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1862805DF3816B",
+     "hit": false,
+     "conf": "low",
+     "score": 88.4
+    },
+    {
+     "ref": "1761509DF3816B",
+     "hit": true,
+     "conf": "low",
+     "score": 52.3
+    },
+    {
+     "ref": "1863715DF3816D",
+     "hit": false,
+     "conf": "low",
+     "score": 49.8
+    },
+    {
+     "ref": "1862803DF3816B",
+     "hit": false,
+     "conf": "low",
+     "score": 45.2
+    },
+    {
+     "ref": "1862801DF3816B",
+     "hit": false,
+     "conf": "low",
+     "score": 34.4
+    },
+    {
+     "ref": "1863107DF3816D",
+     "hit": false,
+     "conf": "low",
+     "score": 32.8
+    },
+    {
+     "ref": "1761510DF3816B",
+     "hit": false,
+     "conf": "low",
+     "score": 32.4
+    },
+    {
+     "ref": "1863701DF3816D",
+     "hit": false,
+     "conf": "low",
+     "score": 31.200000000000003
+    },
+    {
+     "ref": "1863711DF3816D",
+     "hit": false,
+     "conf": "low",
+     "score": 31
+    },
+    {
+     "ref": "1863706DF3816D",
+     "hit": false,
+     "conf": "low",
+     "score": 30
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 67 filtered parcels — 34 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 113,
+   "id": "habitaclia-i8166003809745",
+   "category": "ground",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7807403DF2870H",
+     "hit": false,
+     "conf": "low",
+     "score": 70.60000000000001
+    },
+    {
+     "ref": "7806901DF2870F",
+     "hit": true,
+     "conf": "low",
+     "score": 55.400000000000006
+    },
+    {
+     "ref": "7806903DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": 30.799999999999997
+    },
+    {
+     "ref": "7808530DF2870H",
+     "hit": false,
+     "conf": "low",
+     "score": 22.3
+    },
+    {
+     "ref": "7707636DF2870H",
+     "hit": false,
+     "conf": "low",
+     "score": 17.3
+    },
+    {
+     "ref": "7806959DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": 17.3
+    },
+    {
+     "ref": "7806957DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": 17.3
+    },
+    {
+     "ref": "7607914DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": 17.3
+    },
+    {
+     "ref": "7607915DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": 16.3
+    },
+    {
+     "ref": "7607918DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": 16.3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 21 of 48 filtered parcels — 27 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 114,
+   "id": "habitaclia-i8166003809820",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "8849102DF2884H",
+     "hit": false,
+     "conf": "low",
+     "score": 27
+    },
+    {
+     "ref": "8950819DF2885B",
+     "hit": false,
+     "conf": "low",
+     "score": 22
+    },
+    {
+     "ref": "8849103DF2884H",
+     "hit": true,
+     "conf": "low",
+     "score": 20.1
+    },
+    {
+     "ref": "8849903DF2884H",
+     "hit": false,
+     "conf": "low",
+     "score": 18
+    },
+    {
+     "ref": "8950824DF2885B",
+     "hit": false,
+     "conf": "low",
+     "score": 18
+    },
+    {
+     "ref": "8949203DF2884H",
+     "hit": false,
+     "conf": "low",
+     "score": 17
+    },
+    {
+     "ref": "8948408DF2884H",
+     "hit": false,
+     "conf": "low",
+     "score": 16.9
+    },
+    {
+     "ref": "8947204DF2884H",
+     "hit": false,
+     "conf": "low",
+     "score": 14
+    },
+    {
+     "ref": "8849910DF2884H",
+     "hit": false,
+     "conf": "low",
+     "score": 13
+    },
+    {
+     "ref": "8849907DF2884H",
+     "hit": false,
+     "conf": "low",
+     "score": 13
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 1 of 23 filtered parcels — 22 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 115,
+   "id": "habitaclia-i8166003810096",
+   "category": "no-energy",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0810109DF3801B",
+     "hit": false,
+     "conf": "medium",
+     "score": 34.099999999999994
+    },
+    {
+     "ref": "0810110DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 11.2
+    },
+    {
+     "ref": "0810102DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 3.6999999999999993
+    },
+    {
+     "ref": "0810111DF3801B",
+     "hit": true,
+     "conf": "low",
+     "score": -3.8
+    },
+    {
+     "ref": "0810107DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": -5.300000000000001
+    },
+    {
+     "ref": "0610506DF8801B",
+     "hit": false,
+     "conf": "low",
+     "score": -6
+    },
+    {
+     "ref": "0610509DF8801B",
+     "hit": false,
+     "conf": "low",
+     "score": -8
+    },
+    {
+     "ref": "0810108DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": -10.3
+    },
+    {
+     "ref": "0810104DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": -10.3
+    },
+    {
+     "ref": "0709605DF3800H",
+     "hit": false,
+     "conf": "low",
+     "score": -10.3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 52 filtered parcels — 19 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 116,
+   "id": "habitaclia-i8166003810187",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "5922501DF2852D",
+     "hit": true,
+     "conf": "medium",
+     "score": 92.9
+    },
+    {
+     "ref": "5922502DF2852D",
+     "hit": false,
+     "conf": "medium",
+     "score": 72.5
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 117,
+   "id": "habitaclia-i8166003810944",
+   "category": "no-energy",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1323901DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 37.6
+    },
+    {
+     "ref": "1223818DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 29.700000000000003
+    },
+    {
+     "ref": "1323902DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 29.4
+    },
+    {
+     "ref": "1323903DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 25.9
+    },
+    {
+     "ref": "1323318DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 23.2
+    },
+    {
+     "ref": "1424104DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 22.6
+    },
+    {
+     "ref": "1323904DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 21.400000000000002
+    },
+    {
+     "ref": "1423106DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 19
+    },
+    {
+     "ref": "1423115DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 19
+    },
+    {
+     "ref": "1423114DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 19
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 148 filtered parcels — 116 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 118,
+   "id": "habitaclia-i8166003811361",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1525326DF3812F",
+     "hit": true,
+     "conf": "medium",
+     "score": 66.7
+    },
+    {
+     "ref": "1525324DF3812F",
+     "hit": false,
+     "conf": "low",
+     "score": 65.5
+    },
+    {
+     "ref": "1525319DF3812F",
+     "hit": false,
+     "conf": "low",
+     "score": 50.9
+    },
+    {
+     "ref": "1426806DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 48.5
+    },
+    {
+     "ref": "1525322DF3812F",
+     "hit": false,
+     "conf": "low",
+     "score": 45
+    },
+    {
+     "ref": "1426805DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 38.3
+    },
+    {
+     "ref": "1525323DF3812F",
+     "hit": false,
+     "conf": "low",
+     "score": 33.5
+    },
+    {
+     "ref": "1525320DF3812F",
+     "hit": false,
+     "conf": "low",
+     "score": 20.7
+    },
+    {
+     "ref": "1525321DF3812F",
+     "hit": false,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "1525327DF3812F",
+     "hit": false,
+     "conf": "low",
+     "score": -9.5
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 119,
+   "id": "habitaclia-i8166003811798",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1012120DF3811A",
+     "hit": true,
+     "conf": "medium",
+     "score": 80.89999999999999
+    },
+    {
+     "ref": "1012910DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 20.900000000000002
+    },
+    {
+     "ref": "1012125DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 13.600000000000001
+    },
+    {
+     "ref": "1012122DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": 6.5
+    },
+    {
+     "ref": "1012124DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": -4.1
+    },
+    {
+     "ref": "1012126DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": -4.6
+    },
+    {
+     "ref": "1012119DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": -7.3
+    },
+    {
+     "ref": "1012909DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": -13.2
+    },
+    {
+     "ref": "1012121DF3811A",
+     "hit": false,
+     "conf": "low",
+     "score": -13.2
+    },
+    {
+     "ref": "1012931DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": -36.6
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 120,
+   "id": "habitaclia-i8166003811812",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1008802DF3810G",
+     "hit": true,
+     "conf": "medium",
+     "score": 66.2
+    },
+    {
+     "ref": "1008801DF3810G",
+     "hit": false,
+     "conf": "medium",
+     "score": 59
+    },
+    {
+     "ref": "1008803DF3810G",
+     "hit": false,
+     "conf": "low",
+     "score": 35.2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 121,
+   "id": "habitaclia-i8166003812188",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "4058612DF3845G",
+     "hit": true,
+     "conf": "medium",
+     "score": 97.2
+    },
+    {
+     "ref": "4058611DF3845G",
+     "hit": false,
+     "conf": "medium",
+     "score": 75.2
+    },
+    {
+     "ref": "4256101DF3845E",
+     "hit": false,
+     "conf": "low",
+     "score": 1.0999999999999996
+    },
+    {
+     "ref": "4256102DF3845E",
+     "hit": false,
+     "conf": "low",
+     "score": -65.4
+    }
+   ],
+   "warnings": [
+    "Cadastre address lookup failed: Cadastre WFS-AD returned an exception"
+   ]
+  },
+  {
+   "k": 122,
+   "id": "habitaclia-i8166003812195",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1557318DF3815H",
+     "hit": true,
+     "conf": "medium",
+     "score": 159.3
+    },
+    {
+     "ref": "1556915DF3815F",
+     "hit": false,
+     "conf": "medium",
+     "score": 129
+    },
+    {
+     "ref": "1457230DF3815E",
+     "hit": false,
+     "conf": "medium",
+     "score": 74.2
+    },
+    {
+     "ref": "1555403DF3815F",
+     "hit": false,
+     "conf": "low",
+     "score": 47
+    },
+    {
+     "ref": "1556912DF3815F",
+     "hit": false,
+     "conf": "low",
+     "score": 34.7
+    },
+    {
+     "ref": "1557315DF3815H",
+     "hit": false,
+     "conf": "low",
+     "score": 33.9
+    },
+    {
+     "ref": "1457228DF3815E",
+     "hit": false,
+     "conf": "low",
+     "score": 29.400000000000002
+    },
+    {
+     "ref": "1557321DF3815H",
+     "hit": false,
+     "conf": "low",
+     "score": 28.099999999999998
+    },
+    {
+     "ref": "1556306DF3815F",
+     "hit": false,
+     "conf": "low",
+     "score": 27.7
+    },
+    {
+     "ref": "1457227DF3815E",
+     "hit": false,
+     "conf": "low",
+     "score": 26.200000000000003
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 52 filtered parcels — 20 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 123,
+   "id": "habitaclia-i8166003812211",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8212612DF2881A",
+     "hit": true,
+     "conf": "low",
+     "score": 16
+    },
+    {
+     "ref": "8210506DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 14.6
+    },
+    {
+     "ref": "8212626DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 11.100000000000001
+    },
+    {
+     "ref": "8212618DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 2.8
+    },
+    {
+     "ref": "8212620DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 1.9000000000000004
+    },
+    {
+     "ref": "8411801DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 1.4000000000000004
+    },
+    {
+     "ref": "8212611DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 0.7000000000000002
+    },
+    {
+     "ref": "8210505DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 0.20000000000000018
+    },
+    {
+     "ref": "8310206DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": -0.2999999999999998
+    },
+    {
+     "ref": "8310201DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": -0.2999999999999998
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 182 filtered parcels — 150 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 124,
+   "id": "habitaclia-i8166003812237",
+   "category": "new-build",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1189103DF3818G",
+     "hit": false,
+     "conf": "low",
+     "score": 85.8
+    },
+    {
+     "ref": "1089123DF3818G",
+     "hit": true,
+     "conf": "low",
+     "score": 71.9
+    },
+    {
+     "ref": "1289217DF3818G",
+     "hit": false,
+     "conf": "low",
+     "score": 55.9
+    },
+    {
+     "ref": "1189102DF3818G",
+     "hit": false,
+     "conf": "low",
+     "score": 55.199999999999996
+    },
+    {
+     "ref": "1190613DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": 49.099999999999994
+    },
+    {
+     "ref": "1089124DF3818G",
+     "hit": false,
+     "conf": "low",
+     "score": 41
+    },
+    {
+     "ref": "1089120DF3818G",
+     "hit": false,
+     "conf": "low",
+     "score": 40.6
+    },
+    {
+     "ref": "1190619DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": 39.8
+    },
+    {
+     "ref": "1190614DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": 29.6
+    },
+    {
+     "ref": "1190615DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": 29.200000000000003
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 34 of 385 filtered parcels — 351 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 125,
+   "id": "habitaclia-i8166003812240",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8420806DF2882A",
+     "hit": true,
+     "conf": "medium",
+     "score": 206
+    },
+    {
+     "ref": "8620220DF2882B",
+     "hit": false,
+     "conf": "medium",
+     "score": 137.2
+    },
+    {
+     "ref": "8620217DF2882B",
+     "hit": false,
+     "conf": "medium",
+     "score": 108
+    },
+    {
+     "ref": "8421705DF2882A",
+     "hit": false,
+     "conf": "medium",
+     "score": 91.3
+    },
+    {
+     "ref": "8419701DF2881G",
+     "hit": false,
+     "conf": "medium",
+     "score": 89.8
+    },
+    {
+     "ref": "8620221DF2882B",
+     "hit": false,
+     "conf": "low",
+     "score": 78.4
+    },
+    {
+     "ref": "8419727DF2881G",
+     "hit": false,
+     "conf": "medium",
+     "score": 55.1
+    },
+    {
+     "ref": "8620219DF2882B",
+     "hit": false,
+     "conf": "low",
+     "score": 50
+    },
+    {
+     "ref": "8419731DF2881G",
+     "hit": false,
+     "conf": "low",
+     "score": 42
+    },
+    {
+     "ref": "8419729DF2881G",
+     "hit": false,
+     "conf": "low",
+     "score": 41.300000000000004
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 38 filtered parcels — 4 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 126,
+   "id": "habitaclia-i8166003812319",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2412301DF3821C",
+     "hit": true,
+     "conf": "medium",
+     "score": 204
+    },
+    {
+     "ref": "2412304DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 8
+    },
+    {
+     "ref": "2412305DF3821C",
+     "hit": false,
+     "conf": "medium",
+     "score": -3
+    },
+    {
+     "ref": "2412303DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": -10
+    },
+    {
+     "ref": "2312606DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": -10
+    },
+    {
+     "ref": "2412306DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": -20
+    },
+    {
+     "ref": "2412302DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": -27
+    },
+    {
+     "ref": "2412307DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": -27
+    },
+    {
+     "ref": "2312604DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": -27
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 127,
+   "id": "habitaclia-i8166003812395",
+   "category": "no-energy",
+   "rank": 6,
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "2313702DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 26.5
+    },
+    {
+     "ref": "2313802DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 23.7
+    },
+    {
+     "ref": "2313705DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 10.6
+    },
+    {
+     "ref": "2313804DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 9.5
+    },
+    {
+     "ref": "2313805DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 8.7
+    },
+    {
+     "ref": "2313704DF3821C",
+     "hit": true,
+     "conf": "low",
+     "score": 2.5
+    },
+    {
+     "ref": "2313703DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 1.7
+    },
+    {
+     "ref": "2312509DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2312510DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "2312507DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 349 filtered parcels — 317 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 128,
+   "id": "habitaclia-i8166003812461",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1018523DF3811G",
+     "hit": true,
+     "conf": "medium",
+     "score": 59.3
+    },
+    {
+     "ref": "0919301DF3801H",
+     "hit": false,
+     "conf": "medium",
+     "score": 35.800000000000004
+    },
+    {
+     "ref": "1018511DF3811G",
+     "hit": false,
+     "conf": "medium",
+     "score": 32.9
+    },
+    {
+     "ref": "1018305DF3811G",
+     "hit": false,
+     "conf": "low",
+     "score": 24.8
+    },
+    {
+     "ref": "1018518DF3811G",
+     "hit": false,
+     "conf": "low",
+     "score": 21.5
+    },
+    {
+     "ref": "0919804DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 21.2
+    },
+    {
+     "ref": "0919816DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 18
+    },
+    {
+     "ref": "0918704DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 17.6
+    },
+    {
+     "ref": "0918706DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 16.8
+    },
+    {
+     "ref": "1018303DF3811G",
+     "hit": false,
+     "conf": "low",
+     "score": 15.600000000000001
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 31 of 74 filtered parcels — 43 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 129,
+   "id": "habitaclia-i8166003812466",
+   "category": "no-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0642407DF3804D",
+     "hit": true,
+     "conf": "low",
+     "score": 78.3
+    },
+    {
+     "ref": "0642408DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 22.8
+    },
+    {
+     "ref": "0642406DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 3.4
+    },
+    {
+     "ref": "0642412DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0741504DF3804B",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0942301DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0642427DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0942347DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0642423DF3804D",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0741503DF3804B",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 123 filtered parcels — 89 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 130,
+   "id": "habitaclia-i8166003813211",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7417409DF2871G",
+     "hit": true,
+     "conf": "medium",
+     "score": 65
+    },
+    {
+     "ref": "7317201DF2871G",
+     "hit": false,
+     "conf": "medium",
+     "score": 49.3
+    },
+    {
+     "ref": "7416520DF2871E",
+     "hit": false,
+     "conf": "low",
+     "score": 17
+    },
+    {
+     "ref": "7417407DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 14
+    },
+    {
+     "ref": "7417408DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 14
+    },
+    {
+     "ref": "7518329DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 14
+    },
+    {
+     "ref": "7416502DF2871E",
+     "hit": false,
+     "conf": "low",
+     "score": 13.6
+    },
+    {
+     "ref": "7518328DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 13
+    },
+    {
+     "ref": "7419110DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 13
+    },
+    {
+     "ref": "7416501DF2871E",
+     "hit": false,
+     "conf": "low",
+     "score": 13
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 7 of 46 filtered parcels — 39 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 131,
+   "id": "habitaclia-i8166003813756",
+   "category": "ground",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7518324DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 12.399999999999999
+    },
+    {
+     "ref": "7419617DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 12.399999999999999
+    },
+    {
+     "ref": "7420412DF2872A",
+     "hit": false,
+     "conf": "low",
+     "score": 10
+    },
+    {
+     "ref": "7420413DF2872A",
+     "hit": true,
+     "conf": "low",
+     "score": 10
+    },
+    {
+     "ref": "7320102DF2872A",
+     "hit": false,
+     "conf": "low",
+     "score": 5.300000000000001
+    },
+    {
+     "ref": "7417406DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 1.5
+    },
+    {
+     "ref": "7420414DF2872A",
+     "hit": false,
+     "conf": "low",
+     "score": -4
+    },
+    {
+     "ref": "7419601DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "7419131DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    },
+    {
+     "ref": "7420409DF2872A",
+     "hit": false,
+     "conf": "low",
+     "score": -5
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 33 of 138 filtered parcels — 105 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 132,
+   "id": "habitaclia-i9354004270433",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7835106DF2873F",
+     "hit": true,
+     "conf": "medium",
+     "score": 108.6
+    },
+    {
+     "ref": "7836109DF2873F",
+     "hit": false,
+     "conf": "low",
+     "score": 91.6
+    },
+    {
+     "ref": "7734803DF2873D",
+     "hit": false,
+     "conf": "medium",
+     "score": 90.60000000000001
+    },
+    {
+     "ref": "7934909DF2873D",
+     "hit": false,
+     "conf": "low",
+     "score": 67.4
+    },
+    {
+     "ref": "7835107DF2873F",
+     "hit": false,
+     "conf": "low",
+     "score": 57.6
+    },
+    {
+     "ref": "7836105DF2873F",
+     "hit": false,
+     "conf": "low",
+     "score": 56
+    },
+    {
+     "ref": "7934901DF2873D",
+     "hit": false,
+     "conf": "low",
+     "score": 39
+    },
+    {
+     "ref": "7833203DF2873D",
+     "hit": false,
+     "conf": "low",
+     "score": 33.6
+    },
+    {
+     "ref": "7934908DF2873D",
+     "hit": false,
+     "conf": "low",
+     "score": 26.7
+    },
+    {
+     "ref": "7836106DF2873F",
+     "hit": false,
+     "conf": "low",
+     "score": 23.8
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 25 of 26 filtered parcels — 1 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  },
+  {
+   "k": 133,
+   "id": "habitaclia-i9912004382073",
+   "category": "placeholder-energy",
+   "rank": 5,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0655133DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 72
+    },
+    {
+     "ref": "0655134DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 66.9
+    },
+    {
+     "ref": "0857803DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 62.8
+    },
+    {
+     "ref": "0655135DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 55.1
+    },
+    {
+     "ref": "0756607DF3805F",
+     "hit": true,
+     "conf": "low",
+     "score": 48.2
+    },
+    {
+     "ref": "0655136DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 45.5
+    },
+    {
+     "ref": "0857804DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 45.4
+    },
+    {
+     "ref": "0956302DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 44.8
+    },
+    {
+     "ref": "0655137DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 44.7
+    },
+    {
+     "ref": "0857805DF3805F",
+     "hit": false,
+     "conf": "low",
+     "score": 43
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 32 of 111 filtered parcels — 79 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 134,
+   "id": "habitaclia-i9912004382094",
+   "category": "placeholder-energy",
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "1391917DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": 28.700000000000003
+    },
+    {
+     "ref": "1290304DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -1.4000000000000004
+    },
+    {
+     "ref": "1291803DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -2.3
+    },
+    {
+     "ref": "1290305DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -2.9000000000000004
+    },
+    {
+     "ref": "1290339DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -2.9000000000000004
+    },
+    {
+     "ref": "1291812DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -3.0999999999999996
+    },
+    {
+     "ref": "1291813DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -3.9000000000000004
+    },
+    {
+     "ref": "1291811DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -4
+    },
+    {
+     "ref": "1291956DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -4.3
+    },
+    {
+     "ref": "1290320DF3819A",
+     "hit": false,
+     "conf": "low",
+     "score": -4.6
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 264 filtered parcels — 231 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 135,
+   "id": "habitaclia-i9912004382103",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1084105DF3818C",
+     "hit": true,
+     "conf": "medium",
+     "score": 176.00000000000003
+    },
+    {
+     "ref": "0984505DF3808D",
+     "hit": false,
+     "conf": "medium",
+     "score": 68.9
+    },
+    {
+     "ref": "1184309DF3818C",
+     "hit": false,
+     "conf": "medium",
+     "score": 45.800000000000004
+    },
+    {
+     "ref": "1085910DF3818E",
+     "hit": false,
+     "conf": "medium",
+     "score": 38
+    },
+    {
+     "ref": "1084103DF3818C",
+     "hit": false,
+     "conf": "low",
+     "score": 29
+    },
+    {
+     "ref": "1083902DF3818C",
+     "hit": false,
+     "conf": "low",
+     "score": 25.799999999999997
+    },
+    {
+     "ref": "1084104DF3818C",
+     "hit": false,
+     "conf": "low",
+     "score": 25.099999999999998
+    },
+    {
+     "ref": "1083901DF3818C",
+     "hit": false,
+     "conf": "low",
+     "score": 21
+    },
+    {
+     "ref": "0984506DF3808D",
+     "hit": false,
+     "conf": "low",
+     "score": 17.799999999999997
+    },
+    {
+     "ref": "1082304DF3818C",
+     "hit": false,
+     "conf": "low",
+     "score": 6
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 50 filtered parcels — 17 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  }
+ ]
+}
