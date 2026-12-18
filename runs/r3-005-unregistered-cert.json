@@ -1,0 +1,516 @@
+{
+  "top1": 24,
+  "top3": 34,
+  "top5": 37,
+  "mrr": 0.4170355466130114,
+  "results": [
+    {
+      "id": "habitaclia-i10409003895609",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.624
+    },
+    {
+      "id": "habitaclia-i46073000000199",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.342
+    },
+    {
+      "id": "idealista-112772859",
+      "category": "new-build",
+      "confidence": "low",
+      "probability": 0.342,
+      "inAnomalies": true
+    },
+    {
+      "id": "idealista-113329343",
+      "category": "second-hand",
+      "confidence": "medium",
+      "probability": 0.22
+    },
+    {
+      "id": "pisos-1725648412_500120",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.287
+    },
+    {
+      "id": "pisos-42522441785_103600",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.131
+    },
+    {
+      "id": "pisos-46753021523_106700",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.918
+    },
+    {
+      "id": "pisos-62514389971_101800",
+      "category": "ground",
+      "confidence": "medium",
+      "probability": 0.451
+    },
+    {
+      "id": "pisos-63363252277_528547",
+      "category": "second-hand",
+      "rank": 6,
+      "confidence": "medium",
+      "probability": 0.237
+    },
+    {
+      "id": "pisos-64173063054_101800",
+      "category": "ground",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.441
+    },
+    {
+      "id": "pisos-6425219623_109700",
+      "category": "no-energy"
+    },
+    {
+      "id": "pisos-6426154893_109700",
+      "category": "top-floor",
+      "confidence": "low",
+      "probability": 0.511
+    },
+    {
+      "id": "pisos-64265368762_106700",
+      "category": "second-hand",
+      "rank": 3,
+      "confidence": "low",
+      "probability": 0.317
+    },
+    {
+      "id": "pisos-65060177122_511717",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.681
+    },
+    {
+      "id": "pisos-65080340706_100500",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.439
+    },
+    {
+      "id": "pisos-65916794951_500120",
+      "category": "ground",
+      "confidence": "medium",
+      "probability": 0.676
+    },
+    {
+      "id": "pisos-65921798170_528547",
+      "category": "second-hand",
+      "rank": 2,
+      "confidence": "medium",
+      "probability": 0.345
+    },
+    {
+      "id": "pisos-65924714011_101800",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.589
+    },
+    {
+      "id": "pisos-6636300178_109700",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.258,
+      "inAnomalies": true
+    },
+    {
+      "id": "pisos-66671798811_104700",
+      "category": "second-hand",
+      "rank": 4,
+      "confidence": "medium",
+      "probability": 0.931
+    },
+    {
+      "id": "pisos-67567806019_100500",
+      "category": "ground",
+      "rank": 10,
+      "confidence": "low",
+      "probability": 0.286
+    },
+    {
+      "id": "pisos-67578903153_998670",
+      "category": "ground",
+      "confidence": "low",
+      "probability": 0.718
+    },
+    {
+      "id": "pisos-67580300012_100500",
+      "category": "ground",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.438
+    },
+    {
+      "id": "pisos-67584148195_104700",
+      "category": "second-hand",
+      "confidence": "medium",
+      "probability": 0.739
+    },
+    {
+      "id": "pisos-67590991994_104700",
+      "category": "ground",
+      "rank": 6,
+      "confidence": "medium",
+      "probability": 0.782
+    },
+    {
+      "id": "pisos-68355153927_109800",
+      "category": "second-hand",
+      "confidence": "low",
+      "probability": 0.283
+    },
+    {
+      "id": "pisos-68356787642_108900",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.513
+    },
+    {
+      "id": "pisos-68363318314_526164",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.945
+    },
+    {
+      "id": "pisos-68363362109_500120",
+      "category": "ground",
+      "confidence": "medium",
+      "probability": 0.415
+    },
+    {
+      "id": "pisos-68371603587_109800",
+      "category": "top-floor",
+      "confidence": "medium",
+      "probability": 0.886
+    },
+    {
+      "id": "pisos-68377133404_100500",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.166
+    },
+    {
+      "id": "pisos-68379790528_526164",
+      "category": "ground",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.891
+    },
+    {
+      "id": "pisos-68395663727_316200",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.793
+    },
+    {
+      "id": "pisos-68398901230_100500",
+      "category": "second-hand",
+      "rank": 2,
+      "confidence": "medium",
+      "probability": 0.346
+    },
+    {
+      "id": "pisos-68416080868_501025",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.94
+    },
+    {
+      "id": "pisos-68424720751_101800",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.3
+    },
+    {
+      "id": "pisos-68427577653_501025",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.644
+    },
+    {
+      "id": "pisos-68427951645_101800",
+      "category": "second-hand",
+      "rank": 7,
+      "confidence": "medium",
+      "probability": 0.435
+    },
+    {
+      "id": "pisos-6858707482_109700",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.218
+    },
+    {
+      "id": "pisos-69169666188_100500",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.346
+    },
+    {
+      "id": "pisos-69176288875_500120",
+      "category": "placeholder-energy",
+      "confidence": "low",
+      "probability": 0.272
+    },
+    {
+      "id": "pisos-69179337333_500120",
+      "category": "placeholder-energy",
+      "confidence": "low",
+      "probability": 0.339
+    },
+    {
+      "id": "pisos-69185633800_104700",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.228,
+      "inAnomalies": true
+    },
+    {
+      "id": "pisos-69190929286_104700",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.958
+    },
+    {
+      "id": "pisos-69192869337_104700",
+      "category": "second-hand",
+      "rank": 3,
+      "confidence": "medium",
+      "probability": 0.306
+    },
+    {
+      "id": "pisos-69197248176_104700",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.987
+    },
+    {
+      "id": "pisos-69197447430_100500",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.745
+    },
+    {
+      "id": "pisos-69203488192_104700",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 0.997
+    },
+    {
+      "id": "pisos-69211384786_104700",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.57
+    },
+    {
+      "id": "pisos-69213818998_104700",
+      "category": "ground",
+      "confidence": "low",
+      "probability": 0.301
+    },
+    {
+      "id": "pisos-69225046618_100500",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.272
+    },
+    {
+      "id": "pisos-69226105966_109800",
+      "category": "second-hand",
+      "confidence": "medium",
+      "probability": 0.299
+    },
+    {
+      "id": "pisos-69227186043_104700",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.513
+    },
+    {
+      "id": "pisos-69227358138_104700",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.347
+    },
+    {
+      "id": "pisos-69239309112_100500",
+      "category": "second-hand",
+      "rank": 2,
+      "confidence": "medium",
+      "probability": 0.734
+    },
+    {
+      "id": "pisos-69241270160_104700",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.299
+    },
+    {
+      "id": "pisos-69246175756_100500",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "medium",
+      "probability": 1
+    },
+    {
+      "id": "pisos-69254496491_104700",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.386,
+      "inAnomalies": true
+    },
+    {
+      "id": "pisos-69255543983_104700",
+      "category": "no-energy",
+      "rank": 3,
+      "confidence": "low",
+      "probability": 0.379
+    },
+    {
+      "id": "pisos-69256160739_100500",
+      "category": "second-hand",
+      "rank": 2,
+      "confidence": "medium",
+      "probability": 0.798
+    },
+    {
+      "id": "pisos-70000065619_104700",
+      "category": "no-energy",
+      "confidence": "low",
+      "probability": 0.176
+    },
+    {
+      "id": "pisos-70016098439_998670",
+      "category": "second-hand",
+      "confidence": "medium",
+      "probability": 0.293
+    },
+    {
+      "id": "pisos-70041952671_500120",
+      "category": "ground",
+      "confidence": "low",
+      "probability": 0.251
+    },
+    {
+      "id": "pisos-70043553767_104700",
+      "category": "second-hand",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.553
+    },
+    {
+      "id": "pisos-70046895184_104700",
+      "category": "ground",
+      "rank": 2,
+      "confidence": "medium",
+      "probability": 0.524
+    },
+    {
+      "id": "pisos-70048270313_104700",
+      "category": "no-energy",
+      "rank": 1,
+      "confidence": "low",
+      "probability": 0.476
+    },
+    {
+      "id": "pisos-70050623467_511311",
+      "category": "second-hand",
+      "rank": 4,
+      "confidence": "medium",
+      "probability": 0.603
+    },
+    {
+      "id": "pisos-70068759550_104700",
+      "category": "second-hand",
+      "rank": 2,
+      "confidence": "medium",
+      "probability": 0.632
+    },
+    {
+      "id": "pisos-70074065596_104700",
+      "category": "no-energy",
+      "rank": 5,
+      "confidence": "low",
+      "probability": 0.167
+    },
+    {
+      "id": "pisos-70074671475_106700",
+      "category": "second-hand",
+      "rank": 3,
+      "confidence": "medium",
+      "probability": 0.768
+    },
+    {
+      "id": "pisos-70074804206_109800",
+      "category": "second-hand",
+      "confidence": "medium",
+      "probability": 0.671
+    }
+  ],
+  "wrongHigh": 0,
+  "byCategory": {
+    "second-hand": {
+      "top1": 12,
+      "top3": 20,
+      "top5": 22,
+      "mrr": 0.5436507936507937
+    },
+    "new-build": {
+      "top1": 0,
+      "top3": 0,
+      "top5": 0,
+      "mrr": 0.0
+    },
+    "no-energy": {
+      "top1": 9,
+      "top3": 10,
+      "top5": 11,
+      "mrr": 0.3972222222222222
+    },
+    "ground": {
+      "top1": 3,
+      "top3": 4,
+      "top5": 4,
+      "mrr": 0.3138888888888889
+    },
+    "top-floor": {
+      "top1": 0,
+      "top3": 0,
+      "top5": 0,
+      "mrr": 0.0
+    },
+    "placeholder-energy": {
+      "top1": 0,
+      "top3": 0,
+      "top5": 0,
+      "mrr": 0.0
+    }
+  }
+}

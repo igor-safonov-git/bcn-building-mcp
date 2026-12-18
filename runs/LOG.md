@@ -52,3 +52,35 @@ independently of the train cases.
 
 Stopped after R2-008: five consecutive iterations (004–008) without a kept change. The holdout set was not read or run before
 this point in Round 2.
+
+## Round 3 (train only)
+
+Base: `227b206` (Round 2 final). Branch `hillclimb-r3`. Default settings throughout; all figures are `benchmark.js` without
+`--dump` (top 10), so the baseline MRR is 0.338 (the Round 2 table's 0.343 was a top-30 `--dump` run of the same build).
+
+Keep rule: MRR up, or MRR tied and top-3 up, no category worse by more than one case, 0 wrong `high`, `npm test` passes, a
+mechanism that does not depend on the train cases; a numeric value that is tuned must also survive 5-fold CV. Iterations ran
+on a sharded copy of the benchmark (8 processes), checked to reproduce `benchmark.js` exactly. When a change altered which
+unit lists were read, they were recorded live first and the figures taken from an offline replay. No change produced any
+`high` answer, so "0 wrong `high`" holds because nothing was claimed.
+
+| # | hypothesis / cause | change | top-1 | top-3 | MRR | kept |
+|---|---|---|---|---|---|---|
+| R3-000 | baseline | none | 18 | 29 | 0.338 | — |
+| R3-001 | descriptions name the street; nothing scores it | candidates' registered street names searched in the text (street word required; "near X" and the advertiser's office ignored): +40, also in the unit-list queue. CV: 40 picked in 4 of 5 folds, held-out MRR 0.382, top-3 33, top-1 20 | 18→21 | 29→33 | 0.338→0.389 | **kept** |
+| R3-002 | some texts give the house number too | +40 more when the number after the street is the candidate's own (not tuned; one train case) | 21→22 | 33→34 | 0.389→0.401 | **kept** |
+| R3-003 | listings without a floor get no size check | a flat anywhere with exactly the listed built m² (±1): the existing +10. 3, 6 and 10 give the same result | 22→23 | 34→34 | 0.401→0.408 | **kept** |
+| R3-004 | joint unit match | bonus when the certificate's own unit has exactly the listed built m² on the listed floor (3/6/10/15/25) | 23→24 | 34→32 | 0.408→0.408 | reverted (top-3 down; CV MRR 0.396) |
+| R3-005 | energy contradictions: the listing's certificate is often not registered nearby, and every certified building pays for it | if no certificate in the circle agrees with both figures, mismatches cost nothing (still reported; matches still count) | 23→24 | 34→34 | 0.408→0.417 | **kept** |
+| R3-006 | `+1` / `+2` Cadastre levels not read as ático / sobreático | parse them (retest of R2-005) | 24→24 | 34→34 | 0.417→0.415 | reverted |
+| R3-007 | portals print whole numbers | no miss penalty under 1 unit from a whole-number figure (no points added) | 24→25 | 34→34 | 0.417→0.424 | **kept** |
+| R3-008 | certificates of other floors push a building below uncertified ones | floor such a certificate score at the year-only score | 25→25 | 34→34 | 0.424→0.424 | reverted (no change) |
+| R3-009 | "parking in the building" is unused | ± points by whether the unit list has parking spaces | 25→25 | 34→34 | 0.424→0.424 | reverted (no change) |
+| R3-010 | certificate area typed as "built" | bonus when certificate area = listed m² (4/8/15) | 25→26 | 34→34 | 0.424→0.432 | reverted (CV MRR 0.411, top-1 24) |
+| R3-011 | elevator against building height | "con ascensor" vs ≤2 floors, "sin ascensor" vs ≥7 floors | 25→25 | 34→34 | 0.424→0.420 | reverted |
+| R3-012 | "Inmueble situado en nou de la rambla de Barcelona" has no street word | accept names of 2+ words after "situado en" before the town or a number (one train case) | 25→26 | 34→35 | 0.424→0.436 | **kept** |
+| R3-013 | listings with CO₂ far above kWh | swap a reversed pair, drop an impossible CO₂ | 26→26 | 35→35 | 0.4364→0.4360 | reverted |
+| R3-014 | same, without the swap | ignore CO₂ above half the kWh figure and report it | 26→26 | 35→35 | 0.4364→0.4368 | **kept** as a correctness rule; the train gain is noise |
+| R3-015 | a fresh certificate on the listed floor and size is likely this sale's | extra points (3/6/12) | 26→26 | 35→35 | 0.437→0.437 | reverted (no change) |
+
+Stopped after R3-015: the 15-iteration limit. The holdout set was not read or run before this point in Round 3.

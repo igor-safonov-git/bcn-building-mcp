@@ -235,3 +235,72 @@ It is worth fixing with a unit test if you accept a change on correctness ground
 ## Next
 
 More ground truth would help more than more tuning: with 31 holdout cases, one case is 3 points.
+
+---
+
+# Round 3: signals from the listing text and from contradictions
+
+## Bottom line
+
+**The gain held in direction, not in size.** Train top-1 went from 18 to 26 of 71. Holdout went from 8 to 9 of 31. On holdout
+three listings ranked better and two ranked one place worse, which is too few to establish anything statistically.
+
+| set | | n | top-1 | top-3 | top-5 | MRR | wrong `high` |
+|---|---|---|---|---|---|---|---|
+| train | base `227b206` | 71 | 18 | 29 | 32 | 0.338 | 0 |
+| train | final `308df95` | 71 | 26 | 35 | 38 | 0.437 | 0 |
+| holdout | base `227b206` | 31 | 8 | 12 | 15 | 0.340 | 0 |
+| holdout | final `308df95` | 31 | 9 | 13 | 16 | 0.378 | 0 |
+
+All four rows: default settings, `benchmark.js` without `--dump` (top 10). No build gave any `high` answer.
+
+**Holdout is not fresh.** It was run in Rounds 1 and 2. In Round 3 it was not read or run until the iterations were over, then
+run once per build (live, so that unit lists neither build had cached could be read). The base reproduces Round 2's final.
+
+| category (top-1 / top-3 / n) | train base | train final | holdout base | holdout final |
+|---|---|---|---|---|
+| second-hand | 11/18/30 | 13/20/30 | 5/6/13 | 5/7/13 |
+| no-energy | 6/7/24 | 9/10/24 | 3/5/10 | 4/5/10 |
+| ground | 1/4/12 | 4/5/12 | 0/1/5 | 0/1/5 |
+| top-floor | 0/0/2 | 0/0/2 | – | – |
+| placeholder-energy | 0/0/2 | 0/0/2 | 0/0/1 | 0/0/1 |
+| new-build | 0/0/1 | 0/0/1 | 0/0/1 | 0/0/1 |
+| undivided | – | – | 0/0/1 | 0/0/1 |
+
+## Kept (7)
+
+| # | mechanism | train top-1 / top-3 / MRR | how much to trust it |
+|---|---|---|---|
+| 001 | the description names the street the candidate stands on (+40) | +3 / +4 / +0.051 | the largest and best supported: many listings, CV held-out MRR 0.382 against 0.338 |
+| 002 | …and gives its house number (+40 more) | +1 / +1 / +0.012 | sound mechanism, one case, value not tuned |
+| 003 | no floor listed: a flat with exactly the listed built m² (+10) | +1 / 0 / +0.007 | one case |
+| 005 | no certificate nearby agrees with the listing's figures: mismatches cost nothing | +1 / 0 / +0.009 | sound mechanism, one case |
+| 007 | no penalty under 1 unit from a whole-number figure | +1 / 0 / +0.007 | sound mechanism, one case |
+| 012 | street written after "situado en" without a street word | +1 / +1 / +0.012 | one case, from one advertiser's standard wording |
+| 014 | an impossible CO₂ figure is ignored and reported | 0 / 0 / +0.0004 | no measurable gain; kept because the figure cannot be real |
+
+Reverted (8): joint certificate-unit m² (004), attic levels (006), other-floor certificates floored (008), parking (009),
+certificate area equal to listed m² (010), elevator against height (011), swapping reversed energy figures (013), a bonus for
+fresh certificates (015). Details in [LOG.md](LOG.md).
+
+## Honest assessment
+
+- **Train overstates the gain.** MRR rose 0.099 on train and 0.038 on holdout. Every change was chosen by looking at train
+  misses, and five kept changes each rest on a single case.
+- **Which changes carried over is unknown.** Holdout was not broken down by change, to avoid tuning against it.
+- **The street signal depends on how agencies write.** The benchmark reads mostly one portal (pisos.com). It should carry to any listing
+  that names its street, but a street named for another reason and not caught by the "near" and "office" wording would now add
+  40 points, enough to outweigh most other clues. It never raises confidence.
+- **The benchmark's pins are synthetic** (truth moved 85–110 m), so results with real portal pins may differ.
+
+## Known gaps
+
+- "Gran Via …" written without "calle" or "carrer" before it is not recognised.
+- The street signal works in radius searches only.
+- A street-named parcel with no certificate is not moved up the 38-read queue (its street is unknown until it is read).
+- The `+1` / `+2` attic parsing gap from Round 2 remains (retested, still no train gain).
+
+## Next
+
+More ground truth, especially listings never used for any decision. After three rounds the 31 holdout cases have been run three
+times, and one case is still 3 points.

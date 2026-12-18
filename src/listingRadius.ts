@@ -26,6 +26,7 @@ import {
   computeRarity, rarityScope, applyRarity, energyDeviation, ignoreUnmatchedEnergy, setExtraEvidence, unitM2Signal, UNIT_M2_POINTS,
 } from "./findListing.js";
 import { resolveAnchors, withinAnchors } from "./searchNarrowing.js";
+import { namesStreet } from "./streetMention.js";
 import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinSignals } from "./portalMetadata.js";
 
 /** Max parcels that get a Consulta_DNPRC call (38 + ICAEN 1 + WFS 4 + HUT 1 stays < 45); the top DETAIL_TOP of them may also get per-unit fallback reads. */
@@ -81,7 +82,25 @@ export function sortAnomalies(list: Anomaly[], newBuild = false): Anomaly[] {
 export const EXACT_M2_POINTS = 10;
 export const EXACT_M2_TOLERANCE = 1;
 
+/** Added when the listing text names the building's street as the flat's address. */
+export const STREET_POINTS = 40;
+/** Added on top when the text also gives this building's house number. */
+export const HOUSE_NUMBER_POINTS = 40;
+
 // ---------- pure helpers ----------
+/**
+ * Is the listing's certificate missing from this circle? True when the listing gives kWh/m² or CO₂ and not one certificate
+ * agrees with both (±2 %, or under one unit of a whole-number figure: portals drop the decimals). Then another certificate's
+ * difference says nothing about its building, while counting it would push every certified building below the uncertified
+ * ones. Pure.
+ */
+export function unregisteredCertificate(f: ListingFacts, certs: { energyKwhM2?: number; co2KgM2?: number }[]): boolean {
+  if ((f.energyKwhM2 === undefined && f.co2KgM2 === undefined) || !certs.length) return false;
+  const near = (listed: number | undefined, cert: number | undefined) =>
+    listed === undefined || (cert !== undefined && (Math.abs(cert - listed) <= 0.02 * listed || (Number.isInteger(listed) && Math.abs(cert - listed) < 1)));
+  return !certs.some((c) => near(f.energyKwhM2, c.energyKwhM2) && near(f.co2KgM2, c.co2KgM2));
+}
+
 export interface ParcelAnalysis {
   year?: number;
   residentialFlats: number;
@@ -163,6 +182,11 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
   if (floorExists === "yes") { points += 5; reasons.push(`Cadastre: floor ${fl} exists (residential floors ${floors.join(", ")})`); }
   if (floorExists === "no") { points -= 15; reasons.push(`Cadastre: no floor ${fl} — top residential floor is ${topFloor}`); }
   const lbl = built ? "m² built" : "m² usable";
+  // No floor in the listing: nothing above compares sizes, so the copied built figure is looked for on any floor.
+  if (built && !claimed && flats.some((u) => u.areaM2 !== undefined && Math.abs(u.areaM2 - built) <= EXACT_M2_TOLERANCE)) {
+    points += EXACT_M2_POINTS;
+    reasons.push(`Cadastre: a flat here has the listed ${built} m² built (±${EXACT_M2_TOLERANCE} m², no floor in the listing)`);
+  }
   // Agents often copy the built m² from the Cadastre: a flat on that floor with exactly the listed figure is far more specific than the ±12 % band.
   if (built && claimedFlatsM2.some((m) => Math.abs(m - built) <= EXACT_M2_TOLERANCE)) { points += EXACT_M2_POINTS; reasons.push(`Cadastre: a flat on floor ${fl} has the listed ${built} m² built (±${EXACT_M2_TOLERANCE} m²)`); }
   if (m2OnFloor === "fits") { points += 10; reasons.push(`Cadastre: ${best.fit.n} of ${claimedFlatsM2.length} flats on floor ${fl} fit ${basis} ${lbl} (${claimedFlatsM2.join(", ")} m²)`); }
@@ -433,6 +457,11 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
       : yearDiff! <= 2 ? ev("Cadastre year + floor + flat size (year ±2)", LR_TABLE.structureNear)
       : ev("Cadastre year + floor + flat size (year ±5)", LR_TABLE.structureLoose);
   }
+  const named = namesStreet(f.description, [address, ...cadastreAddressesOf(units), ...(c.b?._all ?? c.b?.matches ?? []).map((m) => m.cert.address)]);
+  if (named) {
+    score += STREET_POINTS + (named === "number" ? HOUSE_NUMBER_POINTS : 0);
+    reasons.push(named === "number" ? "the listing text gives this street and house number" : "the listing text names this street");
+  }
   if (an?.undivided && c.parcelRef && !excludeSet.has(c.parcelRef))
     anomalies.set(c.parcelRef, {
       parcelRef: c.parcelRef, kind: "undivided", why: an.reasons[0].replace(/^Cadastre: /, ""), distanceM: c.feat?.distanceM ?? c.b?.distanceM, address,
@@ -609,10 +638,15 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   }
   const dead = new Set([...byParcel].filter(([, v]) => !v.allowed).map(([k]) => k));
 
+  if (!icaenPartial && unregisteredCertificate(f, certs)) {
+    f = { ...f, unregisteredEnergy: true };
+    warnings.push("No certificate inside the circle agrees with the listing's energy figures, so the listing's certificate is probably not registered there: a certificate that differs is not counted against its building.");
+  }
+
   const cands = new Map<string, Cand>();
   for (const b of rank(certs, f, 100000) as (CandidateBuilding & { _all?: CandidateCert[] })[]) {
     const key = b.parcelRef ?? `#${b.address ?? b.number}`;
-    cands.set(key, { key, parcelRef: b.parcelRef, b, rough: b.bestScore });
+    cands.set(key, { key, parcelRef: b.parcelRef, b, rough: b.bestScore + (namesStreet(f.description, [b.address]) ? STREET_POINTS : 0) });
   }
 
   // 2b. Filter the parcels
