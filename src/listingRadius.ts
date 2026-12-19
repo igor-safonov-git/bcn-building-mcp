@@ -61,6 +61,8 @@ export const UNDIVIDED_RATIO = 3;
 export const UNDIVIDED_MIN_M2 = 400;
 /** What an undivided building gets in place of the floor / flat-size checks it cannot take: about what a fitting building earns there. */
 export const UNDIVIDED_POINTS = 15;
+/** A new-build listing on a plot the Cadastre still files as land: what the plot scores before its distance to the pin counts. */
+export const VACANT_PLOT_POINTS = 10;
 /** Most anomalies returned. */
 export const MAX_ANOMALIES = 12;
 /** Plots smaller than this are slivers / courtyards, not building sites. */
@@ -714,7 +716,7 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
 }
 
 /** New-build listing: plots with no building at all (the Cadastre still files them as land) are the likeliest site. */
-async function addVacantPlots(ctx: RadiusCtx): Promise<void> {
+async function addVacantPlots(ctx: RadiusCtx, out: CandidateBuilding[]): Promise<void> {
   const { f, lat, lon, radius, budget, warnings, budgetHit, feats, excludeSet, anomalies } = ctx;
   if (!f.newBuild) return;
   if (budget.remaining > RESERVE) {
@@ -727,6 +729,21 @@ async function addVacantPlots(ctx: RadiusCtx): Promise<void> {
           parcelRef: p.parcelRef, kind: "no_building", why: `plot${p.areaM2 ? ` of ${p.areaM2} m²` : ""} with no building in the Cadastre (land / under construction)`,
           distanceM: d, areaM2: p.areaM2, facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef),
         });
+        // The plot is also ranked: a development for sale on plan stands on exactly such a plot. No unit list can support or
+        // contradict it, so it scores a fixed amount, the pin distance, and nothing else.
+        const reasons = [`new-build listing: plot${p.areaM2 ? ` of ${p.areaM2} m²` : ""} with no building in the Cadastre yet`];
+        let score = VACANT_PLOT_POINTS + pinPenalty(d, ctx.snappedPin, ctx.pinTier);
+        if (f.pinKind === "exact") {
+          const pts = exactPinPoints(d);
+          score += pts;
+          if (pts >= 1) reasons.push(`the portal places its map pin at the address, ${d} m from the centre of this plot`);
+        }
+        score = roundScore(score);
+        out.push({
+          number: "?", parcelRef: p.parcelRef, bestScore: score, score, confidence: "low", confidenceWhy: "an empty plot: nothing but its position can be checked",
+          reasons, signals: {}, lat: +p.lat.toFixed(6), lon: +p.lon.toFixed(6), distanceM: d, source: "cadastre",
+          facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef), matches: [],
+        } as CandidateBuilding);
       }
     } catch (e) {
       if (e instanceof BudgetExceededError) budgetHit("empty-plot lookup skipped.");
@@ -993,8 +1010,8 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   }
   applyRarity(out, computeRarity(certs, { ...f, radiusM: radius }, rarityScope({ ...f, radiusM: radius }, "radius")));
   capSharedExactPair(out, certs, f);
+  await addVacantPlots(ctx, out);
   out.sort((a, b) => b.bestScore - a.bestScore || (a.energyDeviation ?? 0) - (b.energyDeviation ?? 0) || cmpDist(a.distanceM, b.distanceM) || (a.parcelRef ?? a.number).localeCompare(b.parcelRef ?? b.number));
-  await addVacantPlots(ctx);
   const anomalyList = sortAnomalies([...anomalies.values()], !!f.newBuild);
   const bestConf = out[0]?.confidence;
   if (anomalyList.length && (f.newBuild || bestConf !== "high"))
