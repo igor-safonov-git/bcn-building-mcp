@@ -217,7 +217,7 @@ All optional inputs of `find_listing_building`; without them the ranking behaves
 
 | `pin_kind` | When | Effect |
 |---|---|---|
-| `exact` | Idealista with the address shown; Habitaclia new developments (pins with 6–7 decimals) | Up to +200 for the building the pin stands on (distance to the footprint box, σ 12 m); parcels within 45 m are read first and never pre-filtered |
+| `exact` | Idealista or Fotocasa with the address shown (Fotocasa: coordinate accuracy 1); Habitaclia new developments (pins with 6–7 decimals) | Up to +200 for the building the pin stands on (distance to the footprint box, σ 12 m); up to +150 for the building whose entrance on the listed street is at the pin (σ 8 m, not for new-build listings); parcels within 45 m are read first and never pre-filtered |
 | `jittered` | Habitaclia second-hand listings (pins with 11+ decimals, moved 20–100 m) | Up to −20 for a building within 20 m of the pin, nothing at 28–40 m, up to −40 from 140 m |
 | not given | Anything else, including a pin you estimated yourself | The far-pin penalty only, as before |
 
