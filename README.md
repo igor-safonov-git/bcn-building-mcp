@@ -213,6 +213,16 @@ All optional inputs of `find_listing_building`; without them the ranking behaves
 
 **Pin.** Signals: ≤ 3 decimals, `showAddress=false`, pin on the geocoder's street or neighbourhood point, pin > 12 m from any building. With `widen_snapped_pin` (default on in MCP and CLI; off in the `findListing()` library unless `showAddress=false`) a **default** radius grows to 250–300 m. An explicit `radius_m` is never changed. Rounded coordinates alone widen only inside Barcelona city.
 
+**Pin kind** (`pin_kind`, v0.5). Portals place the pin in different ways, and the distance to it means different things:
+
+| `pin_kind` | When | Effect |
+|---|---|---|
+| `exact` | Idealista with the address shown; Habitaclia new developments (pins with 6–7 decimals) | Up to +200 for the building the pin stands on (distance to the footprint box, σ 12 m); parcels within 45 m are read first and never pre-filtered |
+| `jittered` | Habitaclia second-hand listings (pins with 11+ decimals, moved 20–100 m) | Up to −20 for a building within 20 m of the pin, nothing at 28–40 m, up to −40 from 140 m |
+| not given | Anything else, including a pin you estimated yourself | The far-pin penalty only, as before |
+
+Without `pin_kind` it is read from `portal_metadata` (`portal`, `showAddress`) where a rounded coordinate cannot mislead. Pass `lat` / `lon` unrounded. For a new-build listing, plots with no building in the Cadastre are ranked as candidates too.
+
 **Community fee.** ≤ €35 suggests a walk-up, €80+ a lift, €110+ lift plus porter or shared services; thresholds shift with the number of dwellings. It needs Cadastre floor counts, so street-only searches report it without scoring.
 
 **Optional credentials** (Worker secrets or environment variables):
