@@ -1,0 +1,1488 @@
+{
+ "summary": {
+  "file": "fixtures/idealista.r7-holdout.json",
+  "cases": 14,
+  "errors": 0,
+  "top1": 8,
+  "top3": 8,
+  "top5": 10,
+  "top10": 10,
+  "mrr": 0.6071,
+  "top3SameAddress": 8,
+  "wrongHighRank1": 0,
+  "wrongHighAnyRank": 0,
+  "high": 0,
+  "examined": 12,
+  "reached": 14,
+  "mrrAmongReached": 0.6071,
+  "byCategory": {
+   "placeholder-energy": {
+    "n": 1,
+    "top1": 0,
+    "top3": 0,
+    "reached": 1
+   },
+   "second-hand": {
+    "n": 8,
+    "top1": 6,
+    "top3": 6,
+    "reached": 8
+   },
+   "new-build": {
+    "n": 3,
+    "top1": 1,
+    "top3": 1,
+    "reached": 3
+   },
+   "ground": {
+    "n": 1,
+    "top1": 1,
+    "top3": 1,
+    "reached": 1
+   },
+   "no-energy": {
+    "n": 1,
+    "top1": 0,
+    "top3": 0,
+    "reached": 1
+   }
+  }
+ },
+ "replayCache": {
+  "cacheHits": 523,
+  "liveFetches": 1,
+  "liveCadastreFetches": 0,
+  "liveOtherFetches": 1,
+  "recorded": 0,
+  "cacheMissErrors": 0
+ },
+ "missedUrls": [],
+ "results": [
+  {
+   "k": 0,
+   "id": "idealista-108441459",
+   "category": "placeholder-energy",
+   "rank": 4,
+   "rankAddr": 4,
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 128,
+   "filtered": 128,
+   "nExamined": 34,
+   "candidates": [
+    {
+     "ref": "0635728DF3803F",
+     "hit": false,
+     "conf": "medium",
+     "score": 309.2,
+     "d": 23,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0635715DF3803F",
+     "hit": false,
+     "conf": "low",
+     "score": 232.3,
+     "d": 22,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0635713DF3803F",
+     "hit": false,
+     "conf": "low",
+     "score": 224.2,
+     "d": 11,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0635714DF3803F",
+     "hit": true,
+     "conf": "low",
+     "score": 213.8,
+     "d": 18,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0635716DF3803F",
+     "hit": false,
+     "conf": "low",
+     "score": 123.8,
+     "d": 23,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "0635717DF3803F",
+     "hit": false,
+     "conf": "low",
+     "score": 100.2,
+     "d": 34,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0734705DF3803D",
+     "hit": false,
+     "conf": "low",
+     "score": 70.8,
+     "d": 40,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0534716DF3803D",
+     "hit": false,
+     "conf": "low",
+     "score": 63.9,
+     "d": 126,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0734704DF3803D",
+     "hit": false,
+     "conf": "low",
+     "score": 60.6,
+     "d": 38,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0734701DF3803D",
+     "hit": false,
+     "conf": "low",
+     "score": 57.3,
+     "d": 54,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 128 filtered parcels — 94 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 1,
+   "id": "idealista-111273539",
+   "category": "second-hand",
+   "rank": 1,
+   "rankAddr": 1,
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 40,
+   "filtered": 12,
+   "nExamined": 12,
+   "candidates": [
+    {
+     "ref": "2327714DF3822E",
+     "hit": true,
+     "conf": "medium",
+     "score": 454.3,
+     "d": 4,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2327721DF3822E",
+     "hit": false,
+     "conf": "low",
+     "score": 193.3,
+     "d": 11,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2327722DF3822E",
+     "hit": false,
+     "conf": "low",
+     "score": 163.7,
+     "d": 23,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2327711DF3822E",
+     "hit": false,
+     "conf": "low",
+     "score": 52.4,
+     "d": 29,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2426703DF3822E",
+     "hit": false,
+     "conf": "low",
+     "score": 29.1,
+     "d": 93,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2426704DF3822E",
+     "hit": false,
+     "conf": "low",
+     "score": -13.5,
+     "d": 57,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2528107DF3822H",
+     "hit": false,
+     "conf": "low",
+     "score": -27.7,
+     "d": 157,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2528109DF3822H",
+     "hit": false,
+     "conf": "low",
+     "score": -42.6,
+     "d": 129,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2827101DF3822F",
+     "hit": false,
+     "conf": "low",
+     "score": -52.4,
+     "d": 149,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 2,
+   "id": "idealista-111525467",
+   "category": "new-build",
+   "rank": 1,
+   "rankAddr": 1,
+   "examined": false,
+   "anomaly": "plot of 1837 m² with no building in the Cadastre (land / under construction)",
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 8,
+   "filtered": 8,
+   "nExamined": 8,
+   "candidates": [
+    {
+     "ref": "8482383DF2788C",
+     "hit": true,
+     "conf": "low",
+     "score": 22.3,
+     "d": 22,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8482396DF2788C",
+     "hit": false,
+     "conf": "low",
+     "score": -2,
+     "d": 98,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8482381DF2788C",
+     "hit": false,
+     "conf": "low",
+     "score": -14.6,
+     "d": 42,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8482385DF2788C",
+     "hit": false,
+     "conf": "low",
+     "score": -15,
+     "d": 51,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8482384DF2788C",
+     "hit": false,
+     "conf": "low",
+     "score": -15,
+     "d": 81,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8482386DF2788C",
+     "hit": false,
+     "conf": "low",
+     "score": -15,
+     "d": 92,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "7977320DF2777H",
+     "hit": false,
+     "conf": "low",
+     "score": -16.8,
+     "d": 118,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8482399DF2788C",
+     "hit": false,
+     "conf": "low",
+     "score": -18.6,
+     "d": 124,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8283602DF2788C",
+     "hit": false,
+     "conf": "low",
+     "score": -18.6,
+     "d": 154,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8482387DF2788C",
+     "hit": false,
+     "conf": "low",
+     "score": -21.6,
+     "d": 132,
+     "ex": 0,
+     "src": "cadastre"
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 3,
+   "id": "idealista-112105150",
+   "category": "second-hand",
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 20,
+   "filtered": 11,
+   "nExamined": 11,
+   "candidates": [
+    {
+     "ref": "2665805DF3826F",
+     "hit": false,
+     "conf": "low",
+     "score": 45.9,
+     "d": 47,
+     "ex": 1,
+     "src": "cadastre"
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 4,
+   "id": "idealista-112446118",
+   "category": "second-hand",
+   "rank": 1,
+   "rankAddr": 1,
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 95,
+   "filtered": 95,
+   "nExamined": 37,
+   "candidates": [
+    {
+     "ref": "1737415DF3813H",
+     "hit": true,
+     "conf": "medium",
+     "score": 120,
+     "d": 56,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1838421DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -4,
+     "d": 87,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1838422DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -10,
+     "d": 87,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1838424DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -10,
+     "d": 88,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1638602DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -10,
+     "d": 91,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1838425DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -10,
+     "d": 91,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1638603DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -10,
+     "d": 92,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1838401DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -10,
+     "d": 94,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1638604DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -10,
+     "d": 99,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1638605DF3813H",
+     "hit": false,
+     "conf": "low",
+     "score": -10,
+     "d": 106,
+     "ex": 0,
+     "src": "cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 95 filtered parcels — 58 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 5,
+   "id": "idealista-112772859",
+   "category": "new-build",
+   "rank": 4,
+   "rankAddr": 4,
+   "examined": false,
+   "anomaly": "plot of 269 m² with no building in the Cadastre (land / under construction)",
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 270,
+   "filtered": 270,
+   "nExamined": 33,
+   "candidates": [
+    {
+     "ref": "8309814DF2880G",
+     "hit": false,
+     "conf": "low",
+     "score": 213.2,
+     "d": 14,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "8309813DF2880G",
+     "hit": false,
+     "conf": "low",
+     "score": 208.3,
+     "d": 21,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "8309812DF2880G",
+     "hit": false,
+     "conf": "low",
+     "score": 147.4,
+     "d": 21,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "8309815DF2880G",
+     "hit": true,
+     "conf": "low",
+     "score": 101.2,
+     "d": 16,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "8409204DF2880G",
+     "hit": false,
+     "conf": "low",
+     "score": 83.3,
+     "d": 53,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "8210713DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 78.9,
+     "d": 70,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "8309807DF2880G",
+     "hit": false,
+     "conf": "low",
+     "score": 73.2,
+     "d": 50,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "8210715DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 67.1,
+     "d": 81,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "8309810DF2880G",
+     "hit": false,
+     "conf": "low",
+     "score": 63.3,
+     "d": 33,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "8309816DF2880G",
+     "hit": false,
+     "conf": "low",
+     "score": 62.3,
+     "d": 21,
+     "ex": 0,
+     "src": "cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 33 of 270 filtered parcels — 237 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 6,
+   "id": "idealista-113278464",
+   "category": "second-hand",
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 23,
+   "filtered": 23,
+   "nExamined": 23,
+   "candidates": [
+    {
+     "ref": "9370842DF2897A",
+     "hit": false,
+     "conf": "low",
+     "score": 7.2,
+     "d": 45,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9370843DF2897A",
+     "hit": false,
+     "conf": "low",
+     "score": 7,
+     "d": 53,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9370824DF2897A",
+     "hit": false,
+     "conf": "low",
+     "score": 7,
+     "d": 86,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9370838DF2897A",
+     "hit": false,
+     "conf": "low",
+     "score": 5,
+     "d": 93,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9370825DF2897A",
+     "hit": false,
+     "conf": "low",
+     "score": 5,
+     "d": 105,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9569422DF2896H",
+     "hit": false,
+     "conf": "low",
+     "score": 4.1,
+     "d": 114,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9370823DF2897A",
+     "hit": false,
+     "conf": "low",
+     "score": 3.9,
+     "d": 115,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9370844DF2897A",
+     "hit": false,
+     "conf": "low",
+     "score": 0,
+     "d": 128,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9569421DF2896H",
+     "hit": false,
+     "conf": "low",
+     "score": -12.5,
+     "d": 156,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9370836DF2897A",
+     "hit": false,
+     "conf": "low",
+     "score": -14.2,
+     "d": 160,
+     "ex": 0,
+     "src": "cadastre"
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 7,
+   "id": "idealista-113320444",
+   "category": "new-build",
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 238,
+   "filtered": 238,
+   "nExamined": 34,
+   "candidates": [
+    {
+     "ref": "1414109DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 118.4,
+     "d": 18,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1414202DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 82.6,
+     "d": 31,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1414107DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 65.3,
+     "d": 31,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1414110DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 61.3,
+     "d": 31,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1414207DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 58.3,
+     "d": 27,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1414215DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 5.1,
+     "d": 47,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1314408DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 5,
+     "d": 76,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1413501DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": 5,
+     "d": 92,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1414213DF3811C",
+     "hit": false,
+     "conf": "low",
+     "score": -1.9,
+     "d": 54,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1315110DF3811E",
+     "hit": false,
+     "conf": "low",
+     "score": -2.5,
+     "d": 134,
+     "ex": 0,
+     "src": "cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 34 of 238 filtered parcels — 204 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 8,
+   "id": "idealista-113328333",
+   "category": "second-hand",
+   "rank": 1,
+   "rankAddr": 1,
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 202,
+   "filtered": 85,
+   "nExamined": 38,
+   "candidates": [
+    {
+     "ref": "1122302DF3812C",
+     "hit": true,
+     "conf": "medium",
+     "score": 372.6,
+     "d": 15,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1122301DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 185.7,
+     "d": 22,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1022314DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 29,
+     "d": 67,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1022307DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 19.5,
+     "d": 152,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1022311DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 11.1,
+     "d": 111,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1122709DF3812A",
+     "hit": false,
+     "conf": "medium",
+     "score": 7.1,
+     "d": 114,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1022701DF3812A",
+     "hit": false,
+     "conf": "low",
+     "score": 5.9,
+     "d": 44,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1022315DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 1.9,
+     "d": 50,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1022319DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 0.8,
+     "d": 85,
+     "ex": 0,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1021407DF3812A",
+     "hit": false,
+     "conf": "low",
+     "score": 0.8,
+     "d": 107,
+     "ex": 0,
+     "src": "cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 85 filtered parcels — 47 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 9,
+   "id": "idealista-113335468",
+   "category": "second-hand",
+   "rank": 1,
+   "rankAddr": 1,
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 218,
+   "filtered": 59,
+   "nExamined": 37,
+   "candidates": [
+    {
+     "ref": "1448602DF3814G",
+     "hit": true,
+     "conf": "medium",
+     "score": 492.2,
+     "d": 2,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1448601DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 212.7,
+     "d": 17,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1448603DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 190.8,
+     "d": 14,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1349724DF3814G",
+     "hit": false,
+     "conf": "medium",
+     "score": 72.1,
+     "d": 60,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1549104DF3814H",
+     "hit": false,
+     "conf": "medium",
+     "score": 66.6,
+     "d": 95,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1448806DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 63,
+     "d": 41,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1450758DF3815A",
+     "hit": false,
+     "conf": "low",
+     "score": 62,
+     "d": 133,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1549106DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 59.2,
+     "d": 119,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1349727DF3814G",
+     "hit": false,
+     "conf": "medium",
+     "score": 54.4,
+     "d": 82,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1549102DF3814H",
+     "hit": false,
+     "conf": "low",
+     "score": 40.8,
+     "d": 69,
+     "ex": 1,
+     "src": "cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 59 filtered parcels — 22 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 10,
+   "id": "idealista-113336659",
+   "category": "second-hand",
+   "rank": 1,
+   "rankAddr": 1,
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 318,
+   "filtered": 74,
+   "nExamined": 37,
+   "candidates": [
+    {
+     "ref": "9843831DF2894D",
+     "hit": true,
+     "conf": "low",
+     "score": 255.7,
+     "d": 2,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9843829DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 246.4,
+     "d": 15,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "9843832DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 242.9,
+     "d": 11,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "9843833DF2894D",
+     "hit": false,
+     "conf": "medium",
+     "score": 224.9,
+     "d": 21,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "9843830DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 209,
+     "d": 8,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "9843828DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 122.6,
+     "d": 22,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9841403DF2894B",
+     "hit": false,
+     "conf": "medium",
+     "score": 93.8,
+     "d": 50,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "9842629DF2894B",
+     "hit": false,
+     "conf": "medium",
+     "score": 56.5,
+     "d": 62,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "9742614DF2894D",
+     "hit": false,
+     "conf": "low",
+     "score": 48.9,
+     "d": 34,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "9843837DF2894D",
+     "hit": false,
+     "conf": "medium",
+     "score": 48,
+     "d": 44,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 74 filtered parcels — 37 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 11,
+   "id": "idealista-113337737",
+   "category": "second-hand",
+   "rank": 1,
+   "rankAddr": 1,
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 369,
+   "filtered": 114,
+   "nExamined": 38,
+   "candidates": [
+    {
+     "ref": "2274507DF3827C",
+     "hit": true,
+     "conf": "low",
+     "score": 304.5,
+     "d": 6,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "2274508DF3827C",
+     "hit": false,
+     "conf": "low",
+     "score": 256.9,
+     "d": 7,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2274506DF3827C",
+     "hit": false,
+     "conf": "low",
+     "score": 224.9,
+     "d": 13,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "2274509DF3827C",
+     "hit": false,
+     "conf": "low",
+     "score": 202.5,
+     "d": 10,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "2274510DF3827C",
+     "hit": false,
+     "conf": "low",
+     "score": 128.7,
+     "d": 16,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "2274511DF3827C",
+     "hit": false,
+     "conf": "low",
+     "score": 124.6,
+     "d": 18,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2274512DF3827C",
+     "hit": false,
+     "conf": "low",
+     "score": 109.2,
+     "d": 22,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "2375402DF3827E",
+     "hit": false,
+     "conf": "medium",
+     "score": 99.7,
+     "d": 41,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2375401DF3827E",
+     "hit": false,
+     "conf": "low",
+     "score": 78.9,
+     "d": 31,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "2375403DF3827E",
+     "hit": false,
+     "conf": "low",
+     "score": 78.4,
+     "d": 45,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 114 filtered parcels — 76 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 12,
+   "id": "idealista-113339394",
+   "category": "ground",
+   "rank": 1,
+   "rankAddr": 1,
+   "examined": true,
+   "pin": "exact",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 219,
+   "filtered": 219,
+   "nExamined": 37,
+   "candidates": [
+    {
+     "ref": "0308824DF3800G",
+     "hit": true,
+     "conf": "low",
+     "score": 330.3,
+     "d": 4,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0308823DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 290.6,
+     "d": 9,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0308825DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 240.6,
+     "d": 11,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0308826DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 174.6,
+     "d": 19,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0308822DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 150.7,
+     "d": 21,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0407305DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 100.8,
+     "d": 29,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0308827DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 55.3,
+     "d": 27,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0308840DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 45.3,
+     "d": 46,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0308830DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 44,
+     "d": 57,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "0407306DF3800G",
+     "hit": false,
+     "conf": "low",
+     "score": 41.9,
+     "d": 26,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 219 filtered parcels — 182 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 13,
+   "id": "idealista-113340219",
+   "category": "no-energy",
+   "examined": true,
+   "anomaly": "one undivided unit of 1987 m² (no horizontal division) — floor and flat size cannot be checked",
+   "pin": "approximate",
+   "pinKind": "exact",
+   "snapped": false,
+   "inRadius": 160,
+   "filtered": 160,
+   "nExamined": 37,
+   "candidates": [
+    {
+     "ref": "1426201DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 86,
+     "d": 33,
+     "ex": 1,
+     "src": "cadastre"
+    },
+    {
+     "ref": "1224915DF3812C",
+     "hit": false,
+     "conf": "low",
+     "score": 75.9,
+     "d": 34,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1425201DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 75.1,
+     "d": 29,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1225908DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 70.8,
+     "d": 29,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1225913DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 61.2,
+     "d": 88,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1225915DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 60.2,
+     "d": 111,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1225909DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 59.9,
+     "d": 40,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1225910DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 57.4,
+     "d": 53,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1426804DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 51.8,
+     "d": 154,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    },
+    {
+     "ref": "1425202DF3812E",
+     "hit": false,
+     "conf": "low",
+     "score": 50.1,
+     "d": 49,
+     "ex": 1,
+     "src": "icaen+cadastre"
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 160 filtered parcels — 123 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  }
+ ]
+}

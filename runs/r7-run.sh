@@ -11,13 +11,13 @@ label=$1
 OTHERS=geoserveis.icgc.cat,eines.icgc.cat,opendata-ajuntament.barcelona.cat,analisi.transparenciacatalunya.cat,nominatim.openstreetmap.org,overpass-api.de
 if [ "$2" = live ]; then
   export HTTP_CACHE_MIXED_HOSTS=all R7_CADASTRE_GAP_MS="${R7_CADASTRE_GAP_MS:-1800}"
-  node runs/r7-bench.mjs fixtures/idealista.train.json runs/r7-$label-idea.json 1
+  node runs/r7-bench.mjs fixtures/idealista.r7-train.json runs/r7-$label-idea.json 1
   node runs/r7-bench.mjs fixtures/habitaclia.train.json runs/r7-$label-hab.json 1
   node runs/r7-bench.mjs fixtures/benchmark.train.json runs/r7-$label-pisos.json 1
 else
   export HTTP_CACHE_MIXED_HOSTS=$OTHERS
   node runs/r7-bench.mjs fixtures/habitaclia.train.json runs/r7-$label-hab.json 8 &
   node runs/r7-bench.mjs fixtures/benchmark.train.json runs/r7-$label-pisos.json 4 &
-  node runs/r7-bench.mjs fixtures/idealista.train.json runs/r7-$label-idea.json 4 &
+  node runs/r7-bench.mjs fixtures/idealista.r7-train.json runs/r7-$label-idea.json 4 &
   wait
 fi

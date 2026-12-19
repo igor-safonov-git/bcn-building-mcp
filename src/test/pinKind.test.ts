@@ -68,3 +68,10 @@ test("Fotocasa: a pin with the address shown is exact, an approximate one is unk
   assert.equal(pinKindFor("fotocasa", 41.38, 2.17, true), "exact");
   assert.equal(pinKindFor("fotocasa", 41.38, 2.17, false), undefined);
 });
+
+test("exact pin: the entrance bonus is full at the door and gone 25 m away", async () => {
+  const { exactEntrancePoints, EXACT_ENTRANCE_POINTS } = await import("../listingRadius.js");
+  assert.equal(exactEntrancePoints(0), EXACT_ENTRANCE_POINTS);
+  assert.ok(exactEntrancePoints(4) > exactEntrancePoints(12));
+  assert.ok(exactEntrancePoints(25) < 2);
+});

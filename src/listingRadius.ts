@@ -211,6 +211,13 @@ export function frontageDistances(points: AddressPoint[], street: string, lat: n
   return out;
 }
 
+/**
+ * A pin the portal places at the address stands at the door. Neighbouring footprints are all within a few metres of it; the
+ * entrance on the listed street tells them apart.
+ */
+export const EXACT_ENTRANCE_POINTS = 150;
+export const EXACT_ENTRANCE_SIGMA_M = 8;
+export const exactEntrancePoints = (m: number) => Math.round(EXACT_ENTRANCE_POINTS * Math.exp(-(m * m) / (2 * EXACT_ENTRANCE_SIGMA_M ** 2)) * 10) / 10;
 export const frontagePoints = (m: number) => Math.round(FRONTAGE_POINTS * Math.exp(-(m * m) / (2 * FRONTAGE_SIGMA_M ** 2)) * 10) / 10;
 
 export interface ParcelAnalysis {
@@ -698,7 +705,9 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
   }
   const entrance = c.parcelRef ? ctx.frontage?.get(c.parcelRef) : undefined;
   if (entrance !== undefined) {
-    const pts = frontagePoints(entrance);
+    // A new development's pin marks the site, not a door.
+    const atDoor = f.pinKind === "exact" && !ctx.snappedPin && !f.newBuild;
+    const pts = atDoor ? Math.max(frontagePoints(entrance), exactEntrancePoints(entrance)) : frontagePoints(entrance);
     score += pts;
     if (pts >= 1) reasons.push(`its entrance on the listed street is ${entrance} m from the map pin`);
   }
