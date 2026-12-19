@@ -1,0 +1,1975 @@
+{
+ "fotocasa-185437437": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-188410582": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189006375": {
+  "n": 8,
+  "facade": [
+   1,
+   2,
+   5,
+   4
+  ],
+  "entrance": [],
+  "view": [
+   3
+  ],
+  "render": true,
+  "note": "new-build renders"
+ },
+ "fotocasa-189463223": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189840592": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "interior renders only"
+ },
+ "fotocasa-190222189": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   3,
+   4,
+   5,
+   6,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190451118": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190804268": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190954385": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191064153": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8,
+   3
+  ],
+  "render": false,
+  "note": "roof terrace of own building, not street facade"
+ },
+ "fotocasa-191242849": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "photo 1 is a generic street scene, no clear building"
+ },
+ "fotocasa-191453019": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   3
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191516575": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191593444": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": "photo 3 is rear courtyard render"
+ },
+ "idealista-101359735": {
+  "n": 7,
+  "facade": [
+   6
+  ],
+  "entrance": [],
+  "view": [],
+  "render": true,
+  "note": ""
+ },
+ "idealista-108441459": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8,
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-110788464": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111523620": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111862977": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112057258": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "photos 7-8 inner light well"
+ },
+ "idealista-112363618": {
+  "n": 8,
+  "facade": [],
+  "entrance": [
+   1
+  ],
+  "view": [
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112510750": {
+  "n": 8,
+  "facade": [
+   3,
+   8,
+   4
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "detached house; photo 6 is a line drawing"
+ },
+ "idealista-112772859": {
+  "n": 8,
+  "facade": [
+   3
+  ],
+  "entrance": [],
+  "view": [],
+  "render": true,
+  "note": "new-build render"
+ },
+ "idealista-112869561": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112937523": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113082746": {
+  "n": 3,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113162966": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113230146": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113279958": {
+  "n": 4,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113314113": {
+  "n": 8,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "oblique street view of building"
+ },
+ "idealista-113323264": {
+  "n": 1,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "floor plan only"
+ },
+ "idealista-113331432": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113336476": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113340796": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-185750284": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1,
+   2,
+   3
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-188720137": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   2,
+   7,
+   3,
+   5,
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189088098": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189541710": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189841021": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190226354": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190656964": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190822683": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191011790": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4,
+   2,
+   1,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191071235": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1,
+   5
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191300058": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191457640": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191517964": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191613585": {
+  "n": 8,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [
+   3,
+   8,
+   2
+  ],
+  "render": false,
+  "note": "tall brick tower from street, fairly sure"
+ },
+ "idealista-101536895": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-108953261": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   7,
+   8,
+   2
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-110870946": {
+  "n": 5,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111525467": {
+  "n": 8,
+  "facade": [
+   2,
+   5
+  ],
+  "entrance": [],
+  "view": [
+   3
+  ],
+  "render": true,
+  "note": "new-build renders"
+ },
+ "idealista-111883656": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112058402": {
+  "n": 6,
+  "facade": [
+   3
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "ground-floor unit outlined in green, two storeys visible"
+ },
+ "idealista-112379077": {
+  "n": 8,
+  "facade": [
+   7,
+   6,
+   8,
+   5,
+   4,
+   3
+  ],
+  "entrance": [],
+  "view": [],
+  "render": true,
+  "note": "new-build renders, street and aerial"
+ },
+ "idealista-112518811": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112791288": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112894714": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8,
+   2,
+   3
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112972671": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113088658": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113176582": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113244750": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113280643": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113314638": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113323499": {
+  "n": 1,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113331834": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   7,
+   8,
+   6
+  ],
+  "render": false,
+  "note": "views onto inner courtyard block"
+ },
+ "idealista-113336659": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8,
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113341006": {
+  "n": 2,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-186423384": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1,
+   2
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-188787701": {
+  "n": 8,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [
+   3,
+   4
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189122880": {
+  "n": 7,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": "images look AI-generated"
+ },
+ "fotocasa-189586011": {
+  "n": 5,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [],
+  "render": true,
+  "note": ""
+ },
+ "fotocasa-190047512": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8,
+   2
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190241601": {
+  "n": 5,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190730970": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "photo 2 is a flyer"
+ },
+ "fotocasa-190844490": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191025327": {
+  "n": 8,
+  "facade": [
+   4
+  ],
+  "entrance": [],
+  "view": [
+   3
+  ],
+  "render": false,
+  "note": "photo 4 street shot, own building not certain"
+ },
+ "fotocasa-191160117": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191367600": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191476048": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191533396": {
+  "n": 8,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "interiors are renders"
+ },
+ "fotocasa-191625618": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4,
+   3,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-103725540": {
+  "n": 1,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-109455562": {
+  "n": 7,
+  "facade": [],
+  "entrance": [
+   6
+  ],
+  "view": [],
+  "render": false,
+  "note": "photo 6 is inside the lobby"
+ },
+ "idealista-111059282": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   6
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111586369": {
+  "n": 1,
+  "facade": [],
+  "entrance": [
+   1
+  ],
+  "view": [],
+  "render": false,
+  "note": "shopfront ground floor, one storey above"
+ },
+ "idealista-111942444": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112105150": {
+  "n": 8,
+  "facade": [
+   2
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112387326": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   2,
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112579822": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112793934": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112899152": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112982014": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   5
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113092309": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113176913": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   2,
+   7,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113247564": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113291737": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113318141": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113325022": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113333600": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113337737": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-2006580": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   3,
+   6
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-187062932": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4,
+   7,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-188795590": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   2,
+   4,
+   5,
+   7,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189194684": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189620193": {
+  "n": 8,
+  "facade": [
+   2
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190081946": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   2,
+   3,
+   7,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190241622": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "interior renders"
+ },
+ "fotocasa-190803911": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "garden; rear courtyard wall only, not street facade"
+ },
+ "fotocasa-190913903": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191026346": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191160486": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191370902": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191484410": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1,
+   6,
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191561990": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191646249": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-106463593": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   3,
+   7,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-109886261": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111260596": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111678734": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112027357": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112198623": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112445403": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   2
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112625376": {
+  "n": 8,
+  "facade": [
+   4,
+   8
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "detached house; 8 is night shot"
+ },
+ "idealista-112815832": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112909148": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "renders of patio and pool only"
+ },
+ "idealista-113008074": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113095217": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113190447": {
+  "n": 4,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113264332": {
+  "n": 6,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113292235": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113320444": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113328333": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "AI-staged interiors"
+ },
+ "idealista-113335468": {
+  "n": 5,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113339181": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-86341501": {
+  "n": 8,
+  "facade": [
+   8,
+   7
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "two-storey modernist house"
+ },
+ "fotocasa-187733308": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   3
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-188855954": {
+  "n": 8,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189394136": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189666421": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190170537": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "interior renders only"
+ },
+ "fotocasa-190277864": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1,
+   2,
+   5,
+   6
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190804242": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190920274": {
+  "n": 8,
+  "facade": [
+   2,
+   6
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191062215": {
+  "n": 8,
+  "facade": [
+   1,
+   2
+  ],
+  "entrance": [],
+  "view": [
+   3
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191179950": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191440459": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191484895": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1,
+   2,
+   3
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191566619": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191659373": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-106621475": {
+  "n": 8,
+  "facade": [
+   3,
+   4
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-110661737": {
+  "n": 8,
+  "facade": [
+   2,
+   1
+  ],
+  "entrance": [],
+  "view": [
+   4,
+   5
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111273539": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4,
+   6,
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111761331": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4,
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112046883": {
+  "n": 8,
+  "facade": [],
+  "entrance": [
+   2,
+   3
+  ],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": "lobby-like common area"
+ },
+ "idealista-112219788": {
+  "n": 8,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [
+   3
+  ],
+  "render": false,
+  "note": "facade seen across playground"
+ },
+ "idealista-112446118": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   5
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112658517": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112822088": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112912575": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113044661": {
+  "n": 8,
+  "facade": [
+   1,
+   2
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "villa seen from garden side"
+ },
+ "idealista-113150345": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113201776": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   6,
+   7,
+   8
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113266852": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   5,
+   6
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113301013": {
+  "n": 8,
+  "facade": [
+   2,
+   1,
+   3
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "small corner house"
+ },
+ "idealista-113320751": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113329590": {
+  "n": 8,
+  "facade": [],
+  "entrance": [
+   1
+  ],
+  "view": [],
+  "render": false,
+  "note": "mailbox hall"
+ },
+ "idealista-113336325": {
+  "n": 7,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113339394": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-94510795": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   6,
+   3
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-188139614": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189003150": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189395994": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-189691937": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190221235": {
+  "n": 8,
+  "facade": [
+   2,
+   1,
+   3,
+   5
+  ],
+  "entrance": [],
+  "view": [],
+  "render": true,
+  "note": "architectural renders"
+ },
+ "fotocasa-190284346": {
+  "n": 8,
+  "facade": [
+   1,
+   2
+  ],
+  "entrance": [],
+  "view": [
+   3
+  ],
+  "render": true,
+  "note": "architectural renders"
+ },
+ "fotocasa-190804265": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-190920355": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   5
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191062891": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191237856": {
+  "n": 8,
+  "facade": [
+   2,
+   1,
+   3
+  ],
+  "entrance": [],
+  "view": [],
+  "render": true,
+  "note": "architectural renders"
+ },
+ "fotocasa-191448539": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   3,
+   2,
+   4
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191494927": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191581928": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   3,
+   2,
+   4
+  ],
+  "render": false,
+  "note": ""
+ },
+ "fotocasa-191682998": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-107810589": {
+  "n": 1,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "low-angle street photo of block"
+ },
+ "idealista-110754747": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8,
+   7
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111453654": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-111826265": {
+  "n": 6,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112052260": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   6
+  ],
+  "render": false,
+  "note": "pool courtyard only"
+ },
+ "idealista-112281756": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   5
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112459348": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   8,
+   7,
+   3
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112668764": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   4,
+   6
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112857686": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-112933016": {
+  "n": 8,
+  "facade": [],
+  "entrance": [
+   2
+  ],
+  "view": [],
+  "render": false,
+  "note": "photo 3 is street scene, not own facade"
+ },
+ "idealista-113066510": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113162961": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113230123": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113278464": {
+  "n": 4,
+  "facade": [
+   1
+  ],
+  "entrance": [],
+  "view": [
+   3,
+   2
+  ],
+  "render": false,
+  "note": "photo 2 rotated upside down"
+ },
+ "idealista-113314017": {
+  "n": 5,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": "AI-staged images"
+ },
+ "idealista-113321663": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   1,
+   2
+  ],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113330859": {
+  "n": 7,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113336355": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-113340219": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [],
+  "render": false,
+  "note": ""
+ },
+ "idealista-99802547": {
+  "n": 8,
+  "facade": [],
+  "entrance": [],
+  "view": [
+   5,
+   6
+  ],
+  "render": false,
+  "note": ""
+ }
+}

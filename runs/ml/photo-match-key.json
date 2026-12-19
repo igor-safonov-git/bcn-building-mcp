@@ -1,0 +1,1319 @@
+{
+ "fbc07bb0": {
+  "id": "fotocasa-188787701",
+  "letters": {
+   "A": {
+    "ref": "0465420DF3806E",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "B": {
+    "ref": "0465437DF3806E",
+    "hit": false,
+    "rank": 4,
+    "photo": false
+   },
+   "C": {
+    "ref": "0465421DF3806E",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "D": {
+    "ref": "0365311DF3806E",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "0364223DF3806C",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "e4d94906": {
+  "id": "fotocasa-188855954",
+  "letters": {
+   "A": {
+    "ref": "1756929DF3815F",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "B": {
+    "ref": "1756922DF3815F",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "1756924DF3815F",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "D": {
+    "ref": "1756923DF3815F",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "E": {
+    "ref": "1756925DF3815F",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   }
+  }
+ },
+ "31b7ee62": {
+  "id": "fotocasa-189006375",
+  "letters": {
+   "A": {
+    "ref": "2680604DF3828B",
+    "hit": false,
+    "rank": 2,
+    "photo": false
+   },
+   "B": {
+    "ref": "2680606DF3828B",
+    "hit": false,
+    "rank": 3,
+    "photo": false
+   },
+   "C": {
+    "ref": "2680605DF3828B",
+    "hit": true,
+    "rank": 1,
+    "photo": false
+   },
+   "D": {
+    "ref": "2680603DF3828B",
+    "hit": false,
+    "rank": 4,
+    "photo": false
+   },
+   "E": {
+    "ref": "2680601DF3828B",
+    "hit": false,
+    "rank": 5,
+    "photo": false
+   }
+  }
+ },
+ "bc32c308": {
+  "id": "fotocasa-189586011",
+  "letters": {
+   "A": {
+    "ref": "9739519DF2893H",
+    "hit": false,
+    "rank": 2,
+    "photo": false
+   },
+   "B": {
+    "ref": "9739513DF2893H",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "C": {
+    "ref": "9739515DF2893H",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "D": {
+    "ref": "9839901DF2893H",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "9739514DF2893H",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "edf066da": {
+  "id": "fotocasa-189620193",
+  "letters": {
+   "A": {
+    "ref": "8731515DF2883B",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "B": {
+    "ref": "8830401DF2883B",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "8731106DF2883B",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "D": {
+    "ref": "8730811DF2883B",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "E": {
+    "ref": "8731107DF2883B",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   }
+  }
+ },
+ "cce72264": {
+  "id": "fotocasa-190221235",
+  "letters": {
+   "A": {
+    "ref": "7885808DF2778F",
+    "hit": false,
+    "rank": 5,
+    "photo": false
+   },
+   "B": {
+    "ref": "8085322DF2788E",
+    "hit": true,
+    "rank": 3,
+    "photo": false
+   },
+   "C": {
+    "ref": "8085337DF2788E",
+    "hit": false,
+    "rank": 1,
+    "photo": false
+   },
+   "D": {
+    "ref": "8183301DF2788C",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "E": {
+    "ref": "8085313DF2788E",
+    "hit": false,
+    "rank": 4,
+    "photo": false
+   }
+  }
+ },
+ "e60d66b8": {
+  "id": "fotocasa-190241601",
+  "letters": {
+   "A": {
+    "ref": "9466405DF2896E",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "B": {
+    "ref": "9567927DF2896H",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "9466407DF2896E",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "D": {
+    "ref": "9466406DF2896E",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "E": {
+    "ref": "9466408DF2896E",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   }
+  }
+ },
+ "24862c1e": {
+  "id": "fotocasa-190284346",
+  "letters": {
+   "A": {
+    "ref": "7977319DF2777H",
+    "hit": false,
+    "rank": 1,
+    "photo": false
+   },
+   "B": {
+    "ref": "8482381DF2788C",
+    "hit": false,
+    "rank": 4,
+    "photo": false
+   },
+   "C": {
+    "ref": "8482383DF2788C",
+    "hit": true,
+    "rank": 2,
+    "photo": false
+   },
+   "D": {
+    "ref": "8482385DF2788C",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "8482396DF2788C",
+    "hit": false,
+    "rank": 3,
+    "photo": false
+   }
+  }
+ },
+ "370e7d78": {
+  "id": "fotocasa-190920274",
+  "letters": {
+   "A": {
+    "ref": "0867613DF3806F",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "B": {
+    "ref": "0867616DF3806F",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "C": {
+    "ref": "0866704DF3806F",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "D": {
+    "ref": "0866719DF3806F",
+    "hit": false,
+    "rank": 3,
+    "photo": false
+   },
+   "E": {
+    "ref": "0866705DF3806F",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   }
+  }
+ },
+ "756fbe9b": {
+  "id": "fotocasa-191025327",
+  "letters": {
+   "A": {
+    "ref": "9112917DF2891C",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "9112919DF2891C",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "C": {
+    "ref": "9112915DF2891C",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "D": {
+    "ref": "9112916DF2891C",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "E": {
+    "ref": "9112918DF2891C",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "8c8de6d5": {
+  "id": "fotocasa-191062215",
+  "letters": {
+   "A": {
+    "ref": "3846528DF3834F",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "4147401DF3844G",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "3746122DF3834F",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "D": {
+    "ref": "3746123DF3834F",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "E": {
+    "ref": "3746101DF3834F",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   }
+  }
+ },
+ "da3bb683": {
+  "id": "fotocasa-191237856",
+  "letters": {
+   "A": {
+    "ref": "9260125DF2896A",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "B": {
+    "ref": "9260120DF2896A",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "C": {
+    "ref": "9260123DF2896A",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "D": {
+    "ref": "9260117DF2896A",
+    "hit": true,
+    "rank": 1,
+    "photo": false
+   },
+   "E": {
+    "ref": "9260121DF2896A",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   }
+  }
+ },
+ "5db2d217": {
+  "id": "fotocasa-191533396",
+  "letters": {
+   "A": {
+    "ref": "1345815DF3814E",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "B": {
+    "ref": "1345813DF3814E",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   },
+   "C": {
+    "ref": "1345812DF3814E",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "D": {
+    "ref": "1345848DF3814E",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "1345814DF3814E",
+    "hit": true,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "84d24729": {
+  "id": "fotocasa-191613585",
+  "letters": {
+   "A": {
+    "ref": "0579104DF3807H",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "0481112DF3808A",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "0579103DF3807H",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "D": {
+    "ref": "0579105DF3807H",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "E": {
+    "ref": "0579107DF3807H",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   }
+  }
+ },
+ "f1d46220": {
+  "id": "idealista-111525467",
+  "letters": {
+   "A": {
+    "ref": "8482384DF2788C",
+    "hit": false,
+    "rank": 5,
+    "photo": false
+   },
+   "B": {
+    "ref": "8482381DF2788C",
+    "hit": false,
+    "rank": 3,
+    "photo": false
+   },
+   "C": {
+    "ref": "8482383DF2788C",
+    "hit": true,
+    "rank": 1,
+    "photo": false
+   },
+   "D": {
+    "ref": "8482396DF2788C",
+    "hit": false,
+    "rank": 2,
+    "photo": false
+   },
+   "E": {
+    "ref": "8482385DF2788C",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   }
+  }
+ },
+ "fa059159": {
+  "id": "idealista-112105150",
+  "letters": {
+   "A": {
+    "ref": "2665805DF3826F",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   }
+  }
+ },
+ "dc99cb77": {
+  "id": "idealista-112772859",
+  "letters": {
+   "A": {
+    "ref": "8309812DF2880G",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "B": {
+    "ref": "8309813DF2880G",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "C": {
+    "ref": "8409204DF2880G",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "D": {
+    "ref": "8309815DF2880G",
+    "hit": true,
+    "rank": 4,
+    "photo": true
+   },
+   "E": {
+    "ref": "8309814DF2880G",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   }
+  }
+ },
+ "23d02ce9": {
+  "id": "idealista-113278464",
+  "letters": {
+   "A": {
+    "ref": "9370825DF2897A",
+    "hit": false,
+    "rank": 5,
+    "photo": false
+   },
+   "B": {
+    "ref": "9370824DF2897A",
+    "hit": false,
+    "rank": 3,
+    "photo": false
+   },
+   "C": {
+    "ref": "9370843DF2897A",
+    "hit": false,
+    "rank": 2,
+    "photo": false
+   },
+   "D": {
+    "ref": "9370842DF2897A",
+    "hit": false,
+    "rank": 1,
+    "photo": false
+   },
+   "E": {
+    "ref": "9370838DF2897A",
+    "hit": false,
+    "rank": 4,
+    "photo": false
+   }
+  }
+ },
+ "ae9247e2": {
+  "id": "idealista-103725540",
+  "letters": {
+   "A": {
+    "ref": "1004808DF3910C",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "B": {
+    "ref": "1103510DF3910C",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "1004810DF3910C",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "D": {
+    "ref": "1103511DF3910C",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "1103508DF3910C",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "ffc83cc0": {
+  "id": "idealista-107810589",
+  "letters": {
+   "A": {
+    "ref": "1204506DF3910C",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "1304704DF3910C",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "1304404DF3910C",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "D": {
+    "ref": "1204510DF3910C",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "E": {
+    "ref": "1204505DF3910C",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "24252298": {
+  "id": "idealista-112046883",
+  "letters": {
+   "A": {
+    "ref": "0730620DF3803B",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "B": {
+    "ref": "0631610DF3803B",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "C": {
+    "ref": "0730623DF3803B",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "D": {
+    "ref": "0730621DF3803B",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "E": {
+    "ref": "0730622DF3803B",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "5c11d86e": {
+  "id": "idealista-112625376",
+  "letters": {
+   "A": {
+    "ref": "0866706DF3806F",
+    "hit": false,
+    "rank": 4,
+    "photo": false
+   },
+   "B": {
+    "ref": "0867630DF3806F",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "C": {
+    "ref": "0866704DF3806F",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "D": {
+    "ref": "0866705DF3806F",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "E": {
+    "ref": "0866719DF3806F",
+    "hit": false,
+    "rank": 2,
+    "photo": false
+   }
+  }
+ },
+ "7e84ebc9": {
+  "id": "idealista-86341501",
+  "letters": {
+   "A": {
+    "ref": "0363603DF3806C",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "B": {
+    "ref": "0363602DF3806C",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "C": {
+    "ref": "0363606DF3806C",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "D": {
+    "ref": "0363604DF3806C",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "E": {
+    "ref": "0363605DF3806C",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "c056b996": {
+  "id": "idealista-113314113",
+  "letters": {
+   "A": {
+    "ref": "1661719DF3816B",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "B": {
+    "ref": "1661721DF3816B",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "C": {
+    "ref": "1661123DF3816B",
+    "hit": false,
+    "rank": 5,
+    "photo": false
+   },
+   "D": {
+    "ref": "1661724DF3816B",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "E": {
+    "ref": "1661720DF3816B",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "4786a27b": {
+  "id": "idealista-112363618",
+  "letters": {
+   "A": {
+    "ref": "9134308DF2893C",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "B": {
+    "ref": "9134306DF2893C",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "C": {
+    "ref": "9134305DF2893C",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "D": {
+    "ref": "9035406DF2893E",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "9134307DF2893C",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   }
+  }
+ },
+ "00193b22": {
+  "id": "idealista-113329590",
+  "letters": {
+   "A": {
+    "ref": "7419619DF2871G",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "B": {
+    "ref": "7420408DF2872A",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "C": {
+    "ref": "7420405DF2872A",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "D": {
+    "ref": "7420406DF2872A",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "E": {
+    "ref": "7420407DF2872A",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   }
+  }
+ },
+ "5bd62c06": {
+  "id": "idealista-111586369",
+  "letters": {
+   "A": {
+    "ref": "3776204DF3837F",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "3776205DF3837F",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "C": {
+    "ref": "3776203DF3837F",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "D": {
+    "ref": "3776206DF3837F",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "E": {
+    "ref": "3775404DF3837F",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   }
+  }
+ },
+ "30f18edb": {
+  "id": "idealista-106621475",
+  "letters": {
+   "A": {
+    "ref": "9951603DF2895B",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "B": {
+    "ref": "9851605DF2895B",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "C": {
+    "ref": "9951602DF2895B",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   },
+   "D": {
+    "ref": "9951615DF2895B",
+    "hit": true,
+    "rank": 2,
+    "photo": false
+   },
+   "E": {
+    "ref": "9951601DF2895B",
+    "hit": false,
+    "rank": 3,
+    "photo": false
+   }
+  }
+ },
+ "58c20da3": {
+  "id": "idealista-112379077",
+  "letters": {
+   "A": {
+    "ref": "2680607DF3828B",
+    "hit": false,
+    "rank": 4,
+    "photo": false
+   },
+   "B": {
+    "ref": "2680609DF3828B",
+    "hit": false,
+    "rank": 2,
+    "photo": false
+   },
+   "C": {
+    "ref": "2680608DF3828B",
+    "hit": true,
+    "rank": 1,
+    "photo": false
+   },
+   "D": {
+    "ref": "2680602DF3828B",
+    "hit": false,
+    "rank": 3,
+    "photo": false
+   },
+   "E": {
+    "ref": "2680601DF3828B",
+    "hit": false,
+    "rank": 5,
+    "photo": false
+   }
+  }
+ },
+ "ad55c349": {
+  "id": "idealista-113044661",
+  "letters": {
+   "A": {
+    "ref": "6145960DF2864E",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "5749302DF2854H",
+    "hit": true,
+    "rank": 2,
+    "photo": true
+   },
+   "C": {
+    "ref": "5849319DF2854H",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "D": {
+    "ref": "5947411DF2854H",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "E": {
+    "ref": "5849318DF2854H",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   }
+  }
+ },
+ "d86e65c1": {
+  "id": "idealista-101359735",
+  "letters": {
+   "A": {
+    "ref": "0969316DF3806H",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "B": {
+    "ref": "0969318DF3806H",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "0969910DF3806H",
+    "hit": true,
+    "rank": 2,
+    "photo": true
+   },
+   "D": {
+    "ref": "0969908DF3806H",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "E": {
+    "ref": "0969909DF3806H",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   }
+  }
+ },
+ "91444e90": {
+  "id": "idealista-110661737",
+  "letters": {
+   "A": {
+    "ref": "3846528DF3834F",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "3746122DF3834F",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "4147401DF3844G",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "D": {
+    "ref": "3746123DF3834F",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "3746101DF3834F",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "f5c42d65": {
+  "id": "idealista-112510750",
+  "letters": {
+   "A": {
+    "ref": "6464203DF2866C",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   }
+  }
+ },
+ "2f1c039b": {
+  "id": "idealista-113082746",
+  "letters": {
+   "A": {
+    "ref": "8510403DF2881B",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "B": {
+    "ref": "8411606DF2881A",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "C": {
+    "ref": "8510402DF2881B",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "D": {
+    "ref": "8510404DF2881B",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "8510401DF2881B",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   }
+  }
+ },
+ "d1ed3a0e": {
+  "id": "idealista-113301013",
+  "letters": {
+   "A": {
+    "ref": "0261703DF3806A",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "B": {
+    "ref": "0261701DF3806A",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "C": {
+    "ref": "0262437DF3806C",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "D": {
+    "ref": "0262430DF3806C",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "E": {
+    "ref": "0261702DF3806A",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   }
+  }
+ },
+ "1509e665": {
+  "id": "idealista-112933016",
+  "letters": {
+   "A": {
+    "ref": "6911817DF2861B",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "B": {
+    "ref": "6810525DF2861B",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "C": {
+    "ref": "6711105DF2861B",
+    "hit": true,
+    "rank": 4,
+    "photo": true
+   },
+   "D": {
+    "ref": "6810529DF2861B",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "E": {
+    "ref": "6810526DF2861B",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   }
+  }
+ },
+ "2344958d": {
+  "id": "idealista-112219788",
+  "letters": {
+   "A": {
+    "ref": "8346644DF2884E",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "8342310DF2884C",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "C": {
+    "ref": "8346643DF2884E",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "D": {
+    "ref": "8442902DF2884A",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "E": {
+    "ref": "8442901DF2884A",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   }
+  }
+ },
+ "4a057377": {
+  "id": "idealista-112058402",
+  "letters": {
+   "A": {
+    "ref": "7215501DF2871E",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "B": {
+    "ref": "7416109DF2871E",
+    "hit": true,
+    "rank": 1,
+    "photo": true
+   },
+   "C": {
+    "ref": "7515102DF2871F",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   },
+   "D": {
+    "ref": "7416108DF2871E",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "E": {
+    "ref": "7416101DF2871E",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   }
+  }
+ },
+ "5c47456c": {
+  "id": "idealista-109455562",
+  "letters": {
+   "A": {
+    "ref": "7938801DF2873H",
+    "hit": false,
+    "rank": 1,
+    "photo": true
+   },
+   "B": {
+    "ref": "7939806DF2873H",
+    "hit": false,
+    "rank": 4,
+    "photo": true
+   },
+   "C": {
+    "ref": "7939406DF2873H",
+    "hit": false,
+    "rank": 3,
+    "photo": true
+   },
+   "D": {
+    "ref": "7939407DF2873H",
+    "hit": false,
+    "rank": 2,
+    "photo": true
+   },
+   "E": {
+    "ref": "7938814DF2873H",
+    "hit": false,
+    "rank": 5,
+    "photo": true
+   }
+  }
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "00193b22": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": "A",
+  "why": "Listing shows only a modern interior passage with black glossy wall; no facade to compare. A's dark renovated ground floor is a faint lean."
+ },
+ "23d02ce9": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": null,
+  "why": "All candidates lack photos; nothing to compare against the new six-storey bronze-banded block."
+ },
+ "2f1c039b": {
+  "clues": "small street-name plaque on corner, illegible",
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": "D",
+  "why": "Listing is a narrow yellow corner building, one balcony per floor, tall neighbour behind; no candidate shows this corner."
+ },
+ "370e7d78": {
+  "clues": null,
+  "house_number": null,
+  "pick": "C",
+  "confidence": "medium",
+  "second": null,
+  "why": "Long dark sliding gate on white wall, brick block with chimney behind right; C shows same plot before redevelopment."
+ },
+ "58c20da3": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": null,
+  "why": "Listing photos are renders of a new block; all candidates lack photos."
+ },
+ "5c47456c": {
+  "clues": "small '5' label on an interior door (flat/door number, not street number)",
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": null,
+  "why": "Only an interior lobby with wood panelling and mailboxes; no exterior feature to compare."
+ },
+ "7e84ebc9": {
+  "clues": "Bicing station sign; no address text legible",
+  "house_number": null,
+  "pick": "D",
+  "confidence": "high",
+  "second": null,
+  "why": "Same two-storey modernista house: pointed-arch windows, rusticated facade, green-tiled ornate gable with finial, low building to left."
+ },
+ "91444e90": {
+  "clues": "blue banner reading 'ALQUILER' and phone '902 20 04 ..' (last digits unclear)",
+  "house_number": null,
+  "pick": "A",
+  "confidence": "high",
+  "second": null,
+  "why": "Curved corner with continuous horizontal grey balcony bands, dark ground floor, matching blue 902 sales banner."
+ },
+ "bc32c308": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": "A",
+  "why": "Render of new five-storey beige corner block; photographed candidates are older buildings with different balconies and storeys."
+ },
+ "d1ed3a0e": {
+  "clues": "street-name plaque on corner, illegible",
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": "D",
+  "why": "Two-storey corner: white ground floor, brown upper with three windows; no candidate shows this corner or opening layout."
+ },
+ "dc99cb77": {
+  "clues": "render: bus destination 'V5 M Deu de Port'; shop logo 'k'",
+  "house_number": null,
+  "pick": "D",
+  "confidence": "low",
+  "second": "E",
+  "why": "Render's new corner block sits left of tall ornate balconied building; D shows low old building at that spot beside it."
+ },
+ "edf066da": {
+  "clues": null,
+  "house_number": null,
+  "pick": "C",
+  "confidence": "high",
+  "second": "A",
+  "why": "Same cream Beaux-Arts corner building with domed cupola turret, curved chamfer, wrought-iron balconies, curved neighbour opposite."
+ },
+ "fa059159": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "medium",
+  "second": "A",
+  "why": "Listing is dark grey-clad nine-storey block; A has white/blue panels and vertical metal fins at base."
+ },
+ "1509e665": {
+  "clues": "Number '9' on granite cylinder at entrance; 'TECNOCASA' on shop shutter; idealista watermark",
+  "house_number": "9",
+  "pick": "C",
+  "confidence": "low",
+  "second": "A",
+  "why": "C shows plain grey modern block with recessed arcade entrance at one end and orange balconied neighbour; others are brick balconied blocks."
+ },
+ "24252298": {
+  "clues": "'SALIDA' exit sign only; interior lobby",
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": null,
+  "why": "Only interior lobby shots; no exterior features to compare with any candidate."
+ },
+ "30f18edb": {
+  "clues": "'Way House' watermark; '78' visible on neighbouring building to the left",
+  "house_number": null,
+  "pick": "B",
+  "confidence": "medium",
+  "second": "D",
+  "why": "Listing is a new-build curved corner block; B shows a cleared construction lot, consistent with the site before construction."
+ },
+ "4786a27b": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": "E",
+  "why": "Only an ornate marble lobby interior; many candidates are similar ornate buildings, nothing decisive."
+ },
+ "5bd62c06": {
+  "clues": "Shop sign 'LA LLAR' (papereria, ferreteria, neteja, joguines, bosses, roba, electrodomestics, cuina, regal, i molt mes)",
+  "house_number": null,
+  "pick": "A",
+  "confidence": "high",
+  "second": "B",
+  "why": "Same La Llar shop; brick-left and speckled terrazzo-right upper facade with barred balcony, stone pillars at entrance as in A."
+ },
+ "5db2d217": {
+  "clues": null,
+  "house_number": null,
+  "pick": "E",
+  "confidence": "low",
+  "second": "B",
+  "why": "Render plot sits beside tall tower with curved pinkish balconies, seen in B and E; the two cells show nearly the same street."
+ },
+ "84d24729": {
+  "clues": "Partial shop sign '... BARBER' at ground floor",
+  "house_number": null,
+  "pick": "A",
+  "confidence": "high",
+  "second": "D",
+  "why": "Tall brick tower with continuous balconies, red garage door, poplar, and brick neighbour with green awnings at right match A exactly."
+ },
+ "ad55c349": {
+  "clues": "'KRETZ Family Real Estate' watermark",
+  "house_number": null,
+  "pick": "D",
+  "confidence": "low",
+  "second": null,
+  "why": "Listing is a new hillside villa seen from garden; D shows a modern gate, beige wall and crane, suggesting new construction."
+ },
+ "c056b996": {
+  "clues": "idealista watermark; small blue street sign on wall, not legible",
+  "house_number": null,
+  "pick": "D",
+  "confidence": "medium",
+  "second": "A",
+  "why": "Long low block with continuous cantilevered balconies over a dark-tiled ground floor of shopfronts, as in D."
+ },
+ "d86e65c1": {
+  "clues": "idealista watermark (render)",
+  "house_number": null,
+  "pick": "A",
+  "confidence": "low",
+  "second": "C",
+  "why": "Render is a new corner build; A is a low warehouse plot likely redeveloped; C has a similar rounded corner but is an occupied old house."
+ },
+ "e4d94906": {
+  "clues": "Shop sign 'REPARACION Y VENTA ... MOTO' at ground floor",
+  "house_number": null,
+  "pick": "D",
+  "confidence": "medium",
+  "second": "C",
+  "why": "Brick and beige blocks, first-floor balcony with green awning above the moto shop, white modern building at right; D shows the same sequence and framing."
+ },
+ "f1d46220": {
+  "clues": "idealista watermark (renders)",
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": "E",
+  "why": "Render of large new development; E shows an older yellow building with cranes behind, not the rendered towers."
+ },
+ "fbc07bb0": {
+  "clues": "'PATRIMONIA' watermark",
+  "house_number": null,
+  "pick": "C",
+  "confidence": "medium",
+  "second": "E",
+  "why": "C shows the grey slate-tiled block beside a light brick block with yellow awning balconies, behind a fence on a slope."
+ },
+ "2344958d": {
+  "clues": null,
+  "house_number": null,
+  "pick": "C",
+  "confidence": "low",
+  "second": "B",
+  "why": "Stepped continuous balconies with dark undersides, planted recessed ground floor, red-brick neighbour with white-framed windows on left."
+ },
+ "24862c1e": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "high",
+  "second": null,
+  "why": "Listing is a render of new towers; only photo (D) shows a low ochre old building with cranes."
+ },
+ "31b7ee62": {
+  "clues": "GESTIO I GARANTIA (watermark)",
+  "house_number": null,
+  "pick": "none",
+  "confidence": "high",
+  "second": null,
+  "why": "No candidate has a photo; listing is a render of a new block."
+ },
+ "4a057377": {
+  "clues": null,
+  "house_number": null,
+  "pick": "E",
+  "confidence": "low",
+  "second": "B",
+  "why": "Brick block with balcony floors, corner position, grey ground floor; listing too cropped to confirm."
+ },
+ "5c11d86e": {
+  "clues": null,
+  "house_number": null,
+  "pick": "C",
+  "confidence": "low",
+  "second": null,
+  "why": "Tall red-brick neighbour on right and dark gated street wall match C; white house in C likely since rebuilt as listing block."
+ },
+ "756fbe9b": {
+  "clues": null,
+  "house_number": null,
+  "pick": "A",
+  "confidence": "low",
+  "second": "D",
+  "why": "Listing centres narrow cream building between arched old block and glass-bay building; A centres same building, D the glass one."
+ },
+ "8c8de6d5": {
+  "clues": "Banner with phone number 902 20 04 ?6",
+  "house_number": null,
+  "pick": "A",
+  "confidence": "high",
+  "second": "C",
+  "why": "Corner block with curved continuous grey balcony bands, grey ground floor, matching 902 sales banner."
+ },
+ "ae9247e2": {
+  "clues": null,
+  "house_number": null,
+  "pick": "A",
+  "confidence": "medium",
+  "second": "C",
+  "why": "Five-storey slab with alternating red-brick and beige panel bays, same window rhythm; estate twins possible."
+ },
+ "cce72264": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "high",
+  "second": null,
+  "why": "Listing is a render of a new tower; only photo (D) shows low industrial sheds."
+ },
+ "da3bb683": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "medium",
+  "second": null,
+  "why": "Render of new cream building with green tiles; candidates are older brick/render blocks, none matching. Possibly replaces one of them."
+ },
+ "e60d66b8": {
+  "clues": "EL TALLER (shop sign on shutter); second shutter sign illegible",
+  "house_number": null,
+  "pick": "D",
+  "confidence": "high",
+  "second": null,
+  "why": "Brick facade, three floors of three windows, stone ground floor with door left and two shutters, glazed rooftop."
+ },
+ "f5c42d65": {
+  "clues": "idealista InverActiva (watermark)",
+  "house_number": null,
+  "pick": "A",
+  "confidence": "medium",
+  "second": null,
+  "why": "Yellow house with green shutters behind rubble-stone wall, brick piers and iron railing, tall pine; roof view differs by angle."
+ },
+ "ffc83cc0": {
+  "clues": null,
+  "house_number": null,
+  "pick": "none",
+  "confidence": "low",
+  "second": "B",
+  "why": "Listing has projecting balcony boxes on beige facade with brick bands; no candidate shows that, B closest in height."
+ }
+}
