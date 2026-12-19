@@ -13,7 +13,8 @@ const cases = JSON.parse(readFileSync(file, "utf8")).cases;
 const top = Number(process.env.R7_TOP ?? 10);
 
 if (process.env.R5_SHARD !== undefined) {
-  const { findListing } = await load("findListing.js");
+  const fl = await load("findListing.js");
+  const { findListing } = fl;
   const { initNodeData } = await load("nodeData.js");
   const { clearMemoryCache } = await load("cache.js");
   const { fileStore, mixedHosts } = await load("replayCache.js");
@@ -34,9 +35,14 @@ if (process.env.R5_SHARD !== undefined) {
     try {
       const r = await findListing(factsOf(c), top, 5, undefined, { enrich: true });
       const idx = r.candidates.findIndex((b) => isHit(b, c.truth));
+      // One address can span two parcels: a candidate with the truth's house number on the listed street is the same address.
+      const toks = c.facts.street ? fl.streetTokens(c.facts.street) : [];
+      const sameAddress = (b) => toks.length > 0 && !!c.truth.number && !!b.address && fl.normNumber(b.number) === fl.normNumber(c.truth.number)
+        && toks.every((t) => b.address.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().includes(t));
+      const idxAddr = r.candidates.findIndex((b) => isHit(b, c.truth) || sameAddress(b));
       const ref = c.truth.parcelRef?.slice(0, 14).toUpperCase();
       results.push({
-        k, id: c.id, category: c.category, rank: idx < 0 ? undefined : idx + 1,
+        k, id: c.id, category: c.category, rank: idx < 0 ? undefined : idx + 1, rankAddr: idxAddr < 0 ? undefined : idxAddr + 1,
         examined: (r.pagination?.examinedRefs ?? []).some((x) => x.toUpperCase() === ref),
         anomaly: r.anomalies?.find((a) => a.parcelRef.toUpperCase() === ref)?.why,
         pin: r.pinQuality?.quality, pinKind: r.query?.pinKind, snapped: r.pinQuality?.snappedLikely, inRadius: r.parcelsInRadius, filtered: r.coverage?.filtered, nExamined: r.coverage?.examined,
@@ -69,6 +75,7 @@ if (process.env.R5_SHARD !== undefined) {
   const reached = results.filter((r) => r.examined || r.rank);
   const summary = {
     file, cases: N, errors: results.filter((r) => r.error).length, top1: within(1), top3: within(3), top5: within(5), top10: within(10), mrr: +mrr.toFixed(4),
+    top3SameAddress: results.filter((r) => r.rankAddr && r.rankAddr <= 3).length,
     wrongHighRank1: results.filter((r) => r.candidates[0]?.conf === "high" && !r.candidates[0].hit).length,
     wrongHighAnyRank: results.reduce((a, r) => a + r.candidates.filter((c) => c.conf === "high" && !c.hit).length, 0),
     high: results.filter((r) => r.candidates[0]?.conf === "high").length,
