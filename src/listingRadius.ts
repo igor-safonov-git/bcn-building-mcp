@@ -38,6 +38,8 @@ export const MAX_PARCEL_DETAIL = 38;
 export const DETAIL_TOP = 5;
 export const UNITS_PER_FALLBACK = 6;
 const RESERVE = 2; // requests kept free after the planned work
+/** Requests set aside for the empty-plot lookup of a new-build listing (one request and its retries). */
+export const PLOT_HOLD = RESERVE + 1;
 /** Unit-list slots kept for the closest parcels: at most NEAR_PIN_SLOTS, and at most NEAR_PIN_SHARE of them all. */
 export const NEAR_PIN_M = 65;
 export const NEAR_PIN_SLOTS = 14;
@@ -62,7 +64,7 @@ export const UNDIVIDED_MIN_M2 = 400;
 /** What an undivided building gets in place of the floor / flat-size checks it cannot take: about what a fitting building earns there. */
 export const UNDIVIDED_POINTS = 15;
 /** A new-build listing on a plot the Cadastre still files as land: what the plot scores before its distance to the pin counts. */
-export const VACANT_PLOT_POINTS = 10;
+export const VACANT_PLOT_POINTS = 5;
 /**
  * Taken off a candidate whose unit list was never read. The parcels most likely to be the building are read first, so an unread
  * one is rarely it, and it has had no chance to lose points for a missing floor or a wrong flat size.
@@ -999,6 +1001,9 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // with a write-back store, a few requests (held, so no retry can spend them) to save what is read now for later searches.
   const flushReserve = store?.flushUnitLists && budget.remaining > RESERVE + 6 ? Math.min(4, Math.max(2, Math.floor((budget.remaining - RESERVE) / 8))) : 0;
   budget.hold(flushReserve);
+  // A new-build listing's site is often an empty plot: its lookup comes last, so its requests are set aside now.
+  const plotHold = f.newBuild ? Math.min(PLOT_HOLD, Math.max(0, budget.remaining - RESERVE - 6)) : 0;
+  budget.hold(plotHold);
   const K = Math.max(0, Math.min(MAX_PARCEL_DETAIL, MAX_EXAMINED - (known.length - earlier.length), budget.remaining - RESERVE));
   // An entrance on the listed street outweighs the description's places.
   const onStreet = outsideAnchors.filter((c) => ctx.frontage?.has(c.parcelRef!));
@@ -1044,6 +1049,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   }
   applyRarity(out, computeRarity(certs, { ...f, radiusM: radius }, rarityScope({ ...f, radiusM: radius }, "radius")));
   capSharedExactPair(out, certs, f);
+  budget.unhold(plotHold);
   await addVacantPlots(ctx, out);
   out.sort((a, b) => b.bestScore - a.bestScore || (a.energyDeviation ?? 0) - (b.energyDeviation ?? 0) || cmpDist(a.distanceM, b.distanceM) || (a.parcelRef ?? a.number).localeCompare(b.parcelRef ?? b.number));
   const anomalyList = sortAnomalies([...anomalies.values()], !!f.newBuild);
