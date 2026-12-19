@@ -24,16 +24,20 @@ if (process.env.R5_SHARD !== undefined) {
   const factsOf = bench.factsOf ?? ((c) => c.facts); // absent in older builds
   initNodeData();
   // same store as initReplayCache builds, wrapped to remember which URLs were refused
-  const store = fileStore(process.env.HTTP_CACHE_DIR, { mode: "mixed", allowLive: mixedHosts(process.env.HTTP_CACHE_MIXED_HOSTS) });
+  const store = fileStore(process.env.HTTP_CACHE_DIR, { mode: "mixed", allowLive: mixedHosts(process.env.HTTP_CACHE_MIXED_HOSTS), gapMs: Number(process.env.R7_CADASTRE_GAP_MS ?? 400) });
   const missed = [];
   setResponseStore({ ...store, get: (url) => { try { return store.get(url); } catch (e) { missed.push(url); throw e; } } });
   const i = Number(process.env.R5_SHARD), n = Number(shardsArg);
   const results = [];
+  let blocked = false;
   for (let k = i; k < cases.length; k += n) {
+    // The Cadastre has an hourly request limit and answers HTTP 403 beyond it: asking on only prolongs the block.
+    if (blocked) { results.push({ k, id: cases[k].id, category: cases[k].category, error: "not run: the Cadastre answered HTTP 403 (hourly limit)", candidates: [] }); continue; }
     const c = cases[k];
     clearMemoryCache();
     try {
       const r = await findListing(factsOf(c), top, 5, undefined, { enrich: true });
+      if (store.stats.liveCadastreFetches > 0 && r.warnings.some((w) => /HTTP 403 from ovc\.catastro/.test(w))) blocked = true;
       const idx = r.candidates.findIndex((b) => isHit(b, c.truth));
       // One address can span two parcels: a candidate with the truth's house number on the listed street is the same address.
       const toks = c.facts.street ? fl.streetTokens(c.facts.street) : [];
