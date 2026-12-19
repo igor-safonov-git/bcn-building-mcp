@@ -1,0 +1,1062 @@
+{
+  "description": "holdout part of idealista.cases.json (split.js: stratified by district + category, ordered by id hash, 30 % held out)",
+  "cases": [
+    {
+      "id": "idealista-106463593",
+      "category": "second-hand",
+      "note": "Les Corts; Pedralbes; https://www.idealista.com/inmueble/106463593/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer dels Cavallers",
+        "municipality": "Barcelona",
+        "areaM2": 540,
+        "usableM2": 485,
+        "floor": "4ª planta exterior",
+        "yearBuilt": 2011,
+        "energyLetter": "D",
+        "orientation": "este",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "¡GRUPO ZAR inmobiliaria presenta en EXLUSIVA este magnífico ático completamente nuevo en el barrio de Pedralbes!\n\nEsta exclusiva vivienda dividida en dos plantas, combina un diseño moderno, actual y elegante. \n\nLas estancias de la vivienda son todas exteriores, de excelentes calidades, espacios muy amplios y orientada al mar, proporcionando una entrada de luz natural y constante durante todo el día. \n\nEn la vivienda encontramos un gran salón comedor y una amplia cocina totalmente equipada, 5 amplias habitaciones y 5 baños completos así como la suite principal con su increíble baño y enorme vestidor. Todas las habitaciones son máster-bedroom!\nTenemos también la zona de servicio con su propio baño y la zona de lavandería.\nEncontramos al frente una gran terraza con unas vistas de la ciudad de Barcelona y del mar.\n\nSubimos arriba y encontramos la zona que te enamorará, una maravillosa terraza de mas de 200m2 con zona chill-out, barbacoa, cocina independiente, un baño completo, una ducha exterior y nuestra propia piscina privada. \n\nDestacamos de la vivienda sus increíbles vistas al mar, al monte Tibidabo, el suelo radiante en toda la planta primera, sus 4 plazas de parking muy amplias y un enorme trastero.\n\nEl barrio de Pedralbes entorna los mejores colegios de la ciudad, así como centros deportivos, parques y todo tipo de comodidades en un entorno exclusivo de la ciudad de Barcelona.\n\nLa vivienda consta de dos accesos, uno de los cuales es con un ascensor privado desde el parking.\n\n¡Parlem Catalá!\n¡We speak English!\n¡On parle français!",
+        "operation": "sale",
+        "rooms": 6,
+        "bathrooms": 5,
+        "priceEur": 7000000,
+        "lat": 41.3906352,
+        "lon": 2.111541,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "5726415DF2852F",
+        "number": "41"
+      }
+    },
+    {
+      "id": "idealista-108441459",
+      "category": "placeholder-energy",
+      "note": "Eixample; La Dreta de l'Eixample; https://www.idealista.com/inmueble/108441459/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de València",
+        "municipality": "Barcelona",
+        "areaM2": 130,
+        "usableM2": 124,
+        "floor": "2ª planta exterior",
+        "yearBuilt": 1910,
+        "energyLetter": "E",
+        "energyKwhM2": 200,
+        "co2KgM2": 100,
+        "hasElevator": true,
+        "description": "Este piso reformado a estrenar de 130 m2 y 3 habitaciones disfruta de una ubicación envidiable en la parte superior de la Dreta del Eixample, al lado del Paseo Sant Joan y la Avenida Diagonal. Se sitúa en la 2ª planta real de una finca regia en chaflán, por lo que es muy luminoso y ofrece vistas despejadas de la ciudad.\n\nUn amplio recibidor con armario nos da la bienvenida al piso. A mano izquierda accedemos al fantástico salón-comedor con cocina integrada. Es un especio lleno de luz natural, con 3 ventanales y 2 balcones que tienen vistas al Paseo Sant Joan.\n\nLa zona de noche dispone de 3 dormitorios. La habitación principal es en suite con cuarto de baño propio y una apacible galería orientada al patio de manzana, que se puede usar como escritorio. Las otras 2 habitaciones (una doble y otra individual) dan al patio de luces del edificio y comparten un cuarto de baño completo independiente. Además, hay un moderno vestidor independiente con puertas correderas de cristal frente a una de las habitaciones.\n\nEl piso mantiene elementos originales como los suelos hidráulicos en el recibidor y la cocina, los techos altos de 3,3 metros con bóveda catalana y vigas de madera en el salón y molduras y rosetones en el resto. El piso está equipado con suelos de parquet de madera natural en espiga, suelos porcelánicos en baños, electrodomésticos integrados Bosch de alta gama, aire acondicionado por conductos y calefacción por radiadores. El edificio tiene ascensor.\n\nLos alrededores de esta vivienda disponen de todos los comercios y servicios necesarios para el día a día, boutiques de la Avenida Diagonal, amplia oferta de restaurantes en el Paseo Sant Joan y excelente conexión mediante transporte público.\n\nNo dudes en contactar con Bcn Advisors para visitar esta vivienda.\n\n\\\\* El precio indicado no incluye impuestos (ITP en viviendas de segunda mano o IVA más AJD si procede en viviendas de obra nueva), ni los gastos de notaría, registro de la propiedad, gestoría ni ningún otro gasto derivado de la operación que, conforme a la normativa vigente, correspondan al comprador. Los honorarios de intermediación inmobiliaria serán asumidos por la parte vendedora, según el encargo suscrito.\n\n[Leer comentario completo](https://www.idealista.com/inmueble/108441459/#)\n\nSi tienes alguna duda recuerda que puedes hablar con **Bcn Advisors** por chat.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 1195000,
+        "lat": 41.3981015,
+        "lon": 2.1703023,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0635714DF3803F",
+        "number": "351"
+      }
+    },
+    {
+      "id": "idealista-110415100",
+      "category": "new-build",
+      "note": "Sarrià-Sant Gervasi; Sant Gervasi - Galvany; https://www.idealista.com/inmueble/110415100/; pin = truth moved 95 m",
+      "facts": {
+        "street": "Avinguda Pau Casals",
+        "municipality": "Barcelona",
+        "areaM2": 100,
+        "floor": "Sótano interior",
+        "energyLetter": "D",
+        "energyKwhM2": 1,
+        "co2KgM2": 1,
+        "hasElevator": true,
+        "newBuild": true,
+        "description": ".\n\nSi tienes alguna duda recuerda que puedes hablar con **AX** por chat.",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 1400000,
+        "lat": 41.394683,
+        "lon": 2.141526,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8431110DF2883A",
+        "number": "22"
+      }
+    },
+    {
+      "id": "idealista-111059282",
+      "category": "second-hand",
+      "note": "Sarrià-Sant Gervasi; Sant Gervasi - Galvany; https://www.idealista.com/inmueble/111059282/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Calvet",
+        "municipality": "Barcelona",
+        "areaM2": 259,
+        "floor": "2ª planta exterior",
+        "yearBuilt": 1961,
+        "energyLetter": "E",
+        "energyKwhM2": 150,
+        "co2KgM2": 32,
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Ubicado en una de las zonas más exclusivas de Barcelona, a escasos metros del prestigioso Turó Park, este amplio piso representa una excelente oportunidad para crear una vivienda única y personalizada.\n\nSituado en una finca señorial con servicio de portería, la propiedad destaca por su gran superficie, luminosidad y versatilidad, por lo que ofrece múltiples opciones de redistribución en una reforma integral.\n\nLa vivienda cuenta actualmente con un recibidor amplio, dos generosos salones —uno de ellos con salida a la terraza—, comedor independiente, seis habitaciones y cuatro baños —tres completos y un aseo—, lo que permite adaptarla a diferentes estilos de vida, desde una gran residencia familiar hasta un proyecto contemporáneo de alto nivel.\n\nIncluye una plaza de aparcamiento en la misma finca y trastero, un valor añadido muy apreciado en la zona.\n\nLa vivienda se sitúa en Sant Gervasi - Galvany, Barcelona, indicándose la localización de forma aproximada conforme a la normativa vigente. Dispone de 252 m² construidos y 210 m² útiles. La vivienda se encuentra en restauración completa condición.\n\nEl precio total de venta es de 1.425. 000 €. El precio indicado no incluye los impuestos ni los gastos asociados a la compraventa que, de acuerdo con la legislación vigente, corresponden al comprador, en este caso será de aplicación el ITP. Tampoco incluye los honorarios notariales ni registrales.\nLa propiedad cuenta con certificado de eficiencia energética disponible.\nEn cuanto a la cédula de habitabilidad, disponemos de ella, con número la cual pondremos a disposición a solicitud de la persona interesada.\n\nCondición de Gran Tenedor: No.\n\nNúmero de registro AICAT 13225 y API 4089.\n\nComercializado por Dils Lucas Fox (Lucas Trading, S. L. con CIF B64125438) actuando como intermediario inmobiliario.\n\nLa información facilitada es meramente informativa, basada en datos proporcionados por la propiedad, y puede estar sujeta a modificaciones. No constituye oferta contractual.",
+        "operation": "sale",
+        "rooms": 6,
+        "bathrooms": 3,
+        "priceEur": 1425000,
+        "lat": 41.3964134,
+        "lon": 2.1411638,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8232504DF2883C",
+        "number": "67"
+      }
+    },
+    {
+      "id": "idealista-111942444",
+      "category": "second-hand",
+      "note": "Ciutat Vella; La Barceloneta; https://www.idealista.com/inmueble/111942444/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer dels Pescadors",
+        "municipality": "Barcelona",
+        "areaM2": 36,
+        "usableM2": 33,
+        "floor": "4ª planta exterior",
+        "yearBuilt": 1936,
+        "energyLetter": "G",
+        "orientation": "oeste",
+        "hasElevator": false,
+        "description": "ACTUALMENTE SE ENCUENTRA ALQUILADO! Está alquilado hasta julio a una estudiante por 1200 euros al mes. Precioso piso en la Barceloneta. Reformado hace pocos años. Mucha luz exterior, entrada al edificio recién reformada.",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 325000,
+        "lat": 41.3789099,
+        "lon": 2.1888957,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2212502DF3821C",
+        "number": "15"
+      }
+    },
+    {
+      "id": "idealista-112057258",
+      "category": "second-hand",
+      "note": "Les Corts; Les Corts; https://www.idealista.com/inmueble/112057258/; portal pin (EXACT)",
+      "facts": {
+        "street": "Avinguda de Madrid",
+        "municipality": "Barcelona",
+        "areaM2": 52,
+        "usableM2": 45,
+        "floor": "2ª planta interior",
+        "yearBuilt": 1934,
+        "energyLetter": "E",
+        "energyKwhM2": 156,
+        "co2KgM2": 36,
+        "orientation": "norte, oeste",
+        "hasElevator": true,
+        "description": "Piso interior reformado y amueblado, en perfecto estado, de 1 dormitorio doble interior más vestidor en suite. No hay TV aunque pueda aparecer en las fotos. Aire-acondicionado en el salón y calefacción de gas en las estancias. El salón es interior aunque le entre luz natural por el patio. Cocina equipada con electrodomésticos. Baño completo con plato de ducha y mampara corredera. Finca con ascensor. Por ahora, hay inquilino en el piso. ITE pasada con certificado de aptitud.\n\nEn cumplimiento de la Ley 12/2023 y la Ley 18/2007 informamos:\nSuperficie catastral construida(m2): 52 m2 (47 m2 de vivienda + 5 m2 de elementos comunes)\nSuperficie útil: 45,65 m2.\nLos suministros están dados de alta.\nLa comunidad (gastos comunitarios) es de 64,90 €/mes. \nEl Impuesto de Bienes Inmuebles (IBI) es de 30,60 €/mes.\nÚltima renta: 877€/mes.\nCertificado Informativo de Referencia de Precios de Alquiler (CIRPA): 678,78 y 880,32 €/mes.\nEl inquilino no paga los honorarios de la inmobiliaria por la venta.\nZona de mercado residencial tensionado.\nNo se observa la presencia de amianto.\nAgente Inmobiliario de Cataluña (AICAT) [number removed] y Agente colegiado de la Propiedad Inmobiliaria (API) [number removed].\nCertificado de Eficiencia Energética (CEE) letra E 149 (Consumo de energía kWh/m2 año) y E 30 (Emisiones kg CO2/m2 año) [number removed]L3089KGH. \nCédula de habitabilidad: CHB04406116001.\nResponsable Carlos Orta Quinto, con NIF 16021948X.\nEl precio no incluye los impuestos legalmente exigibles. Más información sobre el cálculo de los impuestos que le corresponden en su caso en atc. gencat. cat/ca/inici/.",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 250000,
+        "lat": 41.380889,
+        "lon": 2.1317842,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7416513DF2871E",
+        "number": "161"
+      }
+    },
+    {
+      "id": "idealista-112105150",
+      "category": "second-hand",
+      "note": "Sant Andreu; La Sagrera; https://www.idealista.com/inmueble/112105150/; portal pin (EXACT)",
+      "facts": {
+        "street": "Plaça de Kobe",
+        "municipality": "Barcelona",
+        "areaM2": 93,
+        "usableM2": 80,
+        "floor": "6ª planta exterior",
+        "energyLetter": "A",
+        "energyKwhM2": 5,
+        "co2KgM2": 5,
+        "hasElevator": true,
+        "description": "Compra tu vivienda sin comisión de agencia y con acompañamiento durante todo el proceso. También te ofreceremos acceso a opciones de financiación.\n\nDescubre este moderno residencial en La Sagrera, con viviendas de 2 y 3 dormitorios diseñadas para ofrecer comodidad, funcionalidad y un estilo de vida urbano.\n\nLas viviendas destacan por sus distribuciones equilibradas, estancias luminosas y espacios versátiles. Se entregan amuebladas con un diseño actual y funcional, listas para disfrutar desde el primer día.\n\nLa promoción dispone de más de 450 m² de zonas comunes y una amplia oferta de servicios:\n\n•Gimnasio totalmente equipado.\n\n•Espacios de coworking y salas de reuniones.\n\n•Zonas de coliving.\n\n•Conectividad wifi en las zonas comunes.\n\n•Smart point para la recepción y gestión de paquetería.\n\n•Sistema integral de seguridad.\n\n•Aparcamiento.\n\n•Puntos de recarga para vehículos eléctricos.\n\nSituado en La Sagrera, uno de los barrios con mayor proyección de Barcelona, el residencial se encuentra rodeado de comercios, restauración, servicios y buenas conexiones de transporte público.\n\nEn el entorno destacan la plaza de Masadas, con su ambiente local, y el parque de la Pegaso, un agradable espacio verde para pasear, practicar deporte o desconectar de la ciudad.\n\nUna oportunidad para estrenar una vivienda amueblada y disfrutar de servicios exclusivos sin renunciar a la vida de barrio y a una excelente conexión con el resto de Barcelona.\n\nTrasteros opcionales disponibles en la promoción.\n\nContacta con nosotros para consultar disponibilidad, planos y condiciones de compra.\n\n[Leer comentario completo](https://www.idealista.com/inmueble/112105150/#)\n\nSi tienes alguna duda recuerda que puedes hablar con **HoM** por chat.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 495000,
+        "lat": 41.4252709,
+        "lon": 2.1933627,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2663304DF3826D",
+        "number": "16"
+      }
+    },
+    {
+      "id": "idealista-112219788",
+      "category": "second-hand",
+      "note": "Sarrià-Sant Gervasi; El Putxet i el Farró; https://www.idealista.com/inmueble/112219788/; portal pin (EXACT)",
+      "facts": {
+        "street": "Ronda del General Mitre",
+        "municipality": "Barcelona",
+        "areaM2": 125,
+        "usableM2": 120,
+        "floor": "1ª planta exterior",
+        "yearBuilt": 1984,
+        "energyLetter": "E",
+        "energyKwhM2": 90,
+        "co2KgM2": 80,
+        "orientation": "norte, sur, este, oeste",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Amplia vivienda de 125 m² con cuatro dormitorios y terraza en El Putxet i el Farró\n\nEn una excelente ubicación del barrio de El Putxet i el Farró, presentamos esta amplia vivienda de 125 m², ideal para familias que buscan espacio, comodidad y buenas comunicaciones en Barcelona.\n\nLa vivienda dispone de un gran salón-comedor exterior orientado a la Ronda del General Mitre, equipado con aire acondicionado y con espacio suficiente para diferenciar cómodamente las zonas de estar y comedor.\n\nLa zona de noche cuenta con cuatro dormitorios con armarios empotrados: un dormitorio doble exterior a un amplio patio de manzana, otro dormitorio mediano también exterior y dos habitaciones individuales interiores con altillo, adecuadas como dormitorios infantiles, despacho o zona de estudio.\n\nUno de los principales atractivos de la propiedad es su terraza de aproximadamente 10 m², orientada a un agradable y espacioso patio de manzana. También dispone de un segundo patio interior de unos 5 m², al que se accede desde el lavadero.\n\nCuenta con dos baños independientes, uno completo con bañera y otro con plato de ducha. La vivienda ha sido reformada, salvo la cocina, que conserva su estado original, se encuentra bien mantenida y ofrece la posibilidad de actualizarla según las preferencias del comprador.\n\nDispone de suelos de parquet, calefacción individual de gas por radiadores, aire acondicionado en el salón-comedor, videoportero, electrodomésticos y suministros actualmente dados de alta.\n\nEl edificio se encuentra en perfecto estado de conservación. Recientemente se han rehabilitado tanto la fachada exterior como la interior y ha superado la Inspección Técnica del Edificio (ITE). Además, se está habilitando una zona comunitaria destinada a crear un pequeño espacio de almacenaje o trastero para cada vivienda, una mejora que aportará mayor comodidad y valor añadido al inmueble.\n\nLa propiedad se encuentra en una zona residencial consolidada, próxima a Ferrocarrils de la Generalitat, la estación de metro de Lesseps y diversas líneas de autobús, además de comercios, colegios, servicios y zonas verdes.\n\nEn resumen, se trata de una vivienda amplia y funcional de 125 m², con cuatro dormitorios, dos baños, armarios empotrados, un gran salón-comedor exterior, terraza de aproximadamente 10 m², patio interior, calefacción individual de gas, aire acondicionado y suelos de parquet, ubicada en uno de los barrios residenciales más apreciados de Barcelona.\n\nLlámenos para solicitar más información o coordinar una visita sin compromiso.\n\nHorario de oficina:\nDe lunes a jueves, de 9:30 a 14:00 y de 16:00 a 19:00.\nViernes, de 9:30 a 14:00.\n\nSi no podemos atenderle, puede dejarnos un mensaje en el buzón de voz o enviarnos una solicitud de información.\n\nAviso legal: La información contenida en este anuncio tiene carácter meramente informativo y no contractual, y puede estar sujeta a modificaciones. Los datos facilitados, incluidas las imágenes, superficies, medidas, precio y descripción, son orientativos y deberán ser comprobados por la persona interesada antes de formalizar cualquier operación.",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 645000,
+        "lat": 41.4052441,
+        "lon": 2.1425355,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8443601DF2884C",
+        "number": "205"
+      }
+    },
+    {
+      "id": "idealista-112387326",
+      "category": "second-hand",
+      "note": "Ciutat Vella; El Gòtic; https://www.idealista.com/inmueble/112387326/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer del Pi",
+        "municipality": "Barcelona",
+        "areaM2": 105,
+        "floor": "1ª planta exterior",
+        "yearBuilt": 2018,
+        "energyLetter": "G",
+        "energyKwhM2": 269,
+        "co2KgM2": 69,
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Esta descripción ha sido traducida automáticamente y puede que no sea muy precisa.\n\n\n\nVer descripción en el idioma original",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 2,
+        "priceEur": 605000,
+        "lat": 41.3834617,
+        "lon": 2.1741013,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1018523DF3811G",
+        "number": "14"
+      }
+    },
+    {
+      "id": "idealista-112446118",
+      "category": "second-hand",
+      "note": "Eixample; El Fort Pienc; https://www.idealista.com/inmueble/112446118/; portal pin (EXACT)",
+      "facts": {
+        "street": "Gran Via de les Corts Catalanes",
+        "municipality": "Barcelona",
+        "areaM2": 209,
+        "floor": "2ª planta exterior",
+        "energyLetter": "B",
+        "energyKwhM2": 29,
+        "co2KgM2": 5,
+        "orientation": "norte",
+        "hasElevator": true,
+        "description": "Presentamos en exclusiva esta propiedad de lujo de 209 m² construidos situado en Gran Vía de les [street removed], una ubicación privilegiada. La vivienda es completamente exterior y destaca por su amplitud, luminosidad y diseño contemporáneo. Sus grandes ventanales de suelo a techo permiten disfrutar de abundante luz natural durante gran parte del día, además de ofrecer agradables vistas abiertas sobre una de las vías más emblemáticas de la ciudad. Una propiedad pensada para quienes buscan espacios generosos, comodidad y una distribución adaptada a un estilo de vida actual.\n\nLa zona de día se organiza en torno a un amplio salón-comedor conectado con una moderna cocina de concepto abierto, creando un ambiente diáfano y funcional tanto para el día a día como para recibir invitados. La zona de descanso dispone de cuatro amplios dormitorios, entre los que destaca el dormitorio principal en suite con un espacio para vestidor. La vivienda cuenta además con tres baños completos equipados con materiales de alta calidad y una práctica zona de lavandería independiente y totalmente equipada. La finca dispone además de servicio de conserjería, aportando comodidad y tranquilidad a sus residentes.\n\nSu localización permite disfrutar de una de las zonas más dinámicas y reconocidas de la ciudad, rodeada de comercios, restaurantes, espacios culturales, servicios y excelentes conexiones mediante transporte público. Vivir en este entorno permite combinar la comodidad de disponer de todo lo necesario a pocos minutos con unas vistas privilegiadas al paisaje urbano.\n\nCédula de Habitabilidad: CHB0714862\\*\\*\\*\\*\n\nEl precio no incluye impuestos ni gastos asociados a la compraventa, tales como notaría, registro de la propiedad, gestoría e impuestos (ITP, IVA y AJD, según corresponda).\n\nEn Walter Haus entendemos que encontrar el hogar ideal va más allá de una inversión: es encontrar ese lugar que encaja con tu estilo de vida.\n\nDescubre las propiedades que tenemos entrando a nuestro sitio web y conoce todos los inmuebles exclusivos que solo Walter Haus tiene para ti.\n\n¡Contáctanos para más información!\n\n[Leer comentario completo](https://www.idealista.com/inmueble/112446118/#)\n\nSi tienes alguna duda recuerda que puedes hablar con **Walter Haus Barcelona** por chat.",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 3,
+        "priceEur": 1350000,
+        "lat": 41.4009654,
+        "lon": 2.1823263,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1737415DF3813H",
+        "number": "751"
+      }
+    },
+    {
+      "id": "idealista-112579822",
+      "category": "second-hand",
+      "note": "Sarrià-Sant Gervasi; Sant Gervasi - Galvany; https://www.idealista.com/inmueble/112579822/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer del Berlinès",
+        "municipality": "Barcelona",
+        "areaM2": 108,
+        "usableM2": 94,
+        "floor": "5ª planta exterior",
+        "yearBuilt": 1920,
+        "energyLetter": "E",
+        "energyKwhM2": 188,
+        "co2KgM2": 37,
+        "orientation": "norte, oeste",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Te gustará saber:\n· Piso en venta en Sant Gervasi-Galvany, Barcelona, con 3 habitaciones dobles y mucha luz.\n· Está situado en la 5ª y última planta del conocido edificio Alhambra, catalogado como Bien de Interés Cultural, diseñado por el arquitecto Domènec Balet entre finales del siglo XIX y principios del XX. Tiene ascensor totalmente nuevo y una terraza comunitaria de 600 m² donde encontrarás un espacio para relajarte, leer o tomar el sol.\n· Se distribuye en 3 dormitorios dobles, gran salón-comedor, cocina y baño.\n· Equipado con aire acondicionado mediante splits.\n· Dispone de un trastero en la terraza comunitaria.\n· Dispone de ascensor totalmente nuevo.\n\nEs especial por:\n· El edificio Alhambra es una joya arquitectónica protegida y declarada Bien de Interés Cultural por el Ajuntament de Barcelona.\n· Al estar situado en la última planta del edificio y disponer de grandes ventanales en forma de arco de herradura en todas las estancias, tiene una gran cantidad de luz natural durante todo el día.\n· Tiene una impresionante escalera de mármol, vidrieras y cerámica neomudéjar en la entrada del edificio, que se integra con el patio de luces a imitación del Patio de los Leones, formando un espacio vertical magnífico.\n· La ubicación es extraordinaria, aun estando a pocos pasos de la Ronda del General Mitre, se respira un silencio y tranquilidad absolutos.\n\nCondiciones:\n· Información legal (Art. 20.1 TRLDCU): El precio del inmueble se incrementará en los siguientes importes a cargo del comprador:\n· Honorarios Agencia: 3% más IVA sobre el precio de venta.\n· Impuestos: ITP del 10% sobre el precio de compra final.\n· Gastos de Notaría y Registro: Coste estimado de 1.200 € para notaría y 1.000 € para registro.\n· Financiación: En caso de precisar financiación bancaria, los gastos adicionales deberán consensuarse con la entidad financiera.\n· Nota: Para el cálculo del precio final definitivo, rogamos contacten para emitir una oferta personalizada en función de sus circunstancias personales.\n· Referencia Certificado: 0JFHTHV4P...",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 690000,
+        "lat": 41.4035279,
+        "lon": 2.1395993,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8140902DF2884A",
+        "number": "5"
+      }
+    },
+    {
+      "id": "idealista-112772859",
+      "category": "new-build",
+      "note": "Sants-Montjuïc; Hostafrancs; https://www.idealista.com/inmueble/112772859/; portal pin (EXACT)",
+      "facts": {
+        "street": "Creu Coberta",
+        "municipality": "Barcelona",
+        "areaM2": 47,
+        "usableM2": 43,
+        "floor": "1ª planta exterior",
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "UN HOGAR FUNCIONAL, LUMINOSO Y CON ESPACIOS BIEN APROVECHADOS\n\nVivienda de 1 dormitorio y 1 baño, ideal para quienes buscan un hogar práctico, cómodo y con una distribución inteligente que aprovecha al máximo cada espacio.\n\nDispone de un agradable salón-comedor con cocina abierta de diseño y salida a un balcón exterior a la calle Moianès, que aporta luz natural y desahogo a la zona de día.\n\nEl dormitorio, equipado con un amplio ventanal tipo balconera, disfruta también de una excelente entrada de luz natural, creando un ambiente agradable y acogedor.\n\nUna vivienda compacta, pero especialmente bien distribuida, con suelos de parquet, cocina abierta y baño con ducha y acabados actuales.\n\nUna excelente opción para disfrutar de un hogar moderno y funcional en una ubicación excepcional de Barcelona.\n\nLA PROMOCIÓN\n\nDescubre [street removed] Cent Onze, una nueva promoción de 20 viviendas de obra nueva en el corazón de Sants, donde la arquitectura contemporánea, la esencia mediterránea y una ubicación privilegiada se unen para crear un espacio pensado para disfrutar de Barcelona.\n\nTodas las viviendas son exteriores, luminosas y cuentan con balcón, con distribuciones modernas y funcionales que aprovechan al máximo cada espacio. Las cocinas abiertas se integran con el salón-comedor, creando amplias zonas de día llenas de luz y conexión con el exterior. Además, salvo las viviendas de un dormitorio, todas disponen de suite principal.\n\nUna de las grandes ventajas de su ubicación es la excelente conexión con la ciudad. Situada en la confluencia de [street removed] y Moianès, la promoción se encuentra frente a la estación de metro Hostafrancs (L1) y a pocos minutos de Plaça d’Espanya, la estación de Sants y Las Arenas. Un entorno con una marcada identidad de barrio, rodeado de comercios, servicios y todo lo necesario para disfrutar del día a día.\n\nEn la cuarta planta destaca un ático de dos dormitorios, uno de ellos en suite, con una amplia zona de día, balcón y una espectacular terraza privada de hasta 28 m². Una vivienda única dentro del proyecto, que incorpora además parquet de roble natural y una cuidada selección de acabados.\n\nLa promoción cuenta con una azotea comunitaria con piscina, un espacio pensado para relajarse, disfrutar del sol y compartir momentos al aire libre sin salir de casa. La zona común se distribuye en dos niveles e incorpora espacios de descanso que aportan un auténtico carácter mediterráneo al proyecto.\n\nEl edificio dispone también de dos plantas de aparcamiento con 20 plazas, además de trasteros y zona para bicicletas, ofreciendo una solución cómoda y práctica para el día a día.\n\nLas viviendas han sido diseñadas con una cuidada selección de materiales y acabados: cocinas Ambit, pavimentos laminados, baños con acabados porcelánicos y grifería de acero inoxidable. La climatización por conductos mediante bomba de calor proporciona confort durante todo el año.\n\n[street removed] Cent Onze es vivir Sants desde una nueva perspectiva: viviendas luminosas y contemporáneas, espacios exteriores, piscina comunitaria y una ubicación excepcional para disfrutar de Barcelona.\n\nEl precio indicado no incluye el IVA, al tipo vigente, ni AJD, que correrá a cargo del comprador, así como todos los gastos derivados de la compraventa, excepto la plusvalía municipal que será a cargo de la vendedora. No se cobran a la parte compradora honorarios de gestión. Comercializadora: TRES LIVING, AICAT 5578. Rbla. Catalunya, 52, 2º 1º Barcelona T. 687 642 519 Promotora: LA PROMO\n\nLicencia de obras: en trámite.\n\n[Leer comentario completo](https://www.idealista.com/inmueble/112772859/#)\n\nSi tienes alguna duda recuerda que puedes hablar con **TRES LIVING** por chat.",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 349000,
+        "lat": 41.3751844,
+        "lon": 2.1423091,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8309815DF2880G",
+        "number": "111"
+      }
+    },
+    {
+      "id": "idealista-112791288",
+      "category": "no-energy",
+      "note": "Horta Guinardó; El Carmel; https://www.idealista.com/inmueble/112791288/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer del Llobregós",
+        "municipality": "Barcelona",
+        "areaM2": 64,
+        "usableM2": 60,
+        "floor": "Bajo exterior",
+        "orientation": "sur",
+        "hasElevator": true,
+        "description": "ABSTENERSE INMOBILIARIAS. VENTA DE PARTICUALAR Á PARTICULAR.\n\nLuminoso piso totalmente exterior de 3 habitaciones junto al metro en Horta-Guinardó\nExcelente oportunidad en una de las zonas más tranquilas y mejor comunicadas de Horta-Guinardó, Barcelona. Vivienda muy soleada de 62 m², ubicada en una finca seminueva construida alrededor del año 2000 y con acceso a pie de calle sin escaleras, ideal tanto para familias como para personas con movilidad reducida.\nDistribución y estado de la vivienda:\n• Totalmente exterior: Todas las estancias principales (salón-comedor, cocina y las 3 habitaciones) cuentan con ventanas a la calle, lo que garantiza luz natural durante todo el día y una ventilación excelente.\n• Zona de día: Acogedor salón-comedor muy luminoso y cocina independiente.\n• Habitaciones: Dispone de 3 dormitorios (1 habitación doble y 2 individuales).\n• Baño: 1 baño completo recién reformado, listo para entrar a vivir.\n• Estado legal: Propiedad libre de cargas y al corriente de todos los pagos de la comunidad de propietarios.\nUbicación y comunicaciones inmejorables:\nSituado en un entorno residencial apacible pero con todos los servicios al alcance de la mano:\n• Transporte: Boca de metro a tan solo 30 metros y acceso rápido a la Ronda de Dalt en 10 minutos.\n• Servicios: Rodeado de supermercados, colegios, comercios de barrio y con hospitales muy próximos.\nUna vivienda práctica, luminosa y sin barreras arquitectónicas en un barrio con gran calidad de vida.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 290000,
+        "lat": 41.4247088,
+        "lon": 2.1568428,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9665806DF2896F",
+        "number": "100"
+      }
+    },
+    {
+      "id": "idealista-112937523",
+      "category": "second-hand",
+      "note": "Sant Andreu; Sant Andreu; https://www.idealista.com/inmueble/112937523/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Pons i Gallarza",
+        "municipality": "Barcelona",
+        "areaM2": 154,
+        "usableM2": 125,
+        "yearBuilt": 1930,
+        "energyLetter": "E",
+        "energyKwhM2": 168,
+        "co2KgM2": 35,
+        "orientation": "sur, este",
+        "hasTerrace": true,
+        "description": "Esta descripción ha sido traducida automáticamente y puede que no sea muy precisa.\n\n\n\nVer descripción en el idioma original",
+        "operation": "sale",
+        "rooms": 6,
+        "bathrooms": 2,
+        "priceEur": 650000,
+        "lat": 41.4356497,
+        "lon": 2.1856641,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2076623DF3827E",
+        "number": "76"
+      }
+    },
+    {
+      "id": "idealista-113082746",
+      "category": "second-hand",
+      "note": "Sants-Montjuïc; Hostafrancs; https://www.idealista.com/inmueble/113082746/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer del Forn",
+        "municipality": "Barcelona",
+        "areaM2": 33,
+        "usableM2": 31,
+        "floor": "3ª planta exterior",
+        "energyLetter": "E",
+        "energyKwhM2": 115,
+        "co2KgM2": 24,
+        "orientation": "este",
+        "hasElevator": false,
+        "hasTerrace": true,
+        "description": "Oportunidad de inversión en vivienda ubicada en barrio de Hostafrancs al lado de la Plaza de Espanya. Conectada con muchos autobuses, líneas de metro L1 y L3 y ferrocarriles de Generalitat FGC. Consta de 2 habitaciones, una cocina y un baño reformado. La escalera, reformada, tiene entrada por calle peatonal, Forn esquina calle Damiàns con salida a plaça Herenni. Actualmente se encuentra alquilada con contrato de reciente LAU próximo a terminar.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 145000,
+        "lat": 41.3765801,
+        "lon": 2.1439021,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8510401DF2881B",
+        "number": "2"
+      }
+    },
+    {
+      "id": "idealista-113162961",
+      "category": "second-hand",
+      "note": "Nou Barris; La Prosperitat; https://www.idealista.com/inmueble/113162961/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer del Conveni",
+        "municipality": "Barcelona",
+        "areaM2": 53,
+        "usableM2": 52,
+        "floor": "3ª planta exterior",
+        "yearBuilt": 1963,
+        "energyLetter": "G",
+        "energyKwhM2": 259,
+        "co2KgM2": 49,
+        "hasElevator": true,
+        "description": "Piso alquilado hasta diciembre de 2027, pagan rigurosamente el alquiler. \n\nEn calle Conveni, cerca de la Avenida Meridiana y de la Avenida de Rio de Janeiro, disponemos de una vivienda exterior y con buena altura, finca con ascensor, 3 dormitorios y balcón soleado.\nIdeal para comprar inversores. Actualmente está alquilado por unas rentas mensuales de 1.006,88€ (ajustadas anualmente según el IPC).\n\nEl edificio está bien cuidado y la fachada recién pintada. La vivienda se encuentra en una tercera planta real, por planta hay 4 vecinos.\nEl piso dispone de 53m2 de vivienda, distribuidos en una entrada, que nos da acceso a la cocina independiente, dispone de mucho espacio, es rectangular y nos da acceso a la galería. La cocina equipada con electrodomésticos a juego de la marca Svan de aluminio: campana extractora, horno, vitrocerámica, nevera Amica y lavadora Teka.\nDispone de buena ventilación gracias a la ventana de la cocina que nos da a un patio de luces y en toda la vivienda, que prácticamente es exterior, nos da a la misma calle Conveni.\nLa galería destinada para tender ropa y donde está ubicada la caldera.\nEl salón comedor es muy alegre, dispone de techos altos, suelo parquet claro, grande ventanal con ventana de pvc. Hay buen espacio para mesa de comedor y sofá con televisor.\nLa vivienda dispone de un total de tres dormitorios, el dormitorio principal, es muy espacioso, actualmente equipado con una gran cama canapé, varios armarios y televisor colgado en la pared. Dispone de una puerta corredera que nos da acceso al balcón. Zona muy tranquila y soleada, ideal para tomar el sol, o tener una mesa con una silla o dos.\n\nEl segundo dormitorio, es una habitación mediana con buen espacio. Actualmente, equipada con una cama doble y buen armario. También es exterior, nos da a la misma calle Conveni.\nLa tercera habitación es mediana y nos da a patio de luces. Dispone de buena ventilación y al ser una planta alta, dispone de luminosidad. Espacio suficiente para cama individual, mesa de noche, armario y mesa de despacho.\nEl baño completo, también tiene ventilación a patio de luces, dispone de mueble de baño color blanco con lavamanos, váter y ducha con suelo moderno y mampara corredera. Equipado con accesorios de marca Roca (toalleros, portarrollos y percha). Destaca por el pavimento cerámico moderno. Todos los sanitarios son nuevos, al igual que el resto de la vivienda, que fue reformada hace 3/4 años.\n\nDatos de interés:\nEl contrato fue iniciado el 27 de diciembre de 2022, con una duración de 5 años.\nRenta mensual de 1.006,88€ (ajustada anualmente según el IPC).\nFianza: 2 mensualidades, una ingresada en INCASOL (950€) y otra como garantía adicional (950€).\nComunidad de vecinos 52 euros + 10 euros de fondo de reserva de la comunidad.\nIBI trimestral de 56,74 euros (226,69 euros anuales).\nEl comprador pagará de Impuestos cuando escritura la vivienda (dispondrá de un mes) para pagar el ITP, suele ser un 10%, consultar si dispone de un ITP reducido. Más gastos de notaria y registro (en caso de hipoteca, suelen estar incluidos).\n\nDispone de Cédula de Habitabilidad válida hasta julio de 2036 (CHB04083421001) y Certificado Energético vigente hasta julio de 2031. La propiedad no es gran tenedora. Se encuentra en una zona tensionada.\nBarrio tranquilo y trabajador, cerca de la salida de Barcelona.\nCerca de Via Julia, de Ronda de Dalt, del complejo deportivo Can Dragó y del barrio de Sant Andreu a 550m.\n\nHabitatges Mir, situado en [street removed] Local 1. Aicat 9421/Api A12279.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 220000,
+        "lat": 41.4432789,
+        "lon": 2.184312,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1984411DF3818D",
+        "number": "25"
+      }
+    },
+    {
+      "id": "idealista-113162966",
+      "category": "second-hand",
+      "note": "Gràcia; El Camp d'En Grassot i Gràcia Nova; https://www.idealista.com/inmueble/113162966/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Ventalló",
+        "municipality": "Barcelona",
+        "areaM2": 74,
+        "floor": "2ª planta exterior",
+        "yearBuilt": 2001,
+        "energyLetter": "D",
+        "energyKwhM2": 94.5,
+        "co2KgM2": 19.4,
+        "orientation": "norte, este",
+        "hasElevator": true,
+        "description": "SOLO PARTICULARES, ABSTENERSE AGENCIAS // Piso exterior muy luminoso en finca de 2001 con ascensor en Camp d’en Grassot (Gràcia) // Vivienda de 74 m² construidos, exterior y en excelente estado para entrar a vivir. Finca seminueva de obra vista construida en 2001, con ascensor y en una comunidad tranquila de solo 6 vecinos (2 por planta). Inmejorable orientación sureste: sol directo de mañana y gran luminosidad natural durante todo el día. // Disponible para visitas y entrega a partir del 1 de diciembre (sin inquilinos). // DISTRIBUCIÓN - SALÓN COMEDOR: Amplio y luminoso, con gran ventanal balconero de suelo a techo a la calle. - HABITACIÓN PRINCIPAL: Doble y exterior, con ventana y armario de gran formato equipado en su interior con cajoneras, baldas y pantalonero. - SEGUNDA HABITACIÓN: Exterior y de buen tamaño, con ventana y armario (ideal como dormitorio individual, despacho o cuarto infantil). - COCINA INDEPENDIENTE: Con encimera de granito, cocina de gas, horno y ventana con ventilación natural. - BAÑO COMPLETO: Bañera con mampara de cristal, encimera de mármol y puerta corredera integrada. // EQUIPAMIENTO Y EXTRAS - TERRADO/AZOTEA COMUNITARIA: Acceso y derecho de uso comunitario para tender ropa y desahogo. - CALEFACCIÓN Y AIRE ACONDICIONADO: Calefacción individual por radiadores de gas en todas las estancias y aire acondicionado con bomba de calor en salón y dormitorio principal (climatiza toda la vivienda). - ACABADOS: Suelos de parquet en buen estado y carpintería exterior de aluminio con persianas enrollables. // UBICACIÓN: Carrer Ventalló, a 3 minutos a pie del metro Joanic (L4), entre Pi i Margall y Travessera de Gràcia. Calle residencial y tranquila, con todos los servicios y comercios al lado. // NOTA: El piso se vende sin amueblar, pero algunas imágenes incluyen propuestas de decoración realizadas con inteligencia artificial, para ilustrar las posibilidades del espacio. PRIVATE BUYERS ONLY, NO AGENCIES // Bright exterior flat in a 2001 building with elevator in Camp d’en Grassot (Gràcia)\n74 sqm built exterior apartment in great move-in condition. Built in 2001, with elevator and a peaceful community of only 6 residences (2 per floor). Prime Southeast orientation: direct morning sun and plenty of natural light. // Available for viewings and move-in from December 1st (vacant, no tenants). // LAYOUT - LIVING & DINING ROOM: Spacious and bright, with floor-to-ceiling French balcony doors opening to the street. - MASTER BEDROOM: Exterior double bedroom with window and a large wardrobe fully fitted with drawers and organizers. - SECOND BEDROOM: Good-sized exterior room with window and wardrobe (ideal as a home office or nursery). - SEPARATE KITCHEN: Granite countertops, gas hob, oven, and window with natural ventilation. - FULL BATHROOM: Bathtub with glass partition, marble vanity, and space-saving pocket sliding door. // EQUIPMENT & EXTRAS - COMMUNAL ROOFTOP: Access and shared rights for clothes drying and utility space. - HEATING & A/C: Individual natural gas radiator heating throughout all rooms, plus A/C heat pump in the living room and master bedroom. - FINISHES: Well-kept parquet flooring and aluminum windows with roller shutters. // PRIME LOCATION on [street removed] minutes walk to Joanic metro station (L4), between Pi i Margall and Travessera de Gràcia. Quiet residential street with all amenities, shops, and transport next door. // NOTE: The apartment is sold unfurnished, but some images include AI-generated interior design proposals to illustrate the potential of the space.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 420000,
+        "lat": 41.4079743,
+        "lon": 2.1655274,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0345209DF3804E",
+        "number": "33"
+      }
+    },
+    {
+      "id": "idealista-113176582",
+      "category": "second-hand",
+      "note": "Nou Barris; Verdun; https://www.idealista.com/inmueble/113176582/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Teresa de Cofrents",
+        "municipality": "Barcelona",
+        "areaM2": 55,
+        "usableM2": 50,
+        "floor": "1ª planta exterior",
+        "energyLetter": "F",
+        "orientation": "sur",
+        "hasElevator": false,
+        "description": "¡Descubre tu nuevo hogar en una ubicación privilegiada! Te presentamos este encantador piso de 55 m² construidos situado junto a la Vía Julia, en una zona con excelente conectividad y servicios a tu alcance.\n\nEste inmueble cuenta con 3 dormitorios pensados para toda la familia: una habitación doble y dos individuales que garantizan comodidad y espacio. \nEl salón comedor de 14 m² es luminoso y acogedor, con salida a un balcón exterior perfecto para tomar el aire. La cocina está completamente equipada, lista para que disfrutes cocinando desde el primer día. El baño con 3 piezas.\nCarpintería de aluminio blanco que aportan elegancia y calidez a todos los espacios.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 245000,
+        "lat": 41.4427433,
+        "lon": 2.1763146,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1284624DF3818C",
+        "number": "11"
+      }
+    },
+    {
+      "id": "idealista-113190447",
+      "category": "new-build",
+      "note": "Sant Martí; Diagonal Mar i el Front Marítim del Poblenou; https://www.idealista.com/inmueble/113190447/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer Pellaires",
+        "municipality": "Barcelona",
+        "areaM2": 58,
+        "usableM2": 47,
+        "floor": "Bajo exterior",
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "Un hogar acogedor junto al mar, situado en un barrio lleno de vida y personalidad, donde se respira el carácter local y el encanto de la costa.\n\nUbicado en el histórico barrio de pescadores de Sant Martí, este edificio residencial, compuesto por planta baja más tres plantas, alberga tan solo cinco viviendas, dos de ellas con jardín privado.\n\nLa intervención conserva las fachadas originales, preservando el carácter del barrio e incorporando al mismo tiempo un concepto residencial contemporáneo y sofisticado.\n\nSi tienes alguna duda recuerda que puedes hablar con **GDH** por chat.",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 565000,
+        "lat": 41.4042681,
+        "lon": 2.2097634,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "4041212DF3844A",
+        "number": "15"
+      }
+    },
+    {
+      "id": "idealista-113201776",
+      "category": "placeholder-energy",
+      "note": "Sants-Montjuïc; El Poble Sec - Parc de Montjuïc; https://www.idealista.com/inmueble/113201776/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Cabanes",
+        "municipality": "Barcelona",
+        "areaM2": 87,
+        "usableM2": 76,
+        "floor": "3ª planta exterior",
+        "energyLetter": "E",
+        "energyKwhM2": 1,
+        "co2KgM2": 1,
+        "hasElevator": true,
+        "description": "Magnífica vivienda de 87 m² con reforma integral y balcón en Poble-sec\n\nPresentamos esta exclusiva vivienda de 87 m², situada en una tercera planta real, que destaca por su diseño contemporáneo, la calidad de sus acabados y una distribución pensada para aprovechar al máximo cada espacio.\n\nUno de sus elementos más distintivos es su techo de volta catalana, un detalle arquitectónico tradicional que aporta carácter, personalidad y elegancia a la vivienda, combinando la esencia de la arquitectura barcelonesa con un estilo moderno y sofisticado.\n\nLa propiedad dispone de dos habitaciones: una amplia habitación doble exterior, con un generoso espacio para incorporar un vestidor, que aporta amplitud y comodidad, y una segunda habitación individual, ideal como dormitorio, despacho o zona de trabajo.\n\nEl salón-comedor, amplio y luminoso, cuenta con acceso directo al balcón y una excelente entrada de luz natural, creando un ambiente cálido y acogedor.\n\nLa cocina combina diseño y funcionalidad, equipada con nevera, horno y microondas, todos ellos a estrenar. El baño presenta una estética moderna, con materiales de calidad y acabados cuidadosamente seleccionados.\n\nUbicación privilegiada en pleno Poble-sec\n\nSituada en uno de los barrios con mayor encanto y personalidad de Barcelona, la vivienda goza de una excelente comunicación mediante diferentes líneas de metro y autobús, facilitando el desplazamiento a cualquier punto de la ciudad.\n\nSu entorno ofrece una amplia variedad de comercios de proximidad, supermercados, restaurantes, centros educativos, servicios sanitarios y todo lo necesario para el día a día. Además, su cercanía a Montjuïc permite disfrutar de espacios verdes, zonas de ocio y actividades al aire libre sin renunciar a las ventajas de vivir en un entorno urbano.\n\nUna excelente oportunidad para quienes buscan una vivienda con identidad propia, que combina el encanto arquitectónico tradicional con las comodidades actuales, en una de las zonas más dinámicas y bien comunicadas de Barcelona.\n\nLista para entrar a vivir y disfrutar desde el primer día.\n\nContacte con nosotros para ampliar información o concertar una visita.\n\nEl precio anunciado no incluye los impuestos y gastos derivados de la compraventa, tales como notaría, registro y gestoría, ni los honorarios de intermediación inmobiliaria y su correspondiente IVA.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 459000,
+        "lat": 41.3734668,
+        "lon": 2.1700387,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0607906DF3800H",
+        "number": "26"
+      }
+    },
+    {
+      "id": "idealista-113230123",
+      "category": "ground",
+      "note": "Les Corts; La Maternitat i Sant Ramon; https://www.idealista.com/inmueble/113230123/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Benavent",
+        "municipality": "Barcelona",
+        "areaM2": 55,
+        "floor": "Bajo exterior",
+        "energyLetter": "G",
+        "orientation": "sur",
+        "hasElevator": false,
+        "description": "Fantástico piso dúplex de 55 m² ubicado en una finca moderna del año 2006. La vivienda ha sido reformada íntegramente con acabados de calidad y está lista para entrar a vivir.\n\nDistribuida en dos plantas, ofrece una cómoda separación entre la zona de día y la zona de descanso, con espacios funcionales, luminosos y un diseño actual.\n\nExcelente ubicación junto a Travessera de les Corts y Avenida Madrid, rodeado de comercios, servicios y transporte público.",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 163000,
+        "lat": 41.3783628,
+        "lon": 2.1247572,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "6913103DF2861D",
+        "number": "33"
+      }
+    },
+    {
+      "id": "idealista-113278464",
+      "category": "second-hand",
+      "note": "Horta Guinardó; La Vall d'Hebron - La Clota; https://www.idealista.com/inmueble/113278464/; portal pin (EXACT)",
+      "facts": {
+        "street": "Corredor Ca l'Iglesias",
+        "municipality": "Barcelona",
+        "areaM2": 74,
+        "usableM2": 63,
+        "floor": "5ª planta exterior",
+        "yearBuilt": 2024,
+        "energyLetter": "A",
+        "orientation": "oeste",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Vivienda de obra nueva en última planta, con varias mejoras y vistas privilegiadas al Tibidabo.\n\nPrecio de venta: Vivienda + trastero: €560.000. Plaza de parking: €25.000.\n\nPosibilidad de adquirir la vivienda y la plaza de parking por separado.\n\nUbicada en una zona tranquila y residencial, con una amplia oferta de instalaciones deportivas, comercios y servicios a pocos minutos. Además, cuenta con parques y zonas verdes en los alrededores, ideales para disfrutar del aire libre. Su proximidad a la Ronda de Dalt permite una excelente conexión con el resto de Barcelona y sus alrededores, ofreciendo comodidad y accesibilidad en el día a día.\n\nPublicidad",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 2,
+        "priceEur": 585000,
+        "lat": 41.4302758,
+        "lon": 2.1540577,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9370840DF2897A",
+        "number": "3"
+      }
+    },
+    {
+      "id": "idealista-113279958",
+      "category": "placeholder-energy",
+      "note": "Les Corts; Les Corts; https://www.idealista.com/inmueble/113279958/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Solà",
+        "municipality": "Barcelona",
+        "areaM2": 27,
+        "floor": "Bajo interior",
+        "energyLetter": "C",
+        "energyKwhM2": 1,
+        "co2KgM2": 1,
+        "hasElevator": false,
+        "description": "es un loft a pie de calle, se puede hacer adaptado para silla ruedas o gente mayor, la reforma se podria cambiar y valorar todas las opciones, esta en buena zona. llamame y comentamos soy reformistas tambien.\nNO INMOBILIARIAS.",
+        "operation": "sale",
+        "rooms": 0,
+        "bathrooms": 1,
+        "priceEur": 127000,
+        "lat": 41.3874704,
+        "lon": 2.1330722,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7623203DF2872D",
+        "number": "23"
+      }
+    },
+    {
+      "id": "idealista-113291737",
+      "category": "second-hand",
+      "note": "Les Corts; Les Corts; https://www.idealista.com/inmueble/113291737/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de la Caravel·la La Niña",
+        "municipality": "Barcelona",
+        "areaM2": 142,
+        "usableM2": 122,
+        "yearBuilt": 1967,
+        "energyLetter": "E",
+        "energyKwhM2": 168,
+        "co2KgM2": 35,
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "AMPLITUD, CONFORT Y TRANQUILIDAD EN AVENIDA SARRIÀ\n\nEn una ubicación privilegiada de Avenida Sarrià, en un entorno residencial tranquilo y perfectamente conectado con algunos de los mejores colegios de la zona alta de Barcelona, encontramos esta magnífica vivienda de 142 m2 construidos, reformada recientemente y diseñada para disfrutar de la comodidad y la amplitud que necesita una familia.\n\nLa vivienda destaca por sus generosas dimensiones y por una distribución cuidadosamente estudiada, en la que cada espacio ha sido optimizado para ofrecer funcionalidad, luminosidad y confort. Una reforma pensada especialmente para familias con dos o tres hijos que buscan un hogar amplio, práctico y acogedor, cerca de los principales colegios y servicios de la zona alta.\n\nLa zona de día se articula alrededor de una espectacular cocina office, amplia y abierta al salón-comedor, creando un espacio diáfano y familiar, ideal tanto para el día a día como para compartir momentos con amigos. Desde el salón se accede a una agradable terraza que aporta luz y desahogo al espacio.\n\nLa zona de noche ofrece dos amplias habitaciones dobles que comparten un baño completo, además de una magnífica master suite, con su propia terraza, concebida como un espacio privado de descanso y tranquilidad.\n\nLa vivienda se encuentra lista para entrar a vivir, con una reforma reciente y una distribución que aprovecha al máximo la superficie disponible, ofreciendo amplitud en todas sus estancias. Dispone de aire acondicionado por conductos, calefacción por radiadores, suelos de parquet de roble y armarios empotrados; la master suite cuenta además con vestidor.\n\nComo valor añadido, el precio incluye dos plazas de aparcamiento, que aportan una gran comodidad en el día a día.\n\nAdemás, para garantizar la máxima tranquilidad y seguridad, tanto la puerta principal como la puerta de servicio son blindadas, de la reconocida marca Fichet, y la vivienda dispone de alarma.\n\nUna vivienda ideal para familias que buscan espacio, comodidad, seguridad y calidad de vida en una de las ubicaciones más atractivas de Barcelona.\n\nCONDICIONES Y DATOS DE INTERÉS\n\n• Superficie: 142 m2 construidos según datos catastrales.\n• Precio: 1.150.000 €, con dos plazas de aparcamiento incluidas.\n• Gastos de comunidad: 150 €/mes. IBI: 1.566 €/año.\n• Año de construcción: 1967. Edificio con ascensor. ITE realizada, con certificado de aptitud favorable.\n• Cédula de habitabilidad vigente.\n• Certificado de eficiencia energética: calificación E (168 kWh/m2 al año; 35 kg CO₂/m2 al año).\n• Certificado de amianto disponible.\n• Honorarios de agencia a cargo de la parte vendedora.\n• El precio no incluye impuestos ni gastos derivados de la compraventa (ITP, notaría, registro, gestoría, etc.).\n\nContacta con nosotros para concertar una visita y descubrir tu próximo hogar en Barcelona.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 1150000,
+        "lat": 41.3916365,
+        "lon": 2.1327424,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7627904DF2872H",
+        "number": "23"
+      }
+    },
+    {
+      "id": "idealista-113292235",
+      "category": "top-floor",
+      "note": "Gràcia; Vallcarca i els Penitents; https://www.idealista.com/inmueble/113292235/; portal pin (EXACT)",
+      "facts": {
+        "street": "Avinguda de la República Argentina",
+        "municipality": "Barcelona",
+        "areaM2": 204,
+        "floor": "2ª planta exterior",
+        "yearBuilt": 1941,
+        "energyLetter": "E",
+        "energyKwhM2": 191,
+        "co2KgM2": 32,
+        "orientation": "sur",
+        "hasElevator": false,
+        "hasTerrace": true,
+        "description": "Presentamos este fantástico dúplex, ubicado en una planta principal de una finca clásica del 1941 donde solo hay tres viviendas.\n\nEstá distribuido en dos plantas, llenas de mucha luz, privacidad y tranquilidad. Por sus características y distribución, nos permite disfrutar tanto dentro como fuera, con amigos y familia, gracias a la privacidad que nos otorga.\nAl entrar a la vivienda, tenemos un recibidor a través del cual podemos acceder a las dos habitaciones dobles, que son de gran tamaño, exteriores a la calle y cada una de ellas cuenta con balcones. Las habitaciones comparten un baño completo.\n\nLa primera planta también tiene un gran salón comedor que conecta con la planta superior mediante una singular escalera caracol y tiene dos grandes ventanales orientados a un interior de manzana, con salida a la primera de las terrazas. También dispone de una chimenea, que otorga calidez y singularidad a la propiedad. \nEn este mismo nivel se encuentran, además, un aseo y la cocina independiente de gas, con salida a la terraza y gran capacidad de almacenaje.\n\nEn la segunda planta, se ubica la suite con un jacuzzi, armario empotrado y salida a la terraza. Esta habitación es muy grande y tiene salida a la segunda terraza.\n\nFinalmente, la tercera terraza está en la azotea. Es un solárium que tiene acceso mediante una escalera exterior. \nEl edificio no tiene ascensor, aunque está previsto el lugar físico donde iría la cabina si el día de mañana se quisiera instalar.\nEn total, el dúplex tiene una superficie construida de 168 m², de los cuales 150 m² son útiles. La primera planta cuenta con 125 m² construidos y 113 m² útiles, mientras que la segunda tiene 43 m² construidos y 37 m² útiles. \n\nCuenta con uso exclusivo de una terraza de 39 m² en la primera planta, otra de 28 m² en la segunda y 46 m² en la azotea.\nEstá muy bien conectado mediante metro y autobús, además de estar cerca del Parque del Putxet, centros de salud y todos los servicios.\n\nEl precio total de venta es de 980.000 €. El precio indicado no incluye los impuestos ni los gastos asociados a la compraventa que, de acuerdo con la legislación vigente, corresponden al comprador, en este caso será de aplicación el ITP. Tampoco incluye los honorarios notariales ni registrales.\n\nEn cuanto a la cédula de habitabilidad, disponemos de ella, con número la cual pondremos a disposición a solicitud de la persona interesada.\n\nCondición de Gran Tenedor: No.\n\nNúmero de registro AICAT 13225 y API 4089.\n\nComercializado por Dils Lucas Fox (Lucas Trading, S.L. con CIF B64125438) actuando como intermediario inmobiliario.\n\nLa información publicada se basa en los datos facilitados por la propiedad y la documentación disponible al publicarse, pudiendo actualizarse sin perjuicio de los derechos legalmente reconocidos a los consumidores.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 3,
+        "priceEur": 980000,
+        "lat": 41.4094554,
+        "lon": 2.1468465,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8847829DF2884F",
+        "number": "56"
+      }
+    },
+    {
+      "id": "idealista-113314638",
+      "category": "top-floor",
+      "note": "Nou Barris; Vilapicina i la Torre Llobeta; https://www.idealista.com/inmueble/113314638/; portal pin (EXACT)",
+      "facts": {
+        "street": "Passeig de Fabra i Puig",
+        "municipality": "Barcelona",
+        "areaM2": 95,
+        "usableM2": 82,
+        "floor": "6ª planta exterior",
+        "energyLetter": "B",
+        "energyKwhM2": 152,
+        "co2KgM2": 74,
+        "orientation": "sur",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Piso reformado de tres habitaciones y un baño en el paseo de Fabra i Puig, en la zona de Virrei Amat, Barcelona. La vivienda está en muy buen estado y lista para entrar a vivir.\n\nCuenta con una terraza donde disfrutar de un café por la mañana o relajarse al final del día. Las tres habitaciones dan flexibilidad tanto para una familia como para quien quiera dedicar una de ellas a despacho o cuarto de invitados.\n\nSi quieres más información o te apetece venir a verlo, escríbeme por Idealista y concretamos una visita.\n\nPor favor, abstenerse agencias e intermediarios.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 359000,
+        "lat": 41.4302449,
+        "lon": 2.1790218,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1371716DF3817A",
+        "number": "220"
+      }
+    },
+    {
+      "id": "idealista-113325022",
+      "category": "second-hand",
+      "note": "Sant Martí; Provençals del Poblenou; https://www.idealista.com/inmueble/113325022/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Bolívia",
+        "municipality": "Barcelona",
+        "areaM2": 120,
+        "usableM2": 90,
+        "floor": "1ª planta exterior",
+        "yearBuilt": 2005,
+        "energyLetter": "B",
+        "energyKwhM2": 100,
+        "co2KgM2": 20,
+        "orientation": "sur, este",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Piso en Venta - Poblenou, Barcelona\n\n¡Descubre tu nuevo hogar en el corazón del distrito tecnológico 22@! Este magnífico piso de 120 m² construidos y 90 m² útiles se encuentra estratégicamente ubicado en la calle Bolivia, Poblenou, a tan solo 2 minutos de la emblemática Rambla de Poblenou y muy próximo al Centro Comercial Glòries. Una ubicación privilegiada que combina la tranquilidad residencial con el acceso a todos los servicios, zonas verdes y una excelente oferta gastronómica.\n\nLa vivienda destaca por su distribución inteligente y funcional. Cuenta con un amplio y luminoso salón-comedor perfecto para disfrutar en familia, una cocina independiente totalmente equipada con todos los electrodomésticos, y tres espaciosas habitaciones versátiles que se adaptan a tus necesidades. Los dos baños completos garantizan comodidad para toda la familia. Además, dispone de armarios empotrados que optimizan el almacenaje.\n\nLas terrazas son uno de los grandes atractivos: un agradable balcón y una terraza adicional de uso privativo donde disfrutar del aire libre y las vistas. Ubicado en la primera planta exterior con ascensor, el piso cuenta con orientación Sur y Este, garantizando una excelente iluminación natural durante todo el día.\n\nEn cuanto a confort y eficiencia, la vivienda incorpora aire acondicionado, calefacción eléctrica y gas natural. Con clase energética B y emisiones CO2 clase C, es una vivienda sostenible y económica. Certificado de Eficiencia Energética disponible. Apto para personas con movilidad reducida.\n\nLa plaza de garaje está incluida en el precio, eliminando preocupaciones sobre aparcamiento. Construido en 2005 y en buen estado, este piso representa el equilibrio perfecto entre diseño, funcionalidad y ubicación estratégica. Ideal tanto para vivir como para invertir en una zona en constante desarrollo. ¡No dejes pasar esta oportunidad!",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 749000,
+        "lat": 41.406154,
+        "lon": 2.195685,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2943212DF3824D",
+        "number": "134"
+      }
+    },
+    {
+      "id": "idealista-113328333",
+      "category": "second-hand",
+      "note": "Ciutat Vella; Sant Pere - Santa Caterina i la Ribera; https://www.idealista.com/inmueble/113328333/; portal pin (EXACT)",
+      "facts": {
+        "street": "Via Laietana",
+        "municipality": "Barcelona",
+        "areaM2": 132,
+        "usableM2": 116,
+        "floor": "5ª planta exterior",
+        "yearBuilt": 1900,
+        "energyLetter": "D",
+        "energyKwhM2": 120,
+        "co2KgM2": 75,
+        "orientation": "sur, este",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Una joya modernista en [street removed]: carácter, luz y un sinfín de posibilidades\n\nDescubre una propiedad única en pleno corazón de Barcelona, ubicada en una emblemática finca modernista de [street removed], donde el encanto de la arquitectura clásica se combina con la oportunidad de crear una vivienda completamente a tu medida.\n\nActualmente, la vivienda dispone de:\n\n-Tres amplias habitaciones dobles.\n\n-Una cuarta habitación polivalente, perfecta como despacho, vestidor o dormitorio adicional.\n\n-Un baño completo de grandes dimensiones, con posibilidad de crear un segundo baño.\n\n-Cocina independiente con la opción de integrarla en el salón-comedor, creando una espectacular zona de día abierta y diáfana.\n\n-Zona de aguas independiente.\n\n-Trastero privado de 5 m² situado en la azotea de la finca, donde también encontramos una terraza comunitaria con magníficas vistas panorámicas de Barcelona.\n\nGracias a su ubicación en una planta alta y a su orientación interior abierta y despejada, la vivienda disfruta de una excelente entrada de luz natural durante todo el día, ofreciendo una agradable sensación de amplitud y tranquilidad.\n\nLa vivienda se encuentra a reformar, una oportunidad excepcional para diseñar cada estancia según tus gustos y necesidades, combinando el carácter modernista de la finca con un interior contemporáneo, elegante y funcional.\n\nVivir en [street removed] significa disfrutar de Barcelona en su máxima expresión. A escasos minutos del Born, el Barrio Gótico y la Catedral, rodeado de historia, cultura, gastronomía, comercios y excelentes conexiones mediante transporte público.\n\nNota legal: El precio de venta no incluye impuestos (ITP), gastos de notaría ni registro. Los honorarios de la agencia a cargo del comprador no están incluidos. Para más información sobre el desglose de gastos, no dude en consultarnos.\n\n[Leer comentario completo](https://www.idealista.com/inmueble/113328333/#)\n\nSi tienes alguna duda recuerda que puedes hablar con **IMMOBENS** por chat.",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 775000,
+        "lat": 41.3871574,
+        "lon": 2.1747833,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1122302DF3812C",
+        "number": "52"
+      }
+    },
+    {
+      "id": "idealista-113330859",
+      "category": "second-hand",
+      "note": "Eixample; L'Antiga Esquerra de l'Eixample; https://www.idealista.com/inmueble/113330859/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Villarroel",
+        "municipality": "Barcelona",
+        "areaM2": 171,
+        "usableM2": 150,
+        "floor": "3ª planta exterior",
+        "yearBuilt": 1900,
+        "energyLetter": "D",
+        "energyKwhM2": 88,
+        "co2KgM2": 18,
+        "orientation": "norte, este",
+        "hasElevator": true,
+        "hasTerrace": true,
+        "description": "Situada en la esquina de las calles [street removed] y Diputación, esta vivienda reúne las cualidades más apreciadas de los grandes pisos clásicos del Eixample: amplitud, espacios generosos y una distribución pensada para la vida familiar.\n\nLa vivienda dispone de 171 m² construidos y 150 m² útiles, distribuidos en 4 habitaciones, 2 baños, amplias zonas de estar, galería y 2 balcones exteriores. Cuenta además con un trastero situado en la planta superior del edificio. Sus dimensiones permiten disfrutar de espacios cómodos y versátiles, tanto para la vida cotidiana como para compartir momentos en familia o con amigos.\n\nSe encuentra en una tercera planta real de una finca clásica del Eixample, con más de 100 años de historia y ascensor. La vivienda conserva elementos originales como los techos, los suelos hidráulicos y las ventanas de carpintería, detalles que reflejan el carácter de la arquitectura tradicional del Eixample. Disfruta, además, de buena entrada de luz natural.\n\nUno de sus principales atractivos es la tranquilidad que se respira en su interior. Al entrar, sorprenden el silencio y la sensación de calma, en contraste con la actividad del centro de Barcelona. La chimenea aporta carácter y calidez a las zonas de estar.\n\nReformada en 2017, se encuentra en buen estado de conservación.\n\nLa Antiga Esquerra de l'Eixample es uno de los barrios más apreciados de Barcelona por su arquitectura, su oferta gastronómica, sus comercios de proximidad y sus excelentes comunicaciones. La ubicación permite disfrutar de la vida de barrio, a pocos minutos de Rambla Catalunya, Passeig de Gràcia y el eje peatonal de Consell.\n\nSi tienes alguna duda recuerda que puedes hablar con **Francisco Duc** por chat.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 1040000,
+        "lat": 41.3836234,
+        "lon": 2.1592575,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9819115DF2891H",
+        "number": "60"
+      }
+    },
+    {
+      "id": "idealista-113334018",
+      "category": "no-energy",
+      "note": "Gràcia; Vila de Gràcia; https://www.idealista.com/inmueble/113334018/; portal pin (EXACT)",
+      "facts": {
+        "street": "Berga",
+        "municipality": "Barcelona",
+        "areaM2": 45,
+        "floor": "2ª planta exterior",
+        "hasElevator": true,
+        "description": "PISO EXTERIOR CON BALCÓN Y ASCENSOR JUNTO A VÍA AUGUSTA – 300.000 €\n\nPresentamos esta interesante vivienda situada en \\*\\*Carrer de [street removed], 10\\*\\*, en una ubicación privilegiada, a tan solo dos calles de la prestigiosa \\*\\*Vía Augusta y de la Plaça de Gal·la Placídia\\*\\*.\n\nLa vivienda dispone de \\*\\*45 m²\\*\\* distribuidos en un acogedor salón-comedor, cocina, cuarto de baño y una habitación doble exterior que disfruta de luz natural.\n\nSe trata de un piso exterior que cuenta con \\*\\*balcón y ascensor\\*\\*, dos características muy valoradas en esta zona de Barcelona.\n\nSu ubicación es uno de sus grandes atractivos: rodeado de comercios, servicios, restaurantes, transporte público y zonas de interés, con excelentes conexiones y a pocos minutos de algunos de los puntos más cotizados de la ciudad.\n\nUna excelente oportunidad tanto para quienes buscan una vivienda bien ubicada como para inversores que desean adquirir un inmueble en una zona consolidada y con alta demanda.\n\n\\*\\*PRECIO DE VENTA: 300.000 €\\*\\*.\n\nSi tienes alguna duda recuerda que puedes hablar con **industrialser s.l** por chat.\n\nPublicidad",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 300000,
+        "lat": 41.4004426,
+        "lon": 2.1532882,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9337316DF2893G",
+        "number": "10"
+      }
+    },
+    {
+      "id": "idealista-113335468",
+      "category": "second-hand",
+      "note": "Sant Martí; El Camp de l'Arpa del Clot; https://www.idealista.com/inmueble/113335468/; portal pin (EXACT)",
+      "facts": {
+        "street": "Corsega",
+        "municipality": "Barcelona",
+        "areaM2": 61,
+        "usableM2": 56,
+        "floor": "3ª planta interior",
+        "yearBuilt": 1969,
+        "energyLetter": "G",
+        "energyKwhM2": 244,
+        "co2KgM2": 44,
+        "orientation": "sur, este",
+        "hasElevator": true,
+        "description": "Vivienda de 60 m² útiles, situada en una de las zonas más interesantes de Barcelona, próxima a la Avenida de Gaudí, Hospital de Sant Pau i Sagrada Familia.\n\nLa vivienda dispone actualmente de dos habitaciones, aunque originalmente contaba con tres, lo que ofrece la posibilidad de recuperar su distribución inicial y adaptarla a las necesidades del futuro propietario.\n\nSe encuentra en buen estado de conservación, lista para entrar a vivir, sin necesidad de realizar reformas inmediatas. Aunque no dispone de una reforma de diseño actual, ofrece una buena base para quien busque una vivienda bien conservada y con posibilidades de personalización.\n\nDestaca por su orientación sudeste, que proporciona una agradable luminosidad natural.\n\nLa finca es tranquila y dispone de ascensor, aportando comodidad al día a día.\n\nSu ubicación es otro de sus grandes atractivos: una zona consolidada y muy bien comunicada por transporte público, con todo tipo de comercios, servicios, transporte público y equipamientos en sus proximidades.\n\nAdemás, la vivienda dispone de toda la documentación en regla, incluyendo Certificado de Eficiencia Energética (CEE), Cédula de Habitabilidad (CHB) y certificado de ausencia de amianto.\n\nUna buena oportunidad para quienes buscan una vivienda bien situada, luminosa, tranquila y en buen estado de conservación, con la posibilidad de adaptar su distribución a sus preferencias.\n\nSi tienes alguna duda recuerda que puedes hablar con **JOAN** por chat.\n\nPublicidad",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 290000,
+        "lat": 41.4108114,
+        "lon": 2.1787952,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1448602DF3814G",
+        "number": "650"
+      }
+    },
+    {
+      "id": "idealista-113336659",
+      "category": "second-hand",
+      "note": "Gràcia; Vila de Gràcia; https://www.idealista.com/inmueble/113336659/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Montmany",
+        "municipality": "Barcelona",
+        "areaM2": 68,
+        "usableM2": 63,
+        "floor": "3ª planta exterior",
+        "yearBuilt": 1975,
+        "energyLetter": "F",
+        "energyKwhM2": 215,
+        "co2KgM2": 45,
+        "orientation": "este",
+        "hasElevator": true,
+        "description": "Piso soleado con balcón y ascensor para reformar en la Vila de Gràcia\n\nEn la calle [street removed], cerca de la plaça de la Virreina, se encuentra este piso de 68 m² construidos según Catastro, en una tercera planta con ascensor.\n\nLa distribución actual cuenta con tres habitaciones, salón-comedor, cocina independiente, baño y lavadero. El salón tiene salida a un pequeño balcón que da a un patio de manzana abierto y muy tranquilo, por donde entra el sol.\n\nLa vivienda está para reformar y ofrece varias posibilidades para redistribuir los espacios. Puedes mantener las tres habitaciones o plantear una zona de día más amplia, según tus necesidades.\n\nEn pleno barrio de Gràcia, con plazas, comercios y servicios a pocos pasos. Puedes ver el recorrido completo en el vídeo del anuncio.\n\nContacta con Pisos Bonet para concertar una visita.\n\nSi tienes alguna duda recuerda que puedes hablar con **PISOS BONET HABERKORN** por chat.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 400000,
+        "lat": 41.405169,
+        "lon": 2.1593164,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9843831DF2894D",
+        "number": "54"
+      }
+    },
+    {
+      "id": "idealista-113337737",
+      "category": "second-hand",
+      "note": "Sant Andreu; Sant Andreu; https://www.idealista.com/inmueble/113337737/; portal pin (EXACT)",
+      "facts": {
+        "street": "Plaça del Mercadal",
+        "municipality": "Barcelona",
+        "areaM2": 65,
+        "usableM2": 60,
+        "floor": "1ª planta exterior",
+        "yearBuilt": 1900,
+        "energyLetter": "E",
+        "co2KgM2": 44,
+        "hasElevator": false,
+        "description": "Piso en Plaza [street removed], dos habitaciones dobles y recien reformado.\n\nSolo particular.\n\nSi tienes alguna duda recuerda que puedes hablar con **Oscar Martínez Arumí** por chat.\n\nPublicidad",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 299000,
+        "lat": 41.434504,
+        "lon": 2.1886571,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2274507DF3827C",
+        "number": "6"
+      }
+    },
+    {
+      "id": "idealista-113339394",
+      "category": "ground",
+      "note": "Sants-Montjuïc; El Poble Sec - Parc de Montjuïc; https://www.idealista.com/inmueble/113339394/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Salvà",
+        "municipality": "Barcelona",
+        "areaM2": 163,
+        "usableM2": 140,
+        "floor": "Bajo",
+        "energyLetter": "G",
+        "energyKwhM2": 225,
+        "co2KgM2": 41,
+        "hasElevator": false,
+        "description": "La vivienda ofrece una distribución cómoda y espaciosa, ideal para familias que buscan amplitud y funcionalidad. Cuenta con 3 dormitorios, 2 baños y un recibidor luminoso que da la bienvenida a un hogar con estancias bien dimensionadas y versátiles.\n\nSituada en planta baja y con acceso por puerta independiente, brinda comodidad y numerosas posibilidades para adaptarla a las necesidades de cada comprador.\n\nUna vivienda de segunda transmisión con gran potencial, perfecta como residencia habitual o como inversión.\n\nPrecio: 250.000 €.\n\nSi tienes alguna duda recuerda que puedes hablar con **FLAMAT** por chat.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 250000,
+        "lat": 41.3743665,
+        "lon": 2.1663893,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0308824DF3800G",
+        "number": "12"
+      }
+    },
+    {
+      "id": "idealista-86341501",
+      "category": "no-energy",
+      "note": "Horta Guinardó; La Font d'En Fargues; https://www.idealista.com/inmueble/86341501/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Pedrell",
+        "municipality": "Barcelona",
+        "areaM2": 560,
+        "yearBuilt": 1907,
+        "orientation": "norte, sur, este, oeste",
+        "hasTerrace": true,
+        "description": "AFAMOF vende impresionante casa en construcción en el centro de Font d'en Fargues. \n\nCasa Manela, es una casa modernista de 1907, ampliada con una obra nueva por la parte posterior, resultando en una exclusiva vivienda unifamiliar de 360 m2 más un garaje, de 200 m2, con capacidad para 6 coches. \n\nLa vivienda, a cuatro vientos, ocupa tres plantas diáfanas listas para distribuir, de acuerdo con sus necesidades, o según el proyecto disponible. \n\nEn las imágenes y video virtuales, se recrea cómo sería el resultado final, una vez acabada la obra, siguiendo el proyecto existente. \n\nEn la planta baja, encontramos la zona de día, formada por grandes espacios. Al fondo, el gran salón acristalado, de aproximadamente 50 m2, con acceso directo al jardín que cuenta con una piscina de 6 x 3 metros. A la derecha, la espléndida cocina office de 25 m2 con salida a la terraza, que te permitirá disfrutar de comidas al aire libre y a la izquierda el comedor o despacho independiente de 18 m2. Completa la planta baja, un aseo de cortesía con un espacio reservado para dejar chaquetas y zapatos al llegar de la calle.\n\nEn la primera planta, destaca la galería modernista que ocupa 24 m2 y de la que se ha conservado el suelo hidráulico y las vidrieras de los arcos para poder reproducirlas. Este espacio está pensado como zona de estudio, lúdica o de cine para los más jóvenes de la casa. Desde la galería accedemos a dos junior suites, cada una con su baño y vestidor.\n\nAl fondo, se sitúa la máster suite de 50 m2, compuesta por un gran vestidor, dos baños y el dormitorio principal.\n\nEn la segunda planta, el último de los espacios, suite de 40 m2 para invitados, estudio, sala de música, etc… con una pequeña terraza que asoma al jardín.\n\nEn la última planta, disponemos de dos soleadas terrazas, una de ellas de 62 m2 con vistas panorámicas a la ciudad y la segunda, de 40 m2, con vistas al parque del Guinardó, con una zona de aguas.\n\nEn el sótano, la vivienda dispone de un garaje con capacidad para 6 coches y espacio suficiente para trastero, sala de máquinas, etc… \n\nEn el proyecto está prevista la instalación de ascensor, suelo radiante, aire acondicionado por conductos, etc… \n\nSin duda, se trata de uno de los proyectos más ambiciosos de la zona y el resultado será una vivienda de ensueño, donde vivir cómodamente en una zona residencial, tranquila pero bien comunicada y con todos los servicios a un paso.\n\nPero si su proyecto es otro, la facilidad de redistribuir el espacio, le permitiría construir dos dúplex independientes para dos familias, cuatro viviendas de distintos tamaños o incluso un coliving.\n\nEl inmueble se vende en el estado actual, pero si le interesa, también podría hacerse un proyecto llave en mano.\n\nVivienda en rehabilitación.\nCHB02156080**\nPrecio de venta sin impuestos incluidos\nITP: Tipo vigente\nGastos notariales y registrales según aranceles\nAICAT 9580\nAPI 3663\nEl propietario NO es gran tenedor.",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 6,
+        "priceEur": 1195000,
+        "lat": 41.4244572,
+        "lon": 2.1662809,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0363604DF3806C",
+        "number": "55"
+      }
+    },
+    {
+      "id": "idealista-94510795",
+      "category": "second-hand",
+      "note": "Nou Barris; Porta; https://www.idealista.com/inmueble/94510795/; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Malgrat",
+        "municipality": "Barcelona",
+        "areaM2": 174,
+        "floor": "4ª planta exterior",
+        "yearBuilt": 1970,
+        "energyLetter": "A",
+        "energyKwhM2": 382.6,
+        "orientation": "norte, sur, este, oeste",
+        "hasElevator": false,
+        "hasTerrace": true,
+        "description": "Eres particular? \n\nBuscas un Ático único? \n\nTienes solvencia económica y capital para la entrada? Perfecto! pues no es apto para todos los bolsillos. \n\nDespertar con la luz del sol entrando por la puerta o ventana de tu habitación directa a terraza. \n\nDisfrutar de una barbacoa.. . Relajarte mientras ves cómo el sol se esconde trás las montañas.. . \n\nTodo esto y más es posible, seguro que ya te ves aquí, con un vermut fresquito y sintiendo ésa brisa tan agradable que te llevará irremediablemente a una siesta. \n\nLa tranquilidad que da éste ático sin renunciar a una fantástica zona comercial, tan llena de vida cómo es el passeig de fabra i puig. \n\nÉstas de suerte!\n\nVendo mi Ático dúplex con 3 terrazas amplias y de salida directa desde la vivienda todas ellas, situado justo al lado del Passeig de Fabra i Puig. \n\n* Superficie vivienda: 109 m2\n* Superficie 3 terrazas: 65 m2\nTotal: 174 m2 \n\nLa vivienda definitiva! Éste es un Ático para vivirlo y disfrutarlo, lleno de luz y sol, que lo hacen tan agradable y mágico. Puedes sentir una energía especial. Espacios amplios, 3 habitaciones dobles con salida a terraza. \n\nUn hogar dónde desconectar, de ésos que estás deseando volver al terminar la jornada laboral, a no ser que hagas teletrabajo, entonces preparate a disfrutar de tus jornadas laborales. Calidad de vida. \n\nY ésto, sólo acaba de empezar.. . \n\nVale la pena subir ésos cuatro pisos que además de contribuir a tú buena salud, te permitirán disfrutar de la vida en éste único y maravilloso Ático. \n\nEl ascensor siempre se puede instalar, pero las terrazas y las características de ésta propiedad son difíciles de encontrar. Suerte!\n\nCorona totalmente el edificio ésta propiedad, pues se corresponde con las plantas Ático y sobre Ático. Un lujazo! \n\nCasi tocando el cielo.\n\nEspectaculares vistas 360, a tres vientos. terrazas con privacidad sin edificios más altos cerca.\n\nBaño/spa equipado con lavabo doble, ducha con mampara, y una enorme bañera que comunica directamente a una de las terrazas, ésto significa que si quieres ver la puesta de sol desde la bañera? Concedido!\n\nTomar el sol en la bañera? Claro que si! \n\nUna maravilla! A que estás deseando mudarte?\n\nSi quieres saber más contacta conmigo. \n\nAbstenerse intermediarios. \n\nGracias.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 670700,
+        "lat": 41.4311252,
+        "lon": 2.1799392,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1671105DF3817B",
+        "number": "88"
+      }
+    },
+    {
+      "id": "idealista-99802547",
+      "category": "new-build",
+      "note": "Ciutat Vella; El Gòtic; https://www.idealista.com/inmueble/99802547/; portal pin (EXACT)",
+      "facts": {
+        "street": "Passeig de Colom",
+        "municipality": "Barcelona",
+        "areaM2": 183,
+        "floor": "1ª planta exterior",
+        "energyLetter": "A",
+        "energyKwhM2": 23,
+        "co2KgM2": 4,
+        "orientation": "sur, oeste",
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "Apartamento de obra nueva con balcón ornamental de piedra tallada y vistas al mar en Casa Condeminas – Port Vell, Barcelona\n\nDisponibilidad limitada en Casa Condeminas, una promoción de obra nueva ya finalizada, con piso piloto disponible para visitas con cita previa.\n\nEste elegante apartamento de 183 m², situado en la primera planta alta (real) del edificio, ofrece una distribución espaciosa y luminosa, y cuenta con uno de los balcones originales de piedra tallada con detalles ornamentales, más amplios y singulares que los de otras unidades, desde donde se disfrutan vistas al mar y al puerto deportivo del Port Vell. La vivienda dispone de tres dormitorios, dos baños completos, una cómoda zona de día con cocina abierta totalmente equipada y acabados de alta gama.\n\nCasa Condeminas goza de una ubicación privilegiada en primera línea de mar, sobre el prestigioso Passeig Colom, rodeada de referencias exclusivas como el hotel Soho House, el OneOcean Club, y a pocos pasos de las encantadoras calles del Born y de las playas de la Barceloneta.\n\nEl edificio, catalogado como Bien de Interés Cultural, es una joya arquitectónica del modernismo catalán. Su fachada destaca por el majestuoso portal con molduras florales, los característicos balcones de piedra esculpida y las barandillas de hierro forjado, todos ellos restaurados con gran cuidado para preservar su esencia original.\n\nLa rehabilitación ha logrado integrar los más altos estándares de diseño y confort contemporáneo con el valor histórico del edificio. Entre sus equipamientos destacan la aerotermia, cocinas Bulthaup y materiales de máxima calidad.\n\nLos residentes disfrutan de zonas comunes de lujo, que incluyen un vestíbulo de entrada restaurado y una espectacular terraza comunitaria en la azotea con vistas panorámicas al mar, Montjuïc y Tibidabo. La azotea también dispone de zona solárium, piscina, y un espacio para reuniones sociales y barbacoa, perfecto para relajarse o compartir momentos especiales en un entorno exclusivo.\n\nUna propiedad ideal para quienes buscan una vivienda singular, donde se combinan patrimonio, estilo y ubicación en una de las zonas más codiciadas de Barcelona.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 2185000,
+        "lat": 41.3798316,
+        "lon": 2.180562,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1514503DF3811D",
+        "number": "11"
+      }
+    }
+  ]
+}
