@@ -43,6 +43,8 @@ Consequences:
 | R7-11 | Listings copy the year from the Cadastre: 79 of 86 Habitaclia train years are exact. | exact year +20 instead of +10 | 117 | 29 | 39 | kept: Habitaclia top-1 89 → 94 |
 | R7-12 | Same, larger step. | exact year +30 | 118 | 29 | 39 | kept: Habitaclia top-1 94 → 98 |
 | R7-13 | 6 of 86 true buildings are more than 5 years from the listed year and are dropped before any check. | no year drop (such parcels are read last), year miss −20 | 118 offline | 29 | 39 | parked: 613 Cadastre lookups refused |
+| R7-14 | The jittered-pin prior can be tuned further (an offline grid said 121). | near-pin penalty 30 points within 25 m | 120 | 29 | 39 | reverted: Habitaclia top-1 98 → 97, MRR −0.003, 5 better and 4 worse. A prior shaped by the measured distance ratios scores 116 under 8-fold cross-validation |
+| R7-15 | A built-area mismatch on a certificate is as uninformative as the usable-area one. | built-area mismatch 0 instead of −10 | 118 | 29 | 39 | reverted: Habitaclia top-1 98 → 96, 3 better and 4 worse |
 
 Offline tools used to choose what to run: `r7-sim.mjs` and `r7-sim-jitter.mjs` (pin curves), `r7-signals.mjs` (how often each
 reason sits on the true building and on the wrong ones), `r7-whatif.mjs` (one weight at a time), `r7-fit.mjs` (cross-validated
@@ -73,3 +75,28 @@ Idealista 87.9 % (75.8–97.0), pisos.com 54.9 % (43.7–66.2). Cases that moved
 3 worse, Idealista 20 and 2, pisos.com 7 and 0.
 
 These are train numbers. Thresholds and weights were chosen on these cases.
+
+## Status at 04:50 on 2026-12-19: target not reached
+
+Habitaclia train 118 of 136 (86.8 %, 120 by address) and Idealista train 29 of 33 (87.9 %). The target is 123 and 30.
+pisos.com train went from 37 to 39 of 71, top-1 from 29 to 31.
+
+The Cadastre has refused every request since about 00:45, including after 65 minutes without a single request from this
+machine. What that leaves undone:
+
+- The holdout splits were not run for either build. Their unit lists are not in the cache.
+- The train numbers of the final build contain about 290 failed unit-list reads. `idealista-113333600` is one: its building
+  is found at the pin and its unit list fails.
+- R7-13 (no year drop) and the plot-hold change (requests set aside for the empty-plot lookup of a new-build listing, for
+  `idealista-111678734`) are written and unmeasured.
+
+To resume once the Cadastre answers:
+
+1. `sh runs/r7-eval.sh 016-live 012-year30 live` fills the missing unit lists at one request per 1.8 s.
+2. Measure the plot-hold change, then R7-13, each with `live`.
+3. `sh runs/r7-holdout.sh base live`, then `sh runs/r7-holdout.sh final live`, then `node runs/r7-boot.mjs` on each pair.
+
+Remaining Habitaclia train misses, 18: four truths never read (two of them more than 130 m from the pin), six at rank 4,
+one at rank 5, seven deeper. Two of the 18 are the same address as the leader on the neighbouring parcel. In
+`habitaclia-i58991000002630` the leader holds a certificate with the listing's kWh, letter and usable area, so the labelled
+truth is doubtful.
