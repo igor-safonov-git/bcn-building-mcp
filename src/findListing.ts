@@ -274,10 +274,12 @@ export function tfScale(pts: number, tf: TfStats | undefined, kind: TfKind, valu
   return Math.round(pts * Math.min(TF_CLAMP[1], Math.max(TF_CLAMP[0], w)) * 10) / 10;
 }
 
+/** The listing's year is exactly the building's: listings copy it from the Cadastre far more often than they land on it by chance. */
+export const YEAR_EXACT_POINTS = 20;
 export const yearPoints = (listing: number | undefined, year: number | undefined, src: string) => {
   if (!listing || !year) return { pts: 0 as number, reasons: [] as string[], sig: undefined as Signals["year"] };
   const d = Math.abs(year - listing);
-  if (d === 0) return { pts: 10, reasons: [`${src} ${year}`], sig: "exact" as const };
+  if (d === 0) return { pts: YEAR_EXACT_POINTS, reasons: [`${src} ${year}`], sig: "exact" as const };
   // smooth decay: listings often drift 2–5 years from the Cadastre. 4–5 years is weak support, not a miss.
   if (d <= 3) return { pts: 8 - d, reasons: [`${src} ${year} (±3)`], sig: "close" as const };
   if (d <= 5) return { pts: 11 - 2 * d, reasons: [`${src} ${year} (±5)`], sig: undefined as Signals["year"] };

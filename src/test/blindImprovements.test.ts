@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { Budget } from "../http.js";
-import { findListing, yearPoints, normaliseRefs } from "../findListing.js";
+import { findListing, yearPoints, normaliseRefs, YEAR_EXACT_POINTS } from "../findListing.js";
 import { yearTier, roughParcel } from "../listingRadius.js";
 import { detectPlaceholderEnergy } from "../energy.js";
 import { extractStreets } from "../spatialLikelihood.js";
@@ -170,11 +170,15 @@ test("value-only search with no match town-wide records ignoredEnergy (not when 
 });
 
 // ---------- 3. build-year window ----------
-test("±5 years share the top inspection tier; the exact year is a small, smooth bonus", () => {
+test("±5 years share the top inspection tier; years 1–5 off fade smoothly below the exact year", () => {
   for (const [listed, cad] of [[1965, 1963], [1975, 1970]]) assert.equal(yearTier({ yearBuilt: listed }, cad), 0);
   const rough = [0, 1, 2, 3, 4, 5].map((d) => roughParcel({ yearBuilt: 1970 }, { parcelRef: ref(0), year: 1970 + d }).pts);
   const points = [0, 1, 2, 3, 4, 5, 6].map((d) => yearPoints(1970, 1970 + d, "y").pts);
-  for (const s of [rough, points]) s.slice(1).forEach((v, i) => assert.ok(v < s[i] && s[i] - v <= (i === 5 ? 6 : 3), s.join()));
+  rough.slice(1).forEach((v, i) => assert.ok(v < rough[i] && rough[i] - v <= 3, rough.join()));
+  // the exact year stands clear of the rest (listings copy it from the Cadastre); from one year off the decay is smooth
+  assert.equal(points[0], YEAR_EXACT_POINTS);
+  points.slice(2).forEach((v, i) => assert.ok(v < points[i + 1] && points[i + 1] - v <= (i === 4 ? 6 : 3), points.join()));
+  assert.ok(points[1] < points[0]);
   assert.ok(rough.every((v) => v > 0));
   assert.equal(yearPoints(1975, 1970, "y").sig, undefined); // 4–5 years off is not counted as a miss
   assert.ok(roughParcel({ yearBuilt: 1970 }, { parcelRef: ref(0), year: 1976 }).drop);
