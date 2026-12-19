@@ -300,6 +300,11 @@ const BUILT_TO_USABLE_WIDE: [number, number] = [0.75, 1.1];
  *  - only the built area known: a certificate within 0.88–1.03× the built m² is a "fits" (+20); the wide built→usable band
  *    (0.75–1.10×) is only a weak "close" (+5, reason says so) — a 75 m² flat must not tie with a 95–100 m² flat for 98 m² built.
  */
+/**
+ * A certificate whose usable m² differs from the listing's: most buildings hold certificates of other flats, so it says nothing
+ * about the building (measured on Habitaclia train: as common on the true building as on the others).
+ */
+export const USABLE_MISS_POINTS = 0;
 export function areaPoints(f: ListingFacts, certArea?: number): { pts: number; why: string; sig: NonNullable<Signals["area"]> } | undefined {
   if (!certArea) return undefined;
   const usable = usableArea(f);
@@ -307,7 +312,7 @@ export function areaPoints(f: ListingFacts, certArea?: number): { pts: number; w
     const d = Math.abs(certArea - usable) / usable;
     if (d <= 0.05) return { pts: 25, why: `usable area ${certArea} m² matches ${usable} m² (±5%)`, sig: "fits" };
     if (d <= 0.1) return { pts: 10, why: `usable area ${certArea} m² close to ${usable} m² (±10%)`, sig: "close" };
-    return { pts: -10, why: `usable area ${certArea} m² vs ${usable} m²`, sig: "miss" };
+    return { pts: USABLE_MISS_POINTS, why: `usable area ${certArea} m² vs ${usable} m²`, sig: "miss" };
   }
   const built = builtArea(f);
   if (!built) return undefined;
