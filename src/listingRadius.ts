@@ -273,16 +273,26 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
     if (fit) return { sig: "fits" as const, n: fit };
     return r.some((x) => x >= cl && x <= ch) ? { sig: "close" as const, n: 0 } : { sig: "miss" as const, n: 0 };
   };
+  // Listings often count the real storey, where the Cadastre starts at 1 above the entresuelo / principal (or above a ground-floor
+  // home): "planta 5" of a building filed as EN, PR, 1–4 is its top floor. A floor above the Cadastre's highest number is
+  // therefore looked for up to that many levels lower, and only a floor beyond that is missing.
+  const lowLevels = ["0", "EN", "PR"].filter((c) => floors.includes(c)).length;
+  const maxNumbered = numeric.length ? Math.max(...numeric) : undefined;
+  const cadastreFloor = (code: string | undefined): string | undefined => {
+    if (!code || floors.includes(code) || !/^\d+$/.test(code) || maxNumbered === undefined || Number(code) <= maxNumbered) return code;
+    for (let j = 1; j <= lowLevels; j++) if (floors.includes(String(Number(code) - j))) return String(Number(code) - j);
+    return code;
+  };
   const existsOf = (code: string | undefined): ParcelAnalysis["floorExists"] => {
     if (!code || !floors.length) return "unknown";
     if (floors.includes(code)) return "yes";
-    return /^\d+$/.test(code) && topFloor !== undefined && Number(code) > topFloor ? "no" : "unknown";
+    return /^\d+$/.test(code) && topFloor !== undefined && Number(code) > topFloor + lowLevels ? "no" : "unknown";
   };
   // The floor parameter and the description may disagree: both are possible, the one the building supports better counts.
   const order_ = { fits: 4, close: 3, unknown: 2, miss: 1 };
   const exists_ = { yes: 3, unknown: 2, no: 1 };
   const options = [{ code: claimed, label: f.floor }, ...(f.altFloor ? [{ code: floorCode(f.altFloor), label: f.altFloor }] : [])]
-    .map((o) => ({ ...o, exists: existsOf(o.code), m2: sizes(o.code), fit: fitOf(sizes(o.code)) }))
+    .map((o) => ({ ...o, exists: existsOf(o.code), m2: sizes(cadastreFloor(o.code)), fit: fitOf(sizes(cadastreFloor(o.code))) }))
     .sort((a, b) => exists_[b.exists] - exists_[a.exists] || order_[b.fit.sig] - order_[a.fit.sig]);
   const best = options[0];
   const floorExists = best.exists;
