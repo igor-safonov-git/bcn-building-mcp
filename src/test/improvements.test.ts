@@ -34,8 +34,8 @@ test("1: the structure bonus is graded by year distance instead of exact-year on
   const r = await findListing({ ...PIN, yearBuilt: 1965, floor: "3", areaM2: 98 }, 10);
   const drift = by(r.candidates, "154"), exact = by(r.candidates, "160");
   assert.ok(drift.reasons!.some((x) => /year 1963 \(listing says 1965, ±2\) \+ floor 3 \+ flat size/.test(x)));
-  // 3 points of bonus + 14 of year (exact 20, two years off 6) separate them
-  assert.equal(exact.bestScore - drift.bestScore, 17);
+  // 3 points of bonus + 24 of year (exact 30, two years off 6) separate them
+  assert.equal(exact.bestScore - drift.bestScore, 27);
   assert.ok(drift.evidence!.some((e) => /year ±2/.test(e.signal)));
 });
 

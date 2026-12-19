@@ -275,7 +275,7 @@ export function tfScale(pts: number, tf: TfStats | undefined, kind: TfKind, valu
 }
 
 /** The listing's year is exactly the building's: listings copy it from the Cadastre far more often than they land on it by chance. */
-export const YEAR_EXACT_POINTS = 20;
+export const YEAR_EXACT_POINTS = 30;
 export const yearPoints = (listing: number | undefined, year: number | undefined, src: string) => {
   if (!listing || !year) return { pts: 0 as number, reasons: [] as string[], sig: undefined as Signals["year"] };
   const d = Math.abs(year - listing);
