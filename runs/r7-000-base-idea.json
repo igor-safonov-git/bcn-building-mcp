@@ -1,0 +1,2308 @@
+{
+ "summary": {
+  "file": "fixtures/idealista.train.json",
+  "cases": 33,
+  "errors": 0,
+  "top1": 11,
+  "top3": 17,
+  "top5": 21,
+  "top10": 25,
+  "mrr": 0.4542,
+  "wrongHighRank1": 0,
+  "wrongHighAnyRank": 0,
+  "high": 1,
+  "examined": 30,
+  "reached": 30,
+  "mrrAmongReached": 0.4996,
+  "byCategory": {
+   "second-hand": {
+    "n": 20,
+    "top1": 9,
+    "top3": 13,
+    "reached": 19
+   },
+   "no-energy": {
+    "n": 3,
+    "top1": 0,
+    "top3": 1,
+    "reached": 2
+   },
+   "new-build": {
+    "n": 7,
+    "top1": 0,
+    "top3": 0,
+    "reached": 6
+   },
+   "placeholder-energy": {
+    "n": 1,
+    "top1": 1,
+    "top3": 1,
+    "reached": 1
+   },
+   "ground": {
+    "n": 2,
+    "top1": 1,
+    "top3": 2,
+    "reached": 2
+   }
+  }
+ },
+ "replayCache": {
+  "cacheHits": 1301,
+  "liveFetches": 2,
+  "liveCadastreFetches": 2,
+  "liveOtherFetches": 0,
+  "recorded": 0,
+  "cacheMissErrors": 6
+ },
+ "missedUrls": [
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22shop%22%3D%22supermarket%22%5D%5B%22name%22%7E%22Lidl%22%2Ci%5D%2841.429583%2C2.152924%2C41.450776%2C2.180421%29%3Bnwr%5B%22shop%22%3D%22supermarket%22%5D%5B%22name%22%7E%22Bonpreu%22%2Ci%5D%2841.429583%2C2.152924%2C41.450776%2C2.180421%29%3Bnwr%5B%22shop%22%3D%22supermarket%22%5D%5B%22name%22%7E%22Mercadona%22%2Ci%5D%2841.429583%2C2.152924%2C41.450776%2C2.180421%29%3B%29%3Bout+center+200%3B",
+  "https://opendata-ajuntament.barcelona.cat/data/api/action/datastore_search_sql?sql=SELECT+%22CARRER%22%2C%22NUM1%22%2C%22LLETRA1%22%2C%22NUMERO_REGISTRE_GENERALITAT%22%2C%22NUMERO_PLACES%22%2C%22LATITUD_Y%22%2C%22LONGITUD_X%22+FROM+%22b32fa7f6-d464-403b-8a02-0292a64883bf%22+WHERE+CAST%28%22LATITUD_Y%22+AS+float%29+BETWEEN+41.398000+AND+41.401000+AND+CAST%28%22LONGITUD_X%22+AS+float%29+BETWEEN+2.158000+AND+2.163000+LIMIT+5000",
+  "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A8%5D%3B%28nwr%5B%22name%22%7E%22Mercado+de+Sants%22%2Ci%5D%2841.360731%2C2.117667%2C41.382712%2C2.145641%29%3B%29%3Bout+center+200%3B",
+  "https://opendata-ajuntament.barcelona.cat/data/api/action/datastore_search_sql?sql=SELECT+%22CARRER%22%2C%22NUM1%22%2C%22LLETRA1%22%2C%22NUMERO_REGISTRE_GENERALITAT%22%2C%22NUMERO_PLACES%22%2C%22LATITUD_Y%22%2C%22LONGITUD_X%22+FROM+%22b32fa7f6-d464-403b-8a02-0292a64883bf%22+WHERE+CAST%28%22LATITUD_Y%22+AS+float%29+BETWEEN+41.400000+AND+41.405000+AND+CAST%28%22LONGITUD_X%22+AS+float%29+BETWEEN+2.198000+AND+2.204000+LIMIT+5000",
+  "https://geoserveis.icgc.cat/servei/catalunya/elevacions-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=model-elevacions-terreny-edificis-catalunya-lidar-1m-2021-2023&QUERY_LAYERS=model-elevacions-terreny-edificis-catalunya-lidar-1m-2021-2023&STYLES=&CRS=CRS%3A84&BBOX=2.1991506%2C41.4024722%2C2.2003482%2C41.4036698&WIDTH=101&HEIGHT=101&I=50&J=50&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=5000&RADIUS=28",
+  "https://geoserveis.icgc.cat/servei/catalunya/elevacions-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=model-elevacions-terreny-edificis-catalunya-lidar-1m-2021-2023&QUERY_LAYERS=model-elevacions-terreny-edificis-catalunya-lidar-1m-2021-2023&STYLES=&CRS=CRS%3A84&BBOX=2.1995818%2C41.4024722%2C2.2007794%2C41.4036698&WIDTH=101&HEIGHT=101&I=50&J=50&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=5000&RADIUS=28"
+ ],
+ "results": [
+  {
+   "k": 0,
+   "id": "idealista-103725540",
+   "category": "second-hand",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1103508DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 91.9
+    },
+    {
+     "ref": "1103510DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 56.6
+    },
+    {
+     "ref": "1004808DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 54.5
+    },
+    {
+     "ref": "1004810DF3910C",
+     "hit": true,
+     "conf": "low",
+     "score": 53
+    },
+    {
+     "ref": "1103511DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 47.1
+    },
+    {
+     "ref": "1103503DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 43.6
+    },
+    {
+     "ref": "1103507DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 43.3
+    },
+    {
+     "ref": "1103509DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 35.1
+    },
+    {
+     "ref": "1103501DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 34.4
+    },
+    {
+     "ref": "1103504DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 23.2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 1,
+   "id": "idealista-107810583",
+   "category": "second-hand",
+   "rank": 10,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1004810DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 88.7
+    },
+    {
+     "ref": "1103510DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 84.8
+    },
+    {
+     "ref": "1103507DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 75.7
+    },
+    {
+     "ref": "1103508DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 65
+    },
+    {
+     "ref": "1103511DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 60.5
+    },
+    {
+     "ref": "1103501DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 49.8
+    },
+    {
+     "ref": "1103504DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 43.7
+    },
+    {
+     "ref": "1004808DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 42.1
+    },
+    {
+     "ref": "1103503DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 36
+    },
+    {
+     "ref": "1103509DF3910C",
+     "hit": true,
+     "conf": "low",
+     "score": 31.7
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 2,
+   "id": "idealista-107810589",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1204506DF3910C",
+     "hit": true,
+     "conf": "medium",
+     "score": 92.3
+    },
+    {
+     "ref": "1204505DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 78.2
+    },
+    {
+     "ref": "1304704DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 69.4
+    },
+    {
+     "ref": "1304404DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 65.4
+    },
+    {
+     "ref": "1204510DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 61.6
+    },
+    {
+     "ref": "1304405DF3910C",
+     "hit": false,
+     "conf": "medium",
+     "score": 54.6
+    },
+    {
+     "ref": "1204511DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 38.1
+    },
+    {
+     "ref": "1204509DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 35.4
+    },
+    {
+     "ref": "1204512DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 27.3
+    },
+    {
+     "ref": "1204504DF3910C",
+     "hit": false,
+     "conf": "low",
+     "score": 20.8
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 3,
+   "id": "idealista-108953261",
+   "category": "no-energy",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "4649603DF3844H",
+     "hit": false,
+     "conf": "low",
+     "score": 53
+    },
+    {
+     "ref": "4949411DF3844H",
+     "hit": true,
+     "conf": "low",
+     "score": -4
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 4,
+   "id": "idealista-110415100",
+   "category": "new-build",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8329308DF2882G",
+     "hit": false,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "8329307DF2882G",
+     "hit": false,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "8431109DF2883A",
+     "hit": false,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "8431110DF2883A",
+     "hit": true,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "8431111DF2883A",
+     "hit": false,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "8232518DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "8232515DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "8431112DF2883A",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "8431113DF2883A",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "8232519DF2883C",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 101 filtered parcels — 63 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 5,
+   "id": "idealista-110754747",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0934708DF3803D",
+     "hit": true,
+     "conf": "medium",
+     "score": 82.5
+    },
+    {
+     "ref": "1035716DF3813E",
+     "hit": false,
+     "conf": "medium",
+     "score": 28
+    },
+    {
+     "ref": "1035703DF3813E",
+     "hit": false,
+     "conf": "medium",
+     "score": 24.7
+    },
+    {
+     "ref": "0934712DF3803D",
+     "hit": false,
+     "conf": "medium",
+     "score": 24
+    },
+    {
+     "ref": "0936728DF3803F",
+     "hit": false,
+     "conf": "medium",
+     "score": 18.2
+    },
+    {
+     "ref": "0934722DF3803D",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0934718DF3803D",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0934721DF3803D",
+     "hit": false,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0835704DF3803F",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "1033907DF3813C",
+     "hit": false,
+     "conf": "low",
+     "score": -1.8
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 38 of 136 filtered parcels — 98 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 6,
+   "id": "idealista-110870946",
+   "category": "new-build",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8510423DF2881B",
+     "hit": false,
+     "conf": "low",
+     "score": 34.4
+    },
+    {
+     "ref": "8510415DF2881B",
+     "hit": false,
+     "conf": "low",
+     "score": 11.1
+    },
+    {
+     "ref": "8410607DF2881A",
+     "hit": false,
+     "conf": "low",
+     "score": 7.1
+    },
+    {
+     "ref": "8510420DF2881B",
+     "hit": true,
+     "conf": "low",
+     "score": 6
+    },
+    {
+     "ref": "8509305DF2880H",
+     "hit": false,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "8510701DF2881B",
+     "hit": false,
+     "conf": "low",
+     "score": 3.8
+    },
+    {
+     "ref": "8510721DF2881B",
+     "hit": false,
+     "conf": "low",
+     "score": 2.6
+    },
+    {
+     "ref": "8510421DF2881B",
+     "hit": false,
+     "conf": "low",
+     "score": 1.9
+    },
+    {
+     "ref": "8510417DF2881B",
+     "hit": false,
+     "conf": "low",
+     "score": 1.8
+    },
+    {
+     "ref": "8510418DF2881B",
+     "hit": false,
+     "conf": "low",
+     "score": 1.8
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 37 of 226 filtered parcels — 189 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 7,
+   "id": "idealista-111453654",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9920205DF2892B",
+     "hit": true,
+     "conf": "medium",
+     "score": 181
+    },
+    {
+     "ref": "0019103DF3801G",
+     "hit": false,
+     "conf": "medium",
+     "score": 78
+    },
+    {
+     "ref": "9919306DF2891H",
+     "hit": false,
+     "conf": "low",
+     "score": 49.1
+    },
+    {
+     "ref": "0019101DF3801G",
+     "hit": false,
+     "conf": "low",
+     "score": 15.2
+    },
+    {
+     "ref": "0021126DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 7
+    },
+    {
+     "ref": "0021121DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 7
+    },
+    {
+     "ref": "0021127DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 7
+    },
+    {
+     "ref": "0021128DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 7
+    },
+    {
+     "ref": "0021130DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 7
+    },
+    {
+     "ref": "0021131DF3802A",
+     "hit": false,
+     "conf": "low",
+     "score": 7
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 133 filtered parcels — 96 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 8,
+   "id": "idealista-111678734",
+   "category": "new-build",
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "6441113DF2864A",
+     "hit": false,
+     "conf": "low",
+     "score": 9
+    },
+    {
+     "ref": "6441112DF2864A",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "6339562DF2863G",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "6441111DF2864A",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "6145950DF2864E",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "6441110DF2864A",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "6145932DF2864E",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "6441109DF2864A",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "6441108DF2864A",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "6145931DF2864E",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 38 of 67 filtered parcels — 29 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 9,
+   "id": "idealista-111826265",
+   "category": "new-build",
+   "rank": 9,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9970101DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 34
+    },
+    {
+     "ref": "9970502DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 27.6
+    },
+    {
+     "ref": "9971115DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 26.1
+    },
+    {
+     "ref": "9971113DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 9.3
+    },
+    {
+     "ref": "0070429DF3807A",
+     "hit": false,
+     "conf": "low",
+     "score": 7.7
+    },
+    {
+     "ref": "0070430DF3807A",
+     "hit": false,
+     "conf": "low",
+     "score": 5
+    },
+    {
+     "ref": "9971114DF2897B",
+     "hit": false,
+     "conf": "low",
+     "score": 2.7
+    },
+    {
+     "ref": "0070118DF3807A",
+     "hit": false,
+     "conf": "low",
+     "score": 1.7
+    },
+    {
+     "ref": "0070102DF3807A",
+     "hit": true,
+     "conf": "low",
+     "score": 1.4
+    },
+    {
+     "ref": "0070117DF3807A",
+     "hit": false,
+     "conf": "low",
+     "score": 1.4
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 37 of 300 filtered parcels — 263 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 10,
+   "id": "idealista-112027357",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0528513DF3802H",
+     "hit": true,
+     "conf": "medium",
+     "score": 101.5
+    },
+    {
+     "ref": "0427602DF3802G",
+     "hit": false,
+     "conf": "low",
+     "score": 42.8
+    },
+    {
+     "ref": "0528517DF3802H",
+     "hit": false,
+     "conf": "low",
+     "score": 32.5
+    },
+    {
+     "ref": "0528514DF3802H",
+     "hit": false,
+     "conf": "low",
+     "score": 19.8
+    },
+    {
+     "ref": "0530614DF3803B",
+     "hit": false,
+     "conf": "medium",
+     "score": 19.4
+    },
+    {
+     "ref": "0528510DF3802H",
+     "hit": false,
+     "conf": "low",
+     "score": 10
+    },
+    {
+     "ref": "0427607DF3802G",
+     "hit": false,
+     "conf": "low",
+     "score": 10
+    },
+    {
+     "ref": "0628214DF3802H",
+     "hit": false,
+     "conf": "low",
+     "score": 10
+    },
+    {
+     "ref": "0628213DF3802H",
+     "hit": false,
+     "conf": "low",
+     "score": 10
+    },
+    {
+     "ref": "0628215DF3802H",
+     "hit": false,
+     "conf": "low",
+     "score": 10
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 116 filtered parcels — 79 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 11,
+   "id": "idealista-112046883",
+   "category": "new-build",
+   "rank": 6,
+   "examined": true,
+   "anomaly": "one undivided unit of 1357 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "0832215DF3803B",
+     "hit": false,
+     "conf": "low",
+     "score": 17
+    },
+    {
+     "ref": "0631610DF3803B",
+     "hit": false,
+     "conf": "low",
+     "score": 9.3
+    },
+    {
+     "ref": "0530612DF3803B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.1
+    },
+    {
+     "ref": "0631608DF3803B",
+     "hit": false,
+     "conf": "low",
+     "score": 6.2
+    },
+    {
+     "ref": "0631607DF3803B",
+     "hit": false,
+     "conf": "low",
+     "score": 3
+    },
+    {
+     "ref": "0730621DF3803B",
+     "hit": true,
+     "conf": "low",
+     "score": 2
+    },
+    {
+     "ref": "0730623DF3803B",
+     "hit": false,
+     "conf": "low",
+     "score": 1.5
+    },
+    {
+     "ref": "0730617DF3803B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "0631611DF3803B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "0629605DF3802H",
+     "hit": false,
+     "conf": "low",
+     "score": -4
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 38 of 125 filtered parcels — 87 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 12,
+   "id": "idealista-112052260",
+   "category": "second-hand",
+   "rank": 2,
+   "examined": true,
+   "anomaly": "one undivided unit of 45095 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "3764118DF3836D",
+     "hit": false,
+     "conf": "low",
+     "score": 24
+    },
+    {
+     "ref": "3764117DF3836D",
+     "hit": true,
+     "conf": "low",
+     "score": -9
+    },
+    {
+     "ref": "3764114DF3836D",
+     "hit": false,
+     "conf": "low",
+     "score": -9.9
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 13,
+   "id": "idealista-112459348",
+   "category": "second-hand",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7416103DF2871E",
+     "hit": false,
+     "conf": "low",
+     "score": 16.4
+    },
+    {
+     "ref": "7417405DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 6
+    },
+    {
+     "ref": "7417409DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "7417406DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "7417407DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "7417408DF2871G",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "7518115DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "7518101DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "7518113DF2871H",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "7416520DF2871E",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 36 of 74 filtered parcels — 38 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 14,
+   "id": "idealista-112815832",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9439804DF2893G",
+     "hit": true,
+     "conf": "low",
+     "score": 69.3
+    },
+    {
+     "ref": "9439803DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 61.9
+    },
+    {
+     "ref": "9438207DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 55.4
+    },
+    {
+     "ref": "9437505DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 28.3
+    },
+    {
+     "ref": "9437510DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 27.7
+    },
+    {
+     "ref": "9438604DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 17.5
+    },
+    {
+     "ref": "9437507DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 11.8
+    },
+    {
+     "ref": "9439809DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 3.9
+    },
+    {
+     "ref": "9438601DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 3
+    },
+    {
+     "ref": "9538901DF2893H",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 273 filtered parcels — 235 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 15,
+   "id": "idealista-113088658",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "5522301DF2852D",
+     "hit": true,
+     "conf": "high",
+     "score": 216.3
+    },
+    {
+     "ref": "5524701DF2852D",
+     "hit": false,
+     "conf": "medium",
+     "score": 29
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 16,
+   "id": "idealista-113190447",
+   "category": "new-build",
+   "examined": true,
+   "anomaly": "one undivided unit of 348 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "4041209DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": 8.3
+    },
+    {
+     "ref": "4041213DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": 7.7
+    },
+    {
+     "ref": "4141119DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": 5.7
+    },
+    {
+     "ref": "4041211DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": 2.9
+    },
+    {
+     "ref": "4141106DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": 1.4
+    },
+    {
+     "ref": "4041219DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": 1.3
+    },
+    {
+     "ref": "4041210DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": 0.8
+    },
+    {
+     "ref": "4041217DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": -0.2
+    },
+    {
+     "ref": "4042715DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": -2.2
+    },
+    {
+     "ref": "4042714DF3844A",
+     "hit": false,
+     "conf": "low",
+     "score": -3.1
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 38 of 66 filtered parcels — 28 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 17,
+   "id": "idealista-113318141",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2313705DF3821C",
+     "hit": true,
+     "conf": "medium",
+     "score": 127
+    },
+    {
+     "ref": "2313805DF3821C",
+     "hit": false,
+     "conf": "medium",
+     "score": 77.4
+    },
+    {
+     "ref": "2313804DF3821C",
+     "hit": false,
+     "conf": "medium",
+     "score": 48.3
+    },
+    {
+     "ref": "2313802DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 44.8
+    },
+    {
+     "ref": "2313702DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 27.2
+    },
+    {
+     "ref": "2313704DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 21.8
+    },
+    {
+     "ref": "2313703DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 21.2
+    },
+    {
+     "ref": "2313803DF3821C",
+     "hit": false,
+     "conf": "medium",
+     "score": 17.6
+    },
+    {
+     "ref": "2312901DF3821A",
+     "hit": false,
+     "conf": "low",
+     "score": 3
+    },
+    {
+     "ref": "2312307DF3821C",
+     "hit": false,
+     "conf": "low",
+     "score": 3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 410 filtered parcels — 373 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 18,
+   "id": "idealista-113320751",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9836924DF2893F",
+     "hit": true,
+     "conf": "medium",
+     "score": 125.6
+    },
+    {
+     "ref": "0036821DF3803E",
+     "hit": false,
+     "conf": "medium",
+     "score": 31.7
+    },
+    {
+     "ref": "9836926DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": 22.1
+    },
+    {
+     "ref": "9936621DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": 20.3
+    },
+    {
+     "ref": "9836921DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": 18
+    },
+    {
+     "ref": "9836923DF2893F",
+     "hit": false,
+     "conf": "low",
+     "score": 7.3
+    },
+    {
+     "ref": "9837724DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": 6.9
+    },
+    {
+     "ref": "0036816DF3803E",
+     "hit": false,
+     "conf": "low",
+     "score": 3.4
+    },
+    {
+     "ref": "9836916DF2893F",
+     "hit": false,
+     "conf": "medium",
+     "score": -1.3
+    },
+    {
+     "ref": "9837716DF2893F",
+     "hit": false,
+     "conf": "low",
+     "score": -10.5
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 48 filtered parcels — 10 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 19,
+   "id": "idealista-113323264",
+   "category": "second-hand",
+   "examined": false,
+   "candidates": [
+    {
+     "ref": "0619505DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 5
+    },
+    {
+     "ref": "0619506DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": 3
+    },
+    {
+     "ref": "0619320DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    },
+    {
+     "ref": "0718704DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    },
+    {
+     "ref": "0619515DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    },
+    {
+     "ref": "0719102DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    },
+    {
+     "ref": "0619503DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    },
+    {
+     "ref": "0619511DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    },
+    {
+     "ref": "0619516DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    },
+    {
+     "ref": "0619315DF3801H",
+     "hit": false,
+     "conf": "low",
+     "score": -1
+    }
+   ],
+   "warnings": [
+    "ICAEN radius lookup failed: Could not extract a street name from \"La Rambla\"",
+    "Partial coverage: examined 38 of 152 filtered parcels — 114 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 20,
+   "id": "idealista-113323499",
+   "category": "second-hand",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1720905DF3812B",
+     "hit": true,
+     "conf": "low",
+     "score": 51.2
+    },
+    {
+     "ref": "1620912DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 37.7
+    },
+    {
+     "ref": "1721307DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 15.1
+    },
+    {
+     "ref": "1621704DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 15
+    },
+    {
+     "ref": "1720911DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 14.7
+    },
+    {
+     "ref": "1721308DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 10
+    },
+    {
+     "ref": "1720906DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.8
+    },
+    {
+     "ref": "1620910DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.6
+    },
+    {
+     "ref": "1720507DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.2
+    },
+    {
+     "ref": "1620913DF3812B",
+     "hit": false,
+     "conf": "low",
+     "score": 7
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 257 filtered parcels — 219 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 21,
+   "id": "idealista-113330859",
+   "category": "second-hand",
+   "examined": true,
+   "anomaly": "one undivided unit of 1768 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "9718803DF2891H",
+     "hit": false,
+     "conf": "medium",
+     "score": 139.7
+    },
+    {
+     "ref": "9819119DF2891H",
+     "hit": false,
+     "conf": "medium",
+     "score": 123
+    },
+    {
+     "ref": "9819116DF2891H",
+     "hit": false,
+     "conf": "medium",
+     "score": 82.2
+    },
+    {
+     "ref": "9720814DF2892B",
+     "hit": false,
+     "conf": "medium",
+     "score": 69.9
+    },
+    {
+     "ref": "9718801DF2891H",
+     "hit": false,
+     "conf": "low",
+     "score": 46.5
+    },
+    {
+     "ref": "9720808DF2892B",
+     "hit": false,
+     "conf": "low",
+     "score": 9.2
+    },
+    {
+     "ref": "9720813DF2892B",
+     "hit": false,
+     "conf": "low",
+     "score": 7.9
+    },
+    {
+     "ref": "9718824DF2891H",
+     "hit": false,
+     "conf": "low",
+     "score": 7.1
+    },
+    {
+     "ref": "9819107DF2891H",
+     "hit": false,
+     "conf": "low",
+     "score": 1.8
+    },
+    {
+     "ref": "9720811DF2892B",
+     "hit": false,
+     "conf": "low",
+     "score": 1.8
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 72 filtered parcels — 34 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 22,
+   "id": "idealista-113331432",
+   "category": "placeholder-energy",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "9815809DF2891F",
+     "hit": true,
+     "conf": "low",
+     "score": 79.2
+    },
+    {
+     "ref": "9916824DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 74.6
+    },
+    {
+     "ref": "0015828DF3801E",
+     "hit": false,
+     "conf": "low",
+     "score": 60.6
+    },
+    {
+     "ref": "9815804DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 50.1
+    },
+    {
+     "ref": "9815803DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 49.5
+    },
+    {
+     "ref": "9916823DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 43.3
+    },
+    {
+     "ref": "9815806DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 42.5
+    },
+    {
+     "ref": "9815805DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 39.6
+    },
+    {
+     "ref": "9916822DF2891F",
+     "hit": false,
+     "conf": "low",
+     "score": 35
+    },
+    {
+     "ref": "9914214DF2891D",
+     "hit": false,
+     "conf": "low",
+     "score": 27.3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 157 filtered parcels — 119 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 23,
+   "id": "idealista-113331834",
+   "category": "ground",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "8104110DF2880C",
+     "hit": false,
+     "conf": "medium",
+     "score": 49
+    },
+    {
+     "ref": "8002503DF2880C",
+     "hit": false,
+     "conf": "medium",
+     "score": 42.8
+    },
+    {
+     "ref": "8103404DF2880C",
+     "hit": true,
+     "conf": "medium",
+     "score": 41
+    },
+    {
+     "ref": "8002502DF2880C",
+     "hit": false,
+     "conf": "low",
+     "score": 32.4
+    },
+    {
+     "ref": "8103403DF2880C",
+     "hit": false,
+     "conf": "medium",
+     "score": 29.7
+    },
+    {
+     "ref": "8103402DF2880C",
+     "hit": false,
+     "conf": "low",
+     "score": 23.7
+    },
+    {
+     "ref": "8104111DF2880C",
+     "hit": false,
+     "conf": "medium",
+     "score": 23.5
+    },
+    {
+     "ref": "8103401DF2880C",
+     "hit": false,
+     "conf": "low",
+     "score": 23
+    },
+    {
+     "ref": "8104120DF2880C",
+     "hit": false,
+     "conf": "low",
+     "score": 19.8
+    },
+    {
+     "ref": "8104906DF2880C",
+     "hit": false,
+     "conf": "low",
+     "score": 17.6
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 107 filtered parcels — 70 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call aga"
+   ]
+  },
+  {
+   "k": 24,
+   "id": "idealista-113333600",
+   "category": "no-energy",
+   "examined": false,
+   "anomaly": "Cadastre use is 2_retail, not residential (conversion or works in progress?)",
+   "candidates": [
+    {
+     "ref": "0481108DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 78.7
+    },
+    {
+     "ref": "0581203DF3808B",
+     "hit": false,
+     "conf": "low",
+     "score": 69.3
+    },
+    {
+     "ref": "0581202DF3808B",
+     "hit": false,
+     "conf": "low",
+     "score": 57.6
+    },
+    {
+     "ref": "0581204DF3808B",
+     "hit": false,
+     "conf": "low",
+     "score": 54.7
+    },
+    {
+     "ref": "0581205DF3808B",
+     "hit": false,
+     "conf": "low",
+     "score": 53.8
+    },
+    {
+     "ref": "0481107DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 53.1
+    },
+    {
+     "ref": "0581206DF3808B",
+     "hit": false,
+     "conf": "low",
+     "score": 48.6
+    },
+    {
+     "ref": "0481109DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 38.2
+    },
+    {
+     "ref": "0481104DF3808A",
+     "hit": false,
+     "conf": "low",
+     "score": 25.6
+    },
+    {
+     "ref": "0581201DF3808B",
+     "hit": false,
+     "conf": "low",
+     "score": 2.2
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 25,
+   "id": "idealista-113334018",
+   "category": "no-energy",
+   "rank": 9,
+   "examined": true,
+   "anomaly": "one undivided unit of 274 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "9337319DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 77.7
+    },
+    {
+     "ref": "9237605DF2893E",
+     "hit": false,
+     "conf": "low",
+     "score": 38.6
+    },
+    {
+     "ref": "9238619DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 31.7
+    },
+    {
+     "ref": "9337313DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 20.8
+    },
+    {
+     "ref": "9337314DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 12.7
+    },
+    {
+     "ref": "9238109DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 11
+    },
+    {
+     "ref": "9337318DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 7.9
+    },
+    {
+     "ref": "9337321DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 5
+    },
+    {
+     "ref": "9337316DF2893G",
+     "hit": true,
+     "conf": "low",
+     "score": 4
+    },
+    {
+     "ref": "9238620DF2893G",
+     "hit": false,
+     "conf": "low",
+     "score": 3.3
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 211 filtered parcels — 174 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call ag"
+   ]
+  },
+  {
+   "k": 26,
+   "id": "idealista-113336325",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2795303DF3829F",
+     "hit": false,
+     "conf": "medium",
+     "score": 98.6
+    },
+    {
+     "ref": "2795301DF3829F",
+     "hit": false,
+     "conf": "medium",
+     "score": 95
+    },
+    {
+     "ref": "2795305DF3829F",
+     "hit": true,
+     "conf": "medium",
+     "score": 88.7
+    },
+    {
+     "ref": "2795306DF3829F",
+     "hit": false,
+     "conf": "medium",
+     "score": 80
+    },
+    {
+     "ref": "2795304DF3829F",
+     "hit": false,
+     "conf": "medium",
+     "score": 77.6
+    },
+    {
+     "ref": "2795302DF3829F",
+     "hit": false,
+     "conf": "low",
+     "score": 42.9
+    },
+    {
+     "ref": "2595614DF3829F",
+     "hit": false,
+     "conf": "low",
+     "score": 9.7
+    },
+    {
+     "ref": "2596605DF3829F",
+     "hit": false,
+     "conf": "low",
+     "score": 8
+    },
+    {
+     "ref": "2595612DF3829F",
+     "hit": false,
+     "conf": "low",
+     "score": 6.1
+    },
+    {
+     "ref": "2694615DF3829D",
+     "hit": false,
+     "conf": "low",
+     "score": 3.4
+    }
+   ],
+   "warnings": [
+    "Cadastre address lookup failed: Cadastre WFS-AD returned an exception",
+    "Partial coverage: examined 37 of 60 filtered parcels — 23 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 27,
+   "id": "idealista-113336355",
+   "category": "ground",
+   "rank": 1,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "3340935DF3834A",
+     "hit": true,
+     "conf": "medium",
+     "score": 42
+    },
+    {
+     "ref": "3240112DF3834A",
+     "hit": false,
+     "conf": "low",
+     "score": 19.2
+    },
+    {
+     "ref": "3340938DF3834A",
+     "hit": false,
+     "conf": "low",
+     "score": 17.3
+    },
+    {
+     "ref": "3340939DF3834A",
+     "hit": false,
+     "conf": "low",
+     "score": 16.9
+    },
+    {
+     "ref": "3239914DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 4.6
+    },
+    {
+     "ref": "3239908DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 3.1
+    },
+    {
+     "ref": "3338808DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": 0.8
+    },
+    {
+     "ref": "3340937DF3834A",
+     "hit": false,
+     "conf": "low",
+     "score": -1.6
+    },
+    {
+     "ref": "3338607DF3833G",
+     "hit": false,
+     "conf": "low",
+     "score": -1.9
+    },
+    {
+     "ref": "3241701DF3834A",
+     "hit": false,
+     "conf": "low",
+     "score": -2
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 38 of 67 filtered parcels — 29 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai"
+   ]
+  },
+  {
+   "k": 28,
+   "id": "idealista-113336476",
+   "category": "second-hand",
+   "examined": true,
+   "anomaly": "one undivided unit of 3560 m² (no horizontal division) — floor and flat size cannot be checked",
+   "candidates": [
+    {
+     "ref": "1149633DF3814G",
+     "hit": false,
+     "conf": "medium",
+     "score": 94
+    },
+    {
+     "ref": "1250917DF3815A",
+     "hit": false,
+     "conf": "low",
+     "score": 75.1
+    },
+    {
+     "ref": "1149635DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 59.5
+    },
+    {
+     "ref": "1350132DF3815A",
+     "hit": false,
+     "conf": "low",
+     "score": 44.3
+    },
+    {
+     "ref": "1149634DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 41.8
+    },
+    {
+     "ref": "1149631DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 40.6
+    },
+    {
+     "ref": "1149638DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 33
+    },
+    {
+     "ref": "1349928DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 23.5
+    },
+    {
+     "ref": "1250902DF3815A",
+     "hit": false,
+     "conf": "medium",
+     "score": 23.1
+    },
+    {
+     "ref": "1349929DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 15.6
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 38 filtered parcels — 1 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 29,
+   "id": "idealista-113338909",
+   "category": "second-hand",
+   "rank": 3,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "2059941DF3825G",
+     "hit": false,
+     "conf": "low",
+     "score": 30.8
+    },
+    {
+     "ref": "2360906DF3826A",
+     "hit": false,
+     "conf": "medium",
+     "score": 27.9
+    },
+    {
+     "ref": "2259702DF3825G",
+     "hit": true,
+     "conf": "low",
+     "score": 19.9
+    },
+    {
+     "ref": "2360901DF3826A",
+     "hit": false,
+     "conf": "medium",
+     "score": 12.7
+    },
+    {
+     "ref": "2160607DF3826A",
+     "hit": false,
+     "conf": "low",
+     "score": 7.8
+    },
+    {
+     "ref": "2360908DF3826A",
+     "hit": false,
+     "conf": "low",
+     "score": 3.2
+    },
+    {
+     "ref": "2160601DF3826A",
+     "hit": false,
+     "conf": "low",
+     "score": 3.1
+    },
+    {
+     "ref": "2261729DF3826A",
+     "hit": false,
+     "conf": "low",
+     "score": -1.1
+    },
+    {
+     "ref": "2158201DF3825G",
+     "hit": false,
+     "conf": "medium",
+     "score": -10.3
+    },
+    {
+     "ref": "2259703DF3825G",
+     "hit": false,
+     "conf": "low",
+     "score": -13
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 42 filtered parcels — 5 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 30,
+   "id": "idealista-113339181",
+   "category": "second-hand",
+   "rank": 4,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "7507606DF2870F",
+     "hit": false,
+     "conf": "medium",
+     "score": 75.9
+    },
+    {
+     "ref": "7507607DF2870F",
+     "hit": false,
+     "conf": "medium",
+     "score": 47.6
+    },
+    {
+     "ref": "7506309DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": 47.2
+    },
+    {
+     "ref": "7405308DF2870E",
+     "hit": true,
+     "conf": "low",
+     "score": 30.1
+    },
+    {
+     "ref": "7506310DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": 30
+    },
+    {
+     "ref": "7405310DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": 17
+    },
+    {
+     "ref": "7405312DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": 8.1
+    },
+    {
+     "ref": "7405311DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "7305610DF2870E",
+     "hit": false,
+     "conf": "low",
+     "score": -0.8
+    },
+    {
+     "ref": "7506311DF2870F",
+     "hit": false,
+     "conf": "low",
+     "score": -6.8
+    }
+   ],
+   "warnings": []
+  },
+  {
+   "k": 31,
+   "id": "idealista-113340796",
+   "category": "new-build",
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "0909303DF3800H",
+     "hit": false,
+     "conf": "medium",
+     "score": 113.9
+    },
+    {
+     "ref": "0810115DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 80.9
+    },
+    {
+     "ref": "0909304DF3800H",
+     "hit": false,
+     "conf": "low",
+     "score": 76.7
+    },
+    {
+     "ref": "0909305DF3800H",
+     "hit": false,
+     "conf": "low",
+     "score": 46.5
+    },
+    {
+     "ref": "0909302DF3800H",
+     "hit": false,
+     "conf": "low",
+     "score": 10.8
+    },
+    {
+     "ref": "0709610DF3800H",
+     "hit": false,
+     "conf": "low",
+     "score": 8.7
+    },
+    {
+     "ref": "0810112DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 6.8
+    },
+    {
+     "ref": "0909306DF3800H",
+     "hit": false,
+     "conf": "low",
+     "score": 3.3
+    },
+    {
+     "ref": "0709608DF3800H",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    },
+    {
+     "ref": "0810109DF3801B",
+     "hit": false,
+     "conf": "low",
+     "score": 0
+    }
+   ],
+   "warnings": [
+    "Subrequest budget (45) reached: empty-plot lookup skipped.",
+    "Partial coverage: examined 37 of 95 filtered parcels — 58 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call agai",
+    "Subrequest budget (45) reached: elevation / view check incomplete."
+   ]
+  },
+  {
+   "k": 32,
+   "id": "idealista-113341006",
+   "category": "second-hand",
+   "rank": 2,
+   "examined": true,
+   "candidates": [
+    {
+     "ref": "1448810DF3814G",
+     "hit": false,
+     "conf": "medium",
+     "score": 86.8
+    },
+    {
+     "ref": "1448813DF3814G",
+     "hit": true,
+     "conf": "low",
+     "score": 77.2
+    },
+    {
+     "ref": "1547826DF3814F",
+     "hit": false,
+     "conf": "medium",
+     "score": 70.2
+    },
+    {
+     "ref": "1448807DF3814G",
+     "hit": false,
+     "conf": "medium",
+     "score": 66.7
+    },
+    {
+     "ref": "1448817DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 52.1
+    },
+    {
+     "ref": "1446911DF3814E",
+     "hit": false,
+     "conf": "low",
+     "score": 44.6
+    },
+    {
+     "ref": "1446910DF3814E",
+     "hit": false,
+     "conf": "low",
+     "score": 35.8
+    },
+    {
+     "ref": "1547822DF3814F",
+     "hit": false,
+     "conf": "low",
+     "score": 25.8
+    },
+    {
+     "ref": "1446907DF3814E",
+     "hit": false,
+     "conf": "low",
+     "score": 24.7
+    },
+    {
+     "ref": "1349728DF3814G",
+     "hit": false,
+     "conf": "low",
+     "score": 23.1
+    }
+   ],
+   "warnings": [
+    "Partial coverage: examined 37 of 44 filtered parcels — 7 further parcels in range were not examined individually (subrequest budget or failed lookups); the right building may be among them. Call again"
+   ]
+  }
+ ]
+}

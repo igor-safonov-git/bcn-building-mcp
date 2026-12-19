@@ -19,7 +19,7 @@ import {
 import { ev, LR_TABLE } from "./bayes.js";
 import { getPreIndex } from "./preindex.js";
 import { cadastreAddressesOf, mergeAddresses } from "./addresses.js";
-import { bboxAround, tileBBox, distanceM, distToBBox } from "./geo.js";
+import { bboxAround, tileBBox, distanceM, distToBBox, type BBox } from "./geo.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, yearPoints, floorCode, usableArea, builtArea,
   numberAllowed, streetTokens, deaccent, buildWhere, houseNumber, DEFAULT_RADIUS_M, MAX_RADIUS_M,
@@ -38,6 +38,8 @@ export const MAX_PARCEL_DETAIL = 38;
 export const DETAIL_TOP = 5;
 export const UNITS_PER_FALLBACK = 6;
 const RESERVE = 2; // requests kept free after the planned work
+/** Requests set aside for the empty-plot lookup of a new-build listing (one request and its retries). */
+export const PLOT_HOLD = RESERVE + 1;
 /** Unit-list slots kept for the closest parcels: at most NEAR_PIN_SLOTS, and at most NEAR_PIN_SHARE of them all. */
 export const NEAR_PIN_M = 65;
 export const NEAR_PIN_SLOTS = 14;
@@ -59,6 +61,15 @@ export const structureBonus = (yearDiff: number) => (yearDiff === 0 ? EXACT_STRU
 /** A lone residential unit this many times the listing's area (or ≥ UNDIVIDED_MIN_M2 when no area is given) = an undivided building. */
 export const UNDIVIDED_RATIO = 3;
 export const UNDIVIDED_MIN_M2 = 400;
+/** What an undivided building gets in place of the floor / flat-size checks it cannot take: about what a fitting building earns there. */
+export const UNDIVIDED_POINTS = 15;
+/** A new-build listing on a plot the Cadastre still files as land: what the plot scores before its distance to the pin counts. */
+export const VACANT_PLOT_POINTS = 5;
+/**
+ * Taken off a candidate whose unit list was never read. The parcels most likely to be the building are read first, so an unread
+ * one is rarely it, and it has had no chance to lose points for a missing floor or a wrong flat size.
+ */
+export const UNEXAMINED_POINTS = 10;
 /** Most anomalies returned. */
 export const MAX_ANOMALIES = 12;
 /** Plots smaller than this are slivers / courtyards, not building sites. */
@@ -103,6 +114,40 @@ export const PIN_FAR_M = 185;
 export const PIN_COARSE_FREE_M = 115;
 export const PIN_COARSE_FAR_M = 195;
 export const PIN_FAR_POINTS = 25;
+
+/** Exact pin: added to the building at the pin, fading with distance (such pins are mostly within 15 m of the footprint centre). */
+export const EXACT_PIN_POINTS = 200;
+export const EXACT_PIN_SIGMA_M = 12;
+/** Share of the footprint-centre distance added to the distance to the footprint itself (orders buildings whose boxes overlap). */
+export const EXACT_PIN_CENTRE_SHARE = 0.15;
+/**
+ * How far an exact pin is from a building: the distance to its footprint box (0 inside) plus a little of the distance to its
+ * centre. A big building's centre can be 40 m from a pin that stands at its door. Pure.
+ */
+export function exactPinDistance(lat: number, lon: number, p: { envelope?: BBox; distanceM?: number }): number | undefined {
+  if (p.distanceM === undefined) return undefined;
+  return p.envelope ? Math.round(distToBBox(lat, lon, p.envelope) + EXACT_PIN_CENTRE_SHARE * p.distanceM) : p.distanceM;
+}
+/** Exact pin: every parcel this close is read first and none is pre-filtered away (the building is almost always among them). */
+export const EXACT_PIN_NEAR_M = 45;
+export const exactPinPoints = (m: number) => Math.round(EXACT_PIN_POINTS * Math.exp(-(m * m) / (2 * EXACT_PIN_SIGMA_M ** 2)) * 10) / 10;
+
+/**
+ * Jittered pin (Habitaclia moves it 20–100 m, median 49 m): the building is hardly ever at the pin itself and seldom far out.
+ * Taken off: up to JITTER_NEAR_POINTS inside JITTER_NEAR_M, nothing from there to JITTER_FREE_M, then up to JITTER_FAR_POINTS
+ * at JITTER_FAR_M and beyond.
+ */
+export const JITTER_NEAR_M = 20;
+export const JITTER_NEAR_POINTS = 20;
+export const JITTER_FREE_M = 40;
+export const JITTER_FAR_M = 140;
+export const JITTER_FAR_POINTS = 40;
+const smoothstep = (x: number, from: number, to: number) => { const t = Math.min(1, Math.max(0, (x - from) / (to - from))); return t * t * (3 - 2 * t); };
+export function jitteredPinPoints(distanceM: number | undefined): number {
+  if (distanceM === undefined) return 0;
+  const pts = JITTER_FAR_POINTS * smoothstep(distanceM, JITTER_FREE_M, JITTER_FAR_M) + JITTER_NEAR_POINTS * (1 - smoothstep(distanceM, JITTER_NEAR_M * 0.5, JITTER_NEAR_M * 1.4));
+  return pts ? -Math.round(pts * 10) / 10 : 0;
+}
 
 /** Added when a building's entrance on the listed street is at the pin, fading with distance. */
 export const FRONTAGE_POINTS = 8;
@@ -166,6 +211,13 @@ export function frontageDistances(points: AddressPoint[], street: string, lat: n
   return out;
 }
 
+/**
+ * A pin the portal places at the address stands at the door. Neighbouring footprints are all within a few metres of it; the
+ * entrance on the listed street tells them apart.
+ */
+export const EXACT_ENTRANCE_POINTS = 150;
+export const EXACT_ENTRANCE_SIGMA_M = 8;
+export const exactEntrancePoints = (m: number) => Math.round(EXACT_ENTRANCE_POINTS * Math.exp(-(m * m) / (2 * EXACT_ENTRANCE_SIGMA_M ** 2)) * 10) / 10;
 export const frontagePoints = (m: number) => Math.round(FRONTAGE_POINTS * Math.exp(-(m * m) / (2 * FRONTAGE_SIGMA_M ** 2)) * 10) / 10;
 
 export interface ParcelAnalysis {
@@ -211,7 +263,7 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
     const m2 = Math.max(...flatAreas);
     return {
       year: mode ?? featureYear, residentialFlats: flats.length, excludedUnits: units.length - flats.length, usesRead, floors, topFloor,
-      claimedFloor: claimed, floorExists: "unknown", claimedFlatsM2: [], m2OnFloor: "unknown", points: 0, undivided: true, undividedM2: m2,
+      claimedFloor: claimed, floorExists: "unknown", claimedFlatsM2: [], m2OnFloor: "unknown", points: UNDIVIDED_POINTS, undivided: true, undividedM2: m2,
       reasons: [`Cadastre: ${flats.length === 1 ? "one undivided unit" : "two undivided units"} of ${flatAreas.join(" / ")} m² (no horizontal division) — floor and flat size cannot be checked`],
     };
   }
@@ -230,16 +282,26 @@ export function analyseParcel(units: CadastreUnit[], f: ListingFacts, featureYea
     if (fit) return { sig: "fits" as const, n: fit };
     return r.some((x) => x >= cl && x <= ch) ? { sig: "close" as const, n: 0 } : { sig: "miss" as const, n: 0 };
   };
+  // Listings often count the real storey, where the Cadastre starts at 1 above the entresuelo / principal (or above a ground-floor
+  // home): "planta 5" of a building filed as EN, PR, 1–4 is its top floor. A floor above the Cadastre's highest number is
+  // therefore looked for up to that many levels lower, and only a floor beyond that is missing.
+  const lowLevels = ["0", "EN", "PR"].filter((c) => floors.includes(c)).length;
+  const maxNumbered = numeric.length ? Math.max(...numeric) : undefined;
+  const cadastreFloor = (code: string | undefined): string | undefined => {
+    if (!code || floors.includes(code) || !/^\d+$/.test(code) || maxNumbered === undefined || Number(code) <= maxNumbered) return code;
+    for (let j = 1; j <= lowLevels; j++) if (floors.includes(String(Number(code) - j))) return String(Number(code) - j);
+    return code;
+  };
   const existsOf = (code: string | undefined): ParcelAnalysis["floorExists"] => {
     if (!code || !floors.length) return "unknown";
     if (floors.includes(code)) return "yes";
-    return /^\d+$/.test(code) && topFloor !== undefined && Number(code) > topFloor ? "no" : "unknown";
+    return /^\d+$/.test(code) && topFloor !== undefined && Number(code) > topFloor + lowLevels ? "no" : "unknown";
   };
   // The floor parameter and the description may disagree: both are possible, the one the building supports better counts.
   const order_ = { fits: 4, close: 3, unknown: 2, miss: 1 };
   const exists_ = { yes: 3, unknown: 2, no: 1 };
   const options = [{ code: claimed, label: f.floor }, ...(f.altFloor ? [{ code: floorCode(f.altFloor), label: f.altFloor }] : [])]
-    .map((o) => ({ ...o, exists: existsOf(o.code), m2: sizes(o.code), fit: fitOf(sizes(o.code)) }))
+    .map((o) => ({ ...o, exists: existsOf(o.code), m2: sizes(cadastreFloor(o.code)), fit: fitOf(sizes(cadastreFloor(o.code))) }))
     .sort((a, b) => exists_[b.exists] - exists_[a.exists] || order_[b.fit.sig] - order_[a.fit.sig]);
   const best = options[0];
   const floorExists = best.exists;
@@ -436,20 +498,21 @@ function filterParcels(ctx: RadiusCtx): { parcelsInRadius: number; roughDropped:
       cands.delete(p.parcelRef);
       continue;
     }
+    const atPin = f.pinKind === "exact" && exactPinDistance(lat, lon, p)! <= EXACT_PIN_NEAR_M;
     if (p.use && !p.use.startsWith("1_")) {
       // flats only: industrial / office / retail / public-service parcels are not scored — but a conversion or a building under
       // rehabilitation is filed exactly like this, so they are listed as anomalies instead of vanishing. For a new-build /
       // rehab listing they are candidates as well (and stay listed, in case they rank below the cut).
-      if (bypass || !cands.has(p.parcelRef)) flag(p, "non_residential", `Cadastre use is ${p.use.replace(/^\d+_/, "")}, not residential (conversion or works in progress?)`);
-      if (!bypass) continue;
+      if (bypass || atPin || !cands.has(p.parcelRef)) flag(p, "non_residential", `Cadastre use is ${p.use.replace(/^\d+_/, "")}, not residential (conversion or works in progress?)`);
+      if (!bypass && !atPin) continue;
     }
     parcelsInRadius++;
     if (dead.has(p.parcelRef)) continue;
     const have = cands.get(p.parcelRef);
     const rp = roughParcel(f, p);
     if (have) { have.feat = p; have.rough += Math.max(0, rp.pts); continue; }
-    if (rp.drop) { roughDropped++; flag(p, "prefilter", `left out before any check: ${rp.drop}`); continue; }
-    cands.set(p.parcelRef, { key: p.parcelRef, parcelRef: p.parcelRef, feat: p, rough: rp.pts });
+    if (rp.drop && !atPin) { roughDropped++; flag(p, "prefilter", `left out before any check: ${rp.drop}`); continue; }
+    cands.set(p.parcelRef, { key: p.parcelRef, parcelRef: p.parcelRef, feat: p, rough: Math.max(0, rp.pts) });
   }
   return { parcelsInRadius, roughDropped, outsideRadius };
 }
@@ -503,7 +566,14 @@ export function pickFresh(
     const first = [...ahead, ...near];
     return [...first, ...queue(pool.filter((c) => !first.includes(c)), n - first.length)];
   };
-  return [...onStreet, ...rest(fresh.filter((c) => !onStreet.includes(c)), K - onStreet.length)];
+  // A pin the portal places at the address: the parcels at the pin come before everything else, nearest first.
+  const door = (c: Cand) => (f.lat === undefined || f.lon === undefined ? undefined : exactPinDistance(f.lat, f.lon, c.feat ?? { distanceM: dist(c) })) ?? Infinity;
+  const atPin = f.pinKind === "exact" && !snappedPin
+    ? fresh.filter((c) => door(c) <= EXACT_PIN_NEAR_M).sort((a, b) => door(a) - door(b) || a.key.localeCompare(b.key)).slice(0, K)
+    : [];
+  const street = onStreet.filter((c) => !atPin.includes(c)).slice(0, K - atPin.length);
+  const first = [...atPin, ...street];
+  return [...first, ...rest(fresh.filter((c) => !first.includes(c)), K - first.length)];
 }
 
 /** Stage 3: read the unit list of every shortlisted parcel (cached ones are free), with one late retry of the failures. */
@@ -619,15 +689,25 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
       year: cadYear, dwellings: c.feat?.dwellings, areaM2: an.undividedM2, use: c.feat?.use, facadePhoto: facadePhotoUrl(c.parcelRef), cadastreLink: sedeUrl(c.parcelRef),
     });
   const conf = confidenceFor(certSignals, parcelSig, f);
+  if (!units.length) score -= UNEXAMINED_POINTS;
   const d = c.feat?.distanceM ?? c.b?.distanceM;
-  const far = pinPenalty(d, ctx.snappedPin, ctx.pinTier);
+  const jittered = f.pinKind === "jittered" && !ctx.snappedPin;
+  const far = jittered ? jitteredPinPoints(d) : pinPenalty(d, ctx.snappedPin, ctx.pinTier);
   if (far) {
     score += far;
-    reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
+    if (far <= -1) reasons.push(jittered && d! < JITTER_FREE_M ? `${d} m from a map pin the portal moves away from the address` : `${d} m from the map pin — portal pins are rarely that far off`);
+  }
+  const atDoor = f.pinKind === "exact" ? exactPinDistance(ctx.lat, ctx.lon, c.feat ?? { distanceM: d }) : undefined;
+  if (atDoor !== undefined) {
+    const pts = exactPinPoints(atDoor);
+    score += pts;
+    if (pts >= 1) reasons.push(`the portal places its map pin at the address, ${atDoor < 3 ? "on" : `${atDoor} m from`} this building`);
   }
   const entrance = c.parcelRef ? ctx.frontage?.get(c.parcelRef) : undefined;
   if (entrance !== undefined) {
-    const pts = frontagePoints(entrance);
+    // A new development's pin marks the site, not a door.
+    const atDoor = f.pinKind === "exact" && !ctx.snappedPin && !f.newBuild;
+    const pts = atDoor ? Math.max(frontagePoints(entrance), exactEntrancePoints(entrance)) : frontagePoints(entrance);
     score += pts;
     if (pts >= 1) reasons.push(`its entrance on the listed street is ${entrance} m from the map pin`);
   }
@@ -681,7 +761,7 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
 }
 
 /** New-build listing: plots with no building at all (the Cadastre still files them as land) are the likeliest site. */
-async function addVacantPlots(ctx: RadiusCtx): Promise<void> {
+async function addVacantPlots(ctx: RadiusCtx, out: CandidateBuilding[]): Promise<void> {
   const { f, lat, lon, radius, budget, warnings, budgetHit, feats, excludeSet, anomalies } = ctx;
   if (!f.newBuild) return;
   if (budget.remaining > RESERVE) {
@@ -694,6 +774,21 @@ async function addVacantPlots(ctx: RadiusCtx): Promise<void> {
           parcelRef: p.parcelRef, kind: "no_building", why: `plot${p.areaM2 ? ` of ${p.areaM2} m²` : ""} with no building in the Cadastre (land / under construction)`,
           distanceM: d, areaM2: p.areaM2, facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef),
         });
+        // The plot is also ranked: a development for sale on plan stands on exactly such a plot. No unit list can support or
+        // contradict it, so it scores a fixed amount, the pin distance, and nothing else.
+        const reasons = [`new-build listing: plot${p.areaM2 ? ` of ${p.areaM2} m²` : ""} with no building in the Cadastre yet`];
+        let score = VACANT_PLOT_POINTS + pinPenalty(d, ctx.snappedPin, ctx.pinTier);
+        if (f.pinKind === "exact") {
+          const pts = exactPinPoints(d);
+          score += pts;
+          if (pts >= 1) reasons.push(`the portal places its map pin at the address, ${d} m from the centre of this plot`);
+        }
+        score = roundScore(score);
+        out.push({
+          number: "?", parcelRef: p.parcelRef, bestScore: score, score, confidence: "low", confidenceWhy: "an empty plot: nothing but its position can be checked",
+          reasons, signals: {}, lat: +p.lat.toFixed(6), lon: +p.lon.toFixed(6), distanceM: d, source: "cadastre",
+          facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef), matches: [],
+        } as CandidateBuilding);
       }
     } catch (e) {
       if (e instanceof BudgetExceededError) budgetHit("empty-plot lookup skipped.");
@@ -796,6 +891,8 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     await loadParcels();
   }
   pin = { ...pin, effectiveRadiusM: radius };
+  // A pin the portal places at the address often stands in the street before the door: that is not a snapped pin.
+  if (f.pinKind === "exact") pin = { ...pin, snappedLikely: false };
   if (pin.snappedLikely) warnings.push(`The map pin looks ${pin.quality.replace("_", " ")} (${pin.reasons.join("; ")}).${mayWiden ? ` Searched ${radius} m.` : " Consider radius_m=300."}`);
 
   // Energy figures no certificate in town has would only penalise every certificate here: drop them before scoring.
@@ -913,6 +1010,9 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // with a write-back store, a few requests (held, so no retry can spend them) to save what is read now for later searches.
   const flushReserve = store?.flushUnitLists && budget.remaining > RESERVE + 6 ? Math.min(4, Math.max(2, Math.floor((budget.remaining - RESERVE) / 8))) : 0;
   budget.hold(flushReserve);
+  // A new-build listing's site is often an empty plot: its lookup comes last, so its requests are set aside now.
+  const plotHold = f.newBuild ? Math.min(PLOT_HOLD, Math.max(0, budget.remaining - RESERVE - 6)) : 0;
+  budget.hold(plotHold);
   const K = Math.max(0, Math.min(MAX_PARCEL_DETAIL, MAX_EXAMINED - (known.length - earlier.length), budget.remaining - RESERVE));
   // An entrance on the listed street outweighs the description's places.
   const onStreet = outsideAnchors.filter((c) => ctx.frontage?.has(c.parcelRef!));
@@ -958,8 +1058,9 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   }
   applyRarity(out, computeRarity(certs, { ...f, radiusM: radius }, rarityScope({ ...f, radiusM: radius }, "radius")));
   capSharedExactPair(out, certs, f);
+  budget.unhold(plotHold);
+  await addVacantPlots(ctx, out);
   out.sort((a, b) => b.bestScore - a.bestScore || (a.energyDeviation ?? 0) - (b.energyDeviation ?? 0) || cmpDist(a.distanceM, b.distanceM) || (a.parcelRef ?? a.number).localeCompare(b.parcelRef ?? b.number));
-  await addVacantPlots(ctx);
   const anomalyList = sortAnomalies([...anomalies.values()], !!f.newBuild);
   const bestConf = out[0]?.confidence;
   if (anomalyList.length && (f.newBuild || bestConf !== "high"))

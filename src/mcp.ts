@@ -6,7 +6,8 @@ import { z } from "zod";
 import { screen } from "./screen.js";
 import { certsByParcel, certsNear } from "./icaen.js";
 import { geocode } from "./geocode.js";
-import { findListing, type ListingFacts, type CandidateBuilding } from "./findListing.js";
+import { findListing, type ListingFacts, type CandidateBuilding, type PinKind } from "./findListing.js";
+import { pinKindFor } from "./portalMetadata.js";
 import { facadePhotos, photoContent, MAX_FACADE_PHOTOS } from "./facadePhoto.js";
 import { sweepListing, passesAffordable, DEFAULT_MAX_PASSES, MAX_PASSES, type PassRunner, type PassResult } from "./identify.js";
 import { explicitPoi } from "./poi.js";
@@ -104,12 +105,23 @@ const findShape = {
   new_build: z.boolean().optional().describe("New-build or fully rehabilitated building (obra nueva / rehabilitación integral; also read from description). The Cadastre usually still shows the old state of such a site, so the year pre-filter is switched off and empty plots, other-use parcels and undivided buildings inside the circle are returned under `anomalies`"),
   operation: z.enum(["sale", "rent"]).optional().describe("What the listing offers. A certificate issued for the same purpose is weak support"),
   listed_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Date the listing was published (yyyy-mm-dd). A certificate registered within the year before it is weak support. Default: today"),
+  pin_kind: z.enum(["exact", "jittered"]).optional().describe("How the portal placed the map pin, when you know it. 'exact' = at the address itself (Idealista when it shows the address; Habitaclia new developments, whose pins have 6-7 decimals): the building at the pin then ranks first. 'jittered' = moved by a random 20-100 m (Habitaclia second-hand listings, whose pins have 11+ decimals). Leave it out when unsure. Without it, it is read from portal_metadata (portal + showAddress) where that is safe. Always pass lat/lon unrounded"),
   widen_snapped_pin: z.boolean().optional().describe("Widen the default radius when the pin looks snapped / rounded (default true; an explicit radius_m is never changed)"),
 };
 const findObject = z.object(findShape);
 type FindArgs = z.infer<typeof findObject>;
 
 /** Tool arguments -> ListingFacts. Pure. */
+/**
+ * The pin kind the page data implies, for a caller that did not state one. A short Habitaclia coordinate is not taken as exact
+ * here: the caller may have rounded a moved pin, and a wrong "exact" outweighs every other clue. Pure.
+ */
+export function pinKindFromMetadata(m: { portal?: string; showAddress?: boolean } | undefined, lat?: number, lon?: number): PinKind | undefined {
+  if (!m?.portal || lat === undefined || lon === undefined) return undefined;
+  const kind = pinKindFor(m.portal, lat, lon, m.showAddress);
+  return kind === "exact" && /habitaclia/i.test(m.portal) ? undefined : kind;
+}
+
 export function toFacts(a: FindArgs): ListingFacts {
   return {
       certNumber: a.cert_number?.trim() || undefined,
@@ -149,6 +161,7 @@ export function toFacts(a: FindArgs): ListingFacts {
       orientation: a.orientation,
       communityFeeEur: a.community_fee_eur,
       portalMetadata: a.portal_metadata,
+      pinKind: a.pin_kind ?? pinKindFromMetadata(a.portal_metadata, a.lat, a.lon),
       widenSnappedPin: a.widen_snapped_pin ?? true,
       neighbourhood: a.neighbourhood,
       newBuild: a.new_build,
