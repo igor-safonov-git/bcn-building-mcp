@@ -1,0 +1,43 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { pinKindFor } from "../portalMetadata.js";
+import { exactPinDistance, exactPinPoints, pickFresh, EXACT_PIN_POINTS, EXACT_PIN_NEAR_M } from "../listingRadius.js";
+
+test("Habitaclia: a long coordinate is a moved pin, a short one sits at the address", () => {
+  assert.equal(pinKindFor("habitaclia", 41.4257401896294, 2.179290426742341), "jittered");
+  assert.equal(pinKindFor("Habitaclia", 41.4041824, 2.1176852), "exact");
+});
+
+test("Idealista: the pin is at the address only when the address is shown; other portals are unknown", () => {
+  assert.equal(pinKindFor("idealista", 41.4041824, 2.1176852, true), "exact");
+  assert.equal(pinKindFor("idealista", 41.4041824, 2.1176852), undefined);
+  assert.equal(pinKindFor("pisos.com", 41.4041824, 2.1176852, true), undefined);
+  assert.equal(pinKindFor(undefined, 41.4, 2.1), undefined);
+});
+
+const box = { south: 41.4, north: 41.4006, west: 2.17, east: 2.1706 };
+
+test("an exact pin inside a big footprint is at that building although its centre is far", () => {
+  const inside = exactPinDistance(41.40005, 2.17005, { envelope: box, distanceM: 40 })!;
+  assert.ok(inside <= 6);
+  assert.ok(exactPinPoints(inside) > 0.8 * EXACT_PIN_POINTS);
+  assert.equal(exactPinDistance(41.40005, 2.17005, { distanceM: 40 }), 40);
+  assert.equal(exactPinDistance(41.40005, 2.17005, {}), undefined);
+});
+
+test("a building across the street from an exact pin gets almost nothing", () => {
+  const across = exactPinDistance(41.4003, 2.1711, { envelope: box, distanceM: 70 })!;
+  assert.ok(across > 40);
+  assert.ok(exactPinPoints(across) < 1);
+});
+
+test("with an exact pin the parcels at the pin are read first, whatever their year", () => {
+  const cand = (key: string, distanceM: number, year: number) => ({ key, parcelRef: key, rough: 0, feat: { parcelRef: key, distanceM, year } });
+  const fresh = [cand("FAR-RIGHT-YEAR", 120, 1970), cand("AT-PIN-OTHER-YEAR", 5, 1900), cand("NEAR-RIGHT-YEAR", EXACT_PIN_NEAR_M + 20, 1970)];
+  const order = (a: { key: string }, b: { key: string }) => a.key.localeCompare(b.key);
+  const facts = { lat: 41.4, lon: 2.17, yearBuilt: 1970 };
+  const picked = pickFresh(fresh as never, 2, { ...facts, pinKind: "exact" }, order as never);
+  assert.equal(picked[0].key, "AT-PIN-OTHER-YEAR");
+  const plain = pickFresh(fresh as never, 2, facts, order as never);
+  assert.ok(!plain.some((c) => c.key === "AT-PIN-OTHER-YEAR"));
+});

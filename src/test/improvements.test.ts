@@ -3,7 +3,7 @@ import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { install, restoreFetch, icaenRow, feature, gml, dnprc, flatsTo, plot, world } from "./fixtures.js";
 import { findListing, scoreCert, recencyPoints, clock, rank, ListingFacts, CandidateBuilding } from "../findListing.js";
-import { analyseParcel, roughParcel, structureBonus, sortAnomalies, EXACT_STRUCTURE_BONUS, Anomaly } from "../listingRadius.js";
+import { analyseParcel, roughParcel, structureBonus, sortAnomalies, EXACT_STRUCTURE_BONUS, Anomaly, UNDIVIDED_POINTS } from "../listingRadius.js";
 import { Budget } from "../http.js";
 import { queryRef, parseParcelsGml, CadastreUnit } from "../cadastre.js";
 import { isWholeBuildingCert, latestPerUnit, daysBeforeListing, mapRow } from "../icaen.js";
@@ -41,10 +41,10 @@ test("1: the structure bonus is graded by year distance instead of exact-year on
 
 // ---------- 2. undivided buildings ----------
 const big: CadastreUnit[] = [{ ref: "X", floor: "00", use: "Residencial", areaM2: 1357, yearBuilt: 1970 }, { ref: "Y", floor: "00", use: "Comercial", areaM2: 200 }];
-test("2: one huge residential unit is an undivided building: nothing is held against it", () => {
+test("2: one huge residential unit is an undivided building: it gets the neutral credit, nothing is held against it", () => {
   const an = analyseParcel(big, { areaM2: 51, floor: "ático", yearBuilt: 1975 });
   assert.equal(an.undivided, true);
-  assert.equal(an.points, 0);
+  assert.equal(an.points, UNDIVIDED_POINTS);
   assert.equal(an.floorExists, "unknown");
   assert.match(an.reasons[0], /one undivided unit of 1357 m²/);
   // a normal building is untouched

@@ -19,7 +19,7 @@ import {
 import { ev, LR_TABLE } from "./bayes.js";
 import { getPreIndex } from "./preindex.js";
 import { cadastreAddressesOf, mergeAddresses } from "./addresses.js";
-import { bboxAround, tileBBox, distanceM, distToBBox } from "./geo.js";
+import { bboxAround, tileBBox, distanceM, distToBBox, type BBox } from "./geo.js";
 import {
   ListingFacts, CandidateBuilding, CandidateCert, Signals, rank, scoreCert, confidenceFor, yearPoints, floorCode, usableArea, builtArea,
   numberAllowed, streetTokens, deaccent, buildWhere, houseNumber, DEFAULT_RADIUS_M, MAX_RADIUS_M,
@@ -107,8 +107,20 @@ export const PIN_COARSE_FAR_M = 195;
 export const PIN_FAR_POINTS = 25;
 
 /** Exact pin: added to the building at the pin, fading with distance (such pins are mostly within 15 m of the footprint centre). */
-export const EXACT_PIN_POINTS = 120;
-export const EXACT_PIN_SIGMA_M = 15;
+export const EXACT_PIN_POINTS = 200;
+export const EXACT_PIN_SIGMA_M = 12;
+/** Share of the footprint-centre distance added to the distance to the footprint itself (orders buildings whose boxes overlap). */
+export const EXACT_PIN_CENTRE_SHARE = 0.15;
+/**
+ * How far an exact pin is from a building: the distance to its footprint box (0 inside) plus a little of the distance to its
+ * centre. A big building's centre can be 40 m from a pin that stands at its door. Pure.
+ */
+export function exactPinDistance(lat: number, lon: number, p: { envelope?: BBox; distanceM?: number }): number | undefined {
+  if (p.distanceM === undefined) return undefined;
+  return p.envelope ? Math.round(distToBBox(lat, lon, p.envelope) + EXACT_PIN_CENTRE_SHARE * p.distanceM) : p.distanceM;
+}
+/** Exact pin: every parcel this close is read first and none is pre-filtered away (the building is almost always among them). */
+export const EXACT_PIN_NEAR_M = 45;
 export const exactPinPoints = (m: number) => Math.round(EXACT_PIN_POINTS * Math.exp(-(m * m) / (2 * EXACT_PIN_SIGMA_M ** 2)) * 10) / 10;
 
 /** Added when a building's entrance on the listed street is at the pin, fading with distance. */
@@ -443,20 +455,21 @@ function filterParcels(ctx: RadiusCtx): { parcelsInRadius: number; roughDropped:
       cands.delete(p.parcelRef);
       continue;
     }
+    const atPin = f.pinKind === "exact" && exactPinDistance(lat, lon, p)! <= EXACT_PIN_NEAR_M;
     if (p.use && !p.use.startsWith("1_")) {
       // flats only: industrial / office / retail / public-service parcels are not scored — but a conversion or a building under
       // rehabilitation is filed exactly like this, so they are listed as anomalies instead of vanishing. For a new-build /
       // rehab listing they are candidates as well (and stay listed, in case they rank below the cut).
-      if (bypass || !cands.has(p.parcelRef)) flag(p, "non_residential", `Cadastre use is ${p.use.replace(/^\d+_/, "")}, not residential (conversion or works in progress?)`);
-      if (!bypass) continue;
+      if (bypass || atPin || !cands.has(p.parcelRef)) flag(p, "non_residential", `Cadastre use is ${p.use.replace(/^\d+_/, "")}, not residential (conversion or works in progress?)`);
+      if (!bypass && !atPin) continue;
     }
     parcelsInRadius++;
     if (dead.has(p.parcelRef)) continue;
     const have = cands.get(p.parcelRef);
     const rp = roughParcel(f, p);
     if (have) { have.feat = p; have.rough += Math.max(0, rp.pts); continue; }
-    if (rp.drop) { roughDropped++; flag(p, "prefilter", `left out before any check: ${rp.drop}`); continue; }
-    cands.set(p.parcelRef, { key: p.parcelRef, parcelRef: p.parcelRef, feat: p, rough: rp.pts });
+    if (rp.drop && !atPin) { roughDropped++; flag(p, "prefilter", `left out before any check: ${rp.drop}`); continue; }
+    cands.set(p.parcelRef, { key: p.parcelRef, parcelRef: p.parcelRef, feat: p, rough: Math.max(0, rp.pts) });
   }
   return { parcelsInRadius, roughDropped, outsideRadius };
 }
@@ -510,7 +523,14 @@ export function pickFresh(
     const first = [...ahead, ...near];
     return [...first, ...queue(pool.filter((c) => !first.includes(c)), n - first.length)];
   };
-  return [...onStreet, ...rest(fresh.filter((c) => !onStreet.includes(c)), K - onStreet.length)];
+  // A pin the portal places at the address: the parcels at the pin come before everything else, nearest first.
+  const door = (c: Cand) => (f.lat === undefined || f.lon === undefined ? undefined : exactPinDistance(f.lat, f.lon, c.feat ?? { distanceM: dist(c) })) ?? Infinity;
+  const atPin = f.pinKind === "exact" && !snappedPin
+    ? fresh.filter((c) => door(c) <= EXACT_PIN_NEAR_M).sort((a, b) => door(a) - door(b) || a.key.localeCompare(b.key)).slice(0, K)
+    : [];
+  const street = onStreet.filter((c) => !atPin.includes(c)).slice(0, K - atPin.length);
+  const first = [...atPin, ...street];
+  return [...first, ...rest(fresh.filter((c) => !first.includes(c)), K - first.length)];
 }
 
 /** Stage 3: read the unit list of every shortlisted parcel (cached ones are free), with one late retry of the failures. */
@@ -632,10 +652,11 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     score += far;
     reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
   }
-  if (f.pinKind === "exact" && d !== undefined) {
-    const pts = exactPinPoints(d);
+  const atDoor = f.pinKind === "exact" ? exactPinDistance(ctx.lat, ctx.lon, c.feat ?? { distanceM: d }) : undefined;
+  if (atDoor !== undefined) {
+    const pts = exactPinPoints(atDoor);
     score += pts;
-    if (pts >= 1) reasons.push(`${d} m from a map pin the portal places at the address`);
+    if (pts >= 1) reasons.push(`the portal places its map pin at the address, ${atDoor < 3 ? "on" : `${atDoor} m from`} this building`);
   }
   const entrance = c.parcelRef ? ctx.frontage?.get(c.parcelRef) : undefined;
   if (entrance !== undefined) {
