@@ -63,6 +63,11 @@ export const UNDIVIDED_MIN_M2 = 400;
 export const UNDIVIDED_POINTS = 15;
 /** A new-build listing on a plot the Cadastre still files as land: what the plot scores before its distance to the pin counts. */
 export const VACANT_PLOT_POINTS = 10;
+/**
+ * Taken off a candidate whose unit list was never read. The parcels most likely to be the building are read first, so an unread
+ * one is rarely it, and it has had no chance to lose points for a missing floor or a wrong flat size.
+ */
+export const UNEXAMINED_POINTS = 10;
 /** Most anomalies returned. */
 export const MAX_ANOMALIES = 12;
 /** Plots smaller than this are slivers / courtyards, not building sites. */
@@ -665,6 +670,7 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
       year: cadYear, dwellings: c.feat?.dwellings, areaM2: an.undividedM2, use: c.feat?.use, facadePhoto: facadePhotoUrl(c.parcelRef), cadastreLink: sedeUrl(c.parcelRef),
     });
   const conf = confidenceFor(certSignals, parcelSig, f);
+  if (!units.length) score -= UNEXAMINED_POINTS;
   const d = c.feat?.distanceM ?? c.b?.distanceM;
   const jittered = f.pinKind === "jittered" && !ctx.snappedPin;
   const far = jittered ? jitteredPinPoints(d) : pinPenalty(d, ctx.snappedPin, ctx.pinTier);
