@@ -63,3 +63,8 @@ test("MCP: the pin kind is read from the page data only where a rounded coordina
   assert.equal(pinKindFromMetadata(undefined, 41.4, 2.1), undefined);
   assert.equal(toFacts({ lat: 41.4, lon: 2.1, pin_kind: "exact", portal_metadata: { portal: "habitaclia" } } as never).pinKind, "exact");
 });
+
+test("Fotocasa: a pin with the address shown is exact, an approximate one is unknown", () => {
+  assert.equal(pinKindFor("fotocasa", 41.38, 2.17, true), "exact");
+  assert.equal(pinKindFor("fotocasa", 41.38, 2.17, false), undefined);
+});

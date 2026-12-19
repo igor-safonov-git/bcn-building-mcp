@@ -97,7 +97,7 @@ export function factsOf(c: BenchCase): ListingFacts {
   const f = !c.facts.neighbourhood && findBarri(barri) ? { ...c.facts, neighbourhood: barri } : c.facts;
   // The portal is known from the case id; cases with a made-up pin (the pisos.com set) carry no portal page and get no pin kind.
   const portal = c.id.split("-")[0];
-  const shown = (c as { idealistaMeta?: { addressVisibility?: string } }).idealistaMeta?.addressVisibility === "EXACT";
+  const shown = (c as { idealistaMeta?: { addressVisibility?: string } }).idealistaMeta?.addressVisibility === "EXACT" || /portal pin \(EXACT\)/.test(c.note ?? "");
   const madeUp = /pin = truth moved/.test(c.note ?? "");
   const kind = f.pinKind ?? (madeUp || f.lat === undefined || f.lon === undefined ? undefined : pinKindFor(portal, f.lat, f.lon, shown));
   return kind ? { ...f, pinKind: kind } : f;

@@ -48,12 +48,13 @@ export function inspectMetadata(m?: PortalMetadata): { listing: PortalListing; c
 export const JITTER_DECIMALS = 11;
 /**
  * How a portal placed its pin, from what the page shows. Habitaclia: a long coordinate is a moved pin, a short one sits at the
- * address. Idealista: at the address when it shows the address. Anything else is unknown. Pure.
+ * address. Idealista and Fotocasa: at the address when the page shows the address (Fotocasa: coordinate accuracy 1).
+ * Anything else is unknown. Pure.
  */
 export function pinKindFor(portal: string | undefined, lat: number, lon: number, showAddress?: boolean): "exact" | "jittered" | undefined {
   const p = portal?.toLowerCase() ?? "";
   if (p.includes("habitaclia")) return Math.max(decimals(lat), decimals(lon)) >= JITTER_DECIMALS ? "jittered" : "exact";
-  if (p.includes("idealista") && showAddress === true) return "exact";
+  if ((p.includes("idealista") || p.includes("fotocasa")) && showAddress === true) return "exact";
   return undefined;
 }
 
