@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pinKindFor } from "../portalMetadata.js";
+import { pinKindFromMetadata, toFacts } from "../mcp.js";
 import {
   exactPinDistance, exactPinPoints, pickFresh, EXACT_PIN_POINTS, EXACT_PIN_NEAR_M,
   jitteredPinPoints, JITTER_NEAR_M, JITTER_NEAR_POINTS, JITTER_FREE_M, JITTER_FAR_M, JITTER_FAR_POINTS,
@@ -52,4 +53,13 @@ test("a jittered pin: the building is not at the pin, usually 20-100 m away, sel
   assert.equal(jitteredPinPoints(JITTER_FAR_M), -JITTER_FAR_POINTS);
   assert.equal(jitteredPinPoints(400), -JITTER_FAR_POINTS);
   assert.equal(jitteredPinPoints(undefined), 0);
+});
+
+test("MCP: the pin kind is read from the page data only where a rounded coordinate cannot mislead", () => {
+  assert.equal(pinKindFromMetadata({ portal: "habitaclia" }, 41.4257401896294, 2.179290426742341), "jittered");
+  assert.equal(pinKindFromMetadata({ portal: "habitaclia" }, 41.425740, 2.179290), undefined);
+  assert.equal(pinKindFromMetadata({ portal: "idealista", showAddress: true }, 41.4041824, 2.1176852), "exact");
+  assert.equal(pinKindFromMetadata({ portal: "idealista", showAddress: false }, 41.4041824, 2.1176852), undefined);
+  assert.equal(pinKindFromMetadata(undefined, 41.4, 2.1), undefined);
+  assert.equal(toFacts({ lat: 41.4, lon: 2.1, pin_kind: "exact", portal_metadata: { portal: "habitaclia" } } as never).pinKind, "exact");
 });
