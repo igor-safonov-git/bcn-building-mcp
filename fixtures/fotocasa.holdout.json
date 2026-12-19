@@ -1,0 +1,970 @@
+{
+  "description": "holdout part of fotocasa.cases.json (split.js: stratified by district + category, ordered by id hash, 30 % held out)",
+  "cases": [
+    {
+      "id": "fotocasa-184631403",
+      "category": "top-floor",
+      "note": "Les Corts; Barri de les Corts; https://www.fotocasa.es/es/comprar/vivienda/barcelona/aire-acondicionado-calefaccion-terraza-ascensor-no-amueblado/184631403/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Gandesa",
+        "municipality": "Barcelona",
+        "areaM2": 340,
+        "energyLetter": "B",
+        "energyKwhM2": 121,
+        "co2KgM2": 65,
+        "hasElevator": true,
+        "description": "Piso sobreatico amplio y luminoso, en barrio Les Corts, al lado de avenida Diagonal y El Corte Ingles. Totalmente reformado con materiales de alta calidad. El piso tiene 4 habitaciones dobles, 2 de ellas es \"suite\" con su baño y con armarios empotrados, otro baño y un aseo. Cocina amueblada y equipada con lavadero y descalcificador de agua. Todo exterior! Dos terrazas, una de 117 m2 y otra de 86 m2 con vistas despejadas a la cuidad y al mar. El piso tiene muchas extras como aire acondicionado por conductos, aerotermia, domotica, alarma, parque.. .\nEs la ultima planta con ascensor.\nNo tiene parking.",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 4,
+        "priceEur": 1600000,
+        "lat": 41.387867,
+        "lon": 2.1305129,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7424633DF2872C",
+        "number": "6"
+      }
+    },
+    {
+      "id": "fotocasa-185698221",
+      "category": "new-build",
+      "note": "Horta - Guinardó; El Carmel; https://www.fotocasa.es/es/comprar/vivienda/obra-nueva/barcelona-capital/20509418/185698221; portal pin (EXACT)",
+      "facts": {
+        "street": "Rambla del Carmel",
+        "municipality": "Barcelona",
+        "areaM2": 115,
+        "energyLetter": "A",
+        "energyKwhM2": 23,
+        "co2KgM2": 4,
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "ENTORN\n La Rambla del Carmel configura un eix d’espai lliure i equipaments molt destacat a Barcelona, i que la vegada vertebra la relació entre els barris del Carmel i d’Horta. La ubicació de l’edifici gaudeix de un entorn realment privilegiat, amb la proximitat de parcs i turons, en posició elevada sobre la ciutat oferint fantàstiques vistes de la ciutat des de totes les estances del pisos.\n La promoció s’ubica en un teixit urbà y residencial molt consolidat, davant de un espai lliure magnífic configurat per la Rambla, i molt a prop de grans zones verdes com el parc del Carmel, parc del Guinardó, o el parc de les Rieres d’Horta. Configuren un conjunt de espais públics on poder fer esport i descobrir en família.\n \n\n SERVEIS\n La promoció es troba situada a la [street removed], ubicació que gaudeix de tot un ventall de serveis de proximitat. \n El mateix carrer Llobregós constitueix l’eix comercial mes important del barri del Carmel, on trobem el Mercat Municipal del Carmel que es el centre neuràlgic del barri, així com molts altres comerços, supermercats, i equipaments. A l’Eix de la Rambla disposem d’equipaments importants com son el Poliesportiu municipal, Gimnàs Eurofitness, etc.\n \n\n DISSENY SOSTENIBLE\n Rambla [street removed] es una promoció sostenible gracies al ús de:\n Sistemas Passius:\n •Una adequada orientació,\n •Tractament de la llum natural, \n •Una façana degudament aïllada,\n •Ventilació natural creuada\n •Reducció de la demanda energètica de l’edifici.\n Sistemas Actius:\n •Utilització de la Aerotèrmia com a font energètica.\n •Us de un sistema integrat que gestiona aquesta energia tant per l’Aigua Calenta Sanitària, com la calefacció, i com el aire condicionat.\n •Utilització d’inodors de doble descarrega y aixetes de baix caudal. \n Tot això comportarà l’obtenció d’una alta Qualificació Energètica per l’Edifici",
+        "operation": "sale",
+        "rooms": 4,
+        "priceEur": 590000,
+        "lat": 41.42529,
+        "lon": 2.1576039,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9665515DF2896F",
+        "number": "44"
+      }
+    },
+    {
+      "id": "fotocasa-185943805",
+      "category": "new-build",
+      "note": "Gràcia; La Salut; https://www.fotocasa.es/es/comprar/vivienda/obra-nueva/barcelona-capital/20517030/185943805; portal pin (EXACT)",
+      "facts": {
+        "street": "Ronda del Guinardó",
+        "municipality": "Barcelona",
+        "areaM2": 110,
+        "energyLetter": "B",
+        "energyKwhM2": 29,
+        "co2KgM2": 5,
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "Promoción de 22 viviendas de obra nueva con opciones de 2, 3 y 4 habitaciones, con una fachada moderna y elegante. Situada en una zona tranquila y privilegiada de Barcelona, cerca del Parque Güell, Hospital Sant Pau, Parque de las Aguas y Estadio Nou Sardenya. Las amplias y luminosas viviendas cuentan con acabados de alta calidad y comodidades para un estilo de vida exclusivo. Además, la promoción cuenta con un solarium comunitario con piscina donde podrás disfrutar de la vista y relajarte. ¡No te pierdas esta oportunidad única de vivir en uno de los barrios más deseables de Barcelona!\n\nOFICINA DE INFORMACIÓN [street removed], BARCELONA.",
+        "operation": "sale",
+        "rooms": 3,
+        "priceEur": 682000,
+        "lat": 41.41264719999999,
+        "lon": 2.1602002,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9951615DF2895B",
+        "number": "1"
+      }
+    },
+    {
+      "id": "fotocasa-187853856",
+      "category": "ground",
+      "note": "Horta - Guinardó; Horta; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-jardin-zona-comunitaria-piscina-no-amueblado/187853856/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer del Canigó",
+        "municipality": "Barcelona",
+        "areaM2": 56,
+        "floor": "Bajos",
+        "energyLetter": "A",
+        "energyKwhM2": 8,
+        "co2KgM2": 1,
+        "hasElevator": false,
+        "description": "¡Descubre esta exclusiva promoción de obra nueva en el corazón de Horta, una tranquila y bien comunicada zona residencial de Barcelona!\n\nCaracterísticas destacadas:\n\nAcabados de alta calidad en todas las viviendas.\n\nDos plantas bajas con jardines privados de 105 m² cada uno, perfectos para disfrutar del aire libre.\n\nDos viviendas en primera planta de 56 m², distribuidas en: 2 habitaciones, Salón con cocina abierta, 1 baño completo.\n\nCalidades y equipamientos: Sistema de aerotermia para mayor eficiencia energética\n\nCarpintería de alta gama, escalera de hierro forjado de diseño moderno que conecta todas las plantas.\n\nZonas comunes: Espectacular piscina comunitaria en la planta de terraza solárium\n\nZona de máquinas\n\nUbicado en una zona tranquila, bien conectada y rodeada de servicios, esta promoción es ideal tanto para vivir como para invertir.\n\nPara más información, no duden en contactar con nosotros.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 450000,
+        "lat": 41.4366707,
+        "lon": 2.1580849,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9677416DF2897H",
+        "number": "97"
+      }
+    },
+    {
+      "id": "fotocasa-189418166",
+      "category": "placeholder-energy",
+      "note": "Sarrià - Sant Gervasi; El Putget i el Farró; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-zona-comunitaria-ascensor-no-amueblado/189418166/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Avinguda de la República Argentina",
+        "municipality": "Barcelona",
+        "areaM2": 220,
+        "floor": "Entresuelo",
+        "energyLetter": "G",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "hasElevator": true,
+        "description": "En respuesta a los constantes cambios actuales te presentamos un espacio polivalente completamente reformado con materiales de alta calidad, ideal para personas que quieran vivir con confort y trabajar en un entorno propio y singular. \nLocalizado en una zona de prestigio de Barcelona, perfecta para profesionales que buscan posicionamiento empresarial y comodidad. Perfecto para médicos de la zona alta que quieran expandirse y atender a sus pacientes, así como autónomos y empresas que necesitan ampliar su negocio. \nEl inmueble tiene un total de 220m2 catastrales, 165m2 + elementos comunes distribuidos en varias instancias diáfanas, 2 habitaciones siendo las dos en suite, otro baño completo, espacio totalmente preparado para instalación de una cocina espaciosa que podrá ser utilizada tanto para fines personales como laborales. Todas las estancias cuentan con calefacción, aire acondicionado, ventanas con doble cristal, persianas automáticas y mosquiteras. \nEl barrio tiene todos los servicios necesarios y transporte público al lado. Facilidad de encontrar parking, restaurantes, supermercados, etc. El edificio está en muy buen estado de conservación y tiene ascensor. INMUEBLE SIN CÉDULA DE HABITABILIDAD.\nPróximamente instalaremos una cocina equipada de alta gama que costará otros 25.000€ que se añadirá al precio del inmueble. Posibilidad de elegir una cocina más barata dentro de las necesidades del comprador.\nDisponible para visitar. \nPrecio: 430.000€",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 3,
+        "priceEur": 430000,
+        "lat": 41.411577,
+        "lon": 2.1415825,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8349503DF2884G",
+        "number": "191"
+      }
+    },
+    {
+      "id": "fotocasa-189457076",
+      "category": "second-hand",
+      "note": "Gràcia; Vallcarca i els Penitents; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/calefaccion-terraza-ascensor/189457076/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Verdi",
+        "municipality": "Barcelona",
+        "areaM2": 78,
+        "floor": "5ª planta",
+        "energyLetter": "F",
+        "energyKwhM2": 219,
+        "co2KgM2": 46,
+        "hasElevator": true,
+        "description": "Oportunidad única de adquirir un piso situado en la tranquila zona de Vallcarca i els Penitents, a pocos pasos del emblemático Parque Güell y con fácil acceso a la calle General Mitre. Esta propiedad cuenta con una superficie construida de 78 m2 y útil de 69 m2, distribuidos en tres habitaciones dobles que ofrecen múltiples opciones para adaptarse a sus necesidades. El inmueble se encuentra actualmente por reformar, lo que permite personalizarlo según su gusto y estilo particular. Con un baño disponible y gastos anuales como el IBI ascendente a €470 al año junto con una comunidad muy económica de solo €42 mensuales, esta es sin duda una opción atractiva tanto para inversores como para aquellas familias que buscan establecerse en uno de los barrios más encantadores de Barcelona.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 395000,
+        "lat": 41.411897403119,
+        "lon": 2.149443996752,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9050215DF2895A",
+        "number": "284"
+      }
+    },
+    {
+      "id": "fotocasa-189747839",
+      "category": "second-hand",
+      "note": "Sant Martí; El Camp de l'Arpa del Clot; https://www.fotocasa.es/es/comprar/vivienda/barcelona/ascensor/189747839/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Conca",
+        "municipality": "Barcelona",
+        "areaM2": 40,
+        "energyLetter": "E",
+        "energyKwhM2": 157,
+        "co2KgM2": 33,
+        "hasElevator": true,
+        "description": "Piso en venta junto Hospital Sant Pau. Muy cerca de Sagrada Familia. Finca antigua pero totalmente rehabilitada. Con ascensor. Principal.\r\nExterior. \r\n2 habitaciones, baño, cocina y comedor.\r\nIdeal para reformar de diseño.\r\nMuchas posibilidades. [IW]",
+        "operation": "sale",
+        "priceEur": 240000,
+        "lat": 41.413241815947,
+        "lon": 2.1807646925675,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1551610DF3815B",
+        "number": "5"
+      }
+    },
+    {
+      "id": "fotocasa-189917653",
+      "category": "placeholder-energy",
+      "note": "Sant Martí; El Camp de l'Arpa del Clot; https://www.fotocasa.es/es/comprar/vivienda/barcelona/ascensor-no-amueblado/189917653/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de la Indústria",
+        "municipality": "Barcelona",
+        "areaM2": 70,
+        "floor": "3ª planta",
+        "energyLetter": "G",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "hasElevator": true,
+        "description": "DESCRIPCIÓN\n¡AGENDE SU VISITA A LA REF. 227016, AL +34 614 672 684! ATENCIÓN PERSONALIZADA DE LUNES A DOMINGO, 24 HORAS, 7 DÍAS A LA SEMANA\n\nDescubre este luminoso piso totalmente exterior situado en una de las zonas más cotizadas de Barcelona, a pocos minutos de la Sagrada Familia, el Hospital de Sant Pau y el Hospital Dos de Maig.\n\nUbicado en una sexta planta con ascensor, ofrece impresionantes vistas despejadas al mar, al Tibidabo y a la ciudad desde su agradable terraza privada, perfecta para disfrutar del sol durante todo el año.\n\nLa vivienda cuenta con 66 m² construidos distribuidos de forma muy funcional: amplio salón-comedor lleno de luz natural, cocina completamente equipada con electrodomésticos, dos habitaciones, un baño completo y una práctica despensa.\n\nDispone además de aire acondicionado y calefacción para garantizar el máximo confort en cualquier estación.\n\nExcelente comunicación mediante metro y autobús a tan solo 100 metros de la finca.\n\nUna oportunidad única para vivir en una ubicación privilegiada o realizar una inversión con gran potencial de revalorización en Barcelona",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 419900,
+        "lat": 41.4145103,
+        "lon": 2.1804072,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1553819DF3815D",
+        "number": "273"
+      }
+    },
+    {
+      "id": "fotocasa-189991812",
+      "category": "second-hand",
+      "note": "Sarrià - Sant Gervasi; Sant Gervasi- Galvany; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-parking-terraza-trastero-ascensor-piscina/189991812/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer d'Aribau",
+        "municipality": "Barcelona",
+        "areaM2": 144,
+        "floor": "1ª planta",
+        "energyLetter": "A",
+        "energyKwhM2": 21,
+        "co2KgM2": 3,
+        "hasElevator": true,
+        "description": "Descubre esta magnífica vivienda de 139 m2 más balcón de 5 m2, completamente reformada, que combina amplitud, luminosidad y diseño contemporáneo en pleno Sant Gervasi-Galvany, junto a Vía Augusta. \n\nSus espacios interiores destacan por una distribución cuidadosamente estudiada que diferencia la zona de día de la zona de descanso, creando ambientes funcionales y confortables. \n\nEl amplio salón-comedor, con grandes ventanales que potencian la entrada de luz natural, ofrece un espacio acogedor y lleno de posibilidades, donde la elegancia de la arquitectura clásica se combina con el confort actual. \n\nLa cocina independiente de diseño, equipada con electrodomésticos Siemens de alta gama, destaca por sus líneas contemporáneas y acabados de calidad. Se complementa con una zona destinada a lavadora y secadora. \n\nLa vivienda dispone de 3 habitaciones (una suite, una doble y una individual) y 2 baños completos. \n\nEntre sus acabados destacan los techos altos, el parquet de roble natural en espiga, las persianas eléctricas graduables, las carpinterías con excelentes prestaciones de aislamiento acústico y la climatización por aerotermia. Los baños incorporan grifería y revestimientos porcelánicos de Porcelanosa. \n\nTrastero y  parking incluidos en el precio. \n\nEl inmueble forma parte de Augusta Residences, un exclusivo proyecto residencial de tan solo 12 viviendas situado en [street removed]. Una cuidada restauración que recupera la esencia y el carácter de una finca clásica de Barcelona, combinando su arquitectura original con un diseño contemporáneo, materiales de alta calidad y las últimas prestaciones en confort. \n\nEl edificio ofrece un espectacular rooftop con piscina desbordante de acero inoxidable, cascada integrada y zona de solárium, además de un elegante lobby con una obra escultórica de Eduardo Pérez Cabrero que aporta una identidad artística singular al edificio. Dispone también de servicio de conserjería. \n\nLa propiedad del inmueble ofertado hace constar que tiene condición de Gran Tenedor según la definición establecida en el Artículo 3.k) de la Ley 12/2023, de 24 de mayo (Ley de Vivienda). El inmueble dispone de cédula de habitabilidad vigente, referencia CHB025429*****, y de certificado de eficiencia energética. ",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 1375000,
+        "lat": 41.398906066,
+        "lon": 2.146227927,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8736726DF2883F",
+        "number": "306"
+      }
+    },
+    {
+      "id": "fotocasa-190078848",
+      "category": "top-floor",
+      "note": "Nou Barris; Porta; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-terraza-ascensor/190078848/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer d'Arnau d'Oms",
+        "municipality": "Barcelona",
+        "areaM2": 65,
+        "floor": "8ª planta",
+        "yearBuilt": 1967,
+        "energyLetter": "E",
+        "energyKwhM2": 454,
+        "co2KgM2": 45,
+        "hasElevator": true,
+        "description": "PISO ALTO - REFORMADO - TERRAZA PRIVADA DE 20M² - ASCENSOR - ORIENTACIÓN SUR.\n\nPiso ático, el cual se ubica en una 8ª planta real en una finca del año 1967, que sí dispone de ascensor. Sus 65m² están bien aprovechados, y distribuidos en una cocina americana con acceso a terraza y salón con salida a la misma terraza, 2 habitaciones y 1 baño completo.\n\n*Aire acondicionado con bomba frío/calor, ventanas de alta gama con doble puente térmico y vidrio de seguridad, térmico y acústico y suelo porcelánico de alta calidad.\n\n¡Le esperamos en LA CASA AGENCY!\n\n¿Necesita vender para comprar? ¡VALORAMOS SU PISO GRATIS Y SIN COMPROMISO! O si desea ser asesorado financieramente, no dude en contactarnos.\n\n**Impuestos, gastos de escrituración, honorarios de agencia y gastos hipotecarios (si procede) no incluidos en el precio.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 419000,
+        "lat": 41.4304994,
+        "lon": 2.1771899,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1371111DF3817A",
+        "number": "37"
+      }
+    },
+    {
+      "id": "fotocasa-190111247",
+      "category": "second-hand",
+      "note": "Sarrià - Sant Gervasi; Sant Gervasi- Galvany; https://www.fotocasa.es/es/comprar/vivienda/barcelona/aire-acondicionado-calefaccion-ascensor-amueblado-internet/190111247/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer d'Atenes",
+        "municipality": "Barcelona",
+        "areaM2": 107,
+        "floor": "2ª planta",
+        "energyLetter": "C",
+        "energyKwhM2": 150,
+        "co2KgM2": 50,
+        "hasElevator": true,
+        "description": "En una de las zonas más demandadas de Barcelona, junto a General Mitre y situada en la tranquila calle Atenes, se encuentra esta magnífica vivienda, reformada integralmente con materiales de primera calidad y un cuidado diseño contemporáneo que destaca por encima de muchas promociones de obra nueva.\n\nUn hogar pensado para quienes valoran la comodidad de entrar a vivir desde el primer día, sin reformas, sin esperas y sin costes adicionales.\n\nLa vivienda se entrega completamente amueblada y equipada con mobiliario de diseño actual, seleccionado para integrarse con armonía en cada estancia. Todo el equipamiento es completamente nuevo: camas, armarios, sofás, mesas, sillas, cortinas, ropa de cama y elementos decorativos, creando un ambiente elegante, funcional y acogedor.\n\nLa cocina, de líneas modernas, incorpora electrodomésticos Bosch de alta gama y acabados de Porcelanosa, al igual que los tres baños, donde la calidad de los materiales y el diseño ofrecen un resultado sofisticado y atemporal.\n\nDistribución\n\n3 amplios dormitorios dobles.\n3 baños completos con plato de ducha.\nDormitorio principal en suite con baño privado.\n\nEquipamiento y confort\n\nClimatización por conductos con bomba de calor y frío.\nCarpintería exterior con doble acristalamiento para un excelente aislamiento térmico y acústico.\nSistema de alarma instalado.\nIluminación LED y acabados de estilo contemporáneo.\n\nLa finca dispone de ascensor y acceso adaptado para personas con movilidad reducida, aportando un valor añadido en términos de accesibilidad y comodidad.\n\nComo complemento, la propiedad incluye un trastero de 4 m², perfecto para disponer de espacio adicional de almacenamiento.\n\nUna vivienda donde el diseño, la calidad de los acabados y una ubicación privilegiada se unen para ofrecer un estilo de vida excepcional. Solo tendrá que traer sus pertenencias y empezar a disfrutar de su nuevo hogar.\n\nInformación al consumidor: En cumplimiento de la normativa vigente, el precio de venta no incluye los gastos notariales, registrales, impuestos aplicables (ITP o IVA y AJD, según corresponda) ni los demás gastos inherentes a la compraventa. Estaremos encantados de facilitarle una estimación personalizada de dichos costes. El comprador no abona honorarios de intermediación.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 3,
+        "priceEur": 750000,
+        "lat": 41.40376639999999,
+        "lon": 2.1404493,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8341104DF2884A",
+        "number": "25"
+      }
+    },
+    {
+      "id": "fotocasa-190190288",
+      "category": "placeholder-energy",
+      "note": "Nou Barris; Porta; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/ascensor-no-amueblado/190190288/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Desfar",
+        "municipality": "Barcelona",
+        "areaM2": 67,
+        "energyLetter": "G",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "hasElevator": true,
+        "description": "Ubicado en la calle Desfar, una vía residencial notablemente tranquila, se encuentra este fantástico piso de 67 m² que destaca por su ubicación estratégica junto a la vibrante zona comercial de el Passeig de Fabra i Puig. Una vivienda que lo tiene todo: comodidad, luz y potencial.\nSituado en una primera planta real de una finca con ascensor, el inmueble es exterior a un amplio patio de manzanas. Esto te garantiza una entrada fantástica de sol directo y una paz absoluta, libre de los ruidos del tráfico.\nGran salón-comedor: El corazón de la vivienda, amplio y muy luminoso gracias a sus ventanales exteriores al patio de manzanas. Cuenta además con la posibilidad de recuperar un pequeño balcón (actualmente integrado en el salón).\nDispone de 3 dormitorios (2 de ellos dobles). El dormitorio principal también es exterior al soleado patio de manzanas, mientras que los otros dos ventilan a un patio interior de la finca, ideal para garantizar el silencio.\nCocina y baño: Estancias independientes, completas y en perfecto estado de funcionamiento.\nLa vivienda se encuentra en un correcto y buen estado de conservación, dispone de calefacción ,  lo que permite instalarse de forma inmediata sin necesidad de realizar grandes inversiones. Sin embargo, gracias a su distribución, es también el lienzo ideal para una reforma moderna, permitiendo crear espacios adaptados a sys necesidades.\nLa zona ofrece una calidad de vida excepcional con todos los servicios necesarios: supermercados, tiendas de barrio, colegios y restauración. Además, la comunicación es impecable: estarás junto al Metro L5 (Virrei Amat) y a escasos minutos caminando del gran intercambiador de Metro L1 y la estación de Renfe de Fabra i Puig.\n",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 260000,
+        "lat": 41.43098,
+        "lon": 2.1766,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1371119DF3817A",
+        "number": "42"
+      }
+    },
+    {
+      "id": "fotocasa-190742760",
+      "category": "second-hand",
+      "note": "Nou Barris; Porta; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/calefaccion-parking-terraza-ascensor-patio-no-amueblado/190742760/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Passeig de Valldaura",
+        "municipality": "Barcelona",
+        "areaM2": 116,
+        "yearBuilt": 1998,
+        "energyLetter": "E",
+        "energyKwhM2": 132,
+        "co2KgM2": 27,
+        "hasElevator": true,
+        "description": "Exclusiva vivienda de 116 m² construidos ubicada en una de las mejores ubicaciones del Paseo Valldaura. Situado en una tercera planta real de una finca moderna (año 1998) con ascensor, este piso destaca por su gran luminosidad, su perfecta distribución y el valor añadido de incluir una plaza de garaje en el mismo edificio con acceso directo.El corazón de la casa es su gran salón-comedor, un espacio independiente muy luminoso con salida a un agradable balcón exterior ideal para disfrutar de vistas despejadas al paseo. Para garantizar tu confort durante todo el año, la vivienda está equipada con calefacción por radiadores en todas las estancias y un sistema de aire acondicionado en el comedor.La zona de noche está inteligentemente distribuida en 3 habitaciones amplias. Destaca especialmente el dormitorio principal tipo suite, que cuenta con su propio baño privado integrado. El resto del hogar da servicio a través de un segundo baño completo. La cocina es de tipo office, espaciosa, funcional y con acceso directo a una cómoda galería/lavadero independiente.Al tratarse de una construcción de 1998, el edificio ofrece una estructura moderna, accesibilidad total sin barreras arquitectónicas y pocos vecinos por planta, garantizando tranquilidad y bienestar familiar.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 468000,
+        "lat": 41.43911300000001,
+        "lon": 2.1823032,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1779806DF3817H",
+        "number": "276"
+      }
+    },
+    {
+      "id": "fotocasa-190757542",
+      "category": "top-floor",
+      "note": "Gràcia; El Coll; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-terraza-ascensor-no-amueblado/190757542/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Sant Eudald",
+        "municipality": "Barcelona",
+        "areaM2": 57,
+        "floor": "4ª planta",
+        "energyLetter": "C",
+        "energyKwhM2": 120,
+        "co2KgM2": 70,
+        "hasElevator": true,
+        "description": "Ático con terraza en Sant Eudald – Gràcia\n\nBLAUNEX presenta este ático de 2 dormitorios con terraza privativa, situado en la cuarta planta real de una finca con ascensor, en Carrer de Sant Eudald, en el distrito de Gràcia.\n\nUno de los principales atractivos de la vivienda es disponer de dos espacios exteriores diferenciados: una terraza de aproximadamente 12 m², ideal para crear una agradable zona de descanso y disfrutar del exterior, y un balcón de aproximadamente 4 m². Según el plano disponible, la vivienda cuenta además con salón-comedor, cocina independiente, baño completo y dos dormitorios.\n\nEl inmueble dispone de 54 m² construidos y 49 m² útiles. Su distribución aprovecha bien el espacio, con un salón-comedor de buenas proporciones, cocina independiente, un dormitorio principal y un segundo dormitorio perfecto como habitación individual, despacho o espacio polivalente.\n\nEl salón-comedor dispone de aire acondicionado y constituye la principal zona de día de la vivienda. La condición de última planta, junto con sus espacios exteriores, aporta al inmueble ese carácter especialmente buscado de un ático en Barcelona.\n\nLa vivienda se encuentra en una finca con ascensor, un valor añadido especialmente relevante tratándose de una cuarta planta real.\n\nUna propiedad especialmente indicada para quienes buscan un ático de dos dormitorios en Gràcia y valoran disponer de terraza privativa, un espacio exterior cada vez más apreciado para disfrutar de Barcelona durante buena parte del año.\n\nSolicita una visita y descubre personalmente las posibilidades de este ático y, especialmente, de su terraza.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 320000,
+        "lat": 41.4150585,
+        "lon": 2.1472691,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8853318DF2885D",
+        "number": "51"
+      }
+    },
+    {
+      "id": "fotocasa-190837910",
+      "category": "second-hand",
+      "note": "Les Corts; La Maternitat i Sant Ramon; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/ascensor/190837910/d; portal pin (APPROX)",
+      "facts": {
+        "street": "Avinguda de Madrid",
+        "municipality": "Barcelona",
+        "areaM2": 98,
+        "floor": "5ª planta",
+        "energyLetter": "F",
+        "energyKwhM2": 228,
+        "co2KgM2": 47,
+        "hasElevator": true,
+        "description": "Es ven fantàstic pis de 98 m² construïts (74 m² útils), situat a la mateixa Avinguda Madrid, una de les principals i més dinàmiques artèries de la ciutat. L’habitatge ha estat reformat integralment fa només cinc anys, fet que el converteix en un pis preparat per entrar-hi a viure. Aquest pis es troba en una sisena planta real d’un edifici amb ascensor, la qual cosa li confereix una extraordinària lluminositat i unes vistes obertes. Gràcies a la seva orientació i al fet que és totalment exterior, totes les estances reben llum natural tot el dia. Un dels trets més diferencials de l’habitatge és el gran balcó perimetral que envolta tot el pis. Disposa d'un gran saló-menjador, ampli i lluminós; la cuina, independent i molt pràctica, amb galeria; quatre dormitoris, distribuïts en dos de matrimoni i dos d’individuals; un bany complet i un còmode lavabo. Un gran valor afegit és la plaça d’aparcament inclosa en el preu, situada al mateix carrer, a la cantonada de l’edifici, amb capacitat per a un cotxe petit o mitjà. L’emplaçament del pis és immillorable: l’Avinguda Madrid és un dels carrers principals del barri, excel·lentment comunicat amb transport públic i amb una àmplia oferta de botigues, supermercats i tots els equipaments necessaris per al dia a dia. Es tracta d’una oportunitat única per zona i característiques. Les despeses de compravenda són a càrrec del comprador: ITP (tipus vigent), notaria i registre. Nº AICAT: 10264 Nº API 3739 CHB03154420001 Nº REGISTRE CERTIFICAT ENERGÈTIC 91TT7RWD",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 650000,
+        "lat": 41.376946914005394,
+        "lon": 2.124987281869203,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "6812621DF2861D",
+        "number": "33"
+      }
+    },
+    {
+      "id": "fotocasa-190873450",
+      "category": "top-floor",
+      "note": "Ciutat Vella; El Raval; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-terraza-ascensor-no-amueblado/190873450/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Rambla del Raval",
+        "municipality": "Barcelona",
+        "areaM2": 150,
+        "floor": "3ª planta",
+        "yearBuilt": 1995,
+        "energyLetter": "E",
+        "energyKwhM2": 157,
+        "co2KgM2": 28,
+        "hasElevator": true,
+        "description": "Un refugio de luz, calma y vida al aire libre en pleno corazón de Barcelona\n\nHay viviendas que se visitan y otras que se sienten.\n\nEste ático dúplex, situado en la Rambla del Raval, es una de esas viviendas especiales capaces de sorprender desde el primer momento. Porque detrás de su ubicación, en pleno centro de Barcelona, esconde algo difícil de imaginar: silencio, muchísima luz natural, sol y una espectacular terraza privada de 50 m² que funciona como un auténtico oasis sobre la ciudad.\n\nLa vivienda dispone de 100 m2 interiores distribuidos en dos plantas, más la terraza superior de 50 m2, total, 150 m2 de propiedad.\n\nEl edificio fue completamente reconstruido en 1995 y cuenta con ascensor, algo especialmente poco habitual en esta zona. La finca dispone además de espacio comunitario para guardar y aparcar bicicletas, y la vivienda cuenta con trastero privado.\n\nEn la planta principal, el salón-comedor se abre a una elegante cocina americana de diseño, creando un espacio cálido, luminoso y pensado para disfrutar. El parquet de madera natural, las escaleras de madera, el doble acristalamiento y el aire acondicionado en todas las estancias refuerzan esa sensación de confort y calidad.\nEn esta misma planta encontramos un baño completo con ducha y una amplia suite con baño privado.\n\nAl subir a la planta superior aparece otro de esos espacios que hacen diferente esta vivienda: un estudio de aproximadamente 15 m2, abierto y versátil, perfecto como despacho, gimnasio, zona de lectura, espacio creativo o rincón personal.\nEn esta planta se encuentra también la segunda suite con baño propio, completamente reformado con un diseño cuidado y acabados de gran calidad.\n\nY entonces llega el verdadero privilegio de esta vivienda.\nUna terraza privada de 50 m2, revestida en madera exterior de teca y rodeada de plantas y vegetación, que invita a olvidar por completo que estamos en el centro de Barcelona.\nJacuzzi, zona de barbacoa, pequeña cocina exterior, comedor protegido por una pérgola, rincones para relajarse, tomar el sol o compartir largas sobremesas.\nUn espacio pensado para vivirlo.\nDesayunar al aire libre. Leer bajo la pérgola. Disfrutar del jacuzzi al final del día. Reunirse con amigos alrededor de una barbacoa o simplemente sentarse entre el verde y disfrutar de la tranquilidad.\n\n\n\n\n\nEl cumplimiento de la ley 3/2917 del 13 de febrero de 2018 del CÓDIGO CIVIL DE CATALUNYA, por el que se aprueba el Reglamento de información al consumidor en la compraventa y arrendamiento de viviendas en CATALUNYA, se informa al cliente que los gastos notariales, registrales e impuestos que le sean de aplicación (ITP o IVA AJD) y otros gastos relacionados con la compraventa no están incluidos en el precio.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 3,
+        "priceEur": 595000,
+        "lat": 41.3792485,
+        "lon": 2.1681375,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0513326DF3801D",
+        "number": "4"
+      }
+    },
+    {
+      "id": "fotocasa-190908751",
+      "category": "second-hand",
+      "note": "Sant Martí; El Clot; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-amueblado/190908751/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Sant Joan de Malta",
+        "municipality": "Barcelona",
+        "areaM2": 50,
+        "floor": "3ª planta",
+        "energyLetter": "E",
+        "energyKwhM2": 191,
+        "co2KgM2": 35,
+        "hasElevator": false,
+        "description": "Piso de dos habitaciones en Clot.\n\nConsta de amplia sala de estar, una habitación doble exterior a pequeño balcón, una habitación individual, cocina americana y un baño completo.\n\nEl piso cuenta con suelos de parqué, aire acondicionado y carpintería de aluminio. Se entrega completamente amueblado y equipado con electrodomésticos.\n\nTercera planta en finca sin ascensor, muy bien comunicado con metro Clot y Glòries.\n\nContacte directamente con Barnaquatre llamando al 93 488 33 00 para recibir más información o concertar una visita según su disponibilidad horaria.\n\nImpuesto ITP, costas Registro, Gestoría y Notaría no incluidos en el precio de venta. Número registro API 4685.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 255000,
+        "lat": 41.4090226,
+        "lon": 2.1923003,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2646327DF3824F",
+        "number": "41"
+      }
+    },
+    {
+      "id": "fotocasa-191140596",
+      "category": "placeholder-energy",
+      "note": "Sant Andreu; Navas; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/ascensor-no-amueblado/191140596/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Mallorca",
+        "municipality": "Barcelona",
+        "areaM2": 113,
+        "floor": "5ª planta",
+        "energyLetter": "G",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "hasElevator": true,
+        "description": "No se atenderán contactos de agencias inmobiliarias ni intermediarios.\n\nFantástico piso amplio y luminoso de 113 m² con grandes posibilidades por sus grandes dimensiones, en excelente zona de Barcelona\n\nUna vivienda con espacio, carácter y un enorme potencial para crear el hogar que siempre has imaginado.\n\nPiso de 113 m² construidos, situado en una zona consolidada de Barcelona, con todos los servicios al alcance: comercios, supermercados, transporte público (autobús, metro) colegios y todo lo necesario para el día a día.\n\nLa vivienda destaca por su amplitud y distribución, con un gran salón-comedor, muy luminoso y orientado a la calle y sur.\n\nDispone de dos habitaciones muy amplias-dobles ( con posibilidad de una tercera doble), un baño ( posibilidad de dos baños), zona de lavadero o estudio y amplia cocina equipada. No dispone de balcón ni terraza. Destaca especialmente que está ubicado en una elegante finca regia con ascensor que conserva elementos originales que aportan personalidad y encanto.\n\nSe adjunta fotos reales y fotos convdecoración hechas con IA. El piso ofrece muchísimas posibilidades y personalización, ideal para quienes buscan una vivienda espaciosa que puedan adaptar a su gusto y convertir en un hogar único, aprovechando sus generosas dimensiones y el carácter elegante de la finca.\n\nUna oportunidad para vivir en una buena y consolidada zona de Barcelona, con comodidad, servicios y el potencial de una vivienda única en la zona.\nMetros construidos: 113\nMetros útiles: 90\nHabitaciones: 2 dobles (posibilidad de 3 dobles)\nBaños: 1 (posibilidad de 2)\nAscensor\nFinca regia\nTejado comunitario\nGastos comunidad: 200 euros trimestrales\nIBI: 647,84 euros anuales.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 460000,
+        "lat": 41.41420189999999,
+        "lon": 2.1894851,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2353109DF3825C",
+        "number": "655"
+      }
+    },
+    {
+      "id": "fotocasa-191171700",
+      "category": "new-build",
+      "note": "Sants - Montjuïc; Sants; https://www.fotocasa.es/es/comprar/vivienda/obra-nueva/barcelona-capital/20794556/191171700; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Violant d'Hongria Reina d'Aragó",
+        "municipality": "Barcelona",
+        "areaM2": 61,
+        "energyLetter": "A",
+        "energyKwhM2": 17,
+        "co2KgM2": 2,
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "Piso de obra nueva con , con 60.65 m² construidos interiores en una sola planta con  salón-comedor, cocina abierta, dos dormitorios, un baño, balcón y terraza privativa en cubierta de 23,22 m2\nLa zona de estar se sitúa junto a la fachada principal y dispone de salida al balcón. Uno de los dormitorios se encuentra próximo a esta zona, mientras que el dormitorio principal se sitúa en la parte posterior de la vivienda.\nEntre sus características destacan la cocina amueblada y equipada con electrodomésticos Bosch, el pavimento laminado en espiga, la carpintería interior lacada en blanco y los acabados porcelánicos del baño.\nLa climatización y el agua caliente sanitaria se realizan mediante aerotermia Haier, en un edificio con certificación energética A.\nLa vivienda dispone además de una terraza privativa en cubierta, que aporta un espacio exterior exclusivo a la vivienda.\nUna alternativa para quienes desean combinar las comodidades de un piso de obra nueva con el atractivo de contar con espacios exteriores propios.",
+        "operation": "sale",
+        "rooms": 2,
+        "priceEur": 495000,
+        "lat": 41.3794532,
+        "lon": 2.1317976,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7515116DF2871F",
+        "number": "105"
+      }
+    },
+    {
+      "id": "fotocasa-191203476",
+      "category": "second-hand",
+      "note": "Les Corts; Barri de les Corts; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/calefaccion-terraza-trastero-ascensor-amueblado-piscina/191203476/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Numància",
+        "municipality": "Barcelona",
+        "areaM2": 83,
+        "floor": "1ª planta",
+        "energyLetter": "B",
+        "energyKwhM2": 32,
+        "co2KgM2": 5,
+        "hasElevator": true,
+        "description": "Estrena un hogar exclusivo en una de las ubicaciones más demandadas de Barcelona: en la esquina de Numància con la avenida Diagonal, justo frente a L'Illa Diagonal. Es un piso de obra nueva que se entrega totalmente amueblado, con terraza y piscina comunitaria en la azotea con vistas sobre la ciudad.\n\nUNA VIVIENDA LISTA PARA DISFRUTAR\nSus 83 m2 están distribuidos de manera práctica y equilibrada. Desde la entrada, la sensación es de amplitud, calma y calidad. La zona de día se organiza en un gran salón-comedor con cocina abierta, un ambiente moderno, fluido y acogedor. La luz natural entra con generosidad por los grandes ventanales y realza los acabados y la amplitud de cada estancia.\n\nLa cocina, de diseño contemporáneo, se entrega equipada con electrodomésticos. La vivienda se entrega completamente amueblada, con una selección de piezas que encajan con su carácter actual y sofisticado. Se puede entrar a vivir desde el primer día, sin reformas, compras ni complicaciones.\n\nLa terraza de 5 m2 aporta el espacio exterior que marca la diferencia en una vivienda urbana. Es un rincón privado con vistas despejadas para tomar un café, teletrabajar o desconectar al final del día.\n\nTiene dos habitaciones. El dormitorio principal cuenta con armario empotrado, y la segunda habitación es versátil: dormitorio, despacho o zona de invitados. El baño completo, con ducha, presenta un diseño moderno y funcional.\n\nCONFORT Y EFICIENCIA DE NUEVA GENERACIÓN\n• Climatización y agua caliente por aerotermia: confort todo el año con un consumo mínimo\n• Certificado energético B en consumo y A en emisiones\n• Acabados de altísima calidad, a estrenar\n\nUN EDIFICIO SINGULAR\n• Piscina comunitaria en la azotea con vistas: refrescarse y contemplar Barcelona sin salir de casa\n• Solo dos viviendas por rellano, para más privacidad y exclusividad\n• Jardines comunitarios\n• Ascensor\n• Trastero incluido\n• Obra nueva (2025)\n\nLA UBICACIÓN\nVivir frente a L'Illa Diagonal significa tener a pocos pasos comercios, restaurantes, supermercados, gimnasios, colegios, universidades y oficinas. El metro (L3 Maria Cristina) y el tranvía están junto a casa, y Pedralbes y Sarrià quedan a pocos minutos. Es una zona consolidada, dinámica y cómoda durante todo el año.\n\nPARA QUIÉN\nEs ideal para parejas y profesionales que valoran el diseño, la comodidad y una ubicación de primer nivel. También es una excelente opción de inversión: producto nuevo, amueblado, eficiente y en una de las zonas con mayor demanda de Barcelona.\n\nDescubre la vivienda en nuestro vídeo y recórrela con el tour virtual 360º.\n\nContacta con Finques Prat y reserva tu visita privada.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 745000,
+        "lat": 41.388813344,
+        "lon": 2.133112524,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7424651DF2872C",
+        "number": "165"
+      }
+    },
+    {
+      "id": "fotocasa-191269946",
+      "category": "ground",
+      "note": "Sarrià - Sant Gervasi; El Putget i el Farró; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-ascensor-patio-no-amueblado/191269946/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Saragossa",
+        "municipality": "Barcelona",
+        "areaM2": 42,
+        "floor": "Bajos",
+        "energyLetter": "E",
+        "energyKwhM2": 165,
+        "co2KgM2": 34,
+        "hasElevator": true,
+        "description": "Esta antigua portería, situada en planta baja, se ha transformado en una vivienda de un dormitorio con la reforma ya terminada. Cuenta con aproximadamente 36 m² útiles y un patio de 15 m² de uso privativo.\n\nLa cocina, el salón y el comedor comparten un único espacio, con acabados en tonos claros, madera y carpinterías negras. Todas las estancias tienen abertura al patio, que articula la vivienda y ofrece un espacio exterior para incorporar plantas, crear una zona de descanso o disfrutar de un café al aire libre.\n\nLa distribución se completa con un dormitorio doble y un baño. El patio dispone de una zona bajo encimera destinada a la lavadora.\n\nUna vivienda compacta, con una distribución aprovechada y un espacio exterior que amplía sus posibilidades de uso. Dispone de cédula de habitabilidad vigente. Visitas disponibles.\n\nEncuentra tu hogar con TRAMA\n\nEn TRAMA estamos especializados en viviendas reformadas y en inmuebles con posibilidades de transformación. Si esta vivienda no encaja contigo, te acompañamos en la búsqueda y valoración de un inmueble para reformar, con el criterio de un arquitecto y una interiorista. Te ayudamos a entender sus posibilidades y a estimar la inversión de compra y reforma antes de decidir, para convertirlo en tu nuevo hogar.\n\nContacta con nosotros para concertar una visita o conocer nuestro servicio de acompañamiento.",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 289000,
+        "lat": 41.4029045,
+        "lon": 2.1481914,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8940316DF2884B",
+        "number": "50"
+      }
+    },
+    {
+      "id": "fotocasa-191289120",
+      "category": "second-hand",
+      "note": "Gràcia; La Salut; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-ascensor-amueblado-television/191289120/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Travessera de Dalt",
+        "municipality": "Barcelona",
+        "areaM2": 72,
+        "floor": "6ª planta",
+        "energyLetter": "D",
+        "energyKwhM2": 85,
+        "co2KgM2": 20,
+        "hasElevator": true,
+        "description": "365.000 € | 72 m² | Sexta planta con ascensor\n\n¿Te imaginas despertarte cada día con unas vistas panorámicas de Barcelona, el mar, la Sagrada Família y Montjuïc? Esta vivienda puede ser justo lo que estás buscando.\n\nSituada en Travessera de Dalt, junto a la calle Escorial, presentamos esta acogedora vivienda de 72 m² que destaca por su excelente luminosidad, su tranquilidad y sus privilegiadas vistas desde una sexta planta.\n\nAl entrar, nos recibe un agradable recibidor que da paso a un amplio y luminoso salón-comedor, un espacio perfecto para disfrutar y relajarse. Dispone de aire acondicionado con bomba de calor y, gracias a sus dimensiones, ofrece incluso la posibilidad de redistribuir el espacio para crear una segunda habitación.\n\nLa vivienda cuenta con una cocina independiente, completa y equipada, y una amplia habitación doble con acceso a una práctica zona de lavadero interior y a un baño completo, en muy buen estado de conservación.\n\nEntre sus equipamientos encontramos ventanas de aluminio, aire acondicionado con bomba de calor y mobiliario, por lo que podrás instalarte desde el primer día sin necesidad de realizar reformas.\n\nLa finca dispone de ascensor y servicio de portería, ofreciendo comodidad y tranquilidad.\n\nUBICACIÓN Y COMUNICACIONES\n\nEn una zona muy bien comunicada de Barcelona, con transporte público cercano:\n\nMetro L3 y L4.\n\nDiversas líneas de autobús que conectan con los principales puntos de la ciudad.\n\nPróxima a comercios, servicios y zonas de interés.\n\nUNA VIVIENDA CON LUZ, VISTAS Y MUCHAS POSIBILIDADES.\n\nSi buscas un piso tranquilo, luminoso, con vistas despejadas y listo para entrar a vivir, no dejes escapar esta oportunidad.\n\nPropiedad no gran tenedor.\ncedula de habitabilidad: CHB00671712001",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 365000,
+        "lat": 41.4107616,
+        "lon": 2.1564289,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9549704DF2894H",
+        "number": "83"
+      }
+    },
+    {
+      "id": "fotocasa-191293032",
+      "category": "placeholder-energy",
+      "note": "Sant Andreu; El Bon Pastor; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/ascensor-amueblado-television-internet/191293032/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Lima",
+        "municipality": "Barcelona",
+        "areaM2": 82,
+        "floor": "3ª planta",
+        "energyLetter": "G",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "hasElevator": true,
+        "description": "Lants Home presenta esta vivienda actualmente alquilada, ideal para inversores que buscan adquirir un inmueble con ingresos desde el primer día.\n\nEl piso cuenta con 82 m² construidos según Catastro, de los cuales 72 m² corresponden a vivienda y 10 m² a elementos comunes. Está situado en una tercera planta y se distribuye en salón-comedor con salida a balcón, cocina independiente, tres habitaciones —dos dobles y una individual— y un baño.\n\nLa vivienda dispone de estancias exteriores, buena entrada de luz natural y vistas despejadas. Su distribución ofrece espacios bien aprovechados y funcionales.\n\nEl inmueble se encuentra alquilado hasta 2029, con una renta actual de 735 € mensuales. El alquiler se abona con normalidad y sin retrasos, por lo que se trata de una inversión con ingresos estables desde el momento de la compra. La vivienda se vende con el contrato de arrendamiento vigente.\n\nUno de sus principales atractivos es su ubicación: se encuentra a solo un minuto andando del Centro Comercial Westfield La Maquinista, con una amplia oferta de comercios, restauración, supermercados, ocio y servicios. La zona cuenta también con buenas comunicaciones mediante transporte público y fácil acceso a las principales vías de entrada y salida de Barcelona.\n\nCaracterísticas principales:\n- 82 m² construidos según Catastro\n- 72 m² destinados a vivienda\n- Tercera planta\n- 3 habitaciones: 2 dobles y 1 individual\n- Salón-comedor con salida a balcón\n- Cocina independiente\n- 1 baño\n- Vivienda exterior y luminosa\n- Vistas despejadas\n- A 1 minuto andando de Westfield La Maquinista\n- Alquilado hasta 2029\n- Renta actual: 735 €/mes\n- Pagos al corriente y sin retrasos\n- Ideal para inversores\n- Ingresos desde el momento de la compra\nUna inversión ubicada en una zona consolidada de Barcelona y con una elevada demanda residencial.\n\nLas visitas deberán concertarse previamente y estarán sujetas a la disponibilidad de los arrendatarios.\n\nInformación profesional:\nLants Home Inmobiliaria\nAgente de la Propiedad Inmobiliaria: API A14862\nInscrito en el Registro de Agentes Inmobiliarios de Cataluña: AICAT 14270\n\nEl precio de venta no incluye impuestos, gastos de notaría, Registro de la Propiedad ni otros gastos asociados a la compraventa.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 249000,
+        "lat": 41.43911240000001,
+        "lon": 2.2010388,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3479305DF3837G",
+        "number": "2"
+      }
+    },
+    {
+      "id": "fotocasa-191314566",
+      "category": "second-hand",
+      "note": "Sant Martí; El Poblenou; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-no-amueblado/191314566/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Ramon Turró",
+        "municipality": "Barcelona",
+        "areaM2": 57,
+        "floor": "1ª planta",
+        "energyLetter": "E",
+        "energyKwhM2": 209,
+        "co2KgM2": 41,
+        "hasElevator": false,
+        "description": "BIG BCN os presenta esta vivienda de 57 m² en el corazón del Poblenou, uno de los barrios con más personalidad de Barcelona. Está a pocos minutos de la playa y de la Rambla del Poblenou, en una zona que combina el ambiente de barrio de toda la vida con una oferta comercial, gastronómica y cultural cada vez más rica.\n\nEs un piso reformado que une la esencia de la finca clásica con unos acabados actuales, limpios y luminosos. Las paredes en blanco, la carpintería exterior en tono verde oscuro y los grandes ventanales de doble hoja crean un conjunto armonioso y elegante, con una luz natural que acompaña durante todo el día.\n\nLa zona de día está formada por un amplio salón-comedor con suelo de microcemento e iluminación empotrada en el techo. Se abre a un balcón con vistas a una calle arbolada, que aporta frescura y tranquilidad. En el mismo espacio está la cocina abierta, en forma de L. Tiene mobiliario en gris antracita, encimera clara de gran superficie, placa vitrocerámica, horno integrado y campana extractora de acero inoxidable, y una ventana sobre el fregadero que le da luz y ventilación natural. Es una distribución práctica y actual, perfecta para cocinar mientras se comparte el espacio con la familia o los invitados.\n\nLa zona de noche tiene dos habitaciones de buenas dimensiones, y una de ellas cuenta también con salida a balcón. La gran protagonista de ambas estancias son los suelos hidráulicos, con su característico dibujo de cenefa, que dan a la vivienda un carácter auténtico y muy difícil de encontrar hoy en día.\n\nEl baño completo es luminoso gracias a su propia ventana. Está equipado con un lavabo de líneas modernas con espejo, inodoro y plato de ducha, con revestimiento de azulejo decorativo de inspiración mediterránea. La vivienda se completa con una práctica galería exterior con vistas despejadas, ideal como zona de lavadero o tendedero, y con videoportero.\n\nEs un piso con alma, listo para entrar a vivir y disfrutar desde el primer día. Lo rodean todos los servicios: comercios, mercados, restaurantes, colegios y zonas verdes, y tiene una excelente conexión de transporte público, con el metro L4 a pocos minutos a pie.\n\nSi buscas una vivienda con carácter en una de las zonas más atractivas de Barcelona, no dejes pasar esta oportunidad. Contacta con BIG BCN y te organizamos una visita sin compromiso.",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 334412,
+        "lat": 41.4030428,
+        "lon": 2.2073285,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "3839830DF3833H",
+        "number": "270"
+      }
+    },
+    {
+      "id": "fotocasa-191422817",
+      "category": "new-build",
+      "note": "Eixample; Sant Antoni; https://www.fotocasa.es/es/comprar/vivienda/obra-nueva/barcelona-capital/20802875/191422817; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Sepúlveda",
+        "municipality": "Barcelona",
+        "areaM2": 66,
+        "energyLetter": "C",
+        "energyKwhM2": 61,
+        "co2KgM2": 10,
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "Bienvenidos a Sepúlveda, una promoción de rehabilitación integral de solo dos viviendas en pleno distrito del Eixample de Barcelona. \n\nOs presentamos este piso exterior a estrenar en planta primera, con 66,15 m² construidos (59,8 m² útiles). El edificio tiene ascensor y la portería está recién renovada. \n\nLa distribución aprovecha bien cada metro:\n\n-Recibidor de entrada.\n-Gran espacio abierto de salón-comedor con cocina integrada, de 38,45 m², luminoso y de líneas limpias.\n-Dormitorio doble de 12,39 m² con armario empotrado de suelo a techo.\n-Baño completo de 5,36 m² con ducha integrada.\n-Lavadero independiente.\n-Gracias a la amplitud del salón, hay posibilidad de crear un segundo dormitorio o un espacio para invitados. Es perfecto si necesitas una habitación extra, un despacho o una cama para las visitas.\n\nAcabados de primera calidad:\n\n-Suelo de parquet tricapa de roble natural mate, en formato de una lama.\n-Armarios empotrados con puertas en roble SBA e interiores equipados con estantes, barras y cajones.\n-Cocina totalmente amueblada y equipada con electrodomésticos de primeras marcas: frigorífico y lavavajillas integrables, horno, microondas y campana extractora. La encimera y el frontal son de Coverlam Blue Stone negro.\n-Baño en microcemento con plato de ducha integrado, mampara, grifería termostática empotrada y sanitarios suspendidos.\n-Carpintería exterior de aluminio en grafito oscuro, con doble acristalamiento y rotura de puente térmico.\n-Puerta de entrada en roble con cerradura de seguridad de tres puntos.\nIluminación LED de alta gama y tomas de TV, teléfono e internet en todas las estancias.\n\nEficiencia y confort:\n\nTodas las instalaciones son nuevas: electricidad, agua, desagües y telecomunicaciones. La vivienda tiene aerotermia, que da el agua caliente y la climatización frío/calor. El aislamiento térmico y acústico es muy bueno, con tabiques de pladur rellenos de lana de roca.\n\nUbicación:\n\nEl piso está a pocos minutos de las calles y plazas más emblemáticas de Barcelona: plaza de Cataluña, paseo de Gracia, rambla de Cataluña, Gran Vía, Diagonal y ronda de San Antonio. Alrededor hay una gran oferta de restaurantes, comercios, teatros, cines y zonas verdes. También tiene cerca algunos de los lugares más conocidos de la ciudad, como la Casa Batlló, la Casa Milà y la Sagrada Familia.\n\nUna oportunidad única para vivir en el corazón de Barcelona, en una vivienda exterior y reformada, con un diseño cuidado y calidades altas. Ideal como primera vivienda, para una pareja o como inversión.\n\n¡Contacta con nosotros y solicita tu visita!",
+        "operation": "sale",
+        "rooms": 1,
+        "priceEur": 380000,
+        "lat": 41.38092940000001,
+        "lon": 2.1590833,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9716810DF2891F",
+        "number": "121"
+      }
+    },
+    {
+      "id": "fotocasa-191453272",
+      "category": "second-hand",
+      "note": "Sant Andreu; La Sagrera; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-ascensor-patio-amueblado/191453272/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Sant Antoni Maria Claret",
+        "municipality": "Barcelona",
+        "areaM2": 104,
+        "energyLetter": "A",
+        "energyKwhM2": 150,
+        "co2KgM2": 30,
+        "hasElevator": true,
+        "description": "Piso reformado de 4 habitaciones y 2 baños en La Sagrera – Sant Antoni Maria Claret - Solo particulares \n\nSe vende fantástica vivienda recién reformada, situada en la zona de La Sagrera, en la calle Sant Antoni Maria [street removed], Barcelona.\n\nLa vivienda se encuentra en una primera planta y cuenta con una distribución cómoda y funcional, con 4 habitaciones y 2 baños completos, uno de ellos en suite, integrado en el dormitorio principal.\n\nEl piso destaca por su reforma reciente, con espacios modernos, luminosos y cuidados, ofreciendo una vivienda lista para entrar a vivir, sin necesidad de realizar obras ni reformas.\n\nDispone de una agradable zona de día con salón-comedor y cocina integrada, creando un espacio práctico y acogedor. La distribución se completa con cuatro dormitorios que ofrecen múltiples posibilidades, tanto para familias como para quienes necesiten disponer de despacho o habitaciones adicionales.\n\nAdemás, cuenta con un patio de luces destinado a zona de lavadero, un espacio independiente y muy práctico para las tareas domésticas.\n\nComunidad de propietarios: La finca ha realizado recientemente diversas actuaciones de mejora y reformas en los elementos comunitarios, por lo que las principales intervenciones ya están ejecutadas y no hay otras obras pendientes previstas.\n\nUbicación: Situado en el barrio de La Sagrera, en una zona consolidada de Barcelona, con comercios, supermercados, servicios, transporte público y todo lo necesario para el día a día.\n\nUna excelente oportunidad para quienes buscan un piso amplio, completamente reformado y listo para disfrutar desde el primer día, sin tener que preocuparse por reformas.",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 468000,
+        "lat": 41.4206558,
+        "lon": 2.18744,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "2259702DF3825G",
+        "number": "474"
+      }
+    },
+    {
+      "id": "fotocasa-191462897",
+      "category": "second-hand",
+      "note": "Ciutat Vella; El Raval; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-no-amueblado/191462897/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de l'Aurora",
+        "municipality": "Barcelona",
+        "areaM2": 120,
+        "floor": "4ª planta",
+        "energyLetter": "G",
+        "energyKwhM2": 221,
+        "co2KgM2": 54,
+        "hasElevator": false,
+        "description": "Hay viviendas que sorprenden por su ubicación, otras por sus espacios. Este ático dúplex destaca por su arquitectura singular, su extraordinaria luminosidad y una distribución llena de personalidad.\n\nSituado a escasos metros de la Rambla del Raval, dispone de 120 m² construidos distribuidos en dos plantas, con cuatro dormitorios y dos baños completos.\n\nLa planta principal ofrece un atractivo espacio abierto de estilo loft, donde el salón-comedor y la cocina se integran en un ambiente amplio, acogedor y lleno de luz natural. Dispone además de un dormitorio y un baño completo.\n\nUno de sus elementos más originales es el gran suelo acristalado que conecta visualmente ambas plantas, permitiendo que la luz circule entre los espacios y aportando una sensación de amplitud realmente especial.\n\nLa planta superior alberga tres dormitorios y un segundo baño completo. Sus techos parcialmente abuhardillados, de altura inferior a la habitual, aportan carácter y personalidad a unos espacios funcionales y aprovechables.\n\nLa vivienda se encuentra en buen estado, lista para entrar a vivir, y disfrutar de una sorprendente tranquilidad pese a estar situada en pleno centro de Barcelona. La finca cuenta con una comunidad de propietarios bien organizada y al corriente de sus obligaciones.\n\nUna vivienda diferente, luminosa y con identidad propia, ideal para quienes buscan algo más que un piso convencional.\n\nInformación de interés: \n- Cuarta planta sin ascensor. \n- Superficie construida de 120 m². \n- La cédula de habitabilidad recoge 60 m².\n\n\n\nEl cumplimiento de la ley 3/2917 del 13 de febrero de 2018 del CÓDIGO CIVIL DE CATALUNYA, por el que se aprueba el Reglamento de información al consumidor en la compraventa y arrendamiento de viviendas en CATALUNYA, se informa al cliente que los gastos notariales, registrales e impuestos que le sean de aplicación (ITP o IVA AJD) y otros gastos relacionados con la compraventa no están incluidos en el precio.",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 2,
+        "priceEur": 280000,
+        "lat": 41.378987,
+        "lon": 2.1681199,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0513314DF3801D",
+        "number": "12"
+      }
+    },
+    {
+      "id": "fotocasa-191487810",
+      "category": "ground",
+      "note": "Nou Barris; Vilapicina i la Torre Llobeta; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-terraza-ascensor-amueblado/191487810/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Cartellà",
+        "municipality": "Barcelona",
+        "areaM2": 81,
+        "floor": "Bajos",
+        "energyLetter": "G",
+        "energyKwhM2": 252,
+        "co2KgM2": 53,
+        "hasElevator": true,
+        "description": "GRUPO MODERNIA PRESENTA EN EXCLUSIVA\n\nFantástica vivienda de 81 m2 construidos, situada en una calle tranquila y peatonal de Nou Barris, a tan solo 2 minutos del CAP Cotxeres, y la parada de metro Maragall, (L4 y L5)\n\nLa vivienda se distribuye en tres dormitorios, salón-comedor, cocina independiente con acceso a patio y baño completo con plato de ducha. Su distribución permite aprovechar bien los metros.\n\nEl piso se encuentra en muy buen estado de conservación, no necesita reforma para vivir, SE ENTREGA AMUEBLADO, CON ELECTRODOMÉSTICOS INCLUIDOS.\n\nSu ubicación permite disfrutar de la tranquilidad de una calle residencial sin renunciar a tener todos los servicios necesarios a pocos minutos: comercios, supermercados, centros educativos, transporte público y servicios sanitarios, con el CAP Cotxeres a aproximadamente 2 minutos andando.\n\nUna vivienda ideal para quienes buscan 3 habitaciones en una ubicación tranquila en Nou Barris.\n\nEn cumplimiento del Decreto de la Junta de Andalucía 218/2005 del 11 de Octubre, se informa a los clientes que los gastos notariales, registrales, los de gestoría, los impuestos (ITP, AJD o IVA), los honorarios de intermediación ( 4% ) y otros gastos inherentes a la compra, no están incluidos en el precio.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 290000,
+        "lat": 41.4274149,
+        "lon": 2.1739558,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1167201DF3816E",
+        "number": "34"
+      }
+    },
+    {
+      "id": "fotocasa-191488342",
+      "category": "top-floor",
+      "note": "Ciutat Vella; El Raval; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-jardin-terraza-ascensor-amueblado-piscina/191488342/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de la Riereta",
+        "municipality": "Barcelona",
+        "areaM2": 70,
+        "floor": "Ático",
+        "yearBuilt": 2020,
+        "energyLetter": "D",
+        "energyKwhM2": 83,
+        "co2KgM2": 14,
+        "hasElevator": true,
+        "description": "Descubre este magnífico ático de 70 m2 situado en un exclusivo complejo residencial construido en 2020, que destaca por su diseño moderno, sus acabados de alta calidad y sus excelentes instalaciones.\n\nLa vivienda ofrece un amplio y luminoso salón-comedor con grandes ventanales que aportan abundante luz natural, una cocina abierta totalmente equipada con electrodomésticos de calidad y un espacioso dormitorio doble con armarios de gran capacidad y baño completo en suite.\n\nAdemás, dispone de un altillo que puede utilizarse como segundo dormitorio, despacho o zona de descanso, ofreciendo múltiples posibilidades de uso.\n\nLa auténtica joya de este ático es su espectacular terraza privada, con preciosas vistas sobre Barcelona, ideal para disfrutar del sol, organizar comidas al aire libre o relajarse en un entorno privilegiado. Se puede acceder directamente desde el salón y también mediante el ascensor comunitario.\n\nLa vivienda cuenta con aire acondicionado para garantizar el máximo confort durante todo el año.\n\nEl complejo residencial ofrece unas instalaciones excepcionales, incluyendo una magnífica piscina comunitaria, amplias terrazas, club social, huerto comunitario, servicio de conserjería y ascensor.\n\nUna propiedad única que combina luminosidad, diseño, comodidad y una espectacular terraza privada, con todas las ventajas de vivir en un complejo residencial moderno y exclusivo.\n\n¡Contáctanos para más información o para organizar una visita!",
+        "operation": "sale",
+        "rooms": 2,
+        "bathrooms": 1,
+        "priceEur": 480000,
+        "lat": 41.3777075208285,
+        "lon": 2.16955005838146,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0612821DF3801B",
+        "number": "35"
+      }
+    },
+    {
+      "id": "fotocasa-191497130",
+      "category": "second-hand",
+      "note": "Eixample; Dreta de l'Eixample; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-ascensor-no-amueblado/191497130/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Avinguda Diagonal",
+        "municipality": "Barcelona",
+        "areaM2": 81,
+        "floor": "5ª planta",
+        "energyLetter": "E",
+        "energyKwhM2": 105,
+        "co2KgM2": 21,
+        "hasElevator": true,
+        "description": "Luz, tranquilidad y encanto en plena Avenida Diagonal\n\nA tan solo una manzana del Paseo de Sant Joan, en una de las ubicaciones más atractivas de Barcelona, encontramos esta encantadora vivienda reformada, que combina el privilegio de vivir en pleno centro de la ciudad con una sorprendente tranquilidad.\n\nSituada en una quinta planta de una finca con ascensor, su orientación hacia un patio de manzana le permite disfrutar de abundante luz natural y de un ambiente especialmente silencioso, alejado del ruido de la avenida.\n\nLa vivienda dispone de tres dormitorios, el principal con aseo privado, y un baño completo con ducha. Está equipada con calefacción, aire acondicionado y ventanas de aluminio con doble acristalamiento, que proporcionan confort durante todo el año.\n\nAcogedora, luminosa y con mucho encanto, es una vivienda que transmite una agradable sensación de bienestar desde el primer momento. Su estado de conservación y sus acabados permiten entrar a vivir sin necesidad de realizar reformas.\n\nSu excelente ubicación ofrece una magnífica conexión mediante transporte público, además de una amplia oferta de comercios, restaurantes, servicios y agradables espacios de paseo.\n\nUna vivienda con personalidad, confortable y atractiva, ideal para quienes desean disfrutar de la vida urbana de Barcelona sin renunciar al silencio y la tranquilidad de su hogar.\n\nVivir en plena Diagonal y disfrutar de la calma es posible.\n\n\n\nEl cumplimiento de la ley 3/2917 del 13 de febrero de 2018 del CÓDIGO CIVIL DE CATALUNYA, por el que se aprueba el Reglamento de información al consumidor en la compraventa y arrendamiento de viviendas en CATALUNYA, se informa al cliente que los gastos notariales, registrales e impuestos que le sean de aplicación (ITP o IVA AJD) y otros gastos relacionados con la compraventa no están incluidos en el precio.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 2,
+        "priceEur": 490000,
+        "lat": 41.4002364,
+        "lon": 2.1721187,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0837720DF3803F",
+        "number": "354"
+      }
+    },
+    {
+      "id": "fotocasa-191497908",
+      "category": "second-hand",
+      "note": "Sants - Montjuïc; La Bordeta; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/ascensor-no-amueblado/191497908/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Parcerisa",
+        "municipality": "Barcelona",
+        "areaM2": 78,
+        "floor": "1ª planta",
+        "yearBuilt": 1968,
+        "energyLetter": "E",
+        "energyKwhM2": 179,
+        "co2KgM2": 37,
+        "hasElevator": true,
+        "description": "¿Buscas espacio en Barcelona sin renunciar a una buena ubicación? Este piso de 90 m² construidos en la [street removed] dormitorios. Pocas viviendas de la zona ofrecen tantas habitaciones a este precio.\r\n\r\nEl piso es exterior y está orientado al sur. El comedor y la salita dan a la calle y tienen grandes ventanales, así que la zona de día recibe luz natural durante buena parte del día. Los 4 dormitorios te dejan organizar la casa como quieras: habitaciones para los niños, un despacho para teletrabajar, un cuarto de invitados o un vestidor. \r\nTiene 1 baño completo.\r\n\r\nLa vivienda se enceuntra en la planta 1ª de un edificio de 7 plantas con ascensor. Es un acceso muy cómodo para el día a día, ideal para ir con cochecito o compra y para personas mayores.\r\nEl edificio: es una finca de 1968 en buen estado de conservación.\r\n\r\nAdemás, INCLUYE PLAZA DE PARKING Y TRASTERO EN EL PRECIO. En Barcelona, esto supone un ahorro mensual y una comodidad que se nota desde el primer día.\r\n\r\nLa zona: es un barrio consolidado y tranquilo, con comercios, colegios y servicios a pie de calle. Tiene muy buena conexión en transporte público con el resto de la ciudad.\r\n\r\n\r\nUna base excelente para crear tu hogar. La vivienda no tiene calefacción, así que puedes instalar el sistema que prefieras (aerotermia, bomba de calor o radiadores) y adaptarla a tu gusto y a tus necesidades de eficiencia.\r\n\r\n Contacta con nosotros y reserva tu visita. Un piso de 4 habitaciones con parking y trastero en esta zona no dura mucho en el mercado.\r\n\r\nEn resumen:\r\n\r\n90 m² construidos \r\n4 dormitorios y 1 baño completo\r\nExterior, orientación sur\r\nComedor y salita exteriores con grandes ventanales\r\n1º con ascensor\r\nPlaza de aparcamiento y trastero incluidos\r\nFinca de 1968 en buen estado\r\n\r\n\r\n**Información adicional**\r\nEn cumplimiento de la normativa vigente:\r\n\r\nEl precio no incluye impuestos ni gastos de compraventa (ITP, notaría y registro).\r\nHonorarios de agencia no incluidos en el precio de compra, siendo del 2% + IVA a cargo del cliente comprador.\r\nMás información sobre el ITP y bonificaciones disponibles en Cataluña en el portal oficial de la Agència Tributària de Catalunya. \r\n#ref:pis_parcerisa",
+        "operation": "sale",
+        "rooms": 4,
+        "bathrooms": 1,
+        "priceEur": 319000,
+        "lat": 41.36885634,
+        "lon": 2.13408456,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7602712DF2870B",
+        "number": "9"
+      }
+    },
+    {
+      "id": "fotocasa-191543047",
+      "category": "new-build",
+      "note": "Ciutat Vella; Barri Gòtic; https://www.fotocasa.es/es/comprar/vivienda/obra-nueva/barcelona-capital/20819149/191543047; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer d'en Serra",
+        "municipality": "Barcelona",
+        "areaM2": 76,
+        "energyLetter": "D",
+        "energyKwhM2": 13,
+        "co2KgM2": 79,
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "Situado en la calle d’En Serra, en pleno corazón del Barrio Gótico y a pocos pasos de la Plaça de la Mercè y del Port Vell, este singular edificio histórico del siglo XIX combina el encanto de la arquitectura tradicional barcelonesa con las prestaciones y el confort de los espacios residenciales contemporáneos.\n\nEl inmueble ha sido objeto de un proyecto de rehabilitación integral, finalizado en 2022, que ha permitido recuperar su valor arquitectónico y adaptar sus espacios a las necesidades actuales, preservando el carácter histórico de la finca.\n\nLa intervención ha dado lugar a espacios interiores renovados, con una estética contemporánea, equipamientos actuales y especial atención al diseño y la funcionalidad.\n\nEl edificio conserva elementos propios de la arquitectura de época, como sus techos altos y detalles ornamentales, que aportan personalidad y singularidad a sus espacios.\n\nLas viviendas, con superficies de entre 55 y 120 m², ofrecen distribuciones de uno o dos dormitorios, un baño completo y una agradable zona de día con salón-comedor y cocina abierta, completamente equipada.\n\nUno de sus grandes atractivos es la conservación y restauración de numerosos elementos arquitectónicos originales, como los suelos hidráulicos, los porticones de madera, los techos artesonados, las vigas de madera y la tradicional volta catalana. Estos elementos aportan carácter y autenticidad a cada vivienda, creando un interesante equilibrio entre el patrimonio arquitectónico de Barcelona y el confort contemporáneo.\n\nUno de los grandes atractivos del edificio son sus espacios comunes, concebidos para ampliar la experiencia residencial. En la azotea dispone de un magnífico solárium desde el que disfrutar de espectaculares vistas panorámicas de Barcelona, con la cúpula de la Basílica de la Mercè como uno de sus elementos más emblemáticos.\n\nEn la planta baja, el edificio ofrece además un espacio social con zona de coworking, ideal para trabajar o celebrar encuentros, así como un gimnasio comunitario. Un conjunto de servicios que aporta comodidad, funcionalidad y un valor añadido a la vida cotidiana.\n\nUna propiedad con carácter en una ubicación privilegiada, rodeada de calles históricas, edificios emblemáticos, restaurantes, comercios y una amplia oferta cultural, a escasos minutos del mar y del centro comercial y financiero de Barcelona.\n\nUna oportunidad para disfrutar del atractivo del patrimonio arquitectónico barcelonés con las comodidades de un edificio rehabilitado.",
+        "operation": "sale",
+        "rooms": 2,
+        "priceEur": 518000,
+        "lat": 41.3798253,
+        "lon": 2.1786776,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "1414209DF3811C",
+        "number": "15"
+      }
+    },
+    {
+      "id": "fotocasa-191544263",
+      "category": "second-hand",
+      "note": "Horta - Guinardó; La Font d'en Fargues; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/parking-terraza-patio-no-amueblado/191544263/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de Pedrell",
+        "municipality": "Barcelona",
+        "areaM2": 87,
+        "floor": "2ª planta",
+        "yearBuilt": 1968,
+        "energyLetter": "F",
+        "energyKwhM2": 219,
+        "co2KgM2": 90,
+        "hasElevator": false,
+        "description": "La distribución ofrece 3 habitaciones (1 de matrimonio y 2 individuales).\nLos espacios exteriores tienen un protagonismo especial: una de las habitaciones dispone de balcón-terraza y la otra de un amplio balcón.\nDispone de un magnífico patio-terraza de 31,39 m2, uno de los elementos más destacados de la vivienda.\nA estos espacios se suma el gran patio-terraza, que permite crear diferentes ambientes de comedor exterior, descanso o ocio.\nLa vivienda ha sido íntegramente reformada recientemente.\n\nSe encuentra en una segunda planta de una finca construida en 1968, sin ascensor.\n\nLa Font d'en Fargues es una zona de carácter residencial, que combina tranquilidad con la proximidad a los comercios, servicios y equipamientos de Horta.\nEl entorno cuenta con una amplia oferta educativa, con escuelas públicas, concertadas, privadas e internacionales, así como distintos servicios y equipamientos para el día a día.\nUna ubicación especialmente interesante para quien busca un entorno residencial en Barcelona, con buena oferta de servicios y equipamientos.\nVivienda reformada recientemente\nCédula de habitabilidad vigente\n\nCertificación energética: 219 kWh/m² año (F) Emisiones de CO₂: 40 kg CO₂/m² año (E) Registro DH1YF0RFF\n\nINFORMACIÓN DE LA OFERTA Y CONDICIONES ECONÓMICAS: De conformidad con el artículo 20.1. c del TRLGDCU y el Real Decreto 515/1989, el precio anunciado no incluye impuestos ni gastos de la compraventa. Operación sujeta al Impuesto sobre Transmisiones Patrimoniales (ITP), que se liquidará conforme a la normativa tributaria vigente en Cataluña.\nLos gastos de notaría y registro se abonarán según arancel, de conformidad con el Real Decreto 1426/1989 y el Real Decreto 1427/1989.\nLa parte compradora no asumirá los costes que legalmente correspondan a la parte vendedora. Honorarios de gestión de compra a cargo del comprador: 1% (+ IVA correspondiente). Gastos de gestoría, si procede.\nEl propietario no es un gran tenedor.\nAgencia Inmobiliaria: Registrada en AICAT nº 326 | Colegiado API nº 2172.\nLa información contenida en este anuncio es orientativa y no contractual, si bien se basa en datos facilitados por la propiedad y la documentación disponible. La compra se realiza como cuerpo cierto. La oferta puede estar sujeta a modificaciones de precio o retirada del mercado sin previo aviso. Para más información, puede dirigirse a la Agencia.\n\nPara más información puede dirigirse a la Agencia.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 329000,
+        "lat": 41.4240654,
+        "lon": 2.1686386,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "0663908DF3806D",
+        "number": "3"
+      }
+    },
+    {
+      "id": "fotocasa-191562045",
+      "category": "placeholder-energy",
+      "note": "Les Corts; Barri de les Corts; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/amueblado/191562045/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de les Corts",
+        "municipality": "Barcelona",
+        "areaM2": 35,
+        "floor": "Bajos",
+        "energyLetter": "G",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "hasElevator": false,
+        "description": "Estudio.\nSe encuentra en planta baja, a nivel de calle, con acceso directo desde la calle.\nHa sido completamente reformado y está nuevo a estrenar.\nDispone de un salón-comedor con cocina americana integrada.",
+        "operation": "sale",
+        "rooms": 1,
+        "bathrooms": 1,
+        "priceEur": 153000,
+        "lat": 41.3847,
+        "lon": 2.129133,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "7320111DF2872A",
+        "number": "10"
+      }
+    },
+    {
+      "id": "fotocasa-191566830",
+      "category": "second-hand",
+      "note": "Eixample; La Nova Esquerra de l'Eixample; https://www.fotocasa.es/es/comprar/vivienda/barcelona-capital/aire-acondicionado-calefaccion-ascensor/191566830/d; portal pin (EXACT)",
+      "facts": {
+        "street": "Avinguda de Roma",
+        "municipality": "Barcelona",
+        "areaM2": 70,
+        "floor": "6ª planta",
+        "energyLetter": "F",
+        "energyKwhM2": 226.5,
+        "co2KgM2": 53.9,
+        "hasElevator": true,
+        "description": "En Barcelona, el verdadero lujo a veces es poder cerrar la puerta y escuchar el silencio.\n\nY eso es precisamente lo que te ofrece este piso.\n\nEn una ubicación fantástica, en pleno Eixample, muy cerca del Hospital Clínic, de Francesc Macià y de Sants Estació, se encuentra esta vivienda de tres habitaciones que esconde un pequeño tesoro: un balcón soleado, abierto y tranquilo, donde el tiempo parece ir a otro ritmo.\n\nImagínate desayunar al sol, comer al aire libre o terminar el día disfrutando de un ratito de calma sin salir de casa. Parece mentira que estemos hablando del centro de Barcelona, ¿verdad?\n\nPor dentro, tres habitaciones, baño, cocina y una distribución con muchas posibilidades. Puedes entrar a vivir y disfrutarlo desde el primer día o darle ese cambio que siempre has imaginado para convertirlo en tu hogar ideal.\n\nAire acondicionado, calefacción individual de gas, parquet y detalles que completan una vivienda con mucho potencial.\n\nUna buena ubicación es importante. Tener espacio también. Pero encontrar tranquilidad en pleno centro de Barcelona… eso es otro nivel.\n\nNOTA LEGAL: El precio no incluye los impuestos, ni gastos de notaría, registro y gestoría. De conformidad con lo dispuesto en el artículo 20.1 del TRLDCU: IMPUESTOS A CARGO DEL COMPRADOR: En el caso de IVA. - al tipo vigente (Ley 37/1992, de 28 de diciembre, del Impuesto sobre el Valor Añadido) En el caso de ITP. - sobre el mayor de los valores entre el precio de venta o el de referencia catastral, oscilando en función de las condiciones del comprador (Real Decreto Legislativo 1/1993, de 24 de septiembre, por el que se aprueba el Texto refundido la Ley del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados) NOTARIA Y REGISTRO: Son gastos sometidos a arancel, si bien su coste estimado puede oscilar para la notaría y el registro (Real Decreto 1426/1989, de 17 de noviembre, por el que se aprueba el Arancel de los Notarios y Real Decreto 1427/1989, de 17 de noviembre, por el que se aprueba el Arancel de los Registradores de la Propiedad respectivamente). Gastos de Notaria y registro no incluidos en el precio.",
+        "operation": "sale",
+        "rooms": 3,
+        "bathrooms": 1,
+        "priceEur": 415000,
+        "lat": 41.3846898,
+        "lon": 2.1521811,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "9120806DF2892A",
+        "number": "107"
+      }
+    },
+    {
+      "id": "fotocasa-191650502",
+      "category": "new-build",
+      "note": "Sants - Montjuïc; Hostafrancs; https://www.fotocasa.es/es/comprar/vivienda/obra-nueva/barcelona-capital/20823216/191650502; portal pin (EXACT)",
+      "facts": {
+        "street": "Carrer de la Creu Coberta",
+        "municipality": "Barcelona",
+        "areaM2": 77,
+        "energyLetter": "G",
+        "energyKwhM2": 999,
+        "co2KgM2": 999,
+        "hasElevator": true,
+        "newBuild": true,
+        "description": "Exclusivo ático de 2 dormitorios y 2 baños, que destaca por su magnífico espacio exterior y una distribución pensada para disfrutar de la comodidad y la vida al aire libre.\n\nLa zona de día cuenta con un agradable salón-comedor con cocina abierta de diseño y salida directa a una espectacular terraza privada de 28 m². Su orientación sur permite disfrutar de una excelente luminosidad y convierte este espacio exterior en el lugar ideal para relajarse, compartir comidas al aire libre o disfrutar de momentos de tranquilidad.\n\nLa zona de noche dispone de un dormitorio doble en suite, con baño privado, y un segundo dormitorio individual, ofreciendo una distribución funcional y cómoda.\n\nLos suelos de parquet, la cocina de diseño y los baños con ducha y acabados actuales completan esta vivienda de obra nueva.\n\nLA PROMOCIÓN\nDescubre Creu Coberta Cent Onze, una nueva promoción de 20 viviendas de obra nueva en el corazón de Sants, donde la arquitectura contemporánea, la esencia mediterránea y una ubicación privilegiada se unen para crear un espacio pensado para disfrutar de Barcelona.\nTodas las viviendas son exteriores, luminosas y cuentan con balcón, con distribuciones modernas y funcionales que aprovechan al máximo cada espacio. Las cocinas abiertas se integran con el salón-comedor, creando amplias zonas de día llenas de luz y conexión con el exterior. Además, salvo las viviendas de un dormitorio, todas disponen de suite principal.\n\nUna de las grandes ventajas de su ubicación es la excelente conexión con la ciudad. Situada en la confluencia de Creu Coberta y Moianès, la promoción se encuentra frente a la estación de metro Hostafrancs (L1) y a pocos minutos de Plaça d’Espanya, la estación de Sants y Las Arenas. Un entorno con una marcada identidad de barrio, rodeado de comercios, servicios y todo lo necesario para disfrutar del día a día.\n\nEn la cuarta planta destaca un ático de dos dormitorios, uno de ellos en suite, con una amplia zona de día, balcón y una espectacular terraza privada de hasta 28 m². Una vivienda única dentro del proyecto, que incorpora además parquet de roble natural y una cuidada selección de acabados.\nLa promoción cuenta con una azotea comunitaria con piscina, un espacio pensado para relajarse, disfrutar del sol y compartir momentos al aire libre sin salir de casa. La zona común se distribuye en dos niveles e incorpora espacios de descanso que aportan un auténtico carácter mediterráneo al proyecto.\nEl edificio dispone también de dos plantas de aparcamiento con 20 plazas, además de trasteros y zona para bicicletas, ofreciendo una solución cómoda y práctica para el día a día.\n\nLas viviendas han sido diseñadas con una cuidada selección de materiales y acabados: cocinas Ambit, pavimentos laminados, baños con acabados porcelánicos y grifería de acero inoxidable. La climatización por conductos mediante bomba de calor proporciona confort durante todo el año.\n\nCreu Coberta Cent Onze es vivir Sants desde una nueva perspectiva: viviendas luminosas y contemporáneas, espacios exteriores, piscina comunitaria y una ubicación excepcional para disfrutar de Barcelona. \n\nEl precio indicado no incluye el IVA, al tipo vigente, ni AJD, que correrá a cargo del comprador, así como todos los gastos derivados de la compraventa, excepto la plusvalía municipal que será a cargo de la vendedora. No se cobran a la parte compradora honorarios de gestión. Comercializadora: TRES LIVING, AICAT 5578. Rbla. Catalunya, 52, 2º 1º Barcelona T. 687 642 519 \nPromotora: LA PROMO\nLicencia de obras: en trámite.",
+        "operation": "sale",
+        "rooms": 2,
+        "priceEur": 710000,
+        "lat": 41.3751674,
+        "lon": 2.1423848,
+        "radiusM": 180
+      },
+      "truth": {
+        "parcelRef": "8309815DF2880G",
+        "number": "111"
+      }
+    }
+  ]
+}
