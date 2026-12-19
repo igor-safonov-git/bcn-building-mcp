@@ -125,6 +125,23 @@ export function exactPinDistance(lat: number, lon: number, p: { envelope?: BBox;
 export const EXACT_PIN_NEAR_M = 45;
 export const exactPinPoints = (m: number) => Math.round(EXACT_PIN_POINTS * Math.exp(-(m * m) / (2 * EXACT_PIN_SIGMA_M ** 2)) * 10) / 10;
 
+/**
+ * Jittered pin (Habitaclia moves it 20–100 m, median 49 m): the building is hardly ever at the pin itself and seldom far out.
+ * Taken off: up to JITTER_NEAR_POINTS inside JITTER_NEAR_M, nothing from there to JITTER_FREE_M, then up to JITTER_FAR_POINTS
+ * at JITTER_FAR_M and beyond.
+ */
+export const JITTER_NEAR_M = 20;
+export const JITTER_NEAR_POINTS = 20;
+export const JITTER_FREE_M = 40;
+export const JITTER_FAR_M = 140;
+export const JITTER_FAR_POINTS = 40;
+const smoothstep = (x: number, from: number, to: number) => { const t = Math.min(1, Math.max(0, (x - from) / (to - from))); return t * t * (3 - 2 * t); };
+export function jitteredPinPoints(distanceM: number | undefined): number {
+  if (distanceM === undefined) return 0;
+  const pts = JITTER_FAR_POINTS * smoothstep(distanceM, JITTER_FREE_M, JITTER_FAR_M) + JITTER_NEAR_POINTS * (1 - smoothstep(distanceM, JITTER_NEAR_M * 0.5, JITTER_NEAR_M * 1.4));
+  return pts ? -Math.round(pts * 10) / 10 : 0;
+}
+
 /** Added when a building's entrance on the listed street is at the pin, fading with distance. */
 export const FRONTAGE_POINTS = 8;
 export const FRONTAGE_SIGMA_M = 60;
@@ -649,10 +666,11 @@ function scoreCandidate(c: Cand, ctx: RadiusCtx): CandidateBuilding | undefined 
     });
   const conf = confidenceFor(certSignals, parcelSig, f);
   const d = c.feat?.distanceM ?? c.b?.distanceM;
-  const far = pinPenalty(d, ctx.snappedPin, ctx.pinTier);
+  const jittered = f.pinKind === "jittered" && !ctx.snappedPin;
+  const far = jittered ? jitteredPinPoints(d) : pinPenalty(d, ctx.snappedPin, ctx.pinTier);
   if (far) {
     score += far;
-    reasons.push(`${d} m from the map pin — portal pins are rarely that far off`);
+    if (far <= -1) reasons.push(jittered && d! < JITTER_FREE_M ? `${d} m from a map pin the portal moves away from the address` : `${d} m from the map pin — portal pins are rarely that far off`);
   }
   const atDoor = f.pinKind === "exact" ? exactPinDistance(ctx.lat, ctx.lon, c.feat ?? { distanceM: d }) : undefined;
   if (atDoor !== undefined) {

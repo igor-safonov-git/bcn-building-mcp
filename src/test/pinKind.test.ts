@@ -1,7 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pinKindFor } from "../portalMetadata.js";
-import { exactPinDistance, exactPinPoints, pickFresh, EXACT_PIN_POINTS, EXACT_PIN_NEAR_M } from "../listingRadius.js";
+import {
+  exactPinDistance, exactPinPoints, pickFresh, EXACT_PIN_POINTS, EXACT_PIN_NEAR_M,
+  jitteredPinPoints, JITTER_NEAR_M, JITTER_NEAR_POINTS, JITTER_FREE_M, JITTER_FAR_M, JITTER_FAR_POINTS,
+} from "../listingRadius.js";
 
 test("Habitaclia: a long coordinate is a moved pin, a short one sits at the address", () => {
   assert.equal(pinKindFor("habitaclia", 41.4257401896294, 2.179290426742341), "jittered");
@@ -40,4 +43,13 @@ test("with an exact pin the parcels at the pin are read first, whatever their ye
   assert.equal(picked[0].key, "AT-PIN-OTHER-YEAR");
   const plain = pickFresh(fresh as never, 2, facts, order as never);
   assert.ok(!plain.some((c) => c.key === "AT-PIN-OTHER-YEAR"));
+});
+
+test("a jittered pin: the building is not at the pin, usually 20-100 m away, seldom further", () => {
+  assert.ok(jitteredPinPoints(3) <= -0.8 * JITTER_NEAR_POINTS);
+  for (const d of [JITTER_NEAR_M * 1.4, 35, JITTER_FREE_M]) assert.equal(jitteredPinPoints(d), 0);
+  assert.ok(jitteredPinPoints(90) < 0 && jitteredPinPoints(90) > -JITTER_FAR_POINTS);
+  assert.equal(jitteredPinPoints(JITTER_FAR_M), -JITTER_FAR_POINTS);
+  assert.equal(jitteredPinPoints(400), -JITTER_FAR_POINTS);
+  assert.equal(jitteredPinPoints(undefined), 0);
 });

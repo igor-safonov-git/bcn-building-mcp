@@ -39,7 +39,7 @@ if (process.env.R5_SHARD !== undefined) {
         k, id: c.id, category: c.category, rank: idx < 0 ? undefined : idx + 1,
         examined: (r.pagination?.examinedRefs ?? []).some((x) => x.toUpperCase() === ref),
         anomaly: r.anomalies?.find((a) => a.parcelRef.toUpperCase() === ref)?.why,
-        pin: r.pinQuality?.quality, snapped: r.pinQuality?.snappedLikely, inRadius: r.parcelsInRadius, filtered: r.coverage?.filtered, nExamined: r.coverage?.examined,
+        pin: r.pinQuality?.quality, pinKind: r.query?.pinKind, snapped: r.pinQuality?.snappedLikely, inRadius: r.parcelsInRadius, filtered: r.coverage?.filtered, nExamined: r.coverage?.examined,
         candidates: r.candidates.map((b) => ({ ref: b.parcelRef, hit: isHit(b, c.truth), conf: b.confidence, score: b.bestScore, d: b.distanceM, ex: b.cadastre?.examined ? 1 : 0, src: b.source, ...(process.env.R7_TOP ? { why: b.reasons.map((x) => x.slice(0, 60)) } : {}) })),
         warnings: r.warnings.filter((w) => /fail|not in|replay|budget/i.test(w)).map((w) => w.slice(0, 200)),
       });
