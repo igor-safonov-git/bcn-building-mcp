@@ -7,6 +7,7 @@ import { Budget, BudgetExceededError } from "./http.js";
 import { floorCode, deaccent, streetTokens } from "./findListing.js";
 import { safeFetch, robotsAllows, urlProblem } from "./safeFetch.js";
 import { PhotoPrint, comparePhotos, printFromBytes, urlFingerprint, isHash } from "./imageHash.js";
+import { isHabitacliaUrl, parseHabitacliaHtml, toPortalListing, fetchHabitacliaListing, habitacliaRobots } from "./habitaclia.js";
 import { PortalCircle, CircleTightening, normaliseCircle, dedupeCircles, selectCircles, tighteningOf } from "./portalCircles.js";
 
 export interface PortalListing {
@@ -478,8 +479,13 @@ const merge = (...parts: PortalListing[]): PortalListing => {
   return out as PortalListing;
 };
 
-/** JSON-LD > OpenGraph / meta > title text. Pure. */
+/**
+ * Habitaclia's embedded window.__INITIAL_PROPS__ JSON > JSON-LD > OpenGraph / meta > title text. Pure.
+ * The embedded JSON goes first because it has the house number, pin, build year and energy figures that the JSON-LD strips.
+ */
 export function parseListingHtml(html: string, url: string): PortalListing {
+  const embedded = isHabitacliaUrl(url) || html.includes("__INITIAL_PROPS__") ? parseHabitacliaHtml(html, url) : undefined;
+  const habitaclia: PortalListing = embedded?.ok ? toPortalListing(embedded) : {};
   const meta: Record<string, string> = {};
   for (const m of html.matchAll(/<meta\s[^>]*>/gi)) {
     const key = /(?:property|name)\s*=\s*["']([^"']+)["']/i.exec(m[0])?.[1]?.toLowerCase();
@@ -505,7 +511,7 @@ export function parseListingHtml(html: string, url: string): PortalListing {
     lon: Number(meta["place:location:longitude"]) || undefined,
     photoUrls: meta["og:image"] ? [meta["og:image"]] : undefined,
   };
-  return merge(...lds, og, fromText(`${title ?? ""} ${description ?? ""}`), { url: canonical && !urlProblem(canonical) ? canonical : url, portal: portalFromUrl(url) });
+  return merge(habitaclia, ...lds, og, fromText(`${title ?? ""} ${description ?? ""}`), { url: canonical && !urlProblem(canonical) ? canonical : url, portal: portalFromUrl(url) });
 }
 
 export interface MetadataResult {
@@ -522,15 +528,30 @@ export async function fetchListingMetadata(url: string, budget?: Budget, robotsC
   const bad = urlProblem(url);
   if (bad) return { url, ok: false, reason: bad };
   const u = new URL(url);
+  const habitaclia = isHabitacliaUrl(url);
   let robots = robotsCache.get(u.origin);
   if (robots === undefined) {
-    const r = await safeFetch(`${u.origin}/robots.txt`, { budget, maxBytes: 500_000 });
-    if (r.reason === "budget") return { url, ok: false, reason: "subrequest budget reached" };
-    robots = r.ok ? new TextDecoder().decode(r.bytes) : r.reason === "not-found" ? "" : null;
+    if (habitaclia) {
+      // Habitaclia answers 403 to the honest bot User-Agent, so its robots.txt and pages are read with browser headers (habitaclia.ts)
+      const h = await habitacliaRobots(u.origin, { budget });
+      if (h === "budget") return { url, ok: false, reason: "subrequest budget reached" };
+      robots = h;
+    } else {
+      const r = await safeFetch(`${u.origin}/robots.txt`, { budget, maxBytes: 500_000 });
+      if (r.reason === "budget") return { url, ok: false, reason: "subrequest budget reached" };
+      robots = r.ok ? new TextDecoder().decode(r.bytes) : r.reason === "not-found" ? "" : null;
+    }
     robotsCache.set(u.origin, robots);
   }
   if (robots === null) return { url, ok: false, reason: `${u.hostname} refused or failed to serve robots.txt — page not fetched` };
   if (!robotsAllows(robots, u.pathname + u.search)) return { url, ok: false, reason: `${u.hostname} robots.txt disallows automated access to this page` };
+  if (habitaclia) {
+    const res = await fetchHabitacliaListing(url, { budget, robotsTxt: robots });
+    if (!res.html || res.reason === "blocked" || res.reason === "robots") return { url, ok: false, reason: res.detail ?? res.reason };
+    const listing = parseListingHtml(res.html, res.finalUrl ?? url);
+    if (CHALLENGE.test(res.html) && !listing.priceEur && !res.listing?.ok) return { url, ok: false, reason: `${u.hostname} served a bot-check page; not bypassed — supply the listing fields yourself` };
+    return { url, ok: true, listing };
+  }
   const res = await safeFetch(url, { budget, maxBytes: 2_500_000, accept: "text/html" });
   if (!res.ok) return { url, ok: false, reason: res.reason === "blocked" ? `${u.hostname} refused automated access (${res.detail}); not retried — supply the listing fields yourself` : res.detail ?? res.reason };
   if (robotsAllows(robots, new URL(res.url).pathname) === false) return { url, ok: false, reason: "redirected to a page robots.txt disallows" };
@@ -565,7 +586,13 @@ export async function matchCrossPortal(targetIn: PortalListing, candidatesIn: Po
   if (opts.fetchMetadata) {
     const robots = new Map<string, string | null>();
     let used = 0;
-    const thin = (l: PortalListing) => !!l.url && (l.priceEur === undefined || (l.areaM2 === undefined && l.usableM2 === undefined));
+    // A Habitaclia page also carries the street + number, pin, build year and energy figures, so it is read when any of them is missing.
+    const thinHabitaclia = (l: PortalListing) => {
+      const a = addressOf(l);
+      return !a?.street || !a.number || l.lat === undefined || (l.lon ?? l.lng) === undefined || l.yearBuilt === undefined || l.energyLetter === undefined;
+    };
+    const thin = (l: PortalListing) =>
+      !!l.url && (l.priceEur === undefined || (l.areaM2 === undefined && l.usableM2 === undefined) || (isHabitacliaUrl(l.url) && thinHabitaclia(l)));
     for (const l of [target, ...candidates].filter(thin)) {
       if (used++ >= MAX_METADATA_FETCHES || budget.remaining <= keepFree + 1) {
         warnings.push("Page-metadata fetch limit reached; remaining URLs were compared with the supplied fields only.");

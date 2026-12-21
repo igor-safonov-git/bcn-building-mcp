@@ -1,7 +1,8 @@
 // Guarded fetch for CALLER-SUPPLIED public URLs (listing pages, listing photos).
 //  - https/http only, no credentials in the URL, no localhost / private / link-local / IP-literal hosts (SSRF guard);
 //  - redirects are followed by hand so every hop is re-checked;
-//  - no cookies, no browser impersonation: an honest User-Agent. 401 / 403 / 429 / captcha pages are final: we report
+//  - no cookies, no browser impersonation: an honest User-Agent (the one exception, habitaclia.com, which refuses it, has its own
+//    guarded fetcher in habitaclia.ts); 401 / 403 / 429 / captcha pages are final: we report
 //    "blocked" and never retry, rotate headers or look for another way in;
 //  - response size is capped, and every hop is charged to the request Budget.
 import { Budget, BudgetExceededError } from "./http.js";
@@ -37,7 +38,7 @@ export function urlProblem(raw: string): string | undefined {
   return undefined;
 }
 
-async function readCapped(res: Response, max: number): Promise<Uint8Array | undefined> {
+export async function readCapped(res: Response, max: number): Promise<Uint8Array | undefined> {
   if (Number(res.headers.get("content-length") ?? 0) > max) {
     await res.body?.cancel();
     return undefined;

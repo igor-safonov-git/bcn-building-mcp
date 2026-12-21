@@ -11,6 +11,7 @@ A remote MCP server (Claude connector) that screens buildings in Barcelona and t
 | `energy_certificates` | Raw certificate records for a building, or within 25–200 m of an address |
 | `find_listing_building` | Street + listing facts → ranked candidate house numbers (see below) |
 | `match_cross_portal_listings` | One listing vs. candidate duplicates on other portals / agencies → match level and any address they reveal |
+| `extract_habitaclia_listing` | A Habitaclia listing URL (or its HTML) → street + house number, pin, floor, build year, energy certificate and other facts read from the page's embedded JSON, plus a ready-to-use `identify_listing_input` |
 | `visual_building_cues` | Façade imagery links, obstruction by direction at a floor, direct-sun hours |
 
 ## Finding the building behind a listing (deterministic)

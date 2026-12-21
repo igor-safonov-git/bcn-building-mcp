@@ -13,6 +13,7 @@ import { facadePhotos, photoContent, MAX_FACADE_PHOTOS } from "./facadePhoto.js"
 import { sweepListing, passesAffordable, DEFAULT_MAX_PASSES, MAX_PASSES, type PassRunner, type PassResult } from "./identify.js";
 import { explicitPoi } from "./poi.js";
 import { matchCrossPortal, MAX_CANDIDATES, PortalListing } from "./crossPortal.js";
+import { fetchHabitacliaListing, parseHabitacliaHtml, validateHabitacliaUrl, HABITACLIA_MAX_BYTES, type HabitacliaListing } from "./habitaclia.js";
 import { viewProfile, parseViewCues, directionsFor, scoreView, solarSummary, staticImagery, mapillaryFacing, streetView, ICGC_ATTRIBUTION } from "./visualMatch.js";
 import { coordsFromRef } from "./cadastre.js";
 import { Budget, BudgetExceededError, SUBREQUEST_CAP } from "./http.js";
@@ -349,6 +350,59 @@ export function buildServer(opts: ServerOptions = {}) {
         certs = await certsNear(g.lat, g.lon, radius_m ?? 25, limit ?? 50);
       }
       return { content: [{ type: "text", text: JSON.stringify(certs, null, 2) }] };
+    },
+  );
+
+  server.registerTool(
+    "extract_habitaclia_listing",
+    {
+      title: "Read a Habitaclia listing page",
+      description:
+        "Extract the facts Habitaclia embeds in a listing page (window.__INITIAL_PROPS__ JSON), which are richer than the page's JSON-LD: street AND house number " +
+        "(address.visibility says how exact: ZONE / STREET / EXACT), postal code, neighbourhood / district, the map pin (coordinates.pin_kind: 'jittered' = moved, " +
+        "'exact' = a short coordinate; only EXACT-visibility listings are passed on as exact pins), price, built m², rooms, bathrooms, floor (normalised: '2', 'bajo', 'entresuelo'), " +
+        "build year, the energy certificate (rating, kWh/m², CO₂ kg/m² — absent when the certificate is PENDING), elevator / terrace / duplex / penthouse, orientation, heating, agency and photos. " +
+        "Give `url` (a https://…habitaclia.com listing URL; fetched with plain browser headers after checking robots.txt — 401/403/429 and bot checks are reported, never retried or bypassed) " +
+        "or `html` (the page source, if you already have it; `url` is then only recorded). `identify_listing_input` is ready to pass to identify_listing / find_listing_building " +
+        "(only populated fields; an EXACT listing also pins number_from/number_to to its house number — drop them if you doubt the number). Search-results pages are not listings and return ok:false.",
+      inputSchema: {
+        url: z.string().max(2000).optional().describe("Habitaclia listing URL (https only, habitaclia.com or *.habitaclia.com)"),
+        html: z.string().max(HABITACLIA_MAX_BYTES).optional().describe("Raw HTML of the listing page, when you already fetched it"),
+      },
+    },
+    async ({ url, html }) => {
+      const u = url?.trim() || undefined;
+      const h = html?.trim() ? html : undefined;
+      if (!u && !h) return fail("extract_habitaclia_listing: give `url` (a Habitaclia listing URL) or `html` (the page source).");
+      const shape = (l: HabitacliaListing, finalUrl?: string, extra: Record<string, unknown> = {}) => ({
+        ok: l.ok,
+        ...(l.reason ? { reason: l.reason } : {}),
+        url: l.url ?? finalUrl ?? u,
+        listing: { portal: l.portal, id: l.id, reference: l.reference, legacy_numeric_id: l.legacyNumericId, kind: l.kind },
+        address: {
+          street: l.address.street, number: l.address.number, full_address: l.address.fullAddress, visibility: l.address.visibility,
+          display_address_line: l.address.displayAddressLine, display_zone_line: l.address.displayZoneLine, postal_code: l.address.postalCode,
+          neighborhood: l.address.neighborhood, district: l.address.district, municipality: l.address.municipality, province: l.address.province,
+        },
+        coordinates: l.coordinates ? { lat: l.coordinates.lat, lon: l.coordinates.lon, decimals: l.coordinates.decimals, pin_kind: l.coordinates.pinKind } : null,
+        clues: l.clues,
+        identify_listing_input: l.identifyListingInput,
+        warnings: l.warnings,
+        ...extra,
+      });
+      try {
+        if (h) {
+          const bad = u ? validateHabitacliaUrl(u) : undefined;
+          const parsed = parseHabitacliaHtml(h, u);
+          return json(shape(bad && !bad.ok ? { ...parsed, warnings: [`url ignored: ${bad.reason}`, ...parsed.warnings] } : parsed));
+        }
+        const budget = newBudget();
+        const r = await fetchHabitacliaListing(u!, { budget });
+        if (r.listing) return json(shape(r.listing, r.finalUrl, { ...(r.ok ? {} : { ok: false, reason: r.detail ?? r.reason }), subrequestsUsed: budget.used }));
+        return json({ ok: false, url: u, reason: r.detail ?? r.reason, failure: r.reason, ...(r.status ? { status: r.status } : {}), warnings: [r.detail ?? String(r.reason)], subrequestsUsed: budget.used });
+      } catch (e) {
+        return fail(`extract_habitaclia_listing failed: ${(e as Error).message}`);
+      }
     },
   );
 
