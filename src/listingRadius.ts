@@ -31,6 +31,7 @@ import { queryParcelsSummary } from "./parcelsSummary.js";
 import { fetchAddresses, type AddressPoint } from "./cadastreAddress.js";
 import { namesStreet } from "./streetMention.js";
 import { newOrRehab } from "./textClues.js";
+import { PortalCircle, insideAllCircles, fallBackToSmallest, describeCircle } from "./portalCircles.js";
 import { assessPin, centroidPoints, inspectMetadata, PinQuality, PinQualityKind, PinSignals } from "./portalMetadata.js";
 
 /** Max parcels that get a Consulta_DNPRC call (38 + ICAEN 1 + WFS 4 + HUT 1 stays < 45); the top DETAIL_TOP of them may also get per-unit fallback reads. */
@@ -469,6 +470,8 @@ interface RadiusCtx {
   frontage?: Map<string, number>;
   /** The barri the listing states. */
   barri?: Barri;
+  /** Several portal circles apply: a parcel must lie inside every one of them (the circle at lat / lon is the smallest). */
+  circles?: PortalCircle[];
 }
 interface OutsideRadius { parcelRef: string; address?: string; distanceM: number; nearestPointM: number }
 
@@ -498,6 +501,7 @@ function filterParcels(ctx: RadiusCtx): { parcelsInRadius: number; roughDropped:
       cands.delete(p.parcelRef);
       continue;
     }
+    if (ctx.circles && !insideAllCircles(p.lat, p.lon, ctx.circles)) { cands.delete(p.parcelRef); continue; } // inside the smallest circle, outside another
     const atPin = f.pinKind === "exact" && exactPinDistance(lat, lon, p)! <= EXACT_PIN_NEAR_M;
     if (p.use && !p.use.startsWith("1_")) {
       // flats only: industrial / office / retail / public-service parcels are not scored — but a conversion or a building under
@@ -769,7 +773,7 @@ async function addVacantPlots(ctx: RadiusCtx, out: CandidateBuilding[]): Promise
       const built = new Set(feats.keys());
       for (const p of await fetchVacantPlots(bboxAround(lat, lon, radius), built, budget)) {
         const d = Math.round(distanceM(lat, lon, p.lat, p.lon));
-        if (d > radius || (p.areaM2 !== undefined && p.areaM2 < MIN_PLOT_M2) || excludeSet.has(p.parcelRef)) continue;
+        if (d > radius || (ctx.circles && !insideAllCircles(p.lat, p.lon, ctx.circles)) || (p.areaM2 !== undefined && p.areaM2 < MIN_PLOT_M2) || excludeSet.has(p.parcelRef)) continue;
         anomalies.set(p.parcelRef, {
           parcelRef: p.parcelRef, kind: "no_building", why: `plot${p.areaM2 ? ` of ${p.areaM2} m²` : ""} with no building in the Cadastre (land / under construction)`,
           distanceM: d, areaM2: p.areaM2, facadePhoto: facadePhotoUrl(p.parcelRef), cadastreLink: sedeUrl(p.parcelRef),
@@ -895,6 +899,28 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   if (f.pinKind === "exact") pin = { ...pin, snappedLikely: false };
   if (pin.snappedLikely) warnings.push(`The map pin looks ${pin.quality.replace("_", " ")} (${pin.reasons.join("; ")}).${mayWiden ? ` Searched ${radius} m.` : " Consider radius_m=300."}`);
 
+  // Several portal circles: the circle at lat / lon is the smallest, so everything fetched lies in it; only the parcels and certificates
+  // inside ALL active circles stay. An intersection with nothing in it falls back to the smallest circle.
+  let tightening = f.circleTightening;
+  let circles: PortalCircle[] | undefined;
+  if (tightening) {
+    const inSmallest = [...feats.values()].filter((p) => p.envelope && p.lat !== undefined && p.lon !== undefined && distanceM(lat, lon, p.lat, p.lon) <= radius);
+    const stay = (la: number | undefined, lo: number | undefined) => la === undefined || lo === undefined || insideAllCircles(la, lo, tightening!.activeCircles);
+    const parcelsStay = inSmallest.filter((p) => stay(p.lat, p.lon)).length;
+    const certsStay = certs.filter((c) => stay(c.lat, c.lon));
+    if (tightening.activeCircles.length > 1 && parcelsStay === 0 && certsStay.length === 0 && inSmallest.length + certs.length >= 1) {
+      tightening = fallBackToSmallest(tightening, { before: inSmallest.length, after: 0 });
+      warnings.push(`The portal circles overlap but no parcel or certificate lies in all of them: the smallest circle (${describeCircle(tightening.activeCircles[0])}) was searched instead.`);
+    } else {
+      tightening = { ...tightening, parcelsBeforeIntersection: inSmallest.length, parcelsAfterIntersection: parcelsStay };
+      if (tightening.activeCircles.length > 1) {
+        certs = certsStay;
+        circles = tightening.activeCircles;
+        warnings.push(`${tightening.activeCircles.length} portal circles intersect: ${parcelsStay} of the ${inSmallest.length} parcels in the smallest circle lie in all of them.`);
+      }
+    }
+  }
+
   // Energy figures no certificate in town has would only penalise every certificate here: drop them before scoring.
   const checked = await ignoreUnmatchedEnergy(f, certs, budget, warnings);
   f = TF_ADJUST ? { ...checked.facts, tf: computeTf(certs) } : checked.facts;
@@ -924,7 +950,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
   // Pagination: parcels earlier calls already examined (exclude_refs) are skipped by the request cap and the anomaly list.
   const excludeRefs = f.excludeRefs ?? [];
   const excludeSet = new Set(excludeRefs);
-  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely, pinTier: pinTierOf(pin, f.street), barri: findBarri(f.neighbourhood ?? meta.neighborhood) };
+  const ctx: RadiusCtx = { f, lat, lon, radius, budget, warnings, budgetHit, feats, cands, dead, excludeSet, anomalies: new Map(), snappedPin: pin.snappedLikely, pinTier: pinTierOf(pin, f.street), barri: findBarri(f.neighbourhood ?? meta.neighborhood), circles };
   const { anomalies } = ctx;
   const { parcelsInRadius, roughDropped, outsideRadius } = filterParcels(ctx);
 
@@ -1099,6 +1125,7 @@ export async function findByRadius(f: ListingFacts, topBuildings: number, budget
     mode: f.street ? ("street+radius" as const) : ("radius" as const),
     pin: { lat, lon },
     radiusM: radius,
+    ...(tightening ? { circleTightening: tightening } : {}),
     pinQuality: pin,
     certificatesInRadius: certs.length,
     parcelsInRadius: mapPartial ? null : parcelsInRadius,

@@ -40,6 +40,12 @@ export function compactCandidate(b: CandidateBuilding): Record<string, unknown> 
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined));
 }
 
+/** The circle metadata without the echo of the input circles (the active and dropped ones say what was used). Pure. */
+export function compactTightening(t: Record<string, unknown>): Record<string, unknown> {
+  const { inputCircles, ...rest } = t;
+  return { ...rest, inputCircleCount: Array.isArray(inputCircles) ? inputCircles.length : undefined };
+}
+
 /** The whole result without the explanatory texts, with slim candidates. Unknown keys are kept as they are. Pure. */
 export function compactResult<R extends { candidates: CandidateBuilding[] }>(r: R): Record<string, unknown> {
   const drop = new Set<string>(EXPLANATORY_KEYS);
@@ -47,6 +53,7 @@ export function compactResult<R extends { candidates: CandidateBuilding[] }>(r: 
   for (const [k, v] of Object.entries(r as Record<string, unknown>)) {
     if (drop.has(k) || v === undefined) continue;
     if (k === "candidates") out[k] = r.candidates.map(compactCandidate);
+    else if (k === "circleTightening" && v && typeof v === "object") out[k] = compactTightening(v as Record<string, unknown>);
     else if (k === "anomalies" && Array.isArray(v)) out[k] = (v as Record<string, unknown>[]).map(({ cadastreLink, use, ...a }) => a);
     else if (k === "enrichment" || k === "spatialMap" || k === "visual" || k === "crossPortal") {
       // these blocks are only worth their size when they found something: keep leaked addresses, drop the rest

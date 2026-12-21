@@ -75,6 +75,9 @@ export async function sweepListing(facts: ListingFacts, run: PassRunner, opts: S
   const seen = new Set<string>(facts.excludeRefs ?? []);
   let exclude = facts.excludeRefs ?? [];
   let last: PassResult | undefined;
+  // Every pass gets the same facts (portalCircles included) and so reports the same circle metadata; keep the first one seen in
+  // case the last pass is a thin one (e.g. a failed or non-radius answer).
+  let carried: { circleTightening?: unknown; mergedCrossPortalClues?: unknown } = {};
   let stoppedBecause: StopReason = "max_passes";
   // Parcels in scope over the whole sweep: a later pass reports only what is left after its exclusions.
   let inScope: number | undefined;
@@ -90,6 +93,7 @@ export async function sweepListing(facts: ListingFacts, run: PassRunner, opts: S
       break;
     }
     last = r;
+    carried = { circleTightening: carried.circleTightening ?? r.circleTightening, mergedCrossPortalClues: carried.mergedCrossPortalClues ?? r.mergedCrossPortalClues };
     if (typeof r.coverage?.filtered === "number") inScope = Math.max(inScope ?? 0, r.coverage.filtered + (r.coverage.excluded ?? 0));
     mergeCandidates(best, r.candidates);
     for (const a of r.anomalies ?? []) anomalies.set(a.parcelRef, a);
@@ -121,7 +125,11 @@ export async function sweepListing(facts: ListingFacts, run: PassRunner, opts: S
   const coverage = last.coverage && typeof filtered === "number"
     ? { ...last.coverage, filtered, excluded: 0, examined: Math.min(seen.size, filtered), unexamined: complete ? 0 : Math.max(0, filtered - seen.size), partial: !complete, complete, remaining: complete ? 0 : Math.max(0, filtered - seen.size) }
     : last.coverage;
-  const merged = { ...last, candidates, coverage };
+  const merged = {
+    ...last, candidates, coverage,
+    ...(last.circleTightening === undefined && carried.circleTightening !== undefined ? { circleTightening: carried.circleTightening } : {}),
+    ...(last.mergedCrossPortalClues === undefined && carried.mergedCrossPortalClues !== undefined ? { mergedCrossPortalClues: carried.mergedCrossPortalClues } : {}),
+  };
   const calibration = annotateAbsolute(candidates, scopeOf(merged, facts.newBuild), { rankBy });
   const sweep: SweepSummary = { passes: perPass.length, stoppedBecause, perPass, parcelsExamined: examined, complete, how: opts.how ?? "in-process" };
   const kept = warnings.filter((w) => !/^Partial coverage: examined/.test(w));
@@ -140,3 +148,5 @@ export async function sweepListing(facts: ListingFacts, run: PassRunner, opts: S
 
 /** How many in-process passes a platform subrequest limit affords (each pass budgets `perPass`). Pure. */
 export const passesAffordable = (platformLimit: number, preSpent: number, perPass: number) => Math.max(1, Math.floor((platformLimit - preSpent) / perPass));
+
+export type IdentifyResult = Awaited<ReturnType<typeof sweepListing>>;

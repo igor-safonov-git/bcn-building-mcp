@@ -21,6 +21,7 @@ import { withTextClues } from "./textClues.js";
 import { prepare, finish, poiSkipList, WIDE_TOP } from "./postProcess.js";
 import type { PortalListing } from "./crossPortal.js";
 import type { PortalMetadata, PinQuality } from "./portalMetadata.js";
+import type { PortalCircleInput, CircleTightening } from "./portalCircles.js";
 
 const DATASET = "https://analisi.transparenciacatalunya.cat/resource/j6ii-t3w2.json";
 
@@ -34,6 +35,13 @@ export interface ListingFacts {
   lat?: number; // the portal's approximate map pin
   lon?: number;
   radiusM?: number; // default 150, max 300 (only with lat/lon)
+  /**
+   * Location circles several portals draw for the same flat (`lng` is accepted for `lon`; no radius = 150 m). With the pin and the
+   * circles of confident cross-portal duplicates they are intersected (smallest circle = fetch region), outliers dropped. lat/lon may then be left out.
+   */
+  portalCircles?: PortalCircleInput[];
+  /** Set internally by `prepare`: which circles apply (reported as `circleTightening`; stays on the facts across sweep passes). */
+  circleTightening?: CircleTightening;
   excludeNumbers?: (string | number)[]; // house numbers already ruled out, e.g. ["12", "14B"]
   postalCode?: string; // "08018" — strongly recommended for long streets
   areaM2?: number; // built (construida) by default — see areaType
@@ -788,6 +796,8 @@ export async function findListing(f: ListingFacts, topBuildings = 10, crossCheck
   return finish(enriched, prep, budget, topBuildings, { certNumber, rankBy });
 }
 
+export type FindListingResult = Awaited<ReturnType<typeof findListing>>;
+
 /** 14-character parcel refs from whatever the caller passed (14 or 20 characters, any case); others are dropped. */
 export const normaliseRefs = (refs: string[]) => [...new Set(refs.map((r) => r.trim().toUpperCase().slice(0, 14)).filter((r) => /^[0-9A-Z]{14}$/.test(r)))];
 
@@ -808,7 +818,7 @@ const placeholderOnlyResult = (f: ListingFacts, budget: Budget) => ({
 
 /** The echoed query without bulky caller payloads (duplicate listings, page data). */
 function publicQuery(q: ListingFacts): ListingFacts {
-  const { crossPortalListings, portalMetadata, photoHashes, widenSnappedPin, altFloor, tf, ...rest } = q;
+  const { crossPortalListings, portalMetadata, photoHashes, widenSnappedPin, altFloor, tf, circleTightening, ...rest } = q;
   return rest;
 }
 

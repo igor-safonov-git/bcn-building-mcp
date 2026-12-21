@@ -6,7 +6,8 @@ import { z } from "zod";
 import { screen } from "./screen.js";
 import { certsByParcel, certsNear } from "./icaen.js";
 import { geocode } from "./geocode.js";
-import { findListing, type ListingFacts, type CandidateBuilding, type PinKind } from "./findListing.js";
+import { findListing, DEFAULT_RADIUS_M, type ListingFacts, type CandidateBuilding, type PinKind } from "./findListing.js";
+import { MAX_CIRCLE_RADIUS_M, MAX_PORTAL_CIRCLES } from "./portalCircles.js";
 import { pinKindFor } from "./portalMetadata.js";
 import { facadePhotos, photoContent, MAX_FACADE_PHOTOS } from "./facadePhoto.js";
 import { sweepListing, passesAffordable, DEFAULT_MAX_PASSES, MAX_PASSES, type PassRunner, type PassResult } from "./identify.js";
@@ -34,6 +35,14 @@ const listingShape = {
   number: z.string().max(10).optional(),
   address: z.string().max(300).optional(),
   postal_code: z.string().optional(),
+  lat: z.number().min(-90).max(90).optional().describe("Latitude of this portal's map pin; with a radius_m it is this portal's location circle"),
+  lon: z.number().min(-180).max(180).optional(),
+  lng: z.number().min(-180).max(180).optional().describe("Alias of lon"),
+  radius_m: z.number().positive().max(MAX_CIRCLE_RADIUS_M).optional().describe("Radius of this portal's approximate-location circle (m)"),
+  year_built: z.number().int().optional(),
+  energy_letter: z.string().length(1).optional(),
+  energy_kwh_m2: z.number().optional(),
+  co2_kg_m2: z.number().optional(),
   photo_hashes: z.array(z.string().regex(/^[0-9a-fA-F]{16}$/)).max(12).optional().describe("64-bit dHash of photos, 16 hex chars"),
   photo_urls: z.array(z.string().max(2000)).max(8).optional(),
   photo_base64: z.array(z.string().max(800_000)).max(3).optional().describe("Small JPEG/PNG photos, base64"),
@@ -41,13 +50,24 @@ const listingShape = {
 const listingSchema = z.object(listingShape);
 
 const toListing = (a: z.infer<typeof listingSchema>): PortalListing => {
-  const { price_eur, area_m2, usable_m2, postal_code, photo_hashes, photo_urls, photo_base64, ...rest } = a;
-  const l: PortalListing = { ...rest, priceEur: price_eur, areaM2: area_m2, usableM2: usable_m2, postalCode: postal_code, photoHashes: photo_hashes, photoUrls: photo_urls, photoBase64: photo_base64 };
+  const { price_eur, area_m2, usable_m2, postal_code, photo_hashes, photo_urls, photo_base64, lng, radius_m, year_built, energy_letter, energy_kwh_m2, co2_kg_m2, ...rest } = a;
+  const l: PortalListing = {
+    ...rest, lon: rest.lon ?? lng, radiusM: radius_m, yearBuilt: year_built, energyLetter: energy_letter, energyKwhM2: energy_kwh_m2, co2KgM2: co2_kg_m2,
+    priceEur: price_eur, areaM2: area_m2, usableM2: usable_m2, postalCode: postal_code, photoHashes: photo_hashes, photoUrls: photo_urls, photoBase64: photo_base64,
+  };
   return Object.fromEntries(Object.entries(l).filter(([, v]) => v !== undefined)) as PortalListing;
 };
 
 const json = (r: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(r, null, 2) }] });
 const fail = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
+
+const circleSchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180).optional(),
+  lng: z.number().min(-180).max(180).optional().describe("Alias of lon"),
+  radius_m: z.number().positive().max(MAX_CIRCLE_RADIUS_M).optional().describe(`Radius of the portal's circle in metres (default ${DEFAULT_RADIUS_M}, max ${MAX_CIRCLE_RADIUS_M})`),
+  portal: z.string().max(100).optional().describe("'idealista', 'fotocasa', 'habitaclia', 'pisos.com'…"),
+}).refine((c) => c.lon !== undefined || c.lng !== undefined, { message: "give lon (or lng)", path: ["lon"] });
 
 /** Inputs shared by find_listing_building and identify_listing. */
 const findShape = {
@@ -57,6 +77,7 @@ const findShape = {
   lat: z.number().min(-90).max(90).optional().describe("Latitude of the portal's approximate map pin (give together with lon)"),
   lon: z.number().min(-180).max(180).optional().describe("Longitude of the portal's approximate map pin"),
   radius_m: z.number().min(10).max(300).optional().describe("Search radius around the pin in metres (default 150, max 300)"),
+  portal_circles: z.array(circleSchema).max(MAX_PORTAL_CIRCLES).optional().describe("The location circles several portals draw for the same flat ({lat, lon or lng, radius_m, portal}). The flat lies in every one of them: overlapping circles are intersected (the smallest one is fetched, parcels and certificates must lie in all), a circle that overlaps no others is dropped as an outlier, and when none overlap the smallest circle is used. With them lat/lon may be left out; a given pin counts as one more circle, and so do the circles of confident cross_portal_listings that carry lat + lon/lng + radius_m. Reported as circleTightening"),
   postal_code: z.string().optional().describe("5-digit postcode(s), comma-separated — strongly recommended for long streets"),
   area_m2: z.number().positive().optional().describe("Area shown in the listing; read as built (construida) unless area_type is 'useful'. Compared with the Cadastre's built m²"),
   usable_m2: z.number().positive().optional().describe("Useful area (superficie útil) when the listing shows both: compared directly (±5%/±10%) with ICAEN certificate areas, which are usable m². Pass it alongside area_m2 (built) whenever known — with only a built area, ICAEN matching falls back to a looser built→usable band"),
@@ -130,6 +151,7 @@ export function toFacts(a: FindArgs): ListingFacts {
       lat: a.lat,
       lon: a.lon,
       radiusM: a.lat !== undefined || a.lon !== undefined ? a.radius_m : undefined, // unset = 150 m, widened for a snapped pin
+      portalCircles: a.portal_circles?.map((c) => ({ lat: c.lat, lon: c.lon ?? c.lng, radiusM: c.radius_m, portal: c.portal })),
       postalCode: a.postal_code,
       areaM2: a.area_m2,
       usableM2: a.usable_m2,
@@ -199,11 +221,14 @@ export interface ServerOptions {
 /** What one call needs from the prepared data files. */
 export interface AssetNeed { barris?: boolean; transit?: boolean; layers?: boolean; parcels?: boolean }
 
+/** Does a cross-portal listing carry a location circle (position + radius)? */
+const hasCircle = (l: PortalListing) => l.lat !== undefined && (l.lon ?? l.lng) !== undefined && l.radiusM !== undefined;
+
 /** Which data files a listing search reads (noise / heritage are only used by screen_building). Pure. */
 export const findAssetNeed = (f: ListingFacts): AssetNeed => {
-  // Radius mode (a pin, no certificate number) reads the static building index, and needs the barri outlines to know the
+  // Radius mode (a pin or portal circles, no certificate number) reads the static building index, and needs the barri outlines to know the
   // circle is inside the city.
-  const radius = f.lat !== undefined && f.lon !== undefined && !f.certNumber?.trim();
+  const radius = ((f.lat !== undefined && f.lon !== undefined) || !!f.portalCircles?.length || !!f.crossPortalListings?.some(hasCircle)) && !f.certNumber?.trim();
   return {
     barris: !!(radius || f.neighbourhood || f.portalMetadata),
     transit: !!(f.description?.trim() || f.poiConstraints?.length),
@@ -442,8 +467,8 @@ export function buildServer(opts: ServerOptions = {}) {
     async (a) => {
       const hasPin = a.lat !== undefined || a.lon !== undefined;
       const hasValue = a.energy_kwh_m2 !== undefined || a.co2_kg_m2 !== undefined;
-      if (!a.cert_number?.trim() && !a.street?.trim() && !(a.lat !== undefined && a.lon !== undefined) && !hasValue && !a.cross_portal_listings?.length)
-        return { content: [{ type: "text", text: "Provide `street`, `lat` + `lon` (the listing's approximate map pin), `cert_number`, or `energy_kwh_m2` / `co2_kg_m2`." }], isError: true };
+      if (!a.cert_number?.trim() && !a.street?.trim() && !(a.lat !== undefined && a.lon !== undefined) && !a.portal_circles?.length && !hasValue && !a.cross_portal_listings?.length)
+        return { content: [{ type: "text", text: "Provide `street`, `lat` + `lon` (the listing's approximate map pin), `portal_circles`, `cert_number`, or `energy_kwh_m2` / `co2_kg_m2`." }], isError: true };
       if (hasPin && (a.lat === undefined || a.lon === undefined))
         return { content: [{ type: "text", text: "`lat` and `lon` must be given together." }], isError: true };
       try {
@@ -477,8 +502,12 @@ export function buildServer(opts: ServerOptions = {}) {
       },
     },
     async (a) => {
-      if (a.lat === undefined || a.lon === undefined)
-        return { content: [{ type: "text", text: "identify_listing needs `lat` + `lon` (the listing's approximate map pin). With a street or a certificate number, use find_listing_building." }], isError: true };
+      const hasPin = a.lat !== undefined || a.lon !== undefined;
+      const circleListing = a.cross_portal_listings?.some((l) => hasCircle(toListing(l)));
+      if ((a.lat === undefined || a.lon === undefined) && !a.portal_circles?.length && !circleListing)
+        return { content: [{ type: "text", text: "identify_listing needs `lat` + `lon` (the listing's approximate map pin) or `portal_circles`. With a street or a certificate number, use find_listing_building." }], isError: true };
+      if (hasPin && (a.lat === undefined || a.lon === undefined))
+        return { content: [{ type: "text", text: "`lat` and `lon` must be given together." }], isError: true };
       try {
         const facts = toFacts(a as FindArgs);
         // With remote passes this invocation searches nothing itself: each pass loads the building index in its own.

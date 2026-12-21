@@ -7,6 +7,7 @@ import { Budget, BudgetExceededError } from "./http.js";
 import { floorCode, deaccent, streetTokens } from "./findListing.js";
 import { safeFetch, robotsAllows, urlProblem } from "./safeFetch.js";
 import { PhotoPrint, comparePhotos, printFromBytes, urlFingerprint, isHash } from "./imageHash.js";
+import { PortalCircle, CircleTightening, normaliseCircle, dedupeCircles, selectCircles, tighteningOf } from "./portalCircles.js";
 
 export interface PortalListing {
   id?: string;
@@ -27,6 +28,12 @@ export interface PortalListing {
   postalCode?: string;
   lat?: number;
   lon?: number;
+  lng?: number; // alias of lon (some callers send lng)
+  radiusM?: number; // radius of the portal's approximate-location circle around lat/lon
+  yearBuilt?: number;
+  energyLetter?: string;
+  energyKwhM2?: number;
+  co2KgM2?: number;
   photoHashes?: string[]; // 16-hex dHash
   photoUrls?: string[];
   photoBase64?: string[];
@@ -57,11 +64,41 @@ export interface ListingMatch {
   photo: string;
 }
 
+export interface ClueConflict {
+  field: string;
+  chosen: unknown;
+  chosenPortal?: string;
+  alternative: unknown;
+  alternativePortal?: string;
+}
+
+/** Facts the portals of one flat may each show a part of. */
+export const MERGE_FIELDS = ["yearBuilt", "areaM2", "usableM2", "energyLetter", "energyKwhM2", "co2KgM2", "floor", "rooms", "bathrooms", "street", "number", "address", "postalCode"] as const;
+export type MergeField = (typeof MERGE_FIELDS)[number];
+export type MergedValues = Partial<Pick<PortalListing, MergeField>>;
+
+export interface MergedClues {
+  /** Every merged field of the target, own values and filled ones. */
+  values: MergedValues;
+  /** Only the fields the target lacked and a confident duplicate supplied. */
+  filled: MergedValues;
+  /** Field -> portal that supplied it ("target" for the target's own value). */
+  provenance: Record<string, string>;
+  /** Fields where two sources disagree: the target / higher-confidence value was kept. */
+  conflicts: ClueConflict[];
+  /** Location circles of the target and of the confident duplicates (identical ones merged). */
+  circles: PortalCircle[];
+}
+
 export interface CrossPortalResult {
   matches: ListingMatch[];
   leakedAddress?: AddressClue;
   addressClues: AddressClue[];
   warnings: string[];
+  /** Present when a confident duplicate filled a missing fact or disagreed with one. */
+  mergedClues?: MergedClues;
+  /** Present when the target or a confident duplicate carries a location circle. */
+  circleTightening?: CircleTightening;
 }
 
 export const PORTALS: Record<string, RegExp> = {
@@ -276,6 +313,93 @@ export function leakedAddress(target: PortalListing, candidates: PortalListing[]
   return { leaked: best, clues, warnings };
 }
 
+
+// ---------- complementary clues ----------
+const portalName = (l: PortalListing, i: number) => l.portal ?? portalFromUrl(l.url) ?? `candidate ${i + 1}`;
+
+/** A merge field's value in a listing. The address parts come from addressOf (field, title or description). */
+function clueOf(l: PortalListing, field: MergeField): unknown {
+  if (field === "street" || field === "number" || field === "address") return addressOf(l)?.[field];
+  if (field === "postalCode") return addressOf(l)?.postalCode ?? l.postalCode;
+  const v = l[field];
+  return v === "" ? undefined : v;
+}
+
+const digits = (v: unknown) => String(v).replace(/\D/g, "");
+
+/** Do two values name the same thing? Areas allow 2.5 %, energy figures 0.5 % (portals round), text is compared normalised. */
+function sameClue(field: MergeField, a: unknown, b: unknown): boolean {
+  switch (field) {
+    case "areaM2": case "usableM2": return Math.abs((a as number) - (b as number)) / Math.max(a as number, b as number) <= 0.025;
+    case "energyKwhM2": case "co2KgM2": return Math.abs((a as number) - (b as number)) <= Math.max(0.05, 0.005 * Math.max(a as number, b as number));
+    case "energyLetter": return String(a).toUpperCase() === String(b).toUpperCase();
+    case "floor": { const x = floorCode(String(a)), y = floorCode(String(b)); return !!x && x === y; }
+    case "street": return sameStreet(String(a), String(b));
+    case "number": return String(a).replace(/[\s.,ºª-]/g, "").toUpperCase() === String(b).replace(/[\s.,ºª-]/g, "").toUpperCase();
+    case "postalCode": return digits(a) === digits(b);
+    case "address": return deaccent(String(a)).toLowerCase().replace(/\W+/g, " ").trim() === deaccent(String(b)).toLowerCase().replace(/\W+/g, " ").trim();
+    default: return a === b;
+  }
+}
+
+/** A listing's location circle, when it has a position AND a radius. */
+export function listingCircle(l: PortalListing, portal?: string): PortalCircle | undefined {
+  if (l.lat === undefined || l.radiusM === undefined) return undefined;
+  return normaliseCircle({ lat: l.lat, lon: l.lon, lng: l.lng, radiusM: l.radiusM, portal: portal ?? l.portal ?? portalFromUrl(l.url) }, l.radiusM);
+}
+
+/**
+ * Complete the target with what its confident duplicates (level high / medium, best probability first) show:
+ *  - a field the target lacks is taken from the most probable duplicate that has it (provenance names the portal);
+ *  - when two sources give different values, the target's (else the more probable duplicate's) is kept and the disagreement is
+ *    recorded in `conflicts` — nothing is overwritten;
+ *  - `address` is rebuilt from the merged street + number.
+ * `matches[].index` points into `candidates`. Pure.
+ */
+export function mergeCrossPortalClues(target: PortalListing, candidates: PortalListing[], matches: ListingMatch[]): MergedClues {
+  const confident = matches
+    .filter((m) => (m.level === "high" || m.level === "medium") && candidates[m.index])
+    .sort((a, b) => b.probability - a.probability || a.index - b.index);
+  const sources = [{ l: target, portal: "target" }, ...confident.map((m) => ({ l: candidates[m.index], portal: portalName(candidates[m.index], m.index) }))];
+  const values: Record<string, unknown> = {};
+  const filled: Record<string, unknown> = {};
+  const provenance: Record<string, string> = {};
+  const conflicts: ClueConflict[] = [];
+  for (const field of MERGE_FIELDS) {
+    if (field === "address") continue; // rebuilt below
+    let chosen: { v: unknown; portal: string } | undefined;
+    const seenAlt: unknown[] = [];
+    for (const { l, portal } of sources) {
+      const v = clueOf(l, field);
+      if (v === undefined || v === null || Number.isNaN(v)) continue;
+      if (!chosen) { chosen = { v, portal }; continue; }
+      if (sameClue(field, chosen.v, v) || seenAlt.some((x) => sameClue(field, x, v))) continue;
+      seenAlt.push(v);
+      conflicts.push({ field, chosen: chosen.v, chosenPortal: chosen.portal, alternative: v, alternativePortal: portal });
+    }
+    if (!chosen) continue;
+    values[field] = chosen.v;
+    provenance[field] = chosen.portal;
+    if (chosen.portal !== "target") filled[field] = chosen.v;
+  }
+  const street = values.street as string | undefined;
+  if (street) {
+    const number = values.number as string | undefined;
+    const own = addressOf(target);
+    const address = number ? `${street} ${number}` : street;
+    values.address = address;
+    const fromOther = !!(filled.street || filled.number);
+    provenance.address = fromOther ? (filled.number ? provenance.number : provenance.street) : "target";
+    // only "filled" when it says more than the target's own address
+    if (fromOther && address.toLowerCase() !== own?.address.toLowerCase()) filled.address = address;
+  }
+  const circles = dedupeCircles([
+    ...(listingCircle(target) ? [listingCircle(target, target.portal ?? "target")!] : []),
+    ...confident.flatMap((m) => { const c = listingCircle(candidates[m.index], portalName(candidates[m.index], m.index)); return c ? [c] : []; }),
+  ]);
+  return { values: values as MergedValues, filled: filled as MergedValues, provenance, conflicts, circles };
+}
+
 // ---------- public metadata extraction ----------
 const decodeEntities = (s: string) =>
   s.replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot|apos|nbsp|euro);/gi, (m, e: string) => {
@@ -487,5 +611,10 @@ export async function matchCrossPortal(targetIn: PortalListing, candidatesIn: Po
   if (photoFailures) warnings.push(`${photoFailures} photo(s) could not be fetched or decoded (portals often block direct image access; WebP is not decoded) — matched on other facts.`);
   matches.sort((a, b) => b.probability - a.probability || a.index - b.index);
   const leak = leakedAddress(target, candidates, matches);
-  return { matches, leakedAddress: leak.leaked, addressClues: leak.clues, warnings: [...warnings, ...leak.warnings] };
+  const merged = mergeCrossPortalClues(target, candidates, matches);
+  return {
+    matches, leakedAddress: leak.leaked, addressClues: leak.clues, warnings: [...warnings, ...leak.warnings],
+    ...(Object.keys(merged.filled).length || merged.conflicts.length ? { mergedClues: merged } : {}),
+    ...(merged.circles.length ? { circleTightening: tighteningOf(merged.circles, selectCircles(merged.circles)) } : {}),
+  };
 }

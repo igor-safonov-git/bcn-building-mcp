@@ -17,7 +17,7 @@ export interface RealListing {
 }
 
 /** Facts that would give the answer away (or only steer one search): never stored in a benchmark case. */
-export const LEAKY_FACTS = ["certNumber", "numberFrom", "numberTo", "excludeNumbers", "excludeRefs", "lat", "lon", "radiusM", "crossPortalListings", "portalMetadata", "photoHashes", "fetchListingPages", "widenSnappedPin", "altFloor"] as const;
+export const LEAKY_FACTS = ["certNumber", "numberFrom", "numberTo", "excludeNumbers", "excludeRefs", "lat", "lon", "radiusM", "crossPortalListings", "portalMetadata", "photoHashes", "fetchListingPages", "widenSnappedPin", "altFloor", "portalCircles", "circleTightening"] as const;
 const FACT_KEYS = new Set(["street", "municipality", "postalCode", "areaM2", "areaType", "usableM2", "floor", "yearBuilt", "energyLetter", "energyKwhM2", "co2KgM2", "heatingFuel", "hasElevator", "hasTerrace", "isDuplex", "groundFloorShop", "description", "priceEur", "rooms", "bathrooms", "agencyName", "orientation", "communityFeeEur", "newBuild", "listedDate", "operation"]);
 
 /** Does the text carry a house number ("… 106", "… 106, Barcelona", "… 12B")? */

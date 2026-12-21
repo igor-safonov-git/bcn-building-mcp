@@ -1,9 +1,12 @@
 // Glue for the four location signals added on top of the core search: what to prepare before it (cross-portal address,
 // subrequests to hold back) and what to apply after the open-data enrichment (leaked address, named places, views, fee).
 import { Budget } from "./http.js";
-import { CandidateBuilding, ListingFacts, compareBuildings, setExtraEvidence, streetTokens, houseNumber, roundScore } from "./findListing.js";
+import { CandidateBuilding, ListingFacts, compareBuildings, setExtraEvidence, streetTokens, houseNumber, roundScore, DEFAULT_RADIUS_M } from "./findListing.js";
+import { detectPlaceholderEnergy } from "./energy.js";
+import { PortalCircle, CircleTightening, collectCircles, selectCircles, tighteningOf, describeCircle } from "./portalCircles.js";
 import { annotateBayes, annotateAbsolute, ev, scoringNote, type RankBy, type Scope } from "./bayes.js";
-import { matchCrossPortal, CrossPortalResult, PortalListing, sameStreet, addressOf } from "./crossPortal.js";
+import { matchCrossPortal, CrossPortalResult, PortalListing, MergedClues, sameStreet, addressOf } from "./crossPortal.js";
+import { distanceM } from "./geo.js";
 import { inspectMetadata, applyCommunityFee } from "./portalMetadata.js";
 import { extractPlaces, applySpatial, shadowedByAmenity, coreName, NamedPlace, SpatialMap } from "./spatialLikelihood.js";
 import { parseViewCues, hasViewCues, applyVisual, MAX_VIEW_CANDIDATES, VIEW_REQUESTS } from "./visualMatch.js";
@@ -18,6 +21,8 @@ export interface Prepared {
   facts: ListingFacts;
   places: NamedPlace[];
   crossPortal?: CrossPortalResult;
+  mergedClues?: MergedClues;
+  circleTightening?: CircleTightening;
   communityFeeEur?: number;
   floorClues?: ReturnType<typeof floorClues>;
   reserve: number; // subrequests the core search must leave for the steps below
@@ -31,8 +36,58 @@ export function targetListing(f: ListingFacts): PortalListing {
     url: meta.url, portal: meta.portal, street: f.street, priceEur: f.priceEur ?? meta.priceEur, areaM2: f.areaType === "useful" ? undefined : f.areaM2 ?? meta.areaM2,
     usableM2: f.usableM2 ?? (f.areaType === "useful" ? f.areaM2 : undefined), rooms: f.rooms ?? meta.rooms, bathrooms: f.bathrooms ?? meta.bathrooms,
     floor: f.floor ?? meta.floor, agency: f.agencyName ?? meta.agency, photoHashes: f.photoHashes, photoUrls: meta.photoUrls,
+    yearBuilt: f.yearBuilt, energyLetter: f.energyLetter, energyKwhM2: f.energyKwhM2, co2KgM2: f.co2KgM2, postalCode: f.postalCode,
   }).filter(([, v]) => v !== undefined));
   return clean as PortalListing;
+}
+
+/**
+ * The pin, the caller's portal circles and the circles of confident duplicates -> one search region. The smallest active circle
+ * becomes lat / lon / radiusM (the intersection lies inside it); `circleTightening` on the facts carries every circle that applies,
+ * so the radius search can test each parcel against all of them. Pure.
+ */
+export function applyCircles(f: ListingFacts, duplicates: PortalCircle[], warnings: string[]): ListingFacts {
+  if (!f.portalCircles?.length && !duplicates.length) return f;
+  const pin = f.lat !== undefined && f.lon !== undefined ? { lat: f.lat, lon: f.lon, radiusM: f.radiusM ?? DEFAULT_RADIUS_M } : undefined;
+  const { circles, warnings: w } = collectCircles({ pin, circles: f.portalCircles, duplicates, defaultRadiusM: DEFAULT_RADIUS_M });
+  warnings.push(...w);
+  if (!circles.length) return f;
+  const sel = selectCircles(circles);
+  const t = tighteningOf(circles, sel);
+  if (sel.dropped.length) warnings.push(`Portal circles not used (${sel.dropped.map((c) => `${describeCircle(c)}: ${c.reason.replace(/_/g, " ")}`).join("; ")}).`);
+  if (sel.fallbackReason === "no_overlap") warnings.push("No two portal circles overlap: only the smallest circle was searched.");
+  // a pin kind describes the caller's pin: it no longer holds once the search centre moved
+  const moved = pin && distanceM(pin.lat, pin.lon, t.effectiveCenter.lat, t.effectiveCenter.lon) > 1;
+  return {
+    ...f, lat: t.effectiveCenter.lat, lon: t.effectiveCenter.lon, radiusM: t.effectiveRadiusM, portalCircles: circles, circleTightening: t,
+    ...(moved ? { pinKind: undefined } : {}),
+  };
+}
+
+const plausibleYear = (y: unknown): y is number => typeof y === "number" && Number.isInteger(y) && y >= 1700 && y <= new Date().getFullYear() + 5;
+
+/** Facts the target lacks that confident duplicates show, filled into the facts the search scores (never overwriting a given value). Pure. */
+export function applyMergedClues(f: ListingFacts, m: MergedClues | undefined): ListingFacts {
+  const fill = m?.filled;
+  if (!fill) return f;
+  const out: ListingFacts = { ...f };
+  if (out.yearBuilt === undefined && plausibleYear(fill.yearBuilt)) out.yearBuilt = fill.yearBuilt;
+  if (typeof fill.areaM2 === "number" && fill.areaM2 > 0) {
+    // built area: when the caller's single figure was a useful area it stays as the usable one
+    if (out.areaType === "useful" && out.areaM2 !== undefined) Object.assign(out, { usableM2: out.usableM2 ?? out.areaM2, areaM2: fill.areaM2, areaType: "built" });
+    else if (out.areaM2 === undefined) Object.assign(out, { areaM2: fill.areaM2, areaType: "built" });
+  }
+  if (out.usableM2 === undefined && typeof fill.usableM2 === "number" && fill.usableM2 > 0 && !(out.areaType === "useful" && out.areaM2 !== undefined)) out.usableM2 = fill.usableM2;
+  if (out.energyLetter === undefined && typeof fill.energyLetter === "string" && /^[A-G]$/i.test(fill.energyLetter.trim())) out.energyLetter = fill.energyLetter.trim().toUpperCase();
+  // a duplicate's placeholder energy figures (999 / 99 …) are no more real than the target's own
+  const kwh = out.energyKwhM2 ?? fill.energyKwhM2, co2 = out.co2KgM2 ?? fill.co2KgM2;
+  const fake = detectPlaceholderEnergy(kwh, co2);
+  if (out.energyKwhM2 === undefined && typeof fill.energyKwhM2 === "number" && fake?.energy_kwh_m2 === undefined) out.energyKwhM2 = fill.energyKwhM2;
+  if (out.co2KgM2 === undefined && typeof fill.co2KgM2 === "number" && fake?.co2_kg_m2 === undefined) out.co2KgM2 = fill.co2KgM2;
+  if (out.floor === undefined && fill.floor) out.floor = fill.floor;
+  if (out.rooms === undefined && typeof fill.rooms === "number") out.rooms = fill.rooms;
+  if (out.bathrooms === undefined && typeof fill.bathrooms === "number") out.bathrooms = fill.bathrooms;
+  return out;
 }
 
 export async function prepare(f: ListingFacts, budget: Budget): Promise<Prepared> {
@@ -41,10 +96,17 @@ export async function prepare(f: ListingFacts, budget: Budget): Promise<Prepared
   let facts: ListingFacts = { ...f, communityFeeEur: f.communityFeeEur ?? meta.communityFeeEur };
   let crossPortal: CrossPortalResult | undefined;
   if (f.crossPortalListings?.length) {
+    // matched once, BEFORE the search: its duplicates' circles and complementary clues feed the radius search and the scoring
     crossPortal = await matchCrossPortal(targetListing(f), f.crossPortalListings, { budget, fetchMetadata: f.fetchListingPages, fetchPhotos: f.fetchListingPages, keepFree: 30 });
     warnings.push(...crossPortal.warnings);
+    facts = applyMergedClues(facts, crossPortal.mergedClues);
+    const c = crossPortal.mergedClues?.conflicts ?? [];
+    if (c.length) warnings.push(`Cross-portal clues disagree (${[...new Set(c.map((x) => x.field))].join(", ")}): the target's / most probable duplicate's value was kept — see mergedCrossPortalClues.conflicts.`);
+  }
+  facts = applyCircles(facts, crossPortal?.circleTightening?.inputCircles ?? [], warnings);
+  if (crossPortal) {
     const leak = crossPortal.leakedAddress;
-    const located = f.certNumber || f.street || (f.lat !== undefined && f.lon !== undefined) || f.energyKwhM2 !== undefined || f.co2KgM2 !== undefined;
+    const located = f.certNumber || f.street || (facts.lat !== undefined && facts.lon !== undefined) || f.energyKwhM2 !== undefined || f.co2KgM2 !== undefined;
     if (!located && leak?.street) {
       facts = { ...facts, street: leak.street, postalCode: f.postalCode ?? leak.postalCode };
       warnings.push(`No location was given: searching "${leak.street}", taken from a high-confidence duplicate on ${leak.portal ?? "another site"}.`);
@@ -58,7 +120,7 @@ export async function prepare(f: ListingFacts, budget: Budget): Promise<Prepared
   const imageryCalls = (process.env.MAPILLARY_ACCESS_TOKEN ? MAX_VIEW_CANDIDATES : 0) + (process.env.GOOGLE_MAPS_API_KEY ? MAX_VIEW_CANDIDATES : 0);
   const reserve = Math.min(10, (places.length ? 4 : 0) + (hasViewCues(cues) ? MAX_VIEW_CANDIDATES * VIEW_REQUESTS : 0) + imageryCalls);
   const rerank = !!(crossPortal?.addressClues.length || places.length || hasViewCues(cues) || facts.communityFeeEur !== undefined);
-  return { facts, places, crossPortal, communityFeeEur: facts.communityFeeEur, reserve, rerank, warnings, floorClues: clues };
+  return { facts, places, crossPortal, mergedClues: crossPortal?.mergedClues, circleTightening: facts.circleTightening, communityFeeEur: facts.communityFeeEur, reserve, rerank, warnings, floorClues: clues };
 }
 
 const candidateStreet = (b: CandidateBuilding) => (b.address ?? b.addressPoint?.street)?.replace(/[\s,]+\d+\s*[A-Za-z]?\s*$/, "");
@@ -87,6 +149,8 @@ export function applyAddressClues(cands: CandidateBuilding[], cp: CrossPortalRes
 }
 
 export interface Extras {
+  mergedCrossPortalClues?: Pick<MergedClues, "filled" | "provenance" | "conflicts">;
+  circleTightening?: CircleTightening;
   crossPortal?: Pick<CrossPortalResult, "leakedAddress" | "addressClues" | "matches">;
   communityFee?: ReturnType<typeof applyCommunityFee>;
   spatialMap?: SpatialMap;
@@ -149,6 +213,11 @@ export async function finish<R extends { candidates: CandidateBuilding[]; warnin
   } else if (f.portalMetadata) {
     applyAddressClues(r.candidates, { matches: [], addressClues: [], warnings: [] }, inspectMetadata(f.portalMetadata).listing);
   }
+  if (p.mergedClues && (Object.keys(p.mergedClues.filled).length || p.mergedClues.conflicts.length)) {
+    const { filled, provenance, conflicts } = p.mergedClues;
+    extra.mergedCrossPortalClues = { filled, provenance, conflicts };
+  }
+  if (p.circleTightening && !(r as { circleTightening?: unknown }).circleTightening) extra.circleTightening = p.circleTightening;
   if (p.communityFeeEur !== undefined) extra.communityFee = applyCommunityFee(r.candidates, p.communityFeeEur, f.hasElevator, r.warnings);
   r.candidates.sort(compareBuildings);
   if (opts.enrich !== false) {
